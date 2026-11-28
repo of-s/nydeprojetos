@@ -1,6 +1,6 @@
 ---
 name: criacao-de-logos
-description: Skill de criação de design de logos da Stephany (padrão NYDE Creative) - vetoriza o logo, gera as variações monocromáticas em PNG e SVG, manual de marca com downloads, feed e carrossel 4:5 com mockups, logo em movimento, reels de identidade com som (estilo Acelera e tipografia em movimento) e um Acervo único com tudo. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
+description: Skill de criação de design de logos da Stephany (padrão NYDE Creative) - vetoriza o logo (também quando ele vem sobre foto ou textura), gera as variações monocromáticas e nas cores da marca em PNG e SVG, favicon legível, prévia de link para WhatsApp e kit para o site, manual de marca com downloads, feed e carrossel 4:5 com mockups, logo em movimento, reels de identidade com som (estilo Acelera e tipografia em movimento), app da marca com agenda de postagens (3 posts por dia) e um Acervo único com tudo. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
 ---
 
 # Criação de design de logos (padrão NYDE)
@@ -9,15 +9,25 @@ Reproduz o que foi feito para a NYDE Creative: logo vetorizado, folha de variaç
 
 ## 0. Mini-entrevista (AskUserQuestion, uma vez)
 - **Marca**: nome, arquivo do logo (PNG/JPG/SVG) e, se tiver, foto para a versão "sobre foto".
-- **Paleta**: monocromática em cinzas (padrão NYDE: #F7F7F5, #ECEBE8, #D6D5D1, #9A9994, #57565A, #262628, #1C1C1D) ou tirar as cores do logo.
+- **Paleta**: monocromática em cinzas (padrão NYDE: #F7F7F5, #ECEBE8, #D6D5D1, #9A9994, #57565A, #262628, #1C1C1D) ou tirar as cores do logo. Se a marca tem cor (ex.: WMI, azul #2E6E97 e turquesa #0791AA), gere as duas famílias: cinzas e cores da marca.
 - **Monograma**: qual letra ou símbolo (na NYDE foi o arco do "n" com traço embaixo, redesenhado em vetor).
-- **Entregas**: (a) folha de variações com download (recomendado), (b) feed de apresentação 4:5, (c) ambos.
+- **Entregas**: (a) folha de variações com download (recomendado), (b) feed de apresentação 4:5, (c) ambos, (d) kit para site (ícones + prévia de link), (e) salvar também no GitHub do cliente., (f) app da marca com agenda de postagens (etapa 10, recomendado quando a cliente vai postar sozinha)
 
 ## 1. Vetorizar o logo
 `pip install potracer pillow numpy` e depois `python3 scripts/vectorize.py logo.png logo.svg`.
 - Amplia 3x e traça com potrace; usa uma margem e descarta o contorno do fundo (que encosta nas bordas).
 - Sempre confira renderizando o SVG num `<img>` dentro de uma página aberta com `file://` (setContent em about:blank não carrega arquivos locais). Veja se nenhuma letra sumiu.
 - Se o logo vier em SVG, pule esta etapa.
+
+### 1b. Logo que chega sobre foto, textura ou cor (ex.: WMI branca sobre água)
+O vectorize.py só funciona com fundo liso. Antes, separe a logo com `python3 scripts/extrair_logo.py entrada.png saida.png --canal r --corte 120 --faixa 80`:
+- Escolha o canal que mais separa logo e fundo (logo branca sobre azul: canal **R**, porque a água tem pouco vermelho).
+- Use `--caixa x0,y0,x1,y1` (pode repetir) para manter só a área da logo e apagar reflexos e pontinhos soltos fora dela.
+- Confira com zoom de 2x sobre fundo escuro e claro; se sobrar ponto, ajuste a caixa, não o corte.
+- O script já devolve a logo recortada nas cores pedidas (`--cores 2e6e97,ffffff`), com fundo transparente.
+
+### 1c. Traço fino em tamanho pequeno
+Letra cursiva fininha (ex.: "moda praia") some abaixo de ~200 px de largura. Gere também uma versão com traço reforçado (`--engrossar 3` no extrair_logo.py, só na linha da cursiva com `--engrossar-de-y`) para menu de site e celular.
 
 ## 2. Gerar os arquivos (scripts/gen.py)
 Edite o topo: caminhos `B`, `A`, a paleta e as listas de nomes. Ele cria SVGs e um `jobs.json`; depois rode `node scripts/render_files.js .../jobs.json` para gerar os PNGs.
@@ -27,6 +37,9 @@ Conjunto padrão (nomes `marca-...`):
 - Logo sobre foto, em JPG (só PNG/JPG, porque a foto é imagem).
 - Monograma com e sem traço, preto e branco, 2048 px.
 - Avatar em círculo grafite, selo em círculo vazado, ícone quadrado grafite e claro, favicon de 512 px.
+- **Nas cores da marca** (quando houver): logo na cor principal, logo branca sobre a cor principal, logo sobre a cor de apoio e logo redonda (círculo na cor da marca, como a WMI turquesa).
+- **Tamanhos que o site usa**: favicon **32 px** (aba), ícone **180 px** (iPhone, apple-touch-icon) e **512 px** (Android e redes).
+- **Favicon legível**: em 32 px use **só o símbolo** (sol, arco, monograma), nunca o nome escrito, porque palavras viram borrão. Mostre o favicon ampliado na folha para conferir.
 Depois, junte tudo num .zip para a pasta do projeto.
 
 ## 3. Folha de variações (scripts/build.py)
@@ -39,6 +52,15 @@ HTML único com tudo embutido (fontes Jost e IBM Plex Mono em base64, logo como 
 - Publique os arquivos em `files` como `dl/<nome>`. **.zip não pode ser publicado**: gere o "Baixar tudo" no navegador com JSZip (`scripts/jszip.min.js`, publicado junto; o CDN pode estar bloqueado no ambiente).
 - Fundo claro explícito e `color-scheme: light`.
 - Explique a ela: no iPhone abre o menu de compartilhar, e aí é só escolher "Salvar Imagem" ou "Salvar em Arquivos".
+
+## 4b. Kit para o site e prévia de link (WhatsApp, Instagram, Facebook)
+Sempre que a marca tiver site, entregue junto:
+- **Prévia de link 1200 × 630** (`python3 scripts/previa_link.py --fundo foto.jpg --pessoa recorte.png --logo logo.png --linha1 "SUMMER COLLECTION" --linha2 "frase curta" --saida previa.jpg`): foto ou recorte da pessoa de um lado e **uma logo só** do outro (não repetir logo redonda + logo escrita, fica estranho). Sem faixas pretas: o fundo cobre a arte toda.
+- **Texto da arte com a própria logo em imagem**: se a rede bloquear o download das fontes, não escreva o nome com fonte de reserva; use a logo e deixe só frases curtas em fonte comum.
+- **Tags no `<head>`**, nunca no corpo (o WhatsApp não lê as que estão depois do `<body>`): `og:title`, `og:description`, `og:image` (endereço completo), `og:image:width/height`, `og:url`, `twitter:card summary_large_image`, `theme-color`, `icon` 32 px e `apple-touch-icon` 180 px.
+- **Endereço igual ao do site**, inclusive maiúsculas (no GitHub Pages /WMI/ e /wmi/ são diferentes).
+- **Cache do WhatsApp**: troque a imagem com `?v=2` no fim do endereço e oriente a testar com `site/?v=3`. Explique que links já enviados podem mostrar a prévia antiga por algumas horas.
+- **Kit do site**: logo do menu (encolhe ao rolar), logo branca para rodapé escuro, ícones e prévia ligados na página.
 
 ## 5. Feed de apresentação (opcional, scripts/posts.py + render_posts.js)
 12 artes 1080 × 1350: padrão com o símbolo repetido em rotações aleatórias, símbolo, logo, cartões de visita, copos, fachada (placa redonda), caderno com caneta, frase, totem em cubo 3D, paleta, tipografia, papelaria. Mockups desenhados em HTML/CSS/SVG com granulado (feTurbulence) e sombras suaves; sem fotos.
@@ -72,8 +94,29 @@ Formato 4:5 (1080 × 1350), no máximo 20 itens (limite do Instagram). Ordem que
 ## 9. Acervo (um lugar só para tudo, scripts/acervo_tpl.html + acervo_build.py)
 Ela quer **tudo dentro de um único artifact**, sem mandar para outros links: página inicial com filtros (Marca, Instagram, Site e vendas, Skills) e cartões 4:5; cada cartão abre uma tela própria (#id) com grade de imagens/vídeos, visualizador com arrastar, legenda para copiar, "Salvar" e "Salvar todas na galeria". Converta posts para JPG q92 para caber (limite de 64 MB por publicação). A cada novo projeto, acrescente em `P` e republique no mesmo link.
 
+## 10. App da marca com agenda (padrão aprovado em nov/2026, scripts/app/)
+Quando a cliente for postar sozinha, entregue o manual como **app de celular**, não como página longa. Modelo: Nathalia Matos (https://of-s.github.io/nydeprojetos/nathalia-matos/). Veja `scripts/app/LEIA-ME.md`.
+- **4 abas fixas embaixo** (estilo Instagram, ícones de traço fino): **Agenda**, **Posts**, **Vídeos**, **Marca**. Rotas por hash (#agenda é a inicial).
+- **Agenda**: abre em "O que postar *hoje*". Faixa de dias para deslizar (dia da semana + número em Jost, escolhido em grafite, ponto dourado nas datas especiais). O dia escolhido mostra **3 sugestões** em cartões grandes que deslizam: **Feed**, **Stories**, **Extra** (reels, estilo, carrossel, data comemorativa), cada um com "Ver e legenda" e "Salvar", e o botão "Salvar os 3". Embaixo, o mês em grade com miniaturas. O plano (`plano.js`) segue as datas: segunda = vagas da semana; contagem antes do Natal/Réveillon; Feliz Natal 24-25/12; Feliz Ano Novo 31/12-01/01.
+- **Posts**: grade 3 colunas com filtros em pílulas (Conteúdo, Natal, Ano Novo, Estilos, Carrossel, Stories, Feed da marca), contador e "Salvar todos". Data em etiqueta na miniatura.
+- **Vídeos**: grupos Reels com som / Logo em movimento / Antes e depois (modelo, transição chroma, encerramento, etiquetas).
+- **Marca**: logo num cartão branco, atalhos em pílulas e blocos (Logo, Tamanhos pequenos, Monograma, Fundos e foto, Aplicações, Padrões, Site e link, Cores com copiar código, Fontes, Papelaria com PDF, Regras).
+- **Tela cheia** ao tocar em qualquer arte: fundo quase preto, "2 de 33", setas e arrastar, painel inferior arredondado com categoria, título, legenda recolhida ("Ver legenda completa"), **Salvar na galeria**, **Copiar legenda** e **Baixar SVG** nos logos.
+- **Visual**: fundo osso #F4F3F0, cartões brancos raio 14 px com sombra leve, linhas #E5E3DE, botões em pílula grafite #2A2A2D, destaque dourado só em detalhes. Títulos Cormorant Garamond com uma palavra em itálico; textos Jost Light; rótulos em caixa alta espaçada.
+- **Salvar no iPhone**: `navigator.share({files})` com o arquivo já carregado (pré-carregue com IntersectionObserver quando a miniatura aparece, senão o iPhone recusa em silêncio). Sem arquivo pronto: botão vira "Toque para salvar". Aviso no rodapé ("Salvo! Confira nas Fotos"). Plano B: segurar o dedo na imagem ampliada e "Salvar na Fotos". Dentro do Claude use `downloads.save`. "Baixar tudo (.zip)" só no computador.
+- **Não use** `backdrop-filter` no cabeçalho fixo: no iPhone, com vídeos na página, ele fica preto. Use fundo sólido.
+- **Sombra em SVG** (feDropShadow): aumente a região do filtro (`x="-60%" y="-60%" width="220%" height="240%"`), senão a sombra corta e vira um risco embaixo do objeto.
+- Publique no artifact (com `downloads`) e no GitHub Pages (`nydeprojetos/nome-da-cliente/`, com prévia de link e ícones no `<head>`); teste em 390 px.
+
 ## Salvar tudo no celular (sem zip)
 Zip é ruim no iPhone. Ofereça **"Salvar todas na galeria"**: pré-carregue os arquivos como `File` e chame `navigator.share({files})` no toque (abre o menu do iPhone com "Salvar imagens/vídeos"); se não for possível, salve um por um com `downloads.save` em sequência, mostrando "Salvando 3 de 20…" e continuando de onde parou. Mantenha o .zip só como opção para computador.
+
+## Entregar também no GitHub do cliente
+Se o cliente tem repositório (ex.: of-s/wmi), salve as variações numa pasta `marca/` com nomes `marca-...` e envie (commit + push), além do Acervo. Se o site é publicado no GitHub Pages, gere o `index.html` com as tags da prévia no `<head>`.
+
+## Regras de legibilidade
+- **Sigla ou nome curto nunca em letra cursiva** (ex.: "A experiência WMI": "A experiência" pode ser cursiva, "WMI" vai em letra de título, caixa alta e letras espaçadas).
+- Teste sempre em celular (430 px de largura) antes de entregar.
 
 ## Estilo (preferências dela)
 Minimalista chique, editorial, Jost light (300) com destaques em 500, letras espaçadas em caixa alta para rótulos, português sem travessão, nada de visual corporativo pesado.

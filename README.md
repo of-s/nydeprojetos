@@ -20,7 +20,7 @@ Um repositório para todos os trabalhos da NYDE Creative. Cada trabalho fica num
 - `nathalia-matos/`: identidade da Nathalia Matos Lash Design (manual com todos os arquivos em `dl/`).
 - `ensina-banco/`: posts de dezembro da Ensina Banco (PNGs em `img/`, zips em `dl/`).
 - `penteadeiras-coutinho/`: identidade da Penteadeiras Coutinho (manual com todos os arquivos em `dl/`; código que gera tudo no repositório of-s/nyde, pasta `penteadeiras-coutinho/identidade/scripts/`).
-- `skills/`: skills do Claude (criação de logos e menu de animações).
+- `skills/`: skills do Claude (criação de logos e menu de animações). O `criacao-de-logos.zip` é o pacote para instalar no Claude (Configurações › Skills).
 
 ## Novo trabalho
 
