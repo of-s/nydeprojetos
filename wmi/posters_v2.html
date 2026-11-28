@@ -25,6 +25,20 @@ function coco(w,c){return `<svg width="${w}" viewBox="0 0 200 240" fill="none" s
 <path d="M108 88L142 8M120 88L152 12M142 8l10 4"/>
 <path d="M150 70c18-22 40-24 46-20c-6 14-26 26-46 20zM150 70c16-8 30-14 44-19"/></svg>`;}
 const ICON=[sun,wave,coco];
+const VAR=["orig","horiz","mono","orig","selo","tipo","orig","traco","soltipo"];
+/* variação da logo por post: às vezes a original, às vezes horizontal, monograma, selo, logotipo, sol */
+function LG(x,dark,w,pos){ const v=x.lay==="capa"?"orig":VAR[(x.n-1)%VAR.length];
+ const c=dark?"branco":(x.n%2&&(v==="mono"||v==="traco"||v==="horiz")?"turquesa":"profundo");
+ const im=(f,ww,st="")=>`<img src="fotos/${f}" style="width:${Math.round(ww)}px;display:block;${st}">`;
+ let inner;
+ if(v==="orig") inner=im(dark?"logo-branco.webp":"logo-azul.webp",w);
+ else if(v==="horiz") inner=im(`lv-horizontal-${c}.webp`,w*1.85);
+ else if(v==="tipo") inner=im(`lv-logotipo-${c==="turquesa"?"profundo":c}.webp`,w*1.6);
+ else if(v==="mono") inner=im(`lv-monograma-${c}.webp`,w*.72);
+ else if(v==="traco") inner=im(`lv-monograma-traco-${c}.webp`,w*.8);
+ else if(v==="selo") inner=im(`lv-selo-${c==="turquesa"?"profundo":c}.webp`,w*.9);
+ else inner=im(`lv-sol-${c}.webp`,w*.55)+im(`lv-logotipo-${c==="turquesa"?"profundo":c}.webp`,w*1.25,"margin-top:14px");
+ return `<div style="${pos};display:flex;flex-direction:column;align-items:center">${inner}</div>`;}
 let split=0;
 function P(x){
  const img=`url(fotos/${x.f}.jpg)`;
@@ -35,7 +49,7 @@ function P(x){
   <p class="s" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:104px;color:var(--teal);padding-left:300px">${esc(x.s)}</p>
   <img src="fotos/capa-modelo.webp" style="position:absolute;left:50%;bottom:0;height:900px;transform:translateX(-50%)">
   <div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(transparent,rgba(30,75,104,.85))"></div>
-  <img src="fotos/logo-branco.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:64px;width:300px"></div>`;
+  ${LG(x,true,300,"position:absolute;left:50%;transform:translateX(-50%);bottom:64px")}</div>`;
  if(x.lay==="full") return `<div class="p" style="background:var(--deep)"><div class="ph" style="inset:0;background-image:${img}"></div>
   <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,75,104,.35),transparent 20%,transparent 48%,rgba(30,75,104,.88) 100%)"></div>
   <div class="rule" style="color:#fff"></div>
@@ -44,7 +58,7 @@ function P(x){
    <p class="d" style="font-size:${fs(x.t,132,96)}px">${esc(x.t)}</p>
    <p class="s" style="font-size:${x.s.length>16?72:98}px;color:var(--sky);margin-top:4px">${esc(x.s)}</p></div>
   <p class="tag" style="position:absolute;left:76px;bottom:78px;color:#fff">${esc(x.prod)}</p>
-  <img src="fotos/logo-branco.webp" style="position:absolute;right:76px;bottom:62px;width:170px"></div>`;
+  ${LG(x,true,170,"position:absolute;right:76px;bottom:62px")}</div>`;
  if(x.lay==="split"){ const dark=split%2===1, side=split%4<2?"left":"right"; const ic=ICON[split%3]; split++;
   const bg=dark?"var(--blue)":"var(--cream)", tc=dark?"var(--paper)":"var(--deep)", ac=dark?"var(--sky)":"var(--teal)", lg=dark?"logo-branco.webp":"logo-azul.webp";
   return `<div class="p" style="background:${bg};color:${tc}"><div class="ph" style="${side}:0;top:0;bottom:0;width:600px;background-image:${img}"></div>
@@ -55,7 +69,7 @@ function P(x){
    <p class="s" style="font-size:${x.s.length>14?64:80}px;color:${ac};margin-top:6px">${esc(x.s)}</p>
    <div style="width:60px;height:1px;background:currentColor;opacity:.5;margin:40px 0 20px"></div>
    <p class="tag" style="font-size:13px">${esc(x.prod)}</p>
-   <img src="fotos/${lg}" style="width:170px;margin-top:46px"></div></div>`;}
+   ${LG(x,dark,170,";margin-top:46px")}</div></div>`;}
  if(x.lay==="duo"||x.lay==="trio"){ const fot=x.lay==="trio"?["p08","p04","p02"]:[x.f,{p38:"p37",p25:"p15"}[x.f]||x.f];
   const w=x.lay==="trio"?300:450;
   return `<div class="p" style="background:var(--cream);color:var(--deep)"><div class="rule"></div>
@@ -63,25 +77,25 @@ function P(x){
   <p class="d" style="position:absolute;left:0;right:0;top:140px;text-align:center;font-size:96px">${esc(x.t)} <span class="s" style="font-size:96px;color:var(--teal)">${esc(x.s)}</span></p>
   <div style="position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:16px">${fot.map((f,i)=>`<div style="width:${w}px;height:${x.lay==="trio"?720:760}px;background:url(fotos/${f}.jpg) 50% 25%/cover;margin-top:${i%2?50:0}px"></div>`).join("")}</div>
   <p class="tag" style="position:absolute;left:0;right:0;bottom:150px;text-align:center">${esc(x.prod)}</p>
-  <img src="fotos/logo-azul.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:170px"></div>`;}
+  ${LG(x,false,170,"position:absolute;left:50%;transform:translateX(-50%);bottom:70px")}</div>`;}
  if(x.lay==="pattern"){let pat="";for(let r=0;r<6;r++)for(let c=0;c<3;c++)pat+=`<div style="position:absolute;left:${610+c*160+(r%2)*70}px;top:${40+r*220}px;color:var(--blue);opacity:.25">${coco(96,"currentColor")}</div>`;
   return `<div class="p" style="background:var(--cream);color:var(--deep)">${pat}<div class="ph" style="left:0;top:0;bottom:0;width:580px;background-image:${img}"></div>
   <div style="position:absolute;left:620px;right:40px;top:440px;background:var(--cream);padding:46px 20px;text-align:center;border:1px solid rgba(46,110,151,.35)">
    <p class="eye" style="color:var(--teal);font-size:15px">${esc(x.eye)}</p><p class="d" style="font-size:112px;margin-top:16px">${esc(x.t)}</p><p class="s" style="font-size:88px;color:var(--teal)">${esc(x.s)}</p>
-   <img src="fotos/logo-azul.webp" style="width:170px;margin-top:30px"></div></div>`;}
+   ${LG(x,false,170,";margin-top:30px")}</div></div>`;}
  if(x.lay==="list"){const it=["Biquíni WMI","Protetor solar","Água de coco gelada","Óculos e chapéu"];
   return `<div class="p" style="background:var(--paper);color:var(--deep)"><div class="rule"></div>
   <p class="eye" style="position:absolute;left:0;right:0;top:110px;text-align:center;color:var(--teal)">${esc(x.eye)}</p>
   <p class="d" style="position:absolute;left:0;right:0;top:160px;text-align:center;font-size:104px">${esc(x.t)}</p>
   <div style="position:absolute;left:50%;top:330px;transform:translateX(-50%);color:var(--blue)">${coco(260,"currentColor")}</div>
   <div style="position:absolute;left:200px;right:200px;top:700px">${it.map((t,i)=>`<div style="display:flex;align-items:center;gap:26px;padding:22px 0;border-bottom:1px solid rgba(46,110,151,.25);font-size:34px;font-weight:300"><span style="width:50px;height:50px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:22px">${i+1}</span>${esc(t)}</div>`).join("")}</div>
-  <img src="fotos/logo-azul.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:76px;width:180px"></div>`;}
+  ${LG(x,false,180,"position:absolute;left:50%;transform:translateX(-50%);bottom:76px")}</div>`;}
  if(x.lay==="quote") return `<div class="p" style="background:var(--deep);color:var(--paper)"><div class="rule" style="color:#fff"></div>
   <div style="position:absolute;left:50%;top:170px;transform:translateX(-50%);color:var(--sky)">${coco(250,"currentColor")}</div>
   <p class="d" style="position:absolute;left:130px;right:130px;top:560px;text-align:center;font-size:82px;line-height:1.1;font-style:italic">“${esc(x.t)}”</p>
   <div style="position:absolute;left:50%;transform:translateX(-50%);bottom:250px;color:var(--sky)">${wave(180,"currentColor")}</div>
   <p class="s" style="position:absolute;left:0;right:0;bottom:160px;text-align:center;font-size:80px;color:var(--sky)">Summer Collection</p>
-  <img src="fotos/logo-branco.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:200px"></div>`;
+  ${LG(x,true,200,"position:absolute;left:50%;transform:translateX(-50%);bottom:70px")}</div>`;
 }
 document.getElementById("out").innerHTML=L.map(x=>P(x).replace('class="p"',`class="p" id="p${x.n}"`)).join("");
 window.READY=L.map(x=>x.n);
