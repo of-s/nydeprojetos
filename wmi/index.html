@@ -28,6 +28,7 @@ h2{font-weight:400;font-size:13px;letter-spacing:.3em;text-transform:uppercase;m
 .it .b{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:8px}
 .it small{font-size:12px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .it a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-decoration:none;flex:none}
+.cp{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px;font:400 11px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 .msg{font-size:13px;color:var(--mut);margin:8px 0 0;min-height:1em}
 .vw{position:fixed;inset:0;background:rgba(15,12,10,.92);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
 .vw[hidden]{display:none}
@@ -41,30 +42,33 @@ h2{font-weight:400;font-size:13px;letter-spacing:.3em;text-transform:uppercase;m
 <div class="w">
 <header>
   <div><p class="eye">NYDE Creative · Cliente · Moda praia</p><h1>WMI Beachwear</h1>
-  <p class="sub">Site com painel da loja, variações da logo, prévia de link e 10 pôsteres para o Instagram com as modelos e os biquínis da marca.</p></div>
+  <p class="sub">Site com painel da loja, variações da logo, prévia de link e 50 pôsteres de verão para o Instagram, com legenda pronta com as modelos e os biquínis da marca.</p></div>
   <div class="links"><a class="f" href="https://of-s.github.io/WMI/">Ver o site</a><a href="https://github.com/of-s/wmi">Código</a></div>
 </header>
 
-<h2>Pôsteres 4:5 <button class="btn f" id="all">Salvar todos na galeria</button></h2>
+<h2>50 pôsteres 4:5 <button class="btn f" id="all">Salvar todos na galeria</button></h2>
 <div class="grid" id="posters"></div>
 <p class="msg" id="msg"></p>
-<div class="tip"><b>Dica:</b> no perfil do Instagram, o último post aparece primeiro. Para o feed ficar na ordem desta página, poste de trás para frente (do 10 até o 1).</div>
+<div class="tip"><b>Dica:</b> no perfil do Instagram, o último post aparece primeiro. Para o feed ficar na ordem desta página, poste de trás para frente. Cada legenda já tem a chamada para o link da bio e 5 hashtags.</div>
 
 <h2>Variações da logo</h2>
 <div class="grid" id="marca"></div>
 </div>
 <div class="vw" id="vw" hidden><img id="vwi" alt=""><button id="vwx" aria-label="Fechar">✕</button></div>
 <script>
-const P=[["01","Summer Collection"],["02","Brazilian Beachwear"],["03","Escolha a sua cor"],["04","Detalhe dourado"],["05","Tomara que caia"],["06","Edição Brasil"],["07","WMI Fitness"],["08","Feito para a marquinha"],["09","Com as amigas"],["10","O preto básico"]];
+let P=[], CAP={};
 const M=[["wmi-logo-azul-transparente.png","Logo azul"],["wmi-logo-branca-transparente.png","Logo branca"],["wmi-logo-redonda-512.png","Logo redonda"],["wmi-icone-180.png","Ícone 180 px"],["wmi-favicon-32.png","Favicon 32 px"],["wmi-previa-link-1200x630.jpg","Prévia do link"],["wmi-folha-de-variacoes.jpg","Folha de variações"]];
-const pf=n=>"posters/wmi-poster-"+n+".jpg";
-document.getElementById("posters").innerHTML=P.map(p=>`<div class="it"><img src="${pf(p[0])}" alt="${p[1]}" loading="lazy"><div class="b"><small>${p[0]} · ${p[1]}</small><a href="${pf(p[0])}" download>Salvar</a></div></div>`).join("");
+const pf=n=>"posters/wmi-poster-"+n+".jpg"; const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderP(){document.getElementById("posters").innerHTML=P.map(p=>`<div class="it"><img src="${pf(p[0])}" alt="${esc(p[1])}" loading="lazy"><div class="b"><small>${p[0]} · ${esc(p[1])}</small><a href="${pf(p[0])}" download>Salvar</a></div><div class="b" style="padding-top:0"><button class="cp" data-n="${p[0]}">Copiar legenda</button></div></div>`).join("");}
+fetch("legendas.json").then(r=>r.json()).then(L=>{P=L.map(x=>[String(x.n).padStart(2,"0"),x.titulo]);L.forEach(x=>CAP[String(x.n).padStart(2,"0")]=x.legenda);renderP();loadFiles();});
+document.addEventListener("click",e=>{const c=e.target.closest(".cp");if(!c)return;const t=CAP[c.dataset.n];
+  navigator.clipboard.writeText(t).then(()=>{c.textContent="Copiada ✓";setTimeout(()=>c.textContent="Copiar legenda",1800);},()=>{prompt("Copie a legenda:",t);});});
 document.getElementById("marca").innerHTML=M.map(m=>`<div class="it lg"><img src="marca/${m[0]}" alt="${m[1]}" loading="lazy" style="${m[0].includes('branca')?'background:#2E6E97':''}"><div class="b"><small>${m[1]}</small><a href="marca/${m[0]}" download>Salvar</a></div></div>`).join("");
 const vw=document.getElementById("vw"),vi=document.getElementById("vwi");
 document.addEventListener("click",e=>{const i=e.target.closest(".it img");if(i){vi.src=i.src;vw.hidden=false;}});
 document.getElementById("vwx").onclick=()=>vw.hidden=true; vw.onclick=e=>{if(e.target===vw)vw.hidden=true;};
 let files=null;
-(async()=>{try{files=await Promise.all(P.map(async p=>{const r=await fetch(pf(p[0]));const b=await r.blob();return new File([b],"wmi-poster-"+p[0]+".jpg",{type:"image/jpeg"});}));}catch(e){files=null;}})();
+async function loadFiles(){try{files=await Promise.all(P.map(async p=>{const r=await fetch(pf(p[0]));const b=await r.blob();return new File([b],"wmi-poster-"+p[0]+".jpg",{type:"image/jpeg"});}));}catch(e){files=null;}}
 document.getElementById("all").onclick=async()=>{const m=document.getElementById("msg");
   if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});m.textContent="Escolha “Salvar imagens” para mandar todos para a galeria.";}catch(e){} return;}
   for(let i=0;i<P.length;i++){m.textContent="Salvando "+(i+1)+" de "+P.length+"…";const a=document.createElement("a");a.href=pf(P[i][0]);a.download="wmi-poster-"+P[i][0]+".jpg";document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,500));}
