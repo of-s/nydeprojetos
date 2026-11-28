@@ -7,6 +7,7 @@ Um repositório para todos os trabalhos da NYDE Creative. Cada trabalho fica num
 | Página inicial (portfólio) | https://of-s.github.io/nydeprojetos/ |
 | NYDE Creative · acervo da marca | https://of-s.github.io/nydeprojetos/nyde/acervo/ |
 | Nathalia Matos Lash Design · manual da marca | https://of-s.github.io/nydeprojetos/nathalia-matos/ |
+| Ensina Banco · posts de dezembro | https://of-s.github.io/nydeprojetos/ensina-banco/ |
 
 ## Estrutura
 
@@ -16,6 +17,7 @@ Um repositório para todos os trabalhos da NYDE Creative. Cada trabalho fica num
   - `codigo/site/`: código do site (React + Vite).
   - `codigo/scripts/`: scripts que geraram posts, carrosséis e vídeos.
 - `nathalia-matos/`: identidade da Nathalia Matos Lash Design (manual com todos os arquivos em `dl/`).
+- `ensina-banco/`: posts de dezembro da Ensina Banco (PNGs em `img/`, zips em `dl/`).
 - `skills/`: skills do Claude (criação de logos e menu de animações).
 
 ## Novo trabalho

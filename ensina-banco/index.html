@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Ensina Banco · Posts de dezembro">
+<meta property="og:image" content="https://of-s.github.io/nydeprojetos/ensina-banco/capa.jpg">
+<title>Ensina Banco · Posts de dezembro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: faixa de cabeçalho com a semana, depois um bloco por post com a tira de slides rolando na horizontal. */
+:root{
+  --bg:#071A14; --panel:#0C251D; --line:#18392E; --fg:#F2FBF7; --muted:#9DBDB1;
+  --g1:#2FC6D6; --g2:#35E08F; --ink:#06170F;
+  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{padding-block:40px 28px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand .logo{background:#0B0C0F;border-radius:12px;padding:8px 10px;display:flex}
+.brand img{height:30px;display:block}
+.brand span{color:var(--muted);font-weight:600;font-size:14px}
+h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.08;margin:0;letter-spacing:-.02em;text-wrap:balance}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);margin:10px 0 0;font-size:15px;line-height:1.55;max-width:60ch}
+.btn{display:inline-block;text-decoration:none;font:inherit;font-weight:700;font-size:14px;border:0;border-radius:999px;padding:11px 20px;cursor:pointer;
+  background:linear-gradient(90deg,var(--g1),var(--g2));color:var(--ink);white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line);padding:7px 14px;font-size:13px}
+.btn.ghost:hover{border-color:var(--g2)}
+.btn:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:progress}
+.btn.big{padding:14px 24px;font-size:15px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.post{padding-block:32px;border-bottom:1px solid var(--line);display:grid;gap:18px}
+.phead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.date{display:grid;place-items:center;width:72px;height:72px;border-radius:18px;background:var(--panel);border:1px solid var(--line);flex:none}
+.date b{font-size:26px;font-weight:800;line-height:1}
+.date span{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.pinfo{flex:1 1 240px;min-width:0}
+.pinfo h2{margin:0 0 8px;font-size:21px;font-weight:700;line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:12px;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;display:inline-flex;align-items:center;gap:6px}
+.tag.cat{background:var(--g2);color:var(--ink);border-color:transparent;text-transform:uppercase;letter-spacing:.08em}
+.tag i{width:11px;height:11px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.strip{display:flex;gap:14px;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x mandatory}
+.slide{margin:0;flex:0 0 clamp(170px,24vw,220px);scroll-snap-align:start}
+.slide img{width:100%;height:auto;aspect-ratio:4/5;border-radius:12px;display:block;background:var(--panel)}
+.slide figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.cap summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--g2)}
+.cap pre{white-space:pre-wrap;font-family:var(--font);font-size:14px;line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin:12px 0;max-width:72ch}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--ink);
+  font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · Dezembro 2026</span></div>
+      <h1>Semana 1 <em>pronta para postar</em></h1>
+      <p class="lead">4 posts de 1 a 4 de dezembro, em PNG 1080x1350. Baixe slide por slide, o post inteiro em .zip ou a semana toda de uma vez. A legenda de cada post fica logo abaixo das artes.</p>
+    </div>
+    <div>
+      <a class="btn big" href="dl/ensinabanco-dezembro-semana-1.zip" download>Baixar semana completa (.zip)</a>
+      <p class="note">No celular, se preferir, toque e segure na imagem para salvar.</p>
+    </div>
+  </header>
+<section class="post" id="post-1" data-slug="post-01-capitalizacao">
+ <header class="phead"><div class="date"><b>1/12</b><span>Ter · 17h</span></div>
+ <div class="pinfo"><h2>Capitalização com o gancho do 13º</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 6 slides</span><span class="tag"><i style="background:#0A2E24"></i>Verde profundo</span></div></div>
+ <div class="pact"><a class="btn" href="dl/post-01-capitalizacao.zip" download>Baixar post (6 PNG, .zip)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="img/post-01-capitalizacao/slide-01.png" alt="Capitalização com o gancho do 13º, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="img/post-01-capitalizacao/slide-01.png" download="post-01-capitalizacao-slide-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-01-capitalizacao/slide-02.png" alt="Capitalização com o gancho do 13º, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/6</span><a class="btn ghost" href="img/post-01-capitalizacao/slide-02.png" download="post-01-capitalizacao-slide-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-01-capitalizacao/slide-03.png" alt="Capitalização com o gancho do 13º, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/6</span><a class="btn ghost" href="img/post-01-capitalizacao/slide-03.png" download="post-01-capitalizacao-slide-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-01-capitalizacao/slide-04.png" alt="Capitalização com o gancho do 13º, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/6</span><a class="btn ghost" href="img/post-01-capitalizacao/slide-04.png" download="post-01-capitalizacao-slide-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-01-capitalizacao/slide-05.png" alt="Capitalização com o gancho do 13º, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/6</span><a class="btn ghost" href="img/post-01-capitalizacao/slide-05.png" download="post-01-capitalizacao-slide-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-01-capitalizacao/slide-06.png" alt="Capitalização com o gancho do 13º, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/6</span><a class="btn ghost" href="img/post-01-capitalizacao/slide-06.png" download="post-01-capitalizacao-slide-06.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-1">O 13º caiu e o cliente já tem planos pra ele. Se a sua primeira frase for &quot;tenho uma capitalização ótima pra você&quot;, a conversa acaba ali.
+
+A abordagem que funciona começa pelo objetivo do cliente, conecta o produto ao que ele disse e é transparente sobre como a capitalização funciona: prazo, carência e resgate antecipado.
+
+Arrasta pro lado e guarda essa sequência pro próximo atendimento.
+
+Conheça a Central da Ensina Banco com as abordagens certas para cada produto. Link na bio.
+
+#EnsinaBanco #Bancarios #GerenteDeRelacionamento #Capitalizacao #DecimoTerceiro #VendaConsultiva #MercadoFinanceiro #Cooperativismo</pre><button type="button" class="btn ghost copy" data-copy="cap-1">Copiar legenda</button></details>
+</section>
+<section class="post" id="post-2" data-slug="post-02-humor-dezembro">
+ <header class="phead"><div class="date"><b>2/12</b><span>Qua · 17h</span></div>
+ <div class="pinfo"><h2>Dezembro pra todo mundo vs no banco</h2><div class="tags"><span class="tag cat">Motivacional</span><span class="tag">Estático · 1 slide</span><span class="tag"><i style="background:#F6F4EE"></i>Off-white</span></div></div>
+ <div class="pact"><a class="btn" href="img/post-02-humor-dezembro/slide-01.png" download="post-02-humor-dezembro.png">Baixar post (PNG)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="img/post-02-humor-dezembro/slide-01.png" alt="Dezembro pra todo mundo vs no banco, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="img/post-02-humor-dezembro/slide-01.png" download="post-02-humor-dezembro-slide-01.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-2">Lá fora: amigo secreto, panetone e luzinha piscando.
+Aqui dentro: meta, fila do 13º e aquele cliente que chega às 17h55 com &quot;só uma dúvida rapidinha&quot;. 😅
+
+Qual é o seu momento mais &quot;dezembro no banco&quot;? Conta aqui embaixo.
+
+Marca o colega que vive isso.
+
+#EnsinaBanco #Bancarios #VidaDeBancario #Dezembro #FechamentoDeMeta #Agencia #HumorBancario</pre><button type="button" class="btn ghost copy" data-copy="cap-2">Copiar legenda</button></details>
+</section>
+<section class="post" id="post-3" data-slug="post-03-consorcio">
+ <header class="phead"><div class="date"><b>3/12</b><span>Qui · 17h</span></div>
+ <div class="pinfo"><h2>Consórcio para os planos de 2027</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 5 slides</span><span class="tag"><i style="background:#35E08F"></i>Verde neon</span></div></div>
+ <div class="pact"><a class="btn" href="dl/post-03-consorcio.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="img/post-03-consorcio/slide-01.png" alt="Consórcio para os planos de 2027, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="img/post-03-consorcio/slide-01.png" download="post-03-consorcio-slide-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-03-consorcio/slide-02.png" alt="Consórcio para os planos de 2027, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="img/post-03-consorcio/slide-02.png" download="post-03-consorcio-slide-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-03-consorcio/slide-03.png" alt="Consórcio para os planos de 2027, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="img/post-03-consorcio/slide-03.png" download="post-03-consorcio-slide-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-03-consorcio/slide-04.png" alt="Consórcio para os planos de 2027, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="img/post-03-consorcio/slide-04.png" download="post-03-consorcio-slide-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-03-consorcio/slide-05.png" alt="Consórcio para os planos de 2027, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="img/post-03-consorcio/slide-05.png" download="post-03-consorcio-slide-05.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-3">Dezembro é o mês em que todo mundo faz planos: carro novo, reforma, imóvel, viagem. E cliente com plano é cliente aberto a conversar sobre consórcio.
+
+O segredo é começar pelo sonho, não pela cota. E apresentar com clareza: não tem juros, mas tem taxa de administração; a contemplação é por sorteio ou lance; e é ideal pra quem planeja.
+
+Comenta CONSÓRCIO que a gente te envia a apostila completa.
+
+#EnsinaBanco #Consorcio #Bancarios #GerenteDeRelacionamento #Planejamento2027 #VendaConsultiva #MercadoFinanceiro</pre><button type="button" class="btn ghost copy" data-copy="cap-3">Copiar legenda</button></details>
+</section>
+<section class="post" id="post-4" data-slug="post-04-dividas">
+ <header class="phead"><div class="date"><b>4/12</b><span>Sex · 17h</span></div>
+ <div class="pinfo"><h2>Organizar as dívidas antes da virada</h2><div class="tags"><span class="tag cat">Valor</span><span class="tag">Carrossel · 6 slides</span><span class="tag"><i style="background:#DDF7EA"></i>Menta</span></div></div>
+ <div class="pact"><a class="btn" href="dl/post-04-dividas.zip" download>Baixar post (6 PNG, .zip)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="img/post-04-dividas/slide-01.png" alt="Organizar as dívidas antes da virada, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="img/post-04-dividas/slide-01.png" download="post-04-dividas-slide-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-04-dividas/slide-02.png" alt="Organizar as dívidas antes da virada, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/6</span><a class="btn ghost" href="img/post-04-dividas/slide-02.png" download="post-04-dividas-slide-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-04-dividas/slide-03.png" alt="Organizar as dívidas antes da virada, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/6</span><a class="btn ghost" href="img/post-04-dividas/slide-03.png" download="post-04-dividas-slide-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-04-dividas/slide-04.png" alt="Organizar as dívidas antes da virada, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/6</span><a class="btn ghost" href="img/post-04-dividas/slide-04.png" download="post-04-dividas-slide-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-04-dividas/slide-05.png" alt="Organizar as dívidas antes da virada, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/6</span><a class="btn ghost" href="img/post-04-dividas/slide-05.png" download="post-04-dividas-slide-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-04-dividas/slide-06.png" alt="Organizar as dívidas antes da virada, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/6</span><a class="btn ghost" href="img/post-04-dividas/slide-06.png" download="post-04-dividas-slide-06.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-4">Muito cliente chega ao fim do ano apertado e sem saber por onde começar. É aí que o gerente vira consultor.
+
+4 passos pra essa conversa:
+1. Liste todas as dívidas, com parcela, taxa e atraso.
+2. Priorize as mais caras, como rotativo e cheque especial.
+3. Avalie trocar dívida cara por mais barata (portabilidade, consignado, renegociação) mostrando o CET.
+4. Use o 13º pra quitar ou amortizar o que mais pesa.
+
+Cliente que sai do aperto com a sua ajuda volta, confia e indica.
+
+Salva esse post e manda pro colega que vai atender muita renegociação em dezembro.
+
+#EnsinaBanco #Bancarios #Renegociacao #EducacaoFinanceira #DecimoTerceiro #GerenteDeRelacionamento #Credito</pre><button type="button" class="btn ghost copy" data-copy="cap-4">Copiar legenda</button></details>
+</section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const toast = (msg) => { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 2600); };
+document.addEventListener('click', async (e) => {
+  const c = e.target.closest('[data-copy]');
+  if (!c) return;
+  const pre = document.getElementById(c.dataset.copy);
+  try { await navigator.clipboard.writeText(pre.textContent); toast('Legenda copiada'); }
+  catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texto selecionado. Copie com o menu do aparelho.'); }
+});
+</script>
+</body>
+</html>
