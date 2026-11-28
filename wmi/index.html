@@ -4,408 +4,102 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WMI Beachwear · NYDE Creative</title>
-<meta property="og:title" content="WMI Beachwear · Pôsteres e marca">
+<meta property="og:title" content="WMI Beachwear · Galeria">
 <meta property="og:image" content="https://of-s.github.io/nydeprojetos/wmi/capa.jpg">
 <link rel="icon" href="marca/wmi-favicon-32.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap">
 <style>
 :root{--bg:#F7F4F0;--card:#fff;--ink:#1F1A17;--mut:#7A6E66;--line:#E6DFD7;--blue:#2E6E97;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-bottom:60px}
 .w{max-width:1120px;margin:0 auto}
-header{padding:40px 0 28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+header{padding:34px 0 18px}
 .eye{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);margin:0}
-h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1;margin:8px 0 8px}
-.sub{margin:0;color:var(--mut);max-width:52ch}
+h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(38px,7vw,60px);line-height:1;margin:8px 0 8px}
+.sub{margin:0 0 16px;color:var(--mut);max-width:56ch;font-size:15px}
 .links{display:flex;gap:8px;flex-wrap:wrap}
-.links a,.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:none;font-family:inherit;cursor:pointer}
-.links a.f,.btn.f{background:var(--ink);color:#fff}
-h2{font-weight:400;font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.it{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.it img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;background:#eee}
-.it.lg img{aspect-ratio:auto;object-fit:contain;padding:18px;background:#F4EEE8;height:180px}
-.it .b{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:8px}
-.it small{font-size:12px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.it a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-decoration:none;flex:none}
-.cp{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px;font:400 11px Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.pill{display:inline-block;padding:10px 16px;border-radius:999px;font:400 11.5px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:none;cursor:pointer}
+.pill.f{background:var(--ink);color:#fff}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:12px 0;margin:6px 0 10px;border-bottom:1px solid var(--line)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:400 13px Jost,sans-serif;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs b{font-weight:500;opacity:.55;margin-left:4px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.bar small{color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.th{position:relative;border:0;padding:0;background:#e9e3dc;cursor:pointer;aspect-ratio:4/5;overflow:hidden;display:block;width:100%}
+.th.sq{aspect-ratio:1}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .n{position:absolute;left:5px;top:5px;font:500 10px Jost,sans-serif;background:rgba(255,255,255,.88);border-radius:8px;padding:1px 6px;color:var(--ink)}
+.th .pl{position:absolute;right:6px;bottom:6px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:11px}
 .msg{font-size:13px;color:var(--mut);margin:8px 0 0;min-height:1em}
-.vw{position:fixed;inset:0;background:rgba(15,12,10,.92);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
+.vw{position:fixed;inset:0;background:#0f0c0a;z-index:20;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
 .vw[hidden]{display:none}
-.vw img{max-width:100%;max-height:86vh;border-radius:8px}
-.vw button{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;background:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
-.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:20px;font-size:14px;color:var(--mut)}
-.tip b{color:var(--ink);font-weight:500}
+.vt{display:flex;justify-content:space-between;align-items:center;color:#fff;gap:10px;font-size:13px}
+.vt button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:50%;width:38px;height:38px;font-size:16px;cursor:pointer;flex:none}
+.vm{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;position:relative;margin:10px 0;touch-action:pan-y}
+.vm img,.vm video{max-width:100%;max-height:100%;border-radius:6px}
+.nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.nav.l{left:0}.nav.r{right:0}
+.vb{display:flex;gap:8px}
+.vb .pill{flex:1;text-align:center;border-color:#fff;color:#fff}
+.vb .pill.f{background:#fff;color:var(--ink)}
+.cap{color:#ddd;font-size:12.5px;white-space:pre-wrap;max-height:22vh;overflow:auto;margin:10px 0 0;background:rgba(255,255,255,.06);border-radius:10px;padding:10px 12px}
+.cap[hidden]{display:none}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:20px;font-size:14px;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="w">
 <header>
-  <div><p class="eye">NYDE Creative · Cliente · Moda praia</p><h1>WMI Beachwear</h1>
-  <p class="sub">Site com painel da loja, variações da logo, prévia de link 62 pôsteres de verão e 3 reels para o Instagram, com legenda pronta com as modelos e os biquínis da marca.</p></div>
-  <div class="links"><a class="f" href="https://of-s.github.io/WMI/">Ver o site</a><a href="https://github.com/of-s/wmi">Código</a></div>
+  <p class="eye">NYDE Creative · Cliente · Moda praia</p><h1>WMI Beachwear</h1>
+  <p class="sub">Galeria com os pôsteres, reels e variações da logo. Toque em uma imagem para ver grande, salvar e copiar a legenda.</p>
+  <div class="links"><a class="pill f" href="https://of-s.github.io/WMI/">Ver o site</a><a class="pill" href="https://github.com/of-s/wmi">Código</a></div>
 </header>
-
-<h2>62 pôsteres 4:5 <button class="btn f" id="all">Salvar todos na galeria</button></h2>
-<div class="grid" id="posters"></div>
+<nav class="tabs" id="tabs"></nav>
+<div class="bar"><small id="count"></small><button class="pill f" id="all">Salvar estas na galeria</button></div>
+<div class="grid" id="grid"></div>
 <p class="msg" id="msg"></p>
-<div class="tip"><b>Dica:</b> no perfil do Instagram, o último post aparece primeiro. Para o feed ficar na ordem desta página, poste de trás para frente. Cada legenda já tem a chamada para o link da bio e 5 hashtags.</div>
-
-<h2>Reels 9:16 com som</h2>
-<div class="grid" id="reels"></div>
-
-<h2>Variações da logo</h2>
-<div class="grid" id="marca"></div>
+<div class="tip"><b>Dica:</b> no Instagram o último post aparece primeiro. Intercale estúdio, verão e mar, e poste um reel a cada 8 ou 10 posts. Toda legenda já tem a chamada para o link da bio e 5 hashtags.</div>
 </div>
-<div class="vw" id="vw" hidden><img id="vwi" alt=""><button id="vwx" aria-label="Fechar">✕</button></div>
+<div class="vw" id="vw" hidden>
+  <div class="vt"><span id="vn"></span><button id="vx" aria-label="Fechar">✕</button></div>
+  <div class="vm" id="vm"><button class="nav l" id="vp" aria-label="Anterior">‹</button><button class="nav r" id="vnx" aria-label="Próxima">›</button></div>
+  <div class="vb"><button class="pill f" id="vs">Salvar</button><button class="pill" id="vc">Copiar legenda</button></div>
+  <p class="cap" id="vcap"></p>
+</div>
 <script>
-let P=[], CAP={};
-const M=[["wmi-logo-azul-transparente.png","Logo azul"],["wmi-logo-branca-transparente.png","Logo branca"],["wmi-logo-redonda-512.png","Logo redonda"],["wmi-icone-180.png","Ícone 180 px"],["wmi-favicon-32.png","Favicon 32 px"],["wmi-previa-link-1200x630.jpg","Prévia do link"],["wmi-folha-de-variacoes.jpg","Folha de variações"]];
-const pf=n=>"posters/wmi-poster-"+n+".jpg"; const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function renderP(){document.getElementById("posters").innerHTML=P.map(p=>`<div class="it"><img src="${pf(p[0])}" alt="${esc(p[1])}" loading="lazy"><div class="b"><small>${p[0]} · ${esc(p[1])}</small><a href="${pf(p[0])}" download>Salvar</a></div><div class="b" style="padding-top:0"><button class="cp" data-n="${p[0]}">Copiar legenda</button></div></div>`).join("");}
-Promise.resolve([
- {
-  "n": 1,
-  "titulo": "Summer Collection",
-  "legenda": "A nova coleção chegou e o verão vem junto ☀️\nBiquínis que valorizam o seu corpo, do bronze às produções de verão.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #praia"
- },
- {
-  "n": 2,
-  "titulo": "Brazilian Beachwear",
-  "legenda": "Moda praia com a essência do verão brasileiro 🌊\nO Argola Off White tem a argola dourada no centro que brilha no sol.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibranco #verao2026"
- },
- {
-  "n": 3,
-  "titulo": "Escolha a sua cor",
-  "legenda": "Black, Vermelho ou Nude: qual é a sua? 🖤❤️🤎\nA linha Minimal tem cortininha franzida e calcinha fio regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #linhaminimal #verao2026"
- },
- {
-  "n": 4,
-  "titulo": "Detalhe dourado",
-  "legenda": "O detalhe que faz toda a diferença ✨\nA argola dourada no centro do top valoriza o colo e brilha no sol.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 5,
-  "titulo": "Tomara que caia",
-  "legenda": "Novidade azul royal 💙\nTop tomara que caia franzido com argola dourada. Sem marquinha de alça.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #tomaraquecaia #verao2026"
- },
- {
-  "n": 6,
-  "titulo": "Edição Brasil",
-  "legenda": "Edição limitada para torcer com estilo 💚💛\nCalcinha verde ou azul com o logo WMI bordado atrás.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibrasil #verao2026"
- },
- {
-  "n": 7,
-  "titulo": "WMI Fitness",
-  "legenda": "Nova linha fitness da WMI 🤍\nCalça flare de cintura alta, top frente única e macacão em rosa, nude, preto e azul bebê.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #modafitness #verao2026"
- },
- {
-  "n": 8,
-  "titulo": "Feito para a marquinha",
-  "legenda": "Feito para a marquinha perfeita ☀️\nCalcinha de amarrar com laço lateral que marca o bronze do jeitinho certo.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #marquinha #verao2026"
- },
- {
-  "n": 9,
-  "titulo": "Com as amigas",
-  "legenda": "Verão é melhor com as amigas 👯‍♀️\nO Rosa Vivo Vermelho para combinar o look com quem você ama.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinirosa #verao2026"
- },
- {
-  "n": 10,
-  "titulo": "O preto básico",
-  "legenda": "O básico que nunca sai de moda 🖤\nBalconet com aro e calcinha cavada de cós largo que valoriza a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinipreto #verao2026"
- },
- {
-  "n": 11,
-  "titulo": "Prepare-se para o sol",
-  "legenda": "O verão está chegando e o seu biquíni já está aqui 💙\nBiquíni Minimal Turquesa: Cortininha turquesa com calcinha fio. Combina com a saia de crochê da foto.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 12,
-  "titulo": "Faltam poucos dias para o verão",
-  "legenda": "Contagem regressiva para o verão ❤️\nBiquíni Rosa Vivo Vermelho: Cortininha rosa bebê com vivo vermelho e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 13,
-  "titulo": "Laranja pôr do sol",
-  "legenda": "Prepare a marquinha 🧡\nBiquíni Minimal Laranja: Cortininha laranja com detalhe dourado no centro e calcinha de amarrar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 14,
-  "titulo": "Amarelo é tendência",
-  "legenda": "Sol, mar e o biquíni certo 💛\nTomara que Caia Faixa Amarelo: Top faixa tomara que caia amarelo com vivo verde e calcinha cavada. Clima de Copa.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #tomaraquecaia #verao2026"
- },
- {
-  "n": 15,
-  "titulo": "Amarração que valoriza",
-  "legenda": "Seu próximo look de praia 💜\nBiquíni Lilás Amarração: Cortininha com tiras que cruzam e amarram na cintura. Calcinha fio com alça fina.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniamarracao #verao2026"
- },
- {
-  "n": 16,
-  "titulo": "Balconet turquesa",
-  "legenda": "Para brilhar no sol 💙\nBiquíni Balconet Turquesa: Top balconet com aro e alcinha fina, calcinha fio de amarrar com laço lateral. Brilho acetinado.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"
- },
- {
-  "n": 17,
-  "titulo": "Rosa bebê",
-  "legenda": "O verão pede cor 🩷\nBiquíni Rosa Bebê: Cortininha rosa bebê com vivo rosê e alças reguláveis, calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 18,
-  "titulo": "Azul bebê com vivo creme",
-  "legenda": "Feito para o corpo brasileiro 💙\nBiquíni Azul Bebê Vivo Creme: Cortininha azul bebê com vivo creme e calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 19,
-  "titulo": "Sol no corpo todo",
-  "legenda": "Seu verão começa aqui 💛\nBiquíni Amarelo Vivo Creme: Cortininha amarelo limão com vivo creme e calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 20,
-  "titulo": "Prata acetinado",
-  "legenda": "Para curtir cada dia de sol 🤍\nBiquíni Minimal Prata: Cortininha em tom prata acetinado com calcinha de amarrar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 21,
-  "titulo": "Marrom é o novo preto",
-  "legenda": "O verão está chegando e o seu biquíni já está aqui 🤎\nBiquíni Amarração Chocolate: Cortininha com tira que amarra na cintura e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniamarracao #verao2026"
- },
- {
-  "n": 22,
-  "titulo": "Balconet oliva",
-  "legenda": "Contagem regressiva para o verão 🫒\nBiquíni Balconet Oliva: Top balconet com aro e calcinha de amarrar com laço lateral. Verde oliva acetinado.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"
- },
- {
-  "n": 23,
-  "titulo": "Mocha para o bronze",
-  "legenda": "Prepare a marquinha 🤎\nBiquíni Minimal Mocha: Cortininha franzida com calcinha fio regulável, no tom mocha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 24,
-  "titulo": "Branco que brilha",
-  "legenda": "Sol, mar e o biquíni certo 🤍\nBiquíni Argola Branco: Top com aro e argola dourada no centro, calcinha com argolinhas laterais reguláveis.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 25,
-  "titulo": "Pink neon",
-  "legenda": "Seu próximo look de praia 💗\nBiquíni Pink Neon: Cortininha pink com vivo laranja e calcinha fio com argolinhas. O mais colorido da coleção.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 26,
-  "titulo": "Rosa com vivo creme",
-  "legenda": "Para brilhar no sol 🩷\nBiquíni Rosa Vivo Creme: Cortininha rosa bebê com vivo creme e calcinha fio com argolinhas.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 27,
-  "titulo": "Cropped rosa vivo",
-  "legenda": "O verão pede cor 🩷\nBiquíni Cropped Rosa Vivo: Top cropped de alcinha com vivo vermelho e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 28,
-  "titulo": "Azul céu de verão",
-  "legenda": "Feito para o corpo brasileiro 💙\nBiquíni Argola Azul: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 29,
-  "titulo": "Preto nunca sai de moda",
-  "legenda": "Seu verão começa aqui 🖤\nBiquíni Balconet Preto: Top balconet com aro e alcinha fina, calcinha cavada de cós largo. O preto básico que valoriza a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"
- },
- {
-  "n": 30,
-  "titulo": "Lilás que encanta",
-  "legenda": "Para curtir cada dia de sol 💜\nBiquíni Minimal Lilás: Cortininha franzida em lilás acetinado com calcinha fio regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 31,
-  "titulo": "Vermelho paixão de verão",
-  "legenda": "O verão está chegando e o seu biquíni já está aqui ❤️\nBiquíni Minimal Vermelho: Cortininha franzida com calcinha fio regulável. Perfeito para a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 32,
-  "titulo": "Conjunto com saia",
-  "legenda": "Contagem regressiva para o verão 🩷\nConjunto Argola Rosa com Saia: Top meia-taça com argola dourada, calcinha com tira lateral e minissaia de tecido brilhante. Vai da praia ao bar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 33,
-  "titulo": "Verde e amarelo",
-  "legenda": "Prepare a marquinha 💛\nTomara que Caia Faixa Amarelo: Top faixa tomara que caia amarelo com vivo verde e calcinha cavada. Clima de Copa.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #tomaraquecaia #verao2026"
- },
- {
-  "n": 34,
-  "titulo": "Off white sempre elegante",
-  "legenda": "Sol, mar e o biquíni certo 🤍\nBiquíni Argola Off White: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 35,
-  "titulo": "Turquesa com saia de crochê",
-  "legenda": "Seu próximo look de praia 💙\nBiquíni Minimal Turquesa: Cortininha turquesa com calcinha fio. Combina com a saia de crochê da foto.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 36,
-  "titulo": "Flare que modela",
-  "legenda": "Para brilhar no sol 🤎\nConjunto Fitness Flare Nude: Top frente única com logo WMI e calça flare de cintura alta que modela. Também em rosa, preto e azul bebê.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #modafitness #verao2026"
- },
- {
-  "n": 37,
-  "titulo": "Mocha em dobro",
-  "legenda": "O verão pede cor 🤎\nBiquíni Balconet Mocha: Top balconet com aro e calcinha de amarrar franzida. Tom mocha que valoriza o bronze.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"
- },
- {
-  "n": 38,
-  "titulo": "Argola dourada",
-  "legenda": "Feito para o corpo brasileiro 🤍\nBiquíni Argola Branco: Top com aro e argola dourada no centro, calcinha com argolinhas laterais reguláveis.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 39,
-  "titulo": "Nude que some na pele",
-  "legenda": "Seu verão começa aqui 🤎\nBiquíni Minimal Nude: Cortininha franzida com calcinha fio e argolinhas laterais. Tom nude que some na pele bronzeada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 40,
-  "titulo": "Black sempre",
-  "legenda": "Para curtir cada dia de sol 🖤\nBiquíni Minimal Black: Cortininha com bojo removível e calcinha fio com regulagem lateral. Marca o bronze sem apertar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 41,
-  "titulo": "Verão em grupo",
-  "legenda": "O verão está chegando e o seu biquíni já está aqui 💗\nBiquíni Pink Neon: Cortininha pink com vivo laranja e calcinha fio com argolinhas. O mais colorido da coleção.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 42,
-  "titulo": "Argola azul",
-  "legenda": "Contagem regressiva para o verão 💙\nBiquíni Argola Azul: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 43,
-  "titulo": "Chocolate com amarração",
-  "legenda": "Prepare a marquinha 🤎\nBiquíni Amarração Chocolate: Cortininha com tira que amarra na cintura e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniamarracao #verao2026"
- },
- {
-  "n": 44,
-  "titulo": "Oliva tom terroso",
-  "legenda": "Sol, mar e o biquíni certo 🫒\nBiquíni Balconet Oliva: Top balconet com aro e calcinha de amarrar com laço lateral. Verde oliva acetinado.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"
- },
- {
-  "n": 45,
-  "titulo": "Amarelo vivo creme",
-  "legenda": "Seu próximo look de praia 💛\nBiquíni Amarelo Vivo Creme: Cortininha amarelo limão com vivo creme e calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"
- },
- {
-  "n": 46,
-  "titulo": "Argola azul",
-  "legenda": "Para brilhar no sol 💙\nBiquíni Argola Azul: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 47,
-  "titulo": "Preto com cós largo",
-  "legenda": "O verão pede cor 🖤\nBiquíni Balconet Preto: Top balconet com aro e alcinha fina, calcinha cavada de cós largo. O preto básico que valoriza a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"
- },
- {
-  "n": 48,
-  "titulo": "Rosa com tira lateral",
-  "legenda": "Feito para o corpo brasileiro 🩷\nConjunto Argola Rosa com Saia: Top meia-taça com argola dourada, calcinha com tira lateral e minissaia de tecido brilhante. Vai da praia ao bar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"
- },
- {
-  "n": 49,
-  "titulo": "Fitness nude",
-  "legenda": "Seu verão começa aqui 🤎\nConjunto Fitness Flare Nude: Top frente única com logo WMI e calça flare de cintura alta que modela. Também em rosa, preto e azul bebê.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #modafitness #verao2026"
- },
- {
-  "n": 50,
-  "titulo": "O verão é agora",
-  "legenda": "Para curtir cada dia de sol 🖤\nBiquíni Minimal Black: Cortininha com bojo removível e calcinha fio com regulagem lateral. Marca o bronze sem apertar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"
- },
- {
-  "n": 51,
-  "titulo": "O mar te chama",
-  "legenda": "O mar te chama 🌊\nO verão está chegando e o Minimal Turquesa já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 52,
-  "titulo": "Sal na pele",
-  "legenda": "Sal na pele 🌊\nO verão está chegando e o Minimal Laranja já está pronto para o mar 🧡\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 53,
-  "titulo": "Dia de praia",
-  "legenda": "Dia de praia 🌊\nO verão está chegando e o Argola Azul já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 54,
-  "titulo": "Onda boa",
-  "legenda": "Onda boa 🌊\nO verão está chegando e o Minimal Vermelho já está pronto para o mar ❤️\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 55,
-  "titulo": "Pé na areia",
-  "legenda": "Pé na areia 🌊\nO verão está chegando e o Minimal Black já está pronto para o mar 🖤\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 56,
-  "titulo": "Brisa de verão",
-  "legenda": "Brisa de verão 🌊\nO verão está chegando e o Rosa Bebê já está pronto para o mar 🩷\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 57,
-  "titulo": "Maré alta",
-  "legenda": "Maré alta 🌊\nO verão está chegando e o Tomara que Caia Royal já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 58,
-  "titulo": "Água salgada",
-  "legenda": "Água salgada 🌊\nO verão está chegando e o Azul Bebê Vivo Creme já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 59,
-  "titulo": "Sol e mar",
-  "legenda": "Sol e mar 🌊\nO verão está chegando e o Argola Off White já está pronto para o mar 🤍\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 60,
-  "titulo": "Horizonte dourado",
-  "legenda": "Horizonte dourado 🌊\nO verão está chegando e o Amarelo Vivo Creme já está pronto para o mar 💛\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 61,
-  "titulo": "Mergulho no verão",
-  "legenda": "Mergulho no verão 🌊\nO verão está chegando e o Argola Branco já está pronto para o mar 🤍\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- },
- {
-  "n": 62,
-  "titulo": "Fim de tarde",
-  "legenda": "Fim de tarde 🌊\nO verão está chegando e o Balconet Preto já está pronto para o mar 🖤\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"
- }
-]).then(L=>{P=L.map(x=>[String(x.n).padStart(2,"0"),x.titulo]);L.forEach(x=>CAP[String(x.n).padStart(2,"0")]=x.legenda);renderP();loadFiles();});
-document.addEventListener("click",e=>{const c=e.target.closest(".cp");if(!c)return;const t=c.dataset.r?CAP["r-"+c.dataset.r]:CAP[c.dataset.n];
-  navigator.clipboard.writeText(t).then(()=>{c.textContent="Copiada ✓";setTimeout(()=>c.textContent="Copiar legenda",1800);},()=>{prompt("Copie a legenda:",t);});});
-document.getElementById("marca").innerHTML=M.map(m=>`<div class="it lg"><img src="marca/${m[0]}" alt="${m[1]}" loading="lazy" style="${m[0].includes('branca')?'background:#2E6E97':''}"><div class="b"><small>${m[1]}</small><a href="marca/${m[0]}" download>Salvar</a></div></div>`).join("");
-const RL=[
- {
-  "id": "acelera-fotos",
-  "titulo": "Reel Acelera: as meninas da WMI",
-  "legenda": "Uma marca, muitas meninas, um só verão ☀️\nConheça a coleção completa da WMI Beachwear.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #reels"
- },
- {
-  "id": "acelera-mar",
-  "titulo": "Reel Acelera no mar",
-  "legenda": "O mar chamou e a WMI respondeu 🌊\nCada biquíni da Summer Collection em poucos segundos.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #reels"
- },
- {
-  "id": "mare",
-  "titulo": "Reel Maré",
-  "legenda": "Devagar, como a maré 🌊\nA Summer Collection da WMI para curtir cada dia de sol.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #reels"
- }
-];
-document.getElementById("reels").innerHTML=RL.map(r=>`<div class="it"><video src="reels/wmi-reel-${r.id}.mp4" playsinline controls preload="metadata" style="display:block;width:100%;aspect-ratio:9/16;background:#000"></video><div class="b"><small>${esc(r.titulo)}</small><a href="reels/wmi-reel-${r.id}.mp4" download>Salvar</a></div><div class="b" style="padding-top:0"><button class="cp" data-r="${r.id}">Copiar legenda</button></div></div>`).join("");
-RL.forEach(r=>CAP["r-"+r.id]=r.legenda);
-const vw=document.getElementById("vw"),vi=document.getElementById("vwi");
-document.addEventListener("click",e=>{const i=e.target.closest(".it img");if(i){vi.src=i.src;vw.hidden=false;}});
-document.getElementById("vwx").onclick=()=>vw.hidden=true; vw.onclick=e=>{if(e.target===vw)vw.hidden=true;};
-let files=null;
-async function loadFiles(){try{files=await Promise.all(P.map(async p=>{const r=await fetch(pf(p[0]));const b=await r.blob();return new File([b],"wmi-poster-"+p[0]+".jpg",{type:"image/jpeg"});}));}catch(e){files=null;}}
-document.getElementById("all").onclick=async()=>{const m=document.getElementById("msg");
-  if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});m.textContent="Escolha “Salvar imagens” para mandar todos para a galeria.";}catch(e){} return;}
-  for(let i=0;i<P.length;i++){m.textContent="Salvando "+(i+1)+" de "+P.length+"…";const a=document.createElement("a");a.href=pf(P[i][0]);a.download="wmi-poster-"+P[i][0]+".jpg";document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,500));}
-  m.textContent="Pronto.";};
+const I=[{"g": "estudio", "t": "img", "src": "posters/wmi-poster-01.jpg", "mini": "mini/wmi-poster-01.jpg", "nome": "01 · Summer Collection", "cap": "A nova coleção chegou e o verão vem junto ☀️\nBiquínis que valorizam o seu corpo, do bronze às produções de verão.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #praia"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-02.jpg", "mini": "mini/wmi-poster-02.jpg", "nome": "02 · Brazilian Beachwear", "cap": "Moda praia com a essência do verão brasileiro 🌊\nO Argola Off White tem a argola dourada no centro que brilha no sol.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibranco #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-03.jpg", "mini": "mini/wmi-poster-03.jpg", "nome": "03 · Escolha a sua cor", "cap": "Black, Vermelho ou Nude: qual é a sua? 🖤❤️🤎\nA linha Minimal tem cortininha franzida e calcinha fio regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #linhaminimal #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-04.jpg", "mini": "mini/wmi-poster-04.jpg", "nome": "04 · Detalhe dourado", "cap": "O detalhe que faz toda a diferença ✨\nA argola dourada no centro do top valoriza o colo e brilha no sol.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-05.jpg", "mini": "mini/wmi-poster-05.jpg", "nome": "05 · Tomara que caia", "cap": "Novidade azul royal 💙\nTop tomara que caia franzido com argola dourada. Sem marquinha de alça.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #tomaraquecaia #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-06.jpg", "mini": "mini/wmi-poster-06.jpg", "nome": "06 · Edição Brasil", "cap": "Edição limitada para torcer com estilo 💚💛\nCalcinha verde ou azul com o logo WMI bordado atrás.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibrasil #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-07.jpg", "mini": "mini/wmi-poster-07.jpg", "nome": "07 · WMI Fitness", "cap": "Nova linha fitness da WMI 🤍\nCalça flare de cintura alta, top frente única e macacão em rosa, nude, preto e azul bebê.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #modafitness #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-08.jpg", "mini": "mini/wmi-poster-08.jpg", "nome": "08 · Feito para a marquinha", "cap": "Feito para a marquinha perfeita ☀️\nCalcinha de amarrar com laço lateral que marca o bronze do jeitinho certo.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #marquinha #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-09.jpg", "mini": "mini/wmi-poster-09.jpg", "nome": "09 · Com as amigas", "cap": "Verão é melhor com as amigas 👯‍♀️\nO Rosa Vivo Vermelho para combinar o look com quem você ama.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinirosa #verao2026"}, {"g": "estudio", "t": "img", "src": "posters/wmi-poster-10.jpg", "mini": "mini/wmi-poster-10.jpg", "nome": "10 · O preto básico", "cap": "O básico que nunca sai de moda 🖤\nBalconet com aro e calcinha cavada de cós largo que valoriza a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinipreto #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-11.jpg", "mini": "mini/wmi-poster-11.jpg", "nome": "11 · Prepare-se para o sol", "cap": "O verão está chegando e o seu biquíni já está aqui 💙\nBiquíni Minimal Turquesa: Cortininha turquesa com calcinha fio. Combina com a saia de crochê da foto.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-12.jpg", "mini": "mini/wmi-poster-12.jpg", "nome": "12 · Faltam poucos dias para o verão", "cap": "Contagem regressiva para o verão ❤️\nBiquíni Rosa Vivo Vermelho: Cortininha rosa bebê com vivo vermelho e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-13.jpg", "mini": "mini/wmi-poster-13.jpg", "nome": "13 · Laranja pôr do sol", "cap": "Prepare a marquinha 🧡\nBiquíni Minimal Laranja: Cortininha laranja com detalhe dourado no centro e calcinha de amarrar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-14.jpg", "mini": "mini/wmi-poster-14.jpg", "nome": "14 · Amarelo é tendência", "cap": "Sol, mar e o biquíni certo 💛\nTomara que Caia Faixa Amarelo: Top faixa tomara que caia amarelo com vivo verde e calcinha cavada. Clima de Copa.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #tomaraquecaia #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-15.jpg", "mini": "mini/wmi-poster-15.jpg", "nome": "15 · Amarração que valoriza", "cap": "Seu próximo look de praia 💜\nBiquíni Lilás Amarração: Cortininha com tiras que cruzam e amarram na cintura. Calcinha fio com alça fina.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniamarracao #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-16.jpg", "mini": "mini/wmi-poster-16.jpg", "nome": "16 · Balconet turquesa", "cap": "Para brilhar no sol 💙\nBiquíni Balconet Turquesa: Top balconet com aro e alcinha fina, calcinha fio de amarrar com laço lateral. Brilho acetinado.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-17.jpg", "mini": "mini/wmi-poster-17.jpg", "nome": "17 · Rosa bebê", "cap": "O verão pede cor 🩷\nBiquíni Rosa Bebê: Cortininha rosa bebê com vivo rosê e alças reguláveis, calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-18.jpg", "mini": "mini/wmi-poster-18.jpg", "nome": "18 · Azul bebê com vivo creme", "cap": "Feito para o corpo brasileiro 💙\nBiquíni Azul Bebê Vivo Creme: Cortininha azul bebê com vivo creme e calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-19.jpg", "mini": "mini/wmi-poster-19.jpg", "nome": "19 · Sol no corpo todo", "cap": "Seu verão começa aqui 💛\nBiquíni Amarelo Vivo Creme: Cortininha amarelo limão com vivo creme e calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-20.jpg", "mini": "mini/wmi-poster-20.jpg", "nome": "20 · Prata acetinado", "cap": "Para curtir cada dia de sol 🤍\nBiquíni Minimal Prata: Cortininha em tom prata acetinado com calcinha de amarrar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-21.jpg", "mini": "mini/wmi-poster-21.jpg", "nome": "21 · Marrom é o novo preto", "cap": "O verão está chegando e o seu biquíni já está aqui 🤎\nBiquíni Amarração Chocolate: Cortininha com tira que amarra na cintura e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniamarracao #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-22.jpg", "mini": "mini/wmi-poster-22.jpg", "nome": "22 · Balconet oliva", "cap": "Contagem regressiva para o verão 🫒\nBiquíni Balconet Oliva: Top balconet com aro e calcinha de amarrar com laço lateral. Verde oliva acetinado.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-23.jpg", "mini": "mini/wmi-poster-23.jpg", "nome": "23 · Mocha para o bronze", "cap": "Prepare a marquinha 🤎\nBiquíni Minimal Mocha: Cortininha franzida com calcinha fio regulável, no tom mocha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-24.jpg", "mini": "mini/wmi-poster-24.jpg", "nome": "24 · Branco que brilha", "cap": "Sol, mar e o biquíni certo 🤍\nBiquíni Argola Branco: Top com aro e argola dourada no centro, calcinha com argolinhas laterais reguláveis.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-25.jpg", "mini": "mini/wmi-poster-25.jpg", "nome": "25 · Pink neon", "cap": "Seu próximo look de praia 💗\nBiquíni Pink Neon: Cortininha pink com vivo laranja e calcinha fio com argolinhas. O mais colorido da coleção.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-26.jpg", "mini": "mini/wmi-poster-26.jpg", "nome": "26 · Rosa com vivo creme", "cap": "Para brilhar no sol 🩷\nBiquíni Rosa Vivo Creme: Cortininha rosa bebê com vivo creme e calcinha fio com argolinhas.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-27.jpg", "mini": "mini/wmi-poster-27.jpg", "nome": "27 · Cropped rosa vivo", "cap": "O verão pede cor 🩷\nBiquíni Cropped Rosa Vivo: Top cropped de alcinha com vivo vermelho e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-28.jpg", "mini": "mini/wmi-poster-28.jpg", "nome": "28 · Azul céu de verão", "cap": "Feito para o corpo brasileiro 💙\nBiquíni Argola Azul: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-29.jpg", "mini": "mini/wmi-poster-29.jpg", "nome": "29 · Preto nunca sai de moda", "cap": "Seu verão começa aqui 🖤\nBiquíni Balconet Preto: Top balconet com aro e alcinha fina, calcinha cavada de cós largo. O preto básico que valoriza a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-30.jpg", "mini": "mini/wmi-poster-30.jpg", "nome": "30 · Lilás que encanta", "cap": "Para curtir cada dia de sol 💜\nBiquíni Minimal Lilás: Cortininha franzida em lilás acetinado com calcinha fio regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-31.jpg", "mini": "mini/wmi-poster-31.jpg", "nome": "31 · Vermelho paixão de verão", "cap": "O verão está chegando e o seu biquíni já está aqui ❤️\nBiquíni Minimal Vermelho: Cortininha franzida com calcinha fio regulável. Perfeito para a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-32.jpg", "mini": "mini/wmi-poster-32.jpg", "nome": "32 · Conjunto com saia", "cap": "Contagem regressiva para o verão 🩷\nConjunto Argola Rosa com Saia: Top meia-taça com argola dourada, calcinha com tira lateral e minissaia de tecido brilhante. Vai da praia ao bar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-33.jpg", "mini": "mini/wmi-poster-33.jpg", "nome": "33 · Verde e amarelo", "cap": "Prepare a marquinha 💛\nTomara que Caia Faixa Amarelo: Top faixa tomara que caia amarelo com vivo verde e calcinha cavada. Clima de Copa.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #tomaraquecaia #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-34.jpg", "mini": "mini/wmi-poster-34.jpg", "nome": "34 · Off white sempre elegante", "cap": "Sol, mar e o biquíni certo 🤍\nBiquíni Argola Off White: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-35.jpg", "mini": "mini/wmi-poster-35.jpg", "nome": "35 · Turquesa com saia de crochê", "cap": "Seu próximo look de praia 💙\nBiquíni Minimal Turquesa: Cortininha turquesa com calcinha fio. Combina com a saia de crochê da foto.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-36.jpg", "mini": "mini/wmi-poster-36.jpg", "nome": "36 · Flare que modela", "cap": "Para brilhar no sol 🤎\nConjunto Fitness Flare Nude: Top frente única com logo WMI e calça flare de cintura alta que modela. Também em rosa, preto e azul bebê.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #modafitness #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-37.jpg", "mini": "mini/wmi-poster-37.jpg", "nome": "37 · Mocha em dobro", "cap": "O verão pede cor 🤎\nBiquíni Balconet Mocha: Top balconet com aro e calcinha de amarrar franzida. Tom mocha que valoriza o bronze.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-38.jpg", "mini": "mini/wmi-poster-38.jpg", "nome": "38 · Argola dourada", "cap": "Feito para o corpo brasileiro 🤍\nBiquíni Argola Branco: Top com aro e argola dourada no centro, calcinha com argolinhas laterais reguláveis.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-39.jpg", "mini": "mini/wmi-poster-39.jpg", "nome": "39 · Nude que some na pele", "cap": "Seu verão começa aqui 🤎\nBiquíni Minimal Nude: Cortininha franzida com calcinha fio e argolinhas laterais. Tom nude que some na pele bronzeada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-40.jpg", "mini": "mini/wmi-poster-40.jpg", "nome": "40 · Black sempre", "cap": "Para curtir cada dia de sol 🖤\nBiquíni Minimal Black: Cortininha com bojo removível e calcinha fio com regulagem lateral. Marca o bronze sem apertar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-41.jpg", "mini": "mini/wmi-poster-41.jpg", "nome": "41 · Verão em grupo", "cap": "O verão está chegando e o seu biquíni já está aqui 💗\nBiquíni Pink Neon: Cortininha pink com vivo laranja e calcinha fio com argolinhas. O mais colorido da coleção.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-42.jpg", "mini": "mini/wmi-poster-42.jpg", "nome": "42 · Argola azul", "cap": "Contagem regressiva para o verão 💙\nBiquíni Argola Azul: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-43.jpg", "mini": "mini/wmi-poster-43.jpg", "nome": "43 · Chocolate com amarração", "cap": "Prepare a marquinha 🤎\nBiquíni Amarração Chocolate: Cortininha com tira que amarra na cintura e calcinha de amarrar com laço.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniamarracao #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-44.jpg", "mini": "mini/wmi-poster-44.jpg", "nome": "44 · Oliva tom terroso", "cap": "Sol, mar e o biquíni certo 🫒\nBiquíni Balconet Oliva: Top balconet com aro e calcinha de amarrar com laço lateral. Verde oliva acetinado.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-45.jpg", "mini": "mini/wmi-poster-45.jpg", "nome": "45 · Amarelo vivo creme", "cap": "Seu próximo look de praia 💛\nBiquíni Amarelo Vivo Creme: Cortininha amarelo limão com vivo creme e calcinha fio cavada.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicomvivo #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-46.jpg", "mini": "mini/wmi-poster-46.jpg", "nome": "46 · Argola azul", "cap": "Para brilhar no sol 💙\nBiquíni Argola Azul: Top meia-taça franzido com argola dourada no centro e calcinha fio com alça regulável.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-47.jpg", "mini": "mini/wmi-poster-47.jpg", "nome": "47 · Preto com cós largo", "cap": "O verão pede cor 🖤\nBiquíni Balconet Preto: Top balconet com aro e alcinha fina, calcinha cavada de cós largo. O preto básico que valoriza a marquinha.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinibalconet #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-48.jpg", "mini": "mini/wmi-poster-48.jpg", "nome": "48 · Rosa com tira lateral", "cap": "Feito para o corpo brasileiro 🩷\nConjunto Argola Rosa com Saia: Top meia-taça com argola dourada, calcinha com tira lateral e minissaia de tecido brilhante. Vai da praia ao bar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquiniargola #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-49.jpg", "mini": "mini/wmi-poster-49.jpg", "nome": "49 · Fitness nude", "cap": "Seu verão começa aqui 🤎\nConjunto Fitness Flare Nude: Top frente única com logo WMI e calça flare de cintura alta que modela. Também em rosa, preto e azul bebê.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #modafitness #verao2026"}, {"g": "verao", "t": "img", "src": "posters/wmi-poster-50.jpg", "mini": "mini/wmi-poster-50.jpg", "nome": "50 · O verão é agora", "cap": "Para curtir cada dia de sol 🖤\nBiquíni Minimal Black: Cortininha com bojo removível e calcinha fio com regulagem lateral. Marca o bronze sem apertar.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #biquinicortininha #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-51.jpg", "mini": "mini/wmi-poster-51.jpg", "nome": "51 · O mar te chama", "cap": "O mar te chama 🌊\nO verão está chegando e o Minimal Turquesa já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-52.jpg", "mini": "mini/wmi-poster-52.jpg", "nome": "52 · Sal na pele", "cap": "Sal na pele 🌊\nO verão está chegando e o Minimal Laranja já está pronto para o mar 🧡\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-53.jpg", "mini": "mini/wmi-poster-53.jpg", "nome": "53 · Dia de praia", "cap": "Dia de praia 🌊\nO verão está chegando e o Argola Azul já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-54.jpg", "mini": "mini/wmi-poster-54.jpg", "nome": "54 · Onda boa", "cap": "Onda boa 🌊\nO verão está chegando e o Minimal Vermelho já está pronto para o mar ❤️\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-55.jpg", "mini": "mini/wmi-poster-55.jpg", "nome": "55 · Pé na areia", "cap": "Pé na areia 🌊\nO verão está chegando e o Minimal Black já está pronto para o mar 🖤\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-56.jpg", "mini": "mini/wmi-poster-56.jpg", "nome": "56 · Brisa de verão", "cap": "Brisa de verão 🌊\nO verão está chegando e o Rosa Bebê já está pronto para o mar 🩷\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-57.jpg", "mini": "mini/wmi-poster-57.jpg", "nome": "57 · Maré alta", "cap": "Maré alta 🌊\nO verão está chegando e o Tomara que Caia Royal já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-58.jpg", "mini": "mini/wmi-poster-58.jpg", "nome": "58 · Água salgada", "cap": "Água salgada 🌊\nO verão está chegando e o Azul Bebê Vivo Creme já está pronto para o mar 💙\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-59.jpg", "mini": "mini/wmi-poster-59.jpg", "nome": "59 · Sol e mar", "cap": "Sol e mar 🌊\nO verão está chegando e o Argola Off White já está pronto para o mar 🤍\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-60.jpg", "mini": "mini/wmi-poster-60.jpg", "nome": "60 · Horizonte dourado", "cap": "Horizonte dourado 🌊\nO verão está chegando e o Amarelo Vivo Creme já está pronto para o mar 💛\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-61.jpg", "mini": "mini/wmi-poster-61.jpg", "nome": "61 · Mergulho no verão", "cap": "Mergulho no verão 🌊\nO verão está chegando e o Argola Branco já está pronto para o mar 🤍\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "mar", "t": "img", "src": "posters/wmi-poster-62.jpg", "mini": "mini/wmi-poster-62.jpg", "nome": "62 · Fim de tarde", "cap": "Fim de tarde 🌊\nO verão está chegando e o Balconet Preto já está pronto para o mar 🖤\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #praia #verao2026"}, {"g": "reels", "t": "video", "src": "reels/wmi-reel-acelera-fotos.mp4", "mini": "mini/reel-acelera-fotos.jpg", "nome": "Reel Acelera: as meninas da WMI", "cap": "Uma marca, muitas meninas, um só verão ☀️\nConheça a coleção completa da WMI Beachwear.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #reels"}, {"g": "reels", "t": "video", "src": "reels/wmi-reel-acelera-mar.mp4", "mini": "mini/reel-acelera-mar.jpg", "nome": "Reel Acelera no mar", "cap": "O mar chamou e a WMI respondeu 🌊\nCada biquíni da Summer Collection em poucos segundos.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #reels"}, {"g": "reels", "t": "video", "src": "reels/wmi-reel-mare.mp4", "mini": "mini/reel-mare.jpg", "nome": "Reel Maré", "cap": "Devagar, como a maré 🌊\nA Summer Collection da WMI para curtir cada dia de sol.\n\n🛍️ Toque no link da bio para garantir o seu. Até 6x sem juros e envio para todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #reels"}, {"g": "logo", "t": "img", "src": "marca/wmi-logo-azul-transparente.png", "mini": "mini/wmi-logo-azul-transparente.jpg", "nome": "Logo azul", "cap": ""}, {"g": "logo", "t": "img", "src": "marca/wmi-logo-branca-transparente.png", "mini": "mini/wmi-logo-branca-transparente.jpg", "nome": "Logo branca", "cap": ""}, {"g": "logo", "t": "img", "src": "marca/wmi-logo-redonda-512.png", "mini": "mini/wmi-logo-redonda-512.jpg", "nome": "Logo redonda", "cap": ""}, {"g": "logo", "t": "img", "src": "marca/wmi-icone-180.png", "mini": "mini/wmi-icone-180.jpg", "nome": "Ícone 180 px", "cap": ""}, {"g": "logo", "t": "img", "src": "marca/wmi-favicon-32.png", "mini": "mini/wmi-favicon-32.jpg", "nome": "Favicon 32 px", "cap": ""}, {"g": "logo", "t": "img", "src": "marca/wmi-previa-link-1200x630.jpg", "mini": "mini/wmi-previa-link-1200x630.jpg", "nome": "Prévia do link", "cap": ""}, {"g": "logo", "t": "img", "src": "marca/wmi-folha-de-variacoes.jpg", "mini": "mini/wmi-folha-de-variacoes.jpg", "nome": "Folha de variações", "cap": ""}];
+const G=[["todos","Tudo"],["estudio","Estúdio"],["verao","Verão"],["mar","Mar"],["reels","Reels"],["logo","Logo"]];
+let cur="todos", list=[], idx=0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+function tabs(){ $("tabs").innerHTML=G.map(g=>{const n=g[0]==="todos"?I.length:I.filter(x=>x.g===g[0]).length;return `<button data-g="${g[0]}" aria-pressed="${g[0]===cur}">${g[1]}<b>${n}</b></button>`}).join(""); }
+function grid(){ list=cur==="todos"?I:I.filter(x=>x.g===cur);
+  $("grid").innerHTML=list.map((x,i)=>`<button class="th${x.g==="logo"?" sq":""}" data-i="${i}"><img src="${x.mini}" alt="${esc(x.nome)}" loading="lazy">${x.g!=="logo"&&x.t==="img"?`<span class="n">${esc(x.nome.split(" · ")[0])}</span>`:""}${x.t==="video"?'<span class="pl">▶</span>':""}</button>`).join("");
+  $("count").textContent=list.length+(list.length===1?" item":" itens"); $("all").hidden=!list.some(x=>x.t==="img"); }
+$("tabs").onclick=e=>{const b=e.target.closest("[data-g]");if(!b)return;cur=b.dataset.g;tabs();grid();};
+$("grid").onclick=e=>{const b=e.target.closest(".th");if(b)openV(+b.dataset.i);};
+function openV(i){ idx=(i+list.length)%list.length; const x=list[idx];
+  const m=$("vm"); m.querySelectorAll("img,video").forEach(n=>n.remove());
+  const el=document.createElement(x.t==="video"?"video":"img"); el.src=x.src; if(x.t==="video"){el.controls=true;el.playsInline=true;el.autoplay=true;el.loop=true;}
+  m.insertBefore(el,$("vnx")); $("vn").textContent=x.nome; $("vcap").textContent=x.cap; $("vcap").hidden=!x.cap; $("vc").hidden=!x.cap; $("vc").textContent="Copiar legenda"; $("vw").hidden=false; }
+$("vx").onclick=()=>{$("vw").hidden=true;$("vm").querySelectorAll("video").forEach(v=>v.pause());};
+$("vp").onclick=()=>openV(idx-1); $("vnx").onclick=()=>openV(idx+1);
+document.addEventListener("keydown",e=>{if($("vw").hidden)return;if(e.key==="Escape")$("vx").click();if(e.key==="ArrowRight")openV(idx+1);if(e.key==="ArrowLeft")openV(idx-1);});
+let sx=null;$("vm").addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});$("vm").addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)openV(idx+(d<0?1:-1));sx=null;});
+$("vc").onclick=()=>{const t=list[idx].cap;navigator.clipboard.writeText(t).then(()=>{$("vc").textContent="Copiada ✓";},()=>{prompt("Copie a legenda:",t);});};
+async function share(items){ const fs=await Promise.all(items.map(async x=>{const b=await (await fetch(x.src)).blob();return new File([b],x.src.split("/").pop(),{type:b.type});}));
+  if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});return true;} return false; }
+function dl(x){const a=document.createElement("a");a.href=x.src;a.download=x.src.split("/").pop();document.body.appendChild(a);a.click();a.remove();}
+$("vs").onclick=async()=>{const x=list[idx];try{if(await share([x]))return;}catch(e){if(e&&e.name==="AbortError")return;}dl(x);};
+$("all").onclick=async()=>{const its=list.filter(x=>x.t==="img"),m=$("msg");m.textContent="Preparando "+its.length+" imagens…";
+  try{if(await share(its)){m.textContent="Escolha “Salvar imagens” para mandar para a galeria.";return;}}catch(e){if(e&&e.name==="AbortError"){m.textContent="";return;}}
+  for(let i=0;i<its.length;i++){m.textContent="Salvando "+(i+1)+" de "+its.length+"…";dl(its[i]);await new Promise(r=>setTimeout(r,500));} m.textContent="Pronto.";};
+tabs();grid();
 </script>
 </body>
 </html>
