@@ -1,0 +1,24 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400;500&family=Allura&display=swap">
+<style>*{box-sizing:border-box;margin:0}body{background:#888}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Jost,sans-serif;margin-bottom:20px;background-size:cover;background-position:center}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,rgba(150,196,222,.55) 0%,rgba(190,218,232,.25) 30%,transparent 48%)}
+.d{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:.85;color:#1f4f6e}
+.s{font-family:Allura,cursive;line-height:.8;color:#0791AA;text-shadow:0 1px 12px rgba(255,255,255,.6)}
+.girl{position:absolute;bottom:0;filter:drop-shadow(0 16px 30px rgba(10,40,60,.28))}
+.tag{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:18px;letter-spacing:.34em;text-transform:uppercase;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.fade{position:absolute;left:0;right:0;bottom:0;height:380px;background:linear-gradient(transparent,rgba(10,50,70,.55))}
+</style></head><body><div id="out"></div>
+<script>
+const L=[{"n": 51, "f": "p19", "bg": "mar-a", "t": "o mar", "s": "te chama", "prod": "Minimal Turquesa", "side": "c"}, {"n": 52, "f": "p23", "bg": "mar-c", "t": "sal", "s": "na pele", "prod": "Minimal Laranja", "side": "l"}, {"n": 53, "f": "p12", "bg": "mar-b", "t": "dia de", "s": "praia", "prod": "Argola Azul", "side": "r"}, {"n": 54, "f": "p34", "bg": "mar-a", "t": "onda", "s": "boa", "prod": "Minimal Vermelho", "side": "c"}, {"n": 55, "f": "p08", "bg": "mar-c", "t": "pé na", "s": "areia", "prod": "Minimal Black", "side": "l"}, {"n": 56, "f": "p57", "bg": "mar-b", "t": "brisa", "s": "de verão", "prod": "Rosa Bebê", "side": "r"}, {"n": 57, "f": "p42", "bg": "mar-a", "t": "maré", "s": "alta", "prod": "Tomara que Caia Royal", "side": "c"}, {"n": 58, "f": "p61", "bg": "mar-c", "t": "água", "s": "salgada", "prod": "Azul Bebê Vivo Creme", "side": "l"}, {"n": 59, "f": "p09", "bg": "mar-b", "t": "sol", "s": "e mar", "prod": "Argola Off White", "side": "r"}, {"n": 60, "f": "p63", "bg": "mar-a", "t": "horizonte", "s": "dourado", "prod": "Amarelo Vivo Creme", "side": "c"}, {"n": 61, "f": "p59", "bg": "mar-c", "t": "mergulho", "s": "no verão", "prod": "Argola Branco", "side": "l"}, {"n": 62, "f": "p54", "bg": "mar-b", "t": "fim de", "s": "tarde", "prod": "Balconet Preto", "side": "r"}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("out").innerHTML=L.map(x=>{
+  const gl=x.side==="c"?"left:50%;transform:translateX(-50%);height:930px":x.side==="l"?"left:40px;height:960px":"right:40px;height:960px";
+  const tx=x.side==="c"?"left:0;right:0;text-align:center":x.side==="l"?"right:60px;text-align:right":"left:64px;text-align:left";
+  return `<div class="p" id="p${x.n}" style="background-image:url(mar/${x.bg}.png)"><div class="sky"></div>
+  <div style="position:absolute;top:90px;${tx}"><p class="d" style="font-size:${x.t.length>6?140:170}px">${esc(x.t)}</p><p class="s" style="font-size:118px;margin-top:-6px">${esc(x.s)}</p></div>
+  <div class="fade"></div><img class="girl" src="recortes/${x.f}.png" style="${gl}">
+  <img src="fotos/logo-branco.webp" style="position:absolute;${x.side==="r"?"left":"right"}:50px;bottom:48px;width:200px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.4))">
+  <p class="tag" style="${x.side==="r"?"left:auto;right:54px;text-align:right":"left:54px;right:auto;text-align:left"};bottom:62px">${esc(x.prod)}</p></div>`;}).join("");
+window.READY=L.map(x=>x.n);
+</script></body></html>
