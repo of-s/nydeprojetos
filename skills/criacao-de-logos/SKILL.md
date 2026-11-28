@@ -11,7 +11,7 @@ Reproduz o que foi feito para a NYDE Creative: logo vetorizado, folha de variaç
 - **Marca**: nome, arquivo do logo (PNG/JPG/SVG) e, se tiver, foto para a versão "sobre foto".
 - **Paleta**: monocromática em cinzas (padrão NYDE: #F7F7F5, #ECEBE8, #D6D5D1, #9A9994, #57565A, #262628, #1C1C1D) ou tirar as cores do logo. Se a marca tem cor (ex.: WMI, azul #2E6E97 e turquesa #0791AA), gere as duas famílias: cinzas e cores da marca.
 - **Monograma**: qual letra ou símbolo (na NYDE foi o arco do "n" com traço embaixo, redesenhado em vetor).
-- **Entregas**: (a) folha de variações com download (recomendado), (b) feed de apresentação 4:5, (c) ambos, (d) kit para site (ícones + prévia de link), (e) salvar também no GitHub do cliente., (f) app da marca com agenda de postagens (etapa 10, recomendado quando a cliente vai postar sozinha)
+- **Entregas**: (a) folha de variações com download (recomendado), (b) feed de apresentação 4:5, (c) ambos, (d) kit para site (ícones + prévia de link), (e) salvar também no GitHub do cliente, (f) app da marca com agenda de postagens (etapa 10, recomendado quando a cliente vai postar sozinha)
 
 ## 1. Vetorizar o logo
 `pip install potracer pillow numpy` e depois `python3 scripts/vectorize.py logo.png logo.svg`.
