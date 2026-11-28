@@ -155,6 +155,8 @@ img[data-g]{cursor:zoom-in}
 .cd.off{background:transparent;border-color:transparent;cursor:default}.cd.sel{outline:2px solid var(--gold);outline-offset:1px}
 .cd.today b{background:var(--ink);color:#fff}
 .leg{display:flex;gap:16px;justify-content:center;font-size:12px;color:var(--soft);margin:12px 0 4px}.leg span{display:flex;gap:6px;align-items:center}
+.gtip{text-align:center;font-size:12px;color:var(--soft);margin:4px 0 0}.gtip b{font-weight:500;color:var(--ink)}
+.diah .gday{font-size:10px;padding:7px 9px}
 .dia{margin-top:14px;background:var(--paper);border:1px solid var(--line);padding:16px}
 .diah{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.diah h3{font:400 26px var(--display);margin:0}
 .dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -183,7 +185,7 @@ footer{padding-block:48px 64px;text-align:center;border-top:1px solid var(--line
 <p class="hsub">Manual da marca · tudo pronto para usar e postar</p></div>
 <section id="calendario" class="cal"><div class="calh"><div><p class="lbl" style="margin:0">Calendário de postagens</p><h2 class="calt" id="calm">Dezembro 2026</h2></div><div class="caln"><button class="dl" id="calp" aria-label="Mês anterior">‹</button><button class="dl" id="caln" aria-label="Próximo mês">›</button></div></div>
 <div class="calw"><span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span></div><div class="calg" id="calg"></div>
-<div class="leg"><span><i class="d1"></i>Feed</span><span><i class="d2"></i>Stories</span><span><i class="d3"></i>Extra</span></div>
+<div class="leg"><span><i class="d1"></i>Feed</span><span><i class="d2"></i>Stories</span><span><i class="d3"></i>Extra</span></div><p class="gtip">No iPhone: toque em ↓ e escolha <b>Salvar imagem</b> ou <b>Salvar vídeo</b> para ir direto para a galeria.</p>
 <div class="dia" id="dia"></div></section>
 <div class="hub"><p class="lbl hg">Para postar</p><div class="hgrid"><a class="hb" href="#natal"><span class="ht"><img src="dl/nathalia-matos-natal-agenda-de-natal.jpg" alt=""></span><b>Natal em prata</b><small>6 posts, 10 stories e capas</small></a><a class="hb" href="#anonovo"><span class="ht"><img src="dl/nathalia-matos-anonovo-brinde.jpg" alt=""></span><b>Ano Novo</b><small>8 posts e 4 stories</small></a><a class="hb" href="#conteudo"><span class="ht"><img src="dl/nathalia-matos-conteudo-02.jpg" alt=""></span><b>33 posts</b><small>Calendário até 31/12</small></a><a class="hb" href="#estilos"><span class="ht"><img src="dl/nathalia-matos-estilo-lembretes.jpg" alt=""></span><b>Estilos de post</b><small>14 formatos</small></a><a class="hb" href="#carrossel"><span class="ht"><img src="dl/nathalia-matos-carrossel-01-capa.jpg" alt=""></span><b>Carrossel</b><small>20 slides</small></a><a class="hb" href="#reels-som"><span class="ht"><img src="img/poster-reels-acelera-retrato.jpg" alt=""></span><b>Reels com som</b><small>Acelera e Manifesto</small></a></div>
 <p class="lbl hg">Marca</p><div class="hgrid sm"><a class="hb" href="#logo"><span class="ht " style="background:#232325;padding:14%"><img src="dl/nathalia-matos-logo-principal-para-fundo-escuro.svg" alt="" style="object-fit:contain"></span><b>Logo</b></a><a class="hb" href="#fundos"><span class="ht " style=""><img src="dl/nathalia-matos-logo-sobre-foto-4x5.jpg" alt="" style=""></span><b>Fundos e fotos</b></a><a class="hb" href="#monograma"><span class="ht " style="background:#F7F6F3;padding:14%"><img src="dl/nathalia-matos-monograma-premium.svg" alt="" style="object-fit:contain"></span><b>Monograma</b></a><a class="hb" href="#aplicacoes"><span class="ht " style="background:#ECEBE8;padding:14%"><img src="dl/nathalia-matos-avatar-foto-selo.png" alt="" style="object-fit:contain"></span><b>Aplicações</b></a><a class="hb" href="#papelaria"><span class="ht " style=""><img src="dl/nathalia-matos-cartao-visita-frente.jpg" alt="" style=""></span><b>Papelaria</b></a><a class="hb" href="#cores"><span class="ht sw4" style=""><i style="background:#232325"></i><i style="background:linear-gradient(110deg,#8E8E93,#E4E4E7 50%,#8E8E93)"></i><i style="background:#C6A867"></i><i style="background:#ECEBE8"></i></span><b>Cores</b></a><a class="hb" href="#animadas"><span class="ht " style=""><img src="img/p-nathalia-matos-movimento-cilios-escuro.jpg" alt="" style=""></span><b>Logo em movimento</b></a><a class="hb" href="#feed"><span class="ht " style=""><img src="dl/nathalia-matos-post-04.jpg" alt="" style=""></span><b>Feed da marca</b></a><a class="hb" href="#reels"><span class="ht " style=""><img src="img/poster-reels-modelo.jpg" alt="" style=""></span><b>Antes e depois</b></a></div>
@@ -730,6 +732,12 @@ const FEED=["nathalia-matos-post-01.jpg","nathalia-matos-post-02.jpg","nathalia-
 const st=document.getElementById('st');let dlP=null;
 const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
 function say(t){st.textContent=t}
+const FC={};const MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg';
+async function getFile(n){if(FC[n])return FC[n];const r=await fetch('dl/'+n);const b=await r.blob();FC[n]=new File([b],n,{type:b.type||MT(n)});return FC[n]}
+function canShareFiles(fs){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
+async function toGallery(fs){if(!canShareFiles(fs))return 'nos';try{await navigator.share({files:fs});return 'ok'}catch(e){return e&&e.name==='AbortError'?'abort':(e&&e.name==='NotAllowedError'?'again':'fail')}}
+const GAL=f=>/.(jpg|jpeg|png|mp4)$/i.test(f);
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.dl[data-f],#lbs');if(!b)return;const f=b.dataset.f||(typeof LIST!=='undefined'?LIST[cur]:null);if(f&&GAL(f)&&!window.claude)getFile(f).catch(()=>{})},{passive:true});
 function aDown(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
 async function save(name,blob){const dl=await getDl();
  if(!dl){aDown(name,blob);return}
@@ -737,14 +745,20 @@ async function save(name,blob){const dl=await getDl();
   if(c==='declined')return; if(c==='rate_limited'){say('Aguarde um instante e toque de novo.');return}
   if(c==='host_unavailable'||c==='unavailable'||c==='not_granted'){say('Este app não salva arquivos. Abra o link no navegador do celular ou no computador.');return}
   say('Não deu para salvar agora. Tente de novo.');}}
-async function saveFile(f,btn){btn&&btn.classList.add('busy');try{const r=await fetch('dl/'+f);await save(f,await r.blob())}finally{btn&&btn.classList.remove('busy')}}
+async function saveFile(f,btn){if(!window.claude&&GAL(f)){const lbl=btn&&btn.textContent;const cached=!!FC[f];btn&&btn.classList.add('busy');let file;try{file=await getFile(f)}catch(e){btn&&btn.classList.remove('busy');say('Não deu para baixar agora. Tente de novo.');return}btn&&btn.classList.remove('busy');
+ const r=await toGallery([file]);if(r==='ok'||r==='abort')return;if(r==='again'||(!cached&&r==='fail')){if(btn){btn.textContent='Toque de novo';setTimeout(()=>btn.textContent=lbl,2500)}return}aDown(f,file);return}
+ btn&&btn.classList.add('busy');try{const r=await fetch('dl/'+f);await save(f,await r.blob())}finally{btn&&btn.classList.remove('busy')}}
 document.addEventListener('click',e=>{const cb=e.target.closest('.cpy');if(cb){const ta=document.getElementById(cb.dataset.t);navigator.clipboard?.writeText(ta.value).then(()=>{cb.textContent='Copiada ✓';setTimeout(()=>cb.textContent='Copiar legenda',1800)},()=>{ta.select();cb.textContent='Selecionada: copie'});return}const b=e.target.closest('.dl');if(b&&b.dataset.f)saveFile(b.dataset.f,b);
  const s=e.target.closest('.sw');if(s){const h=s.dataset.hex;navigator.clipboard?.writeText(h).then(()=>say('Cor '+h+' copiada.'),()=>say('Código da cor: '+h))}});
 async function zip(list,name,btn){if(!window.JSZip){say('Não deu para montar o .zip aqui.');return}btn.disabled=true;const z=new JSZip();let n=0;
  for(const f of list){const r=await fetch('dl/'+f);const folder=f.includes('estilo-')?'estilos/':f.includes('anonovo-')?'ano-novo/':(f.includes('natal-')||f.includes('story-')||f.includes('capa-destaque'))?'natal-em-prata/':f.includes('conteudo-')?'conteudo-33-posts/':f.includes('carrossel-')?'carrossel/':f.includes('movimento-')?'movimento/':f.includes('acelera')||f.includes('reels-manifesto')?'reels-com-som/':f.includes('reels-')||f.includes('etiqueta')?'reels/':f.endsWith('.mp4')?'animadas/':f.includes('post-')?'feed/':f.includes('cartao-')?'papelaria/':f.endsWith('.svg')?'logos-svg/':'logos-png/';z.file(folder+f,await r.blob());say('Preparando '+(++n)+' de '+list.length+'…')}
  const blob=await z.generateAsync({type:'blob'});say('');btn.disabled=false;await save(name,blob)}
 async function gallery(btn){const key=btn.dataset.set,list=SETS[key],out=btn.parentElement.querySelector('.gst')||btn.parentElement.nextElementSibling;const dl=await getDl();
- if(!dl){btn.disabled=true;for(let i=0;i<list.length;i++){out.textContent='Baixando '+(i+1)+' de '+list.length+'…';const r=await fetch('dl/'+list[i]);aDown(list[i],await r.blob());await new Promise(z=>setTimeout(z,700))}btn.disabled=false;out.textContent='Pronto: '+list.length+' arquivos.';return}
+ if(!dl){const gl=list.filter(GAL);const ready=gl.every(n=>FC[n]);if(!ready){btn.disabled=true;let k=0;for(const n of gl){out.textContent='Preparando '+(++k)+' de '+gl.length+'…';await getFile(n)}btn.disabled=false}
+  const files=gl.map(n=>FC[n]);const r=await toGallery(files);
+  if(r==='ok'){out.textContent='Escolha "Salvar imagens" para mandar tudo para a galeria.';return}if(r==='abort')return;
+  if(r==='again'||(!ready&&r==='fail')){btn.textContent='Pronto! Toque de novo para salvar as '+files.length;out.textContent='As artes estão prontas. Toque no botão de novo.';return}
+  btn.disabled=true;for(let i=0;i<list.length;i++){out.textContent='Baixando '+(i+1)+' de '+list.length+'…';const f=FC[list[i]]||await getFile(list[i]);aDown(list[i],f);await new Promise(z=>setTimeout(z,700))}btn.disabled=false;out.textContent='Pronto: '+list.length+' arquivos.';return}
  btn.disabled=true;let i=POS[key]||0;
  for(;i<list.length;i++){out.textContent='Salvando '+(i+1)+' de '+list.length+'…';const f=list[i];
   try{const r=await fetch('dl/'+f);await dl.save({filename:f,data:await r.blob()})}catch(e){const c=e&&e.code;POS[key]=i;btn.disabled=false;
@@ -767,9 +781,14 @@ function grid(){const [y,m]=months[mi];document.getElementById('calm').textConte
  document.getElementById('calp').disabled=mi===0;document.getElementById('caln').disabled=mi===months.length-1}
 function day(){const p=PLAN.find(x=>x.k===sel);const dt=new Date(p.y,p.m,p.d);const wd=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'][dt.getDay()];
  const kinds=['Feed','Stories','Extra'];
- document.getElementById('dia').innerHTML=`<div class="diah"><h3>${wd}, ${p.d} de ${MES[p.m].toLowerCase()}</h3><span class="lbl" style="font-size:11px">3 sugestões</span></div><div class="dg">${p.items.map((it,i)=>`<div class="di"><span class="lbl">${kinds[i]}${it.lab!==kinds[i]?' · '+E(it.lab):''}</span>${it.t==='vid'?`<video src="dl/${E(it.f)}" poster="${E(it.poster)}" controls playsinline preload="none"></video>`:`<img src="dl/${E(it.f)}" data-day="${i}" alt="">`}${it.cap?`<details><summary>Legenda</summary><textarea readonly rows="7" id="dcap${i}">${E(it.cap)}</textarea><button class="dl cpy" data-t="dcap${i}">Copiar legenda</button></details>`:''}${it.tip?`<p>${E(it.tip)}</p>`:''}<button class="dl" data-f="${E(it.f)}">↓ ${it.t==='vid'?'MP4':'JPG'}</button><a href="#${E(it.sec)}">ver na seção</a></div>`).join('')}</div>`;
+ document.getElementById('dia').innerHTML=`<div class="diah"><h3>${wd}, ${p.d} de ${MES[p.m].toLowerCase()}</h3><button class="dl gday" data-k="${p.k}">Salvar os 3 na galeria</button></div><div class="dg">${p.items.map((it,i)=>`<div class="di"><span class="lbl">${kinds[i]}${it.lab!==kinds[i]?' · '+E(it.lab):''}</span>${it.t==='vid'?`<video src="dl/${E(it.f)}" poster="${E(it.poster)}" controls playsinline preload="none"></video>`:`<img src="dl/${E(it.f)}" data-day="${i}" alt="">`}${it.cap?`<details><summary>Legenda</summary><textarea readonly rows="7" id="dcap${i}">${E(it.cap)}</textarea><button class="dl cpy" data-t="dcap${i}">Copiar legenda</button></details>`:''}${it.tip?`<p>${E(it.tip)}</p>`:''}<button class="dl" data-f="${E(it.f)}">↓ ${it.t==='vid'?'MP4':'JPG'}</button><a href="#${E(it.sec)}">ver na seção</a></div>`).join('')}</div>`;
+ if(!window.claude)p.items.forEach(it=>getFile(it.f).catch(()=>{}));
  document.querySelectorAll('#dia img[data-day]').forEach(im=>im.onclick=()=>{const list=p.items.filter(x=>x.t==='img').map(x=>x.f);show(list.indexOf(p.items[+im.dataset.day].f),list)})}
 document.getElementById('calp').onclick=()=>{if(mi>0){mi--;grid()}};document.getElementById('caln').onclick=()=>{if(mi<months.length-1){mi++;grid()}};
+document.addEventListener('click',async e=>{const b=e.target.closest('.gday');if(!b)return;const p=PLAN.find(x=>x.k===b.dataset.k);const names=p.items.map(i=>i.f);
+ if(window.claude){for(const n of names)await saveFile(n,b);return}
+ const ready=names.every(n=>FC[n]);if(!ready){b.textContent='Preparando…';for(const n of names)await getFile(n)}const r=await toGallery(names.map(n=>FC[n]));
+ if(r==='again'||(!ready&&r==='fail')){b.textContent='Toque de novo para salvar';return}if(r==='nos'){for(const n of names)aDown(n,FC[n])}b.textContent='Salvar os 3 na galeria'});
 grid();day()})();
 
 document.getElementById('all').onclick=e=>zip(ALL,'nathalia-matos-identidade-visual.zip',e.currentTarget);
