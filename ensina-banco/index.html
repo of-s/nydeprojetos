@@ -96,6 +96,26 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html{scroll-behavior:smooth}
 .wkdl{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink);background:linear-gradient(90deg,var(--g1),var(--g2));text-decoration:none;border-radius:999px;padding:8px 14px}
+
+.mz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:start;margin-top:18px}
+@media (max-width:760px){.mz{grid-template-columns:1fr}}
+.ig{max-width:560px;width:100%;background:#000;border-radius:22px;border:1px solid var(--line);overflow:hidden}
+.ig-h{display:flex;align-items:center;gap:14px;padding:16px}
+.ig-h img{width:64px;height:64px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--g1),var(--g2))}
+.ig-h b{display:block;font-size:15px}.ig-h span{font-size:12px;color:var(--muted)}
+.ig-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.ig-g figure{margin:0;position:relative;aspect-ratio:3/4;background:#111;cursor:pointer}
+.ig-g img{width:100%;height:100%;object-fit:cover;display:block}
+.ig-g .ic{position:absolute;top:6px;right:6px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.7));font-size:14px;line-height:18px;text-align:center}
+.ig-g .dt{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.ig-g .new{outline:3px solid var(--g2);outline-offset:-3px}
+.mz-ctl{display:grid;gap:16px;position:sticky;top:110px}
+.mz-ctl label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px}
+.mz-ctl input[type=range]{width:100%;accent-color:var(--g2)}
+.mz-day{font-size:34px;font-weight:800}.mz-day small{font-size:14px;color:var(--muted);font-weight:600}
+.mz-ctl .row{display:flex;gap:8px;flex-wrap:wrap}
+.mz-info{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:13px;line-height:1.55;color:var(--muted)}
+.mz-info b{color:var(--fg)}
 </style>
 </head>
 <body>
@@ -112,8 +132,18 @@ html{scroll-behavior:smooth}
       <p class="note">No celular, se preferir, toque e segure na imagem para salvar.</p>
     </div>
   </header>
-<nav class="nav" aria-label="Seções"><div class="in"><a href="#semana-1" data-sec="semana-1"><b>Semana 1</b><span>1 a 4/12</span></a><a href="#semana-2" data-sec="semana-2"><b>Semana 2</b><span>7 a 11/12</span></a><a href="#semana-3" data-sec="semana-3"><b>Semana 3</b><span>14 a 18/12</span></a><a href="#semana-4" data-sec="semana-4"><b>Semana 4</b><span>21 a 25/12</span></a><a href="#semana-5" data-sec="semana-5"><b>Semana 5</b><span>28 a 31/12</span></a><a href="#manchetes" data-sec="manchetes"><b>📰 Manchetes</b><span>Retrospectiva</span></a><a href="#central" data-sec="central"><b>📱 Central</b><span>vídeos do app</span></a><a href="#humor" data-sec="humor"><b>😂 Humor</b><span>série de tweets</span></a><a href="#reserva" data-sec="reserva"><b>⭐ Reserva</b><span>mais opções</span></a></div></nav>
+<nav class="nav" aria-label="Seções"><div class="in"><a href="#mosaico" data-sec="mosaico"><b>🧩 Mosaico</b><span>prévia do feed</span></a><a href="#semana-1" data-sec="semana-1"><b>Semana 1</b><span>1 a 4/12</span></a><a href="#semana-2" data-sec="semana-2"><b>Semana 2</b><span>7 a 11/12</span></a><a href="#semana-3" data-sec="semana-3"><b>Semana 3</b><span>14 a 18/12</span></a><a href="#semana-4" data-sec="semana-4"><b>Semana 4</b><span>21 a 25/12</span></a><a href="#semana-5" data-sec="semana-5"><b>Semana 5</b><span>28 a 31/12</span></a><a href="#manchetes" data-sec="manchetes"><b>📰 Manchetes</b><span>Retrospectiva</span></a><a href="#central" data-sec="central"><b>📱 Central</b><span>vídeos do app</span></a><a href="#humor" data-sec="humor"><b>😂 Humor</b><span>série de tweets</span></a><a href="#reserva" data-sec="reserva"><b>⭐ Reserva</b><span>mais opções</span></a></div></nav>
 
+<h3 class="wk" id="mosaico">🧩 Mosaico <small>como o seu perfil vai ficar seguindo o calendário</small></h3>
+<div class="mz">
+ <div class="ig"><div class="ig-h"><img src="img/logo-perfil.png" alt=""><div><b>ensinabanco</b><span id="mz-cnt"></span></div></div><div class="ig-g" id="mz-grid"></div></div>
+ <div class="mz-ctl">
+  <div><label for="mz-range">Ver o perfil no dia</label><div class="mz-day" id="mz-day"></div><input type="range" id="mz-range" min="1" max="31" value="31"></div>
+  <div class="row"><button type="button" class="btn ghost" id="mz-play">▶ Animar o mês</button><button type="button" class="btn ghost" id="mz-end">Fim do mês</button></div>
+  <div><label><input type="checkbox" id="mz-reel" checked> Incluir o Reels da Central (15/12)</label></div>
+  <div class="mz-info">O post mais recente fica no <b>canto de cima à esquerda</b>, como no Instagram. O quadro com contorno verde é o post daquele dia. As miniaturas usam o corte 3:4 da grade do perfil. ▣ carrossel · ▶ Reels.</div>
+ </div>
+</div>
 <h3 class="wk" id="semana-1">Semana 1 <small>1 a 4 de dezembro</small><a class="wkdl" href="dl/ensinabanco-dezembro-semana-1.zip" download>⬇ Baixar semana 1 (.zip)</a></h3>
 <section class="post" id="post-1" data-slug="post-01-capitalizacao">
  <header class="phead"><div class="date"><b>1/12</b><span>Ter · 17h</span></div>
@@ -530,6 +560,31 @@ document.addEventListener('click', async (e) => {
   addEventListener('scroll', onScroll, {passive:true}); onScroll();
 })();
 </script>
+<script>
+(() => {
+  const P = [{"d": 1, "w": "Ter", "src": "img/mosaico/00-01.jpg", "t": "Capitalização", "k": "car"}, {"d": 2, "w": "Qua", "src": "img/mosaico/01-02.jpg", "t": "Humor: dezembro vs banco", "k": "img"}, {"d": 3, "w": "Qui", "src": "img/mosaico/02-03.jpg", "t": "Consórcio para 2027", "k": "car"}, {"d": 4, "w": "Sex", "src": "img/mosaico/03-04.jpg", "t": "Organizar dívidas", "k": "car"}, {"d": 7, "w": "Seg", "src": "img/mosaico/04-07.jpg", "t": "Tweet de abertura", "k": "img"}, {"d": 8, "w": "Ter", "src": "img/mosaico/05-08.jpg", "t": "13º: investir", "k": "car"}, {"d": 9, "w": "Qua", "src": "img/mosaico/06-09.jpg", "t": "Humor: investimento sem risco", "k": "img"}, {"d": 10, "w": "Qui", "src": "img/mosaico/07-10.jpg", "t": "Seguros 2027", "k": "car"}, {"d": 11, "w": "Sex", "src": "img/mosaico/08-11.jpg", "t": "Macetes de negociação", "k": "car"}, {"d": 14, "w": "Seg", "src": "img/mosaico/09-14.jpg", "t": "Tweet de abertura", "k": "img"}, {"d": 15, "w": "Ter", "src": "img/mosaico/10-15.jpg", "t": "Como foi seu 2026?", "k": "car"}, {"d": 15, "w": "Ter", "src": "img/mosaico/11-15.jpg", "t": "Reels da Central do Gerente", "k": "reel"}, {"d": 16, "w": "Qua", "src": "img/mosaico/12-16.jpg", "t": "Humor: amigo secreto", "k": "img"}, {"d": 17, "w": "Qui", "src": "img/mosaico/13-17.jpg", "t": "Crédito de janeiro", "k": "car"}, {"d": 18, "w": "Sex", "src": "img/mosaico/14-18.jpg", "t": "Script de fim de ano", "k": "car"}, {"d": 21, "w": "Seg", "src": "img/mosaico/15-21.jpg", "t": "Tweet de abertura", "k": "img"}, {"d": 22, "w": "Ter", "src": "img/mosaico/16-22.jpg", "t": "Comece 2027 preparado", "k": "car"}, {"d": 23, "w": "Qua", "src": "img/mosaico/17-23.jpg", "t": "Humor: férias de janeiro", "k": "img"}, {"d": 24, "w": "Qui", "src": "img/mosaico/18-24.jpg", "t": "Véspera de Natal", "k": "img"}, {"d": 25, "w": "Sex", "src": "img/mosaico/19-25.jpg", "t": "Feliz Natal", "k": "img"}, {"d": 28, "w": "Seg", "src": "img/mosaico/20-28.jpg", "t": "Retrospectiva 2026", "k": "car"}, {"d": 29, "w": "Ter", "src": "img/mosaico/21-29.jpg", "t": "Prepare seu 2027", "k": "car"}, {"d": 30, "w": "Qua", "src": "img/mosaico/22-30.jpg", "t": "Humor: meta nova", "k": "img"}, {"d": 31, "w": "Qui", "src": "img/mosaico/23-31.jpg", "t": "Feliz 2027", "k": "car"}];
+  const g = document.getElementById('mz-grid'), r = document.getElementById('mz-range'), dy = document.getElementById('mz-day'), cnt = document.getElementById('mz-cnt'), rc = document.getElementById('mz-reel');
+  const WD = {1:'Ter',2:'Qua',3:'Qui',4:'Sex',5:'Sáb',6:'Dom',7:'Seg'};
+  function draw() {
+    const d = +r.value; const list = P.filter(p => p.d <= d && (rc.checked || p.k !== 'reel')).reverse();
+    g.innerHTML = '';
+    list.forEach(p => { const f = document.createElement('figure'); if (p.d === d) f.className = 'new';
+      const im = document.createElement('img'); im.src = p.src; im.alt = p.t; im.loading = 'lazy'; f.appendChild(im);
+      if (p.k !== 'img') { const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = p.k === 'reel' ? '▶' : '▣'; f.appendChild(ic); }
+      const dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = p.d + '/12'; f.appendChild(dt);
+      f.title = p.d + '/12 · ' + p.t; g.appendChild(f); });
+    const wd = new Date(2026, 11, d).getDay(); dy.innerHTML = d + ' de dezembro <small>' + ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][wd] + '</small>';
+    cnt.textContent = list.length + ' posts em dezembro';
+  }
+  r.addEventListener('input', draw); rc.addEventListener('change', draw);
+  document.getElementById('mz-end').onclick = () => { r.value = 31; draw(); };
+  let tm = null; const pb = document.getElementById('mz-play');
+  pb.onclick = () => { if (tm) { clearInterval(tm); tm = null; pb.textContent = '▶ Animar o mês'; return; }
+    r.value = 1; draw(); pb.textContent = '■ Parar'; tm = setInterval(() => { if (+r.value >= 31) { clearInterval(tm); tm = null; pb.textContent = '▶ Animar o mês'; return; } r.value = +r.value + 1; draw(); }, 380); };
+  draw();
+})();
+</script>
+
 
 </body>
 </html>
