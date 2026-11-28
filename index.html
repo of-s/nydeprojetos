@@ -58,7 +58,10 @@ const TRABALHOS = [
     links: [["Ver projeto","ensina-banco/"],["Instagram","https://www.instagram.com/ensinabanco"]] },
   { pasta: "penteadeiras-coutinho/", capa: "penteadeiras-coutinho/capa.jpg", tipo: "Cliente · Penteadeiras", titulo: "Penteadeiras Coutinho",
     texto: "App da marca: agenda de dezembro com o que postar hoje, 59 posts com legenda, reels com som, logo em movimento e papelaria.",
-    links: [["Ver projeto","penteadeiras-coutinho/"]] }
+    links: [["Ver projeto","penteadeiras-coutinho/"]] },
+  { pasta: "wmi/", capa: "wmi/capa.jpg", tipo: "Cliente · Moda praia", titulo: "WMI Beachwear",
+    texto: "Site com painel da loja (estoque, reservas, cupons), variações da logo, prévia de link e 10 pôsteres com as modelos.",
+    links: [["Ver projeto","wmi/"],["Site","https://of-s.github.io/WMI/"]] }
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 document.getElementById("grid").innerHTML=TRABALHOS.map(t=>`<div class="card"><a class="thumb" href="${esc(t.pasta)}"><img src="${esc(t.capa)}" alt="${esc(t.titulo)}"></a><p class="kind">${esc(t.tipo)}</p><h2>${esc(t.titulo)}</h2><p>${esc(t.texto)}</p><div class="links">${t.links.map((l,i)=>`<a class="${i?"g":""}" href="${esc(l[1])}">${esc(l[0])}</a>`).join("")}</div></div>`).join("");

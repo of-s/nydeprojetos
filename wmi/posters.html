@@ -1,0 +1,129 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Allura&display=swap">
+<style>
+:root{--blue:#2E6E97;--teal:#0791AA;--cream:#F4EEE8;--paper:#FBF8F5;--ink:#2A201B;--cocoa:#3A1D10;--sand:#E6DDD3}
+*{box-sizing:border-box;margin:0}
+body{background:#888}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Jost,sans-serif;color:var(--ink);background:var(--paper)}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center}
+.eye{font-weight:400;font-size:22px;letter-spacing:.42em;text-transform:uppercase}
+.d{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:.88}
+.s{font-family:Allura,cursive;font-weight:400;line-height:.8}
+.logo{position:absolute;width:300px}
+.foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-size:19px;letter-spacing:.32em;text-transform:uppercase}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+</style></head><body>
+
+<!-- 1 Capa Summer com sol -->
+<div class="p grain" id="p1" style="background:linear-gradient(180deg,#fdf6ea 0%,#f3e3cf 55%,#9cc7d6 56%,#5f9fb9 100%)">
+  <div style="position:absolute;left:50%;top:330px;width:1300px;height:1300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 10%,rgba(255,248,230,.95) 18%,rgba(255,232,196,.6) 34%,rgba(255,236,210,.2) 52%,transparent 68%)"></div>
+  <div style="position:absolute;left:0;right:0;top:56%;height:44%;background:repeating-linear-gradient(180deg,rgba(255,255,255,.18) 0 2px,transparent 2px 18px)"></div>
+  <img src="fotos/capa-modelo.webp" style="position:absolute;left:50%;bottom:0;height:990px;transform:translateX(-50%);filter:drop-shadow(0 20px 40px rgba(40,20,10,.25))">
+  <p class="d" style="position:absolute;left:0;right:0;top:70px;text-align:center;font-size:196px;color:var(--cocoa);letter-spacing:.06em">SUMMER</p>
+  <p class="s" style="position:absolute;left:0;right:0;top:220px;text-align:center;font-size:104px;color:var(--blue);padding-left:330px">Collection</p>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,rgba(20,60,80,.55))"></div>
+  <img class="logo" src="fotos/logo-branco.webp" style="left:50%;transform:translateX(-50%);bottom:110px;width:340px">
+  <p class="foot" style="color:#fff">Nova coleção</p>
+</div>
+
+<!-- 2 Brazilian beachwear foto cheia -->
+<div class="p" id="p2">
+  <div class="ph" style="background-image:url(fotos/p09.jpg);background-position:50% 30%"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(30,20,15,.55))"></div>
+  <p class="d" style="position:absolute;left:70px;bottom:250px;color:#fff;font-size:120px;letter-spacing:.12em">BRAZILIAN</p>
+  <p class="s" style="position:absolute;left:300px;bottom:150px;color:#fff;font-size:130px">Beachwear</p>
+  <p style="position:absolute;left:74px;bottom:70px;color:#fff;font-size:20px;letter-spacing:.34em;text-transform:uppercase">Linha Argola · Off White</p>
+  <img class="logo" src="fotos/logo-redondo.png" style="right:60px;top:60px;width:150px">
+</div>
+
+<!-- 3 Escolha sua cor triptico -->
+<div class="p" id="p3" style="background:var(--cream)">
+  <p class="eye" style="position:absolute;left:0;right:0;top:80px;text-align:center;color:var(--blue)">Linha Minimal</p>
+  <p class="d" style="position:absolute;left:0;right:0;top:130px;text-align:center;font-size:110px">escolha a <i>sua</i> cor</p>
+  <div style="position:absolute;left:60px;right:60px;top:300px;bottom:180px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+    <div style="background:url(fotos/p08.jpg) 50% 30%/cover"></div>
+    <div style="background:url(fotos/p04.jpg) 50% 25%/cover;margin-top:60px"></div>
+    <div style="background:url(fotos/p02.jpg) 50% 25%/cover"></div>
+  </div>
+  <div style="position:absolute;left:60px;right:60px;bottom:110px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:21px;letter-spacing:.3em;text-transform:uppercase">
+    <span><i style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#1d1a19;vertical-align:-2px;margin-right:10px"></i>Black</span>
+    <span><i style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#d8262e;vertical-align:-2px;margin-right:10px"></i>Vermelho</span>
+    <span><i style="display:inline-block;width:16px;height:16px;border-radius:50%;background:#c9ad97;vertical-align:-2px;margin-right:10px"></i>Nude</span>
+  </div>
+  <img src="fotos/logo-azul.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:30px;width:170px">
+</div>
+
+<!-- 4 Detalhe dourado -->
+<div class="p" id="p4" style="background:#efe6da">
+  <div style="position:absolute;left:0;top:0;width:620px;bottom:0;background:url(fotos/p11.jpg) 50% 35%/cover"></div>
+  <div style="position:absolute;left:660px;right:60px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
+    <p class="eye" style="color:var(--blue);font-size:18px">Linha Argola</p>
+    <p class="d" style="font-size:118px;margin:26px 0 10px">detalhe</p>
+    <p class="s" style="font-size:120px;color:#b08a3c;margin-left:20px">dourado</p>
+    <p style="font-size:22px;line-height:1.6;color:#6b5a4e;margin-top:40px;font-weight:300">A argola no centro do top valoriza o colo e brilha no sol.</p>
+    <div style="width:70px;height:2px;background:var(--blue);margin:40px 0"></div>
+    <img src="fotos/logo-azul.webp" style="width:220px">
+  </div>
+</div>
+
+<!-- 5 Tomara que caia -->
+<div class="p" id="p5">
+  <div class="ph" style="background-image:url(fotos/p42.jpg);background-position:50% 30%"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:420px;background:linear-gradient(rgba(20,40,120,.55),transparent)"></div>
+  <p class="eye" style="position:absolute;left:0;right:0;top:80px;text-align:center;color:#fff">Novidade</p>
+  <p class="d" style="position:absolute;left:0;right:0;top:130px;text-align:center;color:#fff;font-size:130px">tomara que caia</p>
+  <p class="s" style="position:absolute;left:0;right:0;top:250px;text-align:center;color:#fff;font-size:96px">azul royal</p>
+  <img class="logo" src="fotos/logo-branco.webp" style="left:50%;transform:translateX(-50%);bottom:60px;width:260px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))">
+</div>
+
+<!-- 6 Edição Brasil -->
+<div class="p" id="p6" style="background:#1f9a4a">
+  <div style="position:absolute;inset:40px;background:url(fotos/p35.jpg) 50% 45%/cover"></div>
+  <div style="position:absolute;left:40px;right:40px;bottom:40px;height:420px;background:linear-gradient(transparent,rgba(0,60,25,.75))"></div>
+  <p class="eye" style="position:absolute;left:0;right:0;bottom:300px;text-align:center;color:#f2c81f">Edição limitada</p>
+  <p class="d" style="position:absolute;left:0;right:0;bottom:150px;text-align:center;color:#fff;font-size:150px;letter-spacing:.06em">BRASIL</p>
+  <p style="position:absolute;left:0;right:0;bottom:90px;text-align:center;color:#fff;font-size:21px;letter-spacing:.3em;text-transform:uppercase">com o logo WMI bordado</p>
+</div>
+
+<!-- 7 Fitness -->
+<div class="p" id="p7" style="background:#ddd6d6">
+  <div class="ph" style="background-image:url(fotos/p46.jpg);background-position:50% 42%"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:520px;background:linear-gradient(transparent,rgba(30,24,30,.7))"></div>
+  <p class="eye" style="position:absolute;left:70px;bottom:330px;color:#fff">Nova linha</p>
+  <p class="d" style="position:absolute;left:66px;bottom:170px;color:#fff;font-size:170px;letter-spacing:.06em">WMI</p>
+  <p class="s" style="position:absolute;left:480px;bottom:160px;color:#fff;font-size:130px">Fitness</p>
+  <div style="position:absolute;left:72px;bottom:80px;display:flex;gap:14px">
+    <i style="width:26px;height:26px;border-radius:50%;background:#f29bb3;border:2px solid #fff"></i><i style="width:26px;height:26px;border-radius:50%;background:#cbb9a0;border:2px solid #fff"></i><i style="width:26px;height:26px;border-radius:50%;background:#1d1a24;border:2px solid #fff"></i><i style="width:26px;height:26px;border-radius:50%;background:#a9c9ea;border:2px solid #fff"></i>
+  </div>
+</div>
+
+<!-- 8 Marquinha -->
+<div class="p grain" id="p8" style="background:#f1e4d3">
+  <div style="position:absolute;left:90px;right:90px;top:90px;height:830px;border-radius:430px 430px 0 0;overflow:hidden;background:url(fotos/p48.jpg) 50% 58%/cover"></div>
+  <p class="d" style="position:absolute;left:0;right:0;top:960px;text-align:center;font-size:104px">feito para a</p>
+  <p class="s" style="position:absolute;left:0;right:0;top:1060px;text-align:center;font-size:130px;color:var(--blue)">marquinha</p>
+  <img src="fotos/logo-azul.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:34px;width:170px">
+</div>
+
+<!-- 9 Amigas -->
+<div class="p" id="p9">
+  <div class="ph" style="background-image:url(fotos/p43.jpg);background-position:50% 30%"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,rgba(120,30,50,.6))"></div>
+  <p class="s" style="position:absolute;left:0;right:0;bottom:200px;text-align:center;color:#fff;font-size:140px">com as amigas</p>
+  <p style="position:absolute;left:0;right:0;bottom:130px;text-align:center;color:#fff;font-size:21px;letter-spacing:.32em;text-transform:uppercase">Rosa vivo vermelho</p>
+  <img src="fotos/logo-branco.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:40px;width:170px">
+</div>
+
+<!-- 10 Balconet preto -->
+<div class="p" id="p10" style="background:#141214;color:#fff">
+  <div style="position:absolute;inset:0;background:url(fotos/p54.jpg) 22% 30%/cover;transform:translateX(230px)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#141214 0%,#141214 38%,rgba(20,18,20,.55) 52%,rgba(20,18,20,0) 66%)"></div>
+  <div style="position:absolute;left:70px;top:0;bottom:0;width:440px;display:flex;flex-direction:column;justify-content:center">
+    <p class="eye" style="color:#9cc7e0;font-size:18px">Balconet</p>
+    <p class="d" style="font-size:150px;margin:24px 0 0">o preto</p>
+    <p class="s" style="font-size:120px;color:#9cc7e0;margin-left:40px">básico</p>
+    <p style="font-size:22px;line-height:1.6;color:#cfc6c0;margin-top:40px;font-weight:300">que valoriza a marquinha.</p>
+    <img src="fotos/logo-branco.webp" style="width:220px;margin-top:60px">
+  </div>
+</div>
+</body></html>

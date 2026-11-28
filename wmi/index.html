@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WMI Beachwear · NYDE Creative</title>
+<meta property="og:title" content="WMI Beachwear · Pôsteres e marca">
+<meta property="og:image" content="https://of-s.github.io/nydeprojetos/wmi/capa.jpg">
+<link rel="icon" href="marca/wmi-favicon-32.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Cormorant+Garamond:wght@400;500&display=swap">
+<style>
+:root{--bg:#F7F4F0;--card:#fff;--ink:#1F1A17;--mut:#7A6E66;--line:#E6DFD7;--blue:#2E6E97;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Jost,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:60px}
+.w{max-width:1120px;margin:0 auto}
+header{padding:40px 0 28px;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.eye{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mut);margin:0}
+h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1;margin:8px 0 8px}
+.sub{margin:0;color:var(--mut);max-width:52ch}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.links a,.btn{display:inline-block;padding:11px 18px;border-radius:999px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink);color:var(--ink);background:none;font-family:inherit;cursor:pointer}
+.links a.f,.btn.f{background:var(--ink);color:#fff}
+h2{font-weight:400;font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin:44px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.it img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;cursor:zoom-in;background:#eee}
+.it.lg img{aspect-ratio:auto;object-fit:contain;padding:18px;background:#F4EEE8;height:180px}
+.it .b{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:8px}
+.it small{font-size:12px;color:var(--mut);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it a{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-decoration:none;flex:none}
+.msg{font-size:13px;color:var(--mut);margin:8px 0 0;min-height:1em}
+.vw{position:fixed;inset:0;background:rgba(15,12,10,.92);display:flex;align-items:center;justify-content:center;z-index:9;padding:20px}
+.vw[hidden]{display:none}
+.vw img{max-width:100%;max-height:86vh;border-radius:8px}
+.vw button{position:absolute;top:max(16px,env(safe-area-inset-top,0px));right:16px;background:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
+.tip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:20px;font-size:14px;color:var(--mut)}
+.tip b{color:var(--ink);font-weight:500}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <div><p class="eye">NYDE Creative · Cliente · Moda praia</p><h1>WMI Beachwear</h1>
+  <p class="sub">Site com painel da loja, variações da logo, prévia de link e 10 pôsteres para o Instagram com as modelos e os biquínis da marca.</p></div>
+  <div class="links"><a class="f" href="https://of-s.github.io/WMI/">Ver o site</a><a href="https://github.com/of-s/wmi">Código</a></div>
+</header>
+
+<h2>Pôsteres 4:5 <button class="btn f" id="all">Salvar todos na galeria</button></h2>
+<div class="grid" id="posters"></div>
+<p class="msg" id="msg"></p>
+<div class="tip"><b>Dica:</b> no perfil do Instagram, o último post aparece primeiro. Para o feed ficar na ordem desta página, poste de trás para frente (do 10 até o 1).</div>
+
+<h2>Variações da logo</h2>
+<div class="grid" id="marca"></div>
+</div>
+<div class="vw" id="vw" hidden><img id="vwi" alt=""><button id="vwx" aria-label="Fechar">✕</button></div>
+<script>
+const P=[["01","Summer Collection"],["02","Brazilian Beachwear"],["03","Escolha a sua cor"],["04","Detalhe dourado"],["05","Tomara que caia"],["06","Edição Brasil"],["07","WMI Fitness"],["08","Feito para a marquinha"],["09","Com as amigas"],["10","O preto básico"]];
+const M=[["wmi-logo-azul-transparente.png","Logo azul"],["wmi-logo-branca-transparente.png","Logo branca"],["wmi-logo-redonda-512.png","Logo redonda"],["wmi-icone-180.png","Ícone 180 px"],["wmi-favicon-32.png","Favicon 32 px"],["wmi-previa-link-1200x630.jpg","Prévia do link"],["wmi-folha-de-variacoes.jpg","Folha de variações"]];
+const pf=n=>"posters/wmi-poster-"+n+".jpg";
+document.getElementById("posters").innerHTML=P.map(p=>`<div class="it"><img src="${pf(p[0])}" alt="${p[1]}" loading="lazy"><div class="b"><small>${p[0]} · ${p[1]}</small><a href="${pf(p[0])}" download>Salvar</a></div></div>`).join("");
+document.getElementById("marca").innerHTML=M.map(m=>`<div class="it lg"><img src="marca/${m[0]}" alt="${m[1]}" loading="lazy" style="${m[0].includes('branca')?'background:#2E6E97':''}"><div class="b"><small>${m[1]}</small><a href="marca/${m[0]}" download>Salvar</a></div></div>`).join("");
+const vw=document.getElementById("vw"),vi=document.getElementById("vwi");
+document.addEventListener("click",e=>{const i=e.target.closest(".it img");if(i){vi.src=i.src;vw.hidden=false;}});
+document.getElementById("vwx").onclick=()=>vw.hidden=true; vw.onclick=e=>{if(e.target===vw)vw.hidden=true;};
+let files=null;
+(async()=>{try{files=await Promise.all(P.map(async p=>{const r=await fetch(pf(p[0]));const b=await r.blob();return new File([b],"wmi-poster-"+p[0]+".jpg",{type:"image/jpeg"});}));}catch(e){files=null;}})();
+document.getElementById("all").onclick=async()=>{const m=document.getElementById("msg");
+  if(files&&navigator.canShare&&navigator.canShare({files})){try{await navigator.share({files});m.textContent="Escolha “Salvar imagens” para mandar todos para a galeria.";}catch(e){} return;}
+  for(let i=0;i<P.length;i++){m.textContent="Salvando "+(i+1)+" de "+P.length+"…";const a=document.createElement("a");a.href=pf(P[i][0]);a.download="wmi-poster-"+P[i][0]+".jpg";document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,500));}
+  m.textContent="Pronto.";};
+</script>
+</body>
+</html>
