@@ -74,6 +74,28 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g2));-w
   border:1px solid var(--line);background:rgba(12,37,29,.85);color:var(--fg);font-size:22px;cursor:pointer}
 .lb button:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
 .wk{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--g2);margin:40px 0 0}
+
+/* menu fixo de seções */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,26,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0;padding:12px max(16px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:1120px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav .in::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-decoration:none;color:var(--fg);
+  border:1.5px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel);transition:border-color .15s,background .15s}
+.nav a b{font-size:14px;font-weight:700;white-space:nowrap}
+.nav a span{font-size:11px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.nav a:hover{border-color:var(--g2)}
+.nav a.on{background:linear-gradient(90deg,var(--g1),var(--g2));border-color:transparent;color:var(--ink)}
+.nav a.on span{color:var(--ink);opacity:.75}
+.nav a:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
+.wk{scroll-margin-top:90px;font-size:22px!important;letter-spacing:0!important;text-transform:none!important;color:var(--fg)!important;
+  margin:44px 0 0!important;padding:14px 0 0;border-top:2px solid var(--g2);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.wk small{font-size:13px;font-weight:600;color:var(--muted)}
+.post{scroll-margin-top:90px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+.wkdl{margin-left:auto;font-size:13px;font-weight:700;color:var(--ink);background:linear-gradient(90deg,var(--g1),var(--g2));text-decoration:none;border-radius:999px;padding:8px 14px}
 </style>
 </head>
 <body>
@@ -83,14 +105,16 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g2));-w
     <div>
       <div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · Dezembro 2026</span></div>
       <h1>Dezembro <em>pronto para postar</em></h1>
-      <p class="lead">Dezembro inteiro (1 a 31/12), com a série de humor, em PNG 1080x1350. Baixe slide por slide, o post inteiro em .zip ou a semana toda de uma vez. A legenda de cada post fica logo abaixo das artes.</p><p style="margin:16px 0 0"><a class="btn" href="#post-20" style="display:inline-block;text-decoration:none">📰 Ver a Retrospectiva 2026</a></p>
+      <p class="lead">Todos os posts de dezembro em PNG 1080x1350. Use o menu abaixo para ir direto a cada semana. Toque na imagem para ampliar; a legenda fica embaixo de cada post.</p>
     </div>
     <div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn big" href="dl/ensinabanco-dezembro-semana-1.zip" download>Baixar semana 1 (.zip)</a><a class="btn big" href="dl/ensinabanco-dezembro-semana-2.zip" download>Baixar semana 2 (.zip)</a><a class="btn big" href="dl/ensinabanco-dezembro-semana-3.zip" download>Baixar semana 3 (.zip)</a><a class="btn big" href="dl/ensinabanco-dezembro-semana-4.zip" download>Baixar semana 4 (.zip)</a><a class="btn big" href="dl/ensinabanco-dezembro-semana-5.zip" download>Baixar semana 5 (.zip)</a></div>
+      
       <p class="note">No celular, se preferir, toque e segure na imagem para salvar.</p>
     </div>
   </header>
-<h3 class="wk" id="semana-1">Semana 1 · 1 a 4/12</h3>
+<nav class="nav" aria-label="Seções"><div class="in"><a href="#semana-1" data-sec="semana-1"><b>Semana 1</b><span>1 a 4/12</span></a><a href="#semana-2" data-sec="semana-2"><b>Semana 2</b><span>7 a 11/12</span></a><a href="#semana-3" data-sec="semana-3"><b>Semana 3</b><span>14 a 18/12</span></a><a href="#semana-4" data-sec="semana-4"><b>Semana 4</b><span>21 a 25/12</span></a><a href="#semana-5" data-sec="semana-5"><b>Semana 5</b><span>28 a 31/12</span></a><a href="#manchetes" data-sec="manchetes"><b>📰 Manchetes</b><span>Retrospectiva</span></a><a href="#humor" data-sec="humor"><b>😂 Humor</b><span>série de tweets</span></a><a href="#reserva" data-sec="reserva"><b>⭐ Reserva</b><span>mais opções</span></a></div></nav>
+
+<h3 class="wk" id="semana-1">Semana 1 <small>1 a 4 de dezembro</small><a class="wkdl" href="dl/ensinabanco-dezembro-semana-1.zip" download>⬇ Baixar semana 1 (.zip)</a></h3>
 <section class="post" id="post-1" data-slug="post-01-capitalizacao">
  <header class="phead"><div class="date"><b>1/12</b><span>Ter · 17h</span></div>
  <div class="pinfo"><h2>Capitalização com o gancho do 13º</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 6 slides</span><span class="tag"><i style="background:#0A2E24"></i>Verde profundo</span></div></div>
@@ -152,7 +176,7 @@ Salva esse post e manda pro colega que vai atender muita renegociação em dezem
 
 #EnsinaBanco #Bancarios #Renegociacao #EducacaoFinanceira #DecimoTerceiro #GerenteDeRelacionamento #Credito</pre><button type="button" class="btn ghost copy" data-copy="cap-4">Copiar legenda</button></details>
 </section>
-<h3 class="wk" id="semana-2">Semana 2 · 7 a 11/12</h3>
+<h3 class="wk" id="semana-2">Semana 2 <small>7 a 11 de dezembro</small><a class="wkdl" href="dl/ensinabanco-dezembro-semana-2.zip" download>⬇ Baixar semana 2 (.zip)</a></h3>
 <section class="post" id="post-5" data-slug="post-05-abertura-semana">
  <header class="phead"><div class="date"><b>7/12</b><span>Seg · 7h</span></div>
  <div class="pinfo"><h2>Meta se bate em cada atendimento</h2><div class="tags"><span class="tag cat">Motivacional</span><span class="tag">Tweet · 1 slide</span><span class="tag"><i style="background:#0A2E24"></i>Verde profundo</span></div></div>
@@ -208,7 +232,7 @@ Salva esse post para a próxima negociação.
 
 #EnsinaBanco #Bancarios #Negociacao #Vendas #FechamentoDeMeta #GerenteDeRelacionamento</pre><button type="button" class="btn ghost copy" data-copy="cap-8">Copiar legenda</button></details>
 </section>
-<h3 class="wk" id="semana-3">Semana 3 · 14 a 18/12</h3>
+<h3 class="wk" id="semana-3">Semana 3 <small>14 a 18 de dezembro</small><a class="wkdl" href="dl/ensinabanco-dezembro-semana-3.zip" download>⬇ Baixar semana 3 (.zip)</a></h3>
 <section class="post" id="post-9" data-slug="post-10-abertura-semana">
  <header class="phead"><div class="date"><b>14/12</b><span>Seg · 7h</span></div>
  <div class="pinfo"><h2>Quem atende bem colhe indicação</h2><div class="tags"><span class="tag cat">Motivacional</span><span class="tag">Tweet · 1 slide</span><span class="tag"><i style="background:#FFFFFF"></i>Branco</span></div></div>
@@ -262,7 +286,7 @@ Salva e usa nas ligações desta semana.
 
 #EnsinaBanco #Bancarios #Script #Relacionamento #Vendas #GerenteDeRelacionamento</pre><button type="button" class="btn ghost copy" data-copy="cap-12">Copiar legenda</button></details>
 </section>
-<h3 class="wk" id="semana-4">Semana 4 · 21 a 25/12</h3>
+<h3 class="wk" id="semana-4">Semana 4 <small>21 a 25 de dezembro</small><a class="wkdl" href="dl/ensinabanco-dezembro-semana-4.zip" download>⬇ Baixar semana 4 (.zip)</a></h3>
 <section class="post" id="post-13" data-slug="post-14-abertura-semana">
  <header class="phead"><div class="date"><b>21/12</b><span>Seg · 7h</span></div>
  <div class="pinfo"><h2>Termina como quer começar 2027</h2><div class="tags"><span class="tag cat">Motivacional</span><span class="tag">Tweet · 1 slide</span><span class="tag"><i style="background:#0A2E24"></i>Verde profundo</span></div></div>
@@ -311,22 +335,7 @@ Comenta seu desejo para 2027.
 
 #EnsinaBanco #FelizNatal #Bancarios #Natal2026</pre><button type="button" class="btn ghost copy" data-copy="cap-16">Copiar legenda</button></details>
 </section>
-<h3 class="wk" id="semana-5">Semana 5 · 28 a 31/12</h3>
-<section class="post" id="post-20" data-slug="post-20-retrospectiva-2026">
- <header class="phead"><div class="date"><b>28/12</b><span>Seg · 7h</span></div>
- <div class="pinfo"><h2>Retrospectiva 2026 no universo bancário</h2><div class="tags"><span class="tag cat">Retrospectiva</span><span class="tag">Carrossel · 9 slides</span><span class="tag"><i style="background:#181A1F"></i>Manchete grafite</span></div></div>
- <div class="pact"><a class="btn" href="dl/post-20-retrospectiva-2026.zip" download>Baixar post (9 PNG, .zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-01.png" alt="Retrospectiva 2026 no universo bancário, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-01.png" download="post-20-retrospectiva-2026-slide-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-02.png" alt="Retrospectiva 2026 no universo bancário, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-02.png" download="post-20-retrospectiva-2026-slide-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-03.png" alt="Retrospectiva 2026 no universo bancário, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-03.png" download="post-20-retrospectiva-2026-slide-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-04.png" alt="Retrospectiva 2026 no universo bancário, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-04.png" download="post-20-retrospectiva-2026-slide-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-05.png" alt="Retrospectiva 2026 no universo bancário, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-05.png" download="post-20-retrospectiva-2026-slide-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-06.png" alt="Retrospectiva 2026 no universo bancário, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-06.png" download="post-20-retrospectiva-2026-slide-06.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-07.png" alt="Retrospectiva 2026 no universo bancário, slide 7" loading="lazy" width="1080" height="1350"><figcaption><span>7/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-07.png" download="post-20-retrospectiva-2026-slide-07.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-08.png" alt="Retrospectiva 2026 no universo bancário, slide 8" loading="lazy" width="1080" height="1350"><figcaption><span>8/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-08.png" download="post-20-retrospectiva-2026-slide-08.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-09.png" alt="Retrospectiva 2026 no universo bancário, slide 9" loading="lazy" width="1080" height="1350"><figcaption><span>9/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-09.png" download="post-20-retrospectiva-2026-slide-09.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-20">📰 2026 no universo bancário: as manchetes do ano.
-Isenção do IR até R$ 5 mil, FGC pagando os credores do Banco Master, MED 2.0 no Pix, fintechs sem &quot;banco&quot; no nome, Selic em queda até 13,75% e reestruturações no fim do ano.
-Foi um ano de cliente mais protegido, juros ainda altos e um setor mudando rápido.
-
-Fontes: Planalto (gov.br), Agência Brasil, FGC, Jornal de Brasília, InfoMoney, Suno, Banco Central e Seu Dinheiro. Todos os links no QR Code do último slide.
-
-Qual manchete mais mexeu com o seu dia a dia? Conta aqui.
-
-#EnsinaBanco #Retrospectiva2026 #Bancarios #MercadoFinanceiro #Selic #Pix #FGC</pre><button type="button" class="btn ghost copy" data-copy="cap-20">Copiar legenda</button></details>
-</section>
+<h3 class="wk" id="semana-5">Semana 5 <small>28 a 31 de dezembro</small><a class="wkdl" href="dl/ensinabanco-dezembro-semana-5.zip" download>⬇ Baixar semana 5 (.zip)</a></h3>
 <section class="post" id="post-17" data-slug="post-18-prepare-2027">
  <header class="phead"><div class="date"><b>29/12</b><span>Ter · 17h</span></div>
  <div class="pinfo"><h2>Prepare seu 2027 agora</h2><div class="tags"><span class="tag cat">Virada</span><span class="tag">Carrossel · 5 slides</span><span class="tag"><i style="background:#35E08F"></i>Verde neon</span></div></div>
@@ -352,7 +361,23 @@ Qual é a sua meta pessoal para 2027? Conta aqui nos comentários.
 
 #EnsinaBanco #FelizAnoNovo #Bancarios #Reveillon #Meta2027</pre><button type="button" class="btn ghost copy" data-copy="cap-18">Copiar legenda</button></details>
 </section>
-<h3 class="wk" id="humor">Humor · quartas e retrospectiva</h3>
+<h3 class="wk" id="manchetes">📰 Manchetes <small>Retrospectiva 2026 · postar em 28/12</small></h3>
+<section class="post" id="post-20" data-slug="post-20-retrospectiva-2026">
+ <header class="phead"><div class="date"><b>28/12</b><span>Seg · 7h</span></div>
+ <div class="pinfo"><h2>Retrospectiva 2026 no universo bancário</h2><div class="tags"><span class="tag cat">Retrospectiva</span><span class="tag">Carrossel · 9 slides</span><span class="tag"><i style="background:#181A1F"></i>Manchete grafite</span></div></div>
+ <div class="pact"><a class="btn" href="dl/post-20-retrospectiva-2026.zip" download>Baixar post (9 PNG, .zip)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-01.png" alt="Retrospectiva 2026 no universo bancário, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-01.png" download="post-20-retrospectiva-2026-slide-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-02.png" alt="Retrospectiva 2026 no universo bancário, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-02.png" download="post-20-retrospectiva-2026-slide-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-03.png" alt="Retrospectiva 2026 no universo bancário, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-03.png" download="post-20-retrospectiva-2026-slide-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-04.png" alt="Retrospectiva 2026 no universo bancário, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-04.png" download="post-20-retrospectiva-2026-slide-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-05.png" alt="Retrospectiva 2026 no universo bancário, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-05.png" download="post-20-retrospectiva-2026-slide-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-06.png" alt="Retrospectiva 2026 no universo bancário, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-06.png" download="post-20-retrospectiva-2026-slide-06.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-07.png" alt="Retrospectiva 2026 no universo bancário, slide 7" loading="lazy" width="1080" height="1350"><figcaption><span>7/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-07.png" download="post-20-retrospectiva-2026-slide-07.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-08.png" alt="Retrospectiva 2026 no universo bancário, slide 8" loading="lazy" width="1080" height="1350"><figcaption><span>8/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-08.png" download="post-20-retrospectiva-2026-slide-08.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/post-20-retrospectiva-2026/slide-09.png" alt="Retrospectiva 2026 no universo bancário, slide 9" loading="lazy" width="1080" height="1350"><figcaption><span>9/9</span><a class="btn ghost" href="img/post-20-retrospectiva-2026/slide-09.png" download="post-20-retrospectiva-2026-slide-09.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-20">📰 2026 no universo bancário: as manchetes do ano.
+Isenção do IR até R$ 5 mil, FGC pagando os credores do Banco Master, MED 2.0 no Pix, fintechs sem &quot;banco&quot; no nome, Selic em queda até 13,75% e reestruturações no fim do ano.
+Foi um ano de cliente mais protegido, juros ainda altos e um setor mudando rápido.
+
+Fontes: Planalto (gov.br), Agência Brasil, FGC, Jornal de Brasília, InfoMoney, Suno, Banco Central e Seu Dinheiro. Todos os links no QR Code do último slide.
+
+Qual manchete mais mexeu com o seu dia a dia? Conta aqui.
+
+#EnsinaBanco #Retrospectiva2026 #Bancarios #MercadoFinanceiro #Selic #Pix #FGC</pre><button type="button" class="btn ghost copy" data-copy="cap-20">Copiar legenda</button></details>
+</section>
+<h3 class="wk" id="humor">😂 Humor <small>série “Bancário, dezembro de 2026” · quartas e 28/12 (stories)</small></h3>
 <section class="post" id="post-serie" data-slug="serie-sarcasmo">
  <header class="phead"><div class="date"><b>5</b><span>posts</span></div>
  <div class="pinfo"><h2>Série “Bancário, dezembro de 2026”</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Estático · estilo tweet</span><span class="tag">9, 16, 23, 28 e 30/12</span></div></div>
@@ -384,7 +409,7 @@ Marca o colega que vai bater todas as metas no ano que vem.
 #EnsinaBanco #Bancarios #Meta2027 #AnoNovo #VidaDeBancario
 </pre><button type="button" class="btn ghost copy" data-copy="cap-serie">Copiar legendas</button></details>
 </section>
-<h3 class="wk" id="reserva">Banco de reserva · mais humor para escolher</h3>
+<h3 class="wk" id="reserva">⭐ Banco de reserva <small>mais humor para escolher</small></h3>
 <section class="post" id="post-reserva-versus" data-slug="reserva-versus">
  <header class="phead"><div class="date"><b>5</b><span>opções</span></div>
  <div class="pinfo"><h2>Mais versões “Dezembro pra todo mundo vs no banco”</h2><div class="tags"><span class="tag cat">Versus</span><span class="tag">Estático · escolha as datas</span></div></div>
@@ -456,5 +481,15 @@ document.addEventListener('click', async (e) => {
   lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
 })();
 </script>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.nav a')];
+  const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+  const set = (id) => links.forEach(a => { const on = a.dataset.sec === id; a.classList.toggle('on', on); if (on) a.scrollIntoView({block:'nearest', inline:'center'}); });
+  const onScroll = () => { let cur = secs[0] && secs[0].id; for (const s of secs) if (s.getBoundingClientRect().top < 140) cur = s.id; set(cur); };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+})();
+</script>
+
 </body>
 </html>
