@@ -17,7 +17,7 @@ document.getElementById("out").innerHTML=L.map(x=>{
   const tx=x.side==="c"?"left:0;right:0;text-align:center":x.side==="l"?"right:60px;text-align:right":"left:64px;text-align:left";
   return `<div class="p" id="p${x.n}" style="background-image:url(mar/${x.bg}.png)"><div class="sky"></div>
   <div style="position:absolute;top:90px;${tx}"><p class="d" style="font-size:${x.t.length>6?140:170}px">${esc(x.t)}</p><p class="s" style="font-size:118px;margin-top:-6px">${esc(x.s)}</p></div>
-  <div class="fade"></div><img class="girl" src="recortes/${x.f}.png" style="${gl}">
+  <div class="fade"></div><img class="girl" src="recortes-mar/${x.f}.png" style="${gl}">
   <img src="fotos/logo-branco.webp" style="position:absolute;${x.side==="r"?"left":"right"}:50px;bottom:48px;width:200px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.4))">
   <p class="tag" style="${x.side==="r"?"left:auto;right:54px;text-align:right":"left:54px;right:auto;text-align:left"};bottom:62px">${esc(x.prod)}</p></div>`;}).join("");
 window.READY=L.map(x=>x.n);
