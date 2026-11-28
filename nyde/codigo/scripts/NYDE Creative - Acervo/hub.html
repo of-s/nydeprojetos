@@ -1,0 +1,136 @@
+<meta charset="utf-8">
+<title>Acervo NYDE Creative</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="artifact-thumbnail" href="thumb.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>
+/* layout: capa escura com o nome, filtros por área, grade de cartões 4:5 como um perfil editorial */
+:root{
+  --paper:#F7F7F5;--bone:#ECEBE8;--mist:#D6D5D1;--stone:#9A9994;--graphite:#57565A;--ink:#1C1C1D;--line:#E2E1DD;
+  --display:"Jost",system-ui,sans-serif;--body:"Jost",system-ui,sans-serif;
+  color-scheme:light;
+}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-weight:300}
+.hero{background:var(--ink);color:var(--paper);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 44px);padding-bottom:40px}
+.in{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--stone)}
+h1{font-family:var(--display);font-weight:300;font-size:clamp(40px,8vw,76px);line-height:1;letter-spacing:-.03em;margin:14px 0 0;text-wrap:balance}
+h1 b{font-weight:500}
+.sub{color:var(--mist);font-size:16px;line-height:1.6;max-width:560px;margin:18px 0 0}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:28px;font-size:13px;color:var(--stone);letter-spacing:.06em}
+.stats b{display:block;font-size:26px;font-weight:400;color:var(--paper);letter-spacing:0;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:14px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--mist);background:transparent;color:var(--graphite);font:400 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;padding:11px 16px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--graphite);outline-offset:2px}
+main{padding-block:28px 64px}
+section{margin-bottom:44px}
+section h2{font-weight:400;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--graphite);margin:0 0 16px;display:flex;justify-content:space-between;gap:12px}
+section h2 span{color:var(--stone);letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+@media (max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:14px}}
+.card{display:flex;flex-direction:column;min-width:0}
+.thumb{display:block;aspect-ratio:4/5;max-width:100%;border-radius:8px;overflow:hidden;background:var(--bone)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.19,1,.22,1)}
+.card:hover .thumb img{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){.thumb img{transition:none}}
+.kind{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);margin-top:12px}
+.card h3{font-weight:500;font-size:17px;margin:4px 0 0;line-height:1.3}
+.card p{font-size:14px;line-height:1.5;color:var(--graphite);margin:6px 0 0}
+.act{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:500 11px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;padding:11px 15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--mist)}
+.btn.busy{opacity:.5;pointer-events:none}
+.skill{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--bone)}
+.skill h3{margin-top:0}
+.skill code{font-family:var(--body);font-size:13px;background:var(--paper);padding:2px 6px;border-radius:4px}
+.foot{font-size:13px;color:var(--stone);line-height:1.6;border-top:1px solid var(--line);padding-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);opacity:0;transition:opacity .4s;background:var(--ink);color:var(--paper);border-radius:999px;padding:11px 18px;font-size:13px;z-index:20;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1}
+</style>
+
+<header class="hero"><div class="in">
+  <p class="eyebrow">nyde creative · acervo</p>
+  <h1>tudo o que a gente<br><b>já criou.</b></h1>
+  <p class="sub">Marca, posts, carrosséis, vídeos e materiais de venda num lugar só. Toque em um cartão para abrir. Cada novo projeto entra aqui.</p>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<nav><div class="in"><div class="chips" id="chips" role="toolbar" aria-label="Filtrar por área"></div></div></nav>
+
+<main class="in" id="main"></main>
+
+<div class="in"><p class="foot">Atualizado em <span id="upd"></span>. Os links abrem cada projeto completo, com os botões de salvar de cada um.</p></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Para adicionar algo novo: inclua um item nesta lista (mais recente primeiro dentro de cada área).
+const UPDATED = "28/11/2026";
+const AREAS = [
+  {id:"marca", name:"Marca"},
+  {id:"instagram", name:"Instagram"},
+  {id:"vendas", name:"Site e vendas"},
+  {id:"skills", name:"Skills"}
+];
+const ITEMS = [
+  {area:"instagram", kind:"Carrossel · 20 slides com vídeo", title:"Carrossel da marca", desc:"6 vídeos com a logo em movimento e 14 imagens: história do nome, variações e aplicações.", thumb:"t/carmarca.jpg", url:"https://claude.ai/artifact/Pzje5AKnJaejnV9bHUHvL3"},
+  {area:"marca", kind:"Vídeos · 9:16", title:"Logo em movimento", desc:"6 animações curtas da logo para Reels e Stories.", thumb:"t/motion.jpg", url:"https://claude.ai/artifact/LoTiaKtx2hvGPzYEy8n665"},
+  {area:"instagram", kind:"Carrossel · 20 slides", title:"Carrossel criação de logo", desc:"As variações da logo, mockups e o porquê do nome NYDE.", thumb:"t/carlogo.jpg", url:"https://claude.ai/artifact/JG9d1uWoiPd85jxaDMSgzy"},
+  {area:"instagram", kind:"Sequência · 9 posts", title:"Sequência de lançamento", desc:"Apresentação, manifesto, serviços, como funciona, pacote, garantia e chamada final, com legendas.", thumb:"t/seq.jpg", url:"https://claude.ai/artifact/GxDSbSaR4CEGg6dwa4oyLD"},
+  {area:"instagram", kind:"Imagem · 4:5", title:"Capa de revista", desc:"Sua foto com a logo da NYDE em estilo capa, edição Nº 01.", thumb:"t/capa.jpg", file:"f/nyde-capa-de-revista.png"},
+  {area:"marca", kind:"Feed · 12 artes", title:"Apresentação da marca", desc:"Padrão, símbolo, cartões, copos, fachada, caderno, totem, paleta e tipografia.", thumb:"t/feed.jpg", url:"https://claude.ai/artifact/JmUNGXxpH3ABwGVQeeQbsU"},
+  {area:"marca", kind:"Manual · 41 arquivos", title:"Kit de marca", desc:"Todas as versões da logo e do monograma em PNG alta e SVG.", thumb:"t/marca.jpg", url:"https://claude.ai/artifact/4fyE7HtqptUkFDUXjheXnR"},
+  {area:"vendas", kind:"Site", title:"Site NYDE Creative", desc:"O site completo com animações, serviços, pacotes e contato pelo WhatsApp.", thumb:"t/site.jpg", url:"https://claude.ai/artifact/RDqdDHrfYpBePncWSKJu8x"},
+  {area:"vendas", kind:"PDF · 15 páginas", title:"Catálogo de serviços", desc:"Serviços, valores de mercado, preços NYDE e pacotes, no formato de celular.", thumb:"t/cat.jpg", file:"f/nyde-catalogo-de-servicos.pdf"},
+  {area:"skills", kind:"Skill", title:"criacao-de-logos", desc:"Vetoriza o logo, gera variações, manual com downloads, feed de mockups e logo em movimento. Abre só quando você pedir: “me traz a skill para criação de design de logos”.", skill:true},
+  {area:"skills", kind:"Skill", title:"menu-de-animacoes", desc:"Cardápio com 26 animações do site para escolher quando você pedir animações num projeto.", skill:true}
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+let filter = "tudo";
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
+
+function card(it){
+  if(it.skill) return `<article class="card skill"><p class="kind" style="margin-top:0">${esc(it.kind)} · instalada na sua conta</p><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p></article>`;
+  const media = `<img src="${esc(it.thumb)}" alt="${esc(it.title)}" loading="lazy">`;
+  const thumb = it.url ? `<a class="thumb" href="${esc(it.url)}" target="_blank" rel="noopener">${media}</a>` : `<span class="thumb">${media}</span>`;
+  const act = it.url ? `<a class="btn" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir</a>` : `<button class="btn" type="button" data-file="${esc(it.file)}">↓ Salvar</button>`;
+  return `<article class="card">${thumb}<p class="kind">${esc(it.kind)}</p><h3>${esc(it.title)}</h3><p>${esc(it.desc)}</p><div class="act">${act}</div></article>`;
+}
+function render(){
+  const areas = AREAS.filter(a => filter==="tudo" || a.id===filter);
+  $("#main").innerHTML = areas.map(a => {
+    const list = ITEMS.filter(i => i.area===a.id);
+    if(!list.length) return "";
+    return `<section><h2>${esc(a.name)}<span>${list.length} ${list.length>1?"itens":"item"}</span></h2><div class="grid">${list.map(card).join("")}</div></section>`;
+  }).join("");
+  bindSaves();
+}
+function chips(){
+  const all = [{id:"tudo",name:"Tudo"}, ...AREAS];
+  $("#chips").innerHTML = all.map(a => `<button class="chip" type="button" data-f="${a.id}" aria-pressed="${a.id===filter}">${esc(a.name)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { filter=b.dataset.f; try{localStorage.setItem("nyde-filter",filter)}catch(e){} chips(); render(); });
+}
+const ready = (window.claude && window.claude.use) ? window.claude.use("downloads").catch(()=>null) : Promise.resolve(null);
+function bindSaves(){
+  document.querySelectorAll("[data-file]").forEach(b => b.onclick = () => {
+    const f = b.dataset.file, name = f.split("/").pop();
+    ready.then(dl => {
+      if(!dl){ toast("Abra esta página no app Claude ou no navegador para salvar."); return; }
+      b.classList.add("busy");
+      fetch(f).then(r => r.blob()).then(blob => dl.save({filename:name, data:blob}))
+        .then(() => toast("Pronto: "+name))
+        .catch(e => { const c=e&&e.code; if(c==="declined")return; if(c==="rate_limited")toast("Aguarde um instante e toque de novo."); else toast("Não foi possível salvar agora. Tente pelo navegador."); })
+        .finally(() => b.classList.remove("busy"));
+    });
+  });
+}
+try{ const f=localStorage.getItem("nyde-filter"); if(f && (f==="tudo"||AREAS.some(a=>a.id===f))) filter=f; }catch(e){}
+$("#upd").textContent = UPDATED;
+const n = ITEMS.filter(i=>!i.skill).length;
+$("#stats").innerHTML = `<span><b>${n}</b>projetos</span><span><b>${ITEMS.filter(i=>i.area==="instagram").length}</b>para Instagram</span><span><b>${ITEMS.filter(i=>i.skill).length}</b>skills</span>`;
+chips(); render();
+</script>

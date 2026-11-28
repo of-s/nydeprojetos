@@ -1,0 +1,23 @@
+# NYDE Creative · Projetos
+
+Um repositório para todos os trabalhos da NYDE Creative. Cada trabalho fica numa pasta e ganha o seu próprio link no GitHub Pages:
+
+| Trabalho | Link |
+|---|---|
+| Página inicial (portfólio) | https://of-s.github.io/nydeprojetos/ |
+| NYDE Creative · acervo da marca | https://of-s.github.io/nydeprojetos/nyde/acervo/ |
+
+## Estrutura
+
+- `index.html`: página inicial com todos os trabalhos (lista `TRABALHOS` no fim do arquivo).
+- `nyde/`: a marca NYDE Creative.
+  - `acervo/`: página com logo, mockups, carrosséis, posts, reels e catálogo.
+  - `codigo/site/`: código do site (React + Vite).
+  - `codigo/scripts/`: scripts que geraram posts, carrosséis e vídeos.
+- `skills/`: skills do Claude (criação de logos e menu de animações).
+
+## Novo trabalho
+
+1. Criar a pasta `nome-do-cliente/` com um `index.html`.
+2. Acrescentar o trabalho na lista `TRABALHOS` do `index.html` da raiz.
+3. O link fica `https://of-s.github.io/nydeprojetos/nome-do-cliente/`.

@@ -1,0 +1,4 @@
+# Use "nyde-creative" como Base directory no Netlify
+[build]
+  command = "npm run build"
+  publish = "dist"

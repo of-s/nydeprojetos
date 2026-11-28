@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* ── Identidade visual NYDE ─────────────────────────────── */
+@theme {
+  --font-sans: "Jost Variable", "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace; /* etiquetas técnicas */
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", ui-serif, Georgia, serif; /* só no contador do carregamento */
+
+  --color-paper: #f7f7f5;     /* fundo principal */
+  --color-bone: #ecebe8;      /* superfícies */
+  --color-mist: #d6d5d1;      /* linhas e bordas */
+  --color-stone: #9a9994;     /* texto secundário */
+  --color-graphite: #57565a;  /* cinza da marca (logo) */
+  --color-ink: #1c1c1d;       /* texto principal */
+
+  --ease-expo: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@layer base {
+  html { background: var(--color-paper); color: var(--color-ink); font-weight: 300; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-transform: lowercase; font-weight: 300; }
+  b, strong { font-weight: 500; }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  body { overflow-x: clip; }
+  ::selection { background: var(--color-ink); color: var(--color-paper); }
+  /* esconde a seta só em dispositivos com mouse; o cursor customizado assume */
+  @media (hover: hover) and (pointer: fine) {
+    html.has-cursor, html.has-cursor * { cursor: none !important; }
+  }
+}
+
+@layer utilities {
+  .text-display { font-size: clamp(2.6rem, 6.6vw, 6.4rem); line-height: 1.02; letter-spacing: -0.025em; }
+  .text-huge { font-size: clamp(2rem, 4vw, 3.8rem); line-height: 1.08; letter-spacing: -0.02em; }
+  .text-eyebrow { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 400; }
+  .grain::after {
+    content: ""; position: absolute; inset: -50%; pointer-events: none; opacity: .06; z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 8s steps(10) infinite;
+  }
+}
+
+@keyframes grain {
+  0%,100% { transform: translate(0,0) } 20% { transform: translate(-5%,4%) }
+  40% { transform: translate(4%,-6%) } 60% { transform: translate(-3%,7%) } 80% { transform: translate(6%,-2%) }
+}
+@keyframes marquee { to { transform: translateX(-50%) } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Fora das camadas do Tailwind de propósito: garante a Jost leve mesmo quando
+   o ambiente (ex.: pré-visualização no app) define uma fonte própria no body. */
+html body { font-family: var(--font-sans); font-weight: 300; font-size: 16px; line-height: 1.5; }
+
+/* Toque criativo: anel + faíscas */
+.tap-ring { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border: 1px solid white; border-radius: 9999px; animation: tap-ring .8s cubic-bezier(.19,1,.22,1) forwards; }
+.tap-spark { position: absolute; left: 0; top: 0; width: 1.5px; height: 9px; margin: -4.5px 0 0 -0.75px; background: white; border-radius: 1px; transform: rotate(var(--a)) translateY(0); animation: tap-spark .75s cubic-bezier(.19,1,.22,1) forwards; }
+@keyframes tap-ring { from { transform: scale(.4); opacity: .9 } to { transform: scale(4); opacity: 0 } }
+@keyframes tap-spark { from { transform: rotate(var(--a)) translateY(-6px) scaleY(1); opacity: 1 } to { transform: rotate(var(--a)) translateY(calc(var(--d) * -1)) scaleY(.3); opacity: 0 } }
