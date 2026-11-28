@@ -58,6 +58,21 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--g1),var(--g2));-w
   font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+.slide img{cursor:zoom-in}
+.slide img:focus-visible{outline:3px solid var(--g1);outline-offset:3px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(3,12,9,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb[hidden]{display:none!important}
+.lb img{max-width:100%;max-height:calc(100% - 80px);width:auto;height:auto;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.lb .pos{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(12,37,29,.85);color:var(--fg);font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb .prev{left:max(12px,env(safe-area-inset-left,0px))}.lb .next{right:max(12px,env(safe-area-inset-right,0px))}
+.lb .close{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(12,37,29,.85);color:var(--fg);font-size:22px;cursor:pointer}
+.lb button:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -136,6 +151,13 @@ Salva esse post e manda pro colega que vai atender muita renegociação em dezem
 #EnsinaBanco #Bancarios #Renegociacao #EducacaoFinanceira #DecimoTerceiro #GerenteDeRelacionamento #Credito</pre><button type="button" class="btn ghost copy" data-copy="cap-4">Copiar legenda</button></details>
 </section>
 </div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <button type="button" class="close" id="lb-close" aria-label="Fechar">&times;</button>
+  <button type="button" class="nav prev" id="lb-prev" aria-label="Slide anterior">&larr;</button>
+  <img id="lb-img" alt="">
+  <button type="button" class="nav next" id="lb-next" aria-label="Próximo slide">&rarr;</button>
+  <div class="bar"><span class="pos" id="lb-pos"></span><a class="btn" id="lb-dl" href="" download="">Baixar esta imagem</a></div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -147,6 +169,38 @@ document.addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText(pre.textContent); toast('Legenda copiada'); }
   catch { const r = document.createRange(); r.selectNodeContents(pre); const s = getSelection(); s.removeAllRanges(); s.addRange(r); toast('Texto selecionado. Copie com o menu do aparelho.'); }
 });
+</script>
+<script>
+(() => {
+  const lb = document.getElementById('lb'), im = document.getElementById('lb-img'), pos = document.getElementById('lb-pos'), dlb = document.getElementById('lb-dl');
+  let list = [], i = 0, last = null;
+  const show = () => {
+    const src = list[i];
+    im.src = src.getAttribute('src'); im.alt = src.alt;
+    pos.textContent = (i + 1) + ' / ' + list.length;
+    const btn = src.closest('.slide').querySelector('[data-file],[download]');
+    if (dlb.tagName === 'A') { dlb.href = btn.getAttribute('href'); dlb.setAttribute('download', btn.getAttribute('download')); }
+    else { dlb.dataset.file = btn.dataset.file; dlb.dataset.name = btn.dataset.name; }
+    const one = list.length < 2;
+    document.getElementById('lb-prev').hidden = one; document.getElementById('lb-next').hidden = one;
+  };
+  const open = (img) => { list = [...img.closest('.strip').querySelectorAll('img')]; i = list.indexOf(img); last = img; show(); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); };
+  const close = () => { lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); };
+  const step = (d) => { i = (i + d + list.length) % list.length; show(); };
+  document.querySelectorAll('.slide img').forEach(img => { img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'Ampliar ' + img.alt); });
+  document.addEventListener('click', (e) => { const img = e.target.closest('.slide img'); if (img) open(img); });
+  document.addEventListener('keydown', (e) => {
+    if (lb.hidden) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.slide img')) { e.preventDefault(); open(e.target); } return; }
+    if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1);
+  });
+  document.getElementById('lb-close').onclick = close;
+  document.getElementById('lb-prev').onclick = () => step(-1);
+  document.getElementById('lb-next').onclick = () => step(1);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  let x0 = null;
+  lb.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; });
+})();
 </script>
 </body>
 </html>
