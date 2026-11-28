@@ -43,6 +43,7 @@ Quer uma marca assim? Chama no direct 💬
 
 #nydecreative #identidadevisual #branding #designdemarca #logotipo #criacaodelogo #penteadeira #marcadeluxo
 </div>
+<h1 style="margin-top:34px">Brand <i>boards</i></h1><p class="sub">Posts avulsos no estilo de portfólio: um mosaico da marca em cada arte, sem texto. Bons para o feed entre um case e outro.</p><div class="bar"><button class="btn" id="allbb">Salvar os 4</button></div><div class="grid"><figure><img src="penteadeiras-coutinho-brandboard-01.jpg?v=1795909419" alt="Brand board 1"><span>01</span></figure><figure><img src="penteadeiras-coutinho-brandboard-02.jpg?v=1795909419" alt="Brand board 2"><span>02</span></figure><figure><img src="penteadeiras-coutinho-brandboard-03.jpg?v=1795909419" alt="Brand board 3"><span>03</span></figure><figure><img src="penteadeiras-coutinho-brandboard-04.jpg?v=1795909419" alt="Brand board 4"><span>04</span></figure></div>
 <p class="tip">No iPhone, "Salvar os 20" abre o menu de compartilhar: toque em "Salvar imagens". Se não abrir, segure o dedo em cada imagem e toque em "Salvar na Fotos". No Instagram, escolha as 20 na ordem do 01 ao 20.</p>
 </div><div id="t"></div>
 <script>
@@ -55,4 +56,5 @@ document.getElementById('all').onclick=async e=>{const b=e.currentTarget;try{con
  else{for(const f of fs){const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,250))}toast('Baixando os 20 arquivos')}
 }catch(x){if(!x||x.name!=='AbortError')toast('Toque de novo para salvar.')}};
 document.getElementById('cp').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText(C).then(()=>toast('Legenda copiada ✓'),()=>toast('Segure o dedo no texto para copiar.')):toast('Segure o dedo no texto para copiar.')};
+const BB=["penteadeiras-coutinho-brandboard-01.jpg", "penteadeiras-coutinho-brandboard-02.jpg", "penteadeiras-coutinho-brandboard-03.jpg", "penteadeiras-coutinho-brandboard-04.jpg"];document.getElementById("allbb").onclick=async e=>{try{const fs=await Promise.all(BB.map(async f=>{const b=await (await fetch(f+"?v=1795909419")).blob();return new File([b],f,{type:"image/jpeg"})}));if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});toast("Salvo! Confira nas Fotos.")}else{for(const f of fs){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}}}catch(x){if(!x||x.name!=="AbortError")toast("Toque de novo para salvar.")}};
 </script></body></html>
