@@ -1,0 +1,88 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400&family=Allura&display=swap">
+<style>
+/* Paleta WMI: creme, areia e azuis da marca. Nada de outras cores. */
+:root{--cream:#F4EEE8;--paper:#FBF8F5;--sand:#E8DED2;--blue:#2E6E97;--deep:#1E4B68;--teal:#0791AA;--sky:#CFE3EE}
+*{box-sizing:border-box;margin:0}body{background:#888}
+.p{width:1080px;height:1350px;position:relative;overflow:hidden;font-family:Jost,sans-serif;margin-bottom:20px}
+.ph{position:absolute;background-size:cover;background-position:50% 25%}
+.eye{font-weight:400;font-size:18px;letter-spacing:.42em;text-transform:uppercase}
+.d{font-family:'Cormorant Garamond',serif;font-weight:400;line-height:.92}
+.s{font-family:Allura,cursive;line-height:.85}
+.tag{font-size:15px;letter-spacing:.3em;text-transform:uppercase;font-weight:300}
+.rule{position:absolute;inset:34px;border:1px solid currentColor;opacity:.35;pointer-events:none}
+</style></head><body><div id="out"></div>
+<script>
+const L=[{"n": 1, "lay": "capa", "f": "capa-modelo", "eye": "Nova coleção", "t": "SUMMER", "s": "Collection", "prod": ""}, {"n": 2, "lay": "full", "f": "p09", "eye": "Moda praia brasileira", "t": "brazilian", "s": "beachwear", "prod": "Argola Off White"}, {"n": 3, "lay": "trio", "f": "p08", "eye": "Linha Minimal", "t": "escolha", "s": "a sua cor", "prod": "Black · Vermelho · Nude"}, {"n": 4, "lay": "split", "f": "p11", "eye": "Linha Argola", "t": "detalhe", "s": "dourado", "prod": "Argola Off White"}, {"n": 5, "lay": "full", "f": "p42", "eye": "Novidade", "t": "tomara que caia", "s": "azul royal", "prod": "Tomara que Caia Argola Royal"}, {"n": 6, "lay": "full", "f": "p35", "eye": "Edição limitada", "t": "brasil", "s": "com o logo WMI bordado", "prod": "Biquíni Brasil WMI"}, {"n": 7, "lay": "full", "f": "p46", "eye": "Nova linha", "t": "WMI", "s": "fitness", "prod": "Flare e macacão"}, {"n": 8, "lay": "split", "f": "p48", "eye": "Detalhe", "t": "feito para a", "s": "marquinha", "prod": "Balconet Oliva"}, {"n": 9, "lay": "full", "f": "p43", "eye": "Verão com elas", "t": "com as", "s": "amigas", "prod": "Rosa Vivo Vermelho"}, {"n": 10, "lay": "split", "f": "p54", "eye": "Balconet", "t": "o preto", "s": "básico", "prod": "Balconet Preto"}, {"n": 11, "lay": "full", "f": "p19", "eye": "O verão está chegando", "t": "prepare-se", "s": "para o sol", "prod": "Minimal Turquesa"}, {"n": 12, "lay": "split", "f": "p28", "eye": "Contagem regressiva", "t": "faltam poucos dias", "s": "para o verão", "prod": "Rosa Vivo Vermelho"}, {"n": 13, "lay": "split", "f": "p23", "eye": "Cor de verão", "t": "laranja", "s": "pôr do sol", "prod": "Minimal Laranja"}, {"n": 14, "lay": "full", "f": "p37", "eye": "Clima de Copa", "t": "amarelo", "s": "é tendência", "prod": "Tomara que Caia Faixa Amarelo"}, {"n": 15, "lay": "full", "f": "p16", "eye": "Novidade", "t": "amarração", "s": "que valoriza", "prod": "Lilás Amarração"}, {"n": 16, "lay": "split", "f": "p17", "eye": "Brilho acetinado", "t": "balconet", "s": "turquesa", "prod": "Balconet Turquesa"}, {"n": 17, "lay": "split", "f": "p57", "eye": "Delicado e cavado", "t": "rosa", "s": "bebê", "prod": "Rosa Bebê"}, {"n": 18, "lay": "full", "f": "p61", "eye": "Tons de verão", "t": "azul bebê", "s": "com vivo creme", "prod": "Azul Bebê Vivo Creme"}, {"n": 19, "lay": "full", "f": "p63", "eye": "Amarelo limão", "t": "sol no", "s": "corpo todo", "prod": "Amarelo Vivo Creme"}, {"n": 20, "lay": "split", "f": "p26", "eye": "Brilho de verão", "t": "prata", "s": "acetinado", "prod": "Minimal Prata"}, {"n": 21, "lay": "full", "f": "p39", "eye": "Tom chocolate", "t": "marrom", "s": "é o novo preto", "prod": "Amarração Chocolate"}, {"n": 22, "lay": "split", "f": "p44", "eye": "Verde oliva", "t": "balconet", "s": "oliva", "prod": "Balconet Oliva"}, {"n": 23, "lay": "split", "f": "p58", "eye": "Tom de areia", "t": "mocha", "s": "para o bronze", "prod": "Minimal Mocha"}, {"n": 24, "lay": "full", "f": "p59", "eye": "Argola dourada", "t": "branco", "s": "que brilha", "prod": "Argola Branco"}, {"n": 25, "lay": "full", "f": "p15", "eye": "O mais colorido", "t": "pink", "s": "neon", "prod": "Pink Neon"}, {"n": 26, "lay": "split", "f": "p36", "eye": "Romântico", "t": "rosa", "s": "com vivo creme", "prod": "Rosa Vivo Creme"}, {"n": 27, "lay": "split", "f": "p24", "eye": "Cropped de alcinha", "t": "cropped", "s": "rosa vivo", "prod": "Cropped Rosa Vivo"}, {"n": 28, "lay": "full", "f": "p12", "eye": "Linha Argola", "t": "azul", "s": "céu de verão", "prod": "Argola Azul"}, {"n": 29, "lay": "full", "f": "p53", "eye": "Básico que vende", "t": "preto", "s": "nunca sai de moda", "prod": "Balconet Preto"}, {"n": 30, "lay": "split", "f": "p20", "eye": "Acetinado", "t": "lilás", "s": "que encanta", "prod": "Minimal Lilás"}, {"n": 31, "lay": "full", "f": "p34", "eye": "Best seller", "t": "vermelho", "s": "paixão de verão", "prod": "Minimal Vermelho"}, {"n": 32, "lay": "split", "f": "p07", "eye": "Da praia ao bar", "t": "conjunto", "s": "com saia", "prod": "Argola Rosa com Saia"}, {"n": 33, "lay": "duo", "f": "p38", "eye": "Clima de Copa", "t": "verde e", "s": "amarelo", "prod": "Faixa Amarelo"}, {"n": 34, "lay": "full", "f": "p10", "eye": "Sorriso de verão", "t": "off white", "s": "sempre elegante", "prod": "Argola Off White"}, {"n": 35, "lay": "split", "f": "p18", "eye": "Look completo", "t": "turquesa", "s": "com saia de crochê", "prod": "Minimal Turquesa"}, {"n": 36, "lay": "split", "f": "p52", "eye": "WMI Fitness", "t": "flare", "s": "que modela", "prod": "Conjunto Flare Nude"}, {"n": 37, "lay": "full", "f": "p31", "eye": "Dupla perfeita", "t": "mocha", "s": "em dobro", "prod": "Mocha"}, {"n": 38, "lay": "full", "f": "p65", "eye": "Detalhe que faz diferença", "t": "argola", "s": "dourada", "prod": "Argola Branco"}, {"n": 39, "lay": "split", "f": "p03", "eye": "Pele bronzeada", "t": "nude", "s": "que some na pele", "prod": "Minimal Nude"}, {"n": 40, "lay": "full", "f": "p47", "eye": "Ícone da marca", "t": "black", "s": "sempre", "prod": "Minimal Black"}, {"n": 41, "lay": "duo", "f": "p25", "eye": "Vem com as amigas", "t": "verão", "s": "em grupo", "prod": "Pink Neon"}, {"n": 42, "lay": "split", "f": "p13", "eye": "Perfil perfeito", "t": "argola", "s": "azul", "prod": "Argola Azul"}, {"n": 43, "lay": "split", "f": "p40", "eye": "Laço lateral", "t": "chocolate", "s": "com amarração", "prod": "Amarração Chocolate"}, {"n": 44, "lay": "full", "f": "p41", "eye": "Verão natural", "t": "oliva", "s": "tom terroso", "prod": "Balconet Oliva"}, {"n": 45, "lay": "split", "f": "p62", "eye": "Cor de limão", "t": "amarelo", "s": "vivo creme", "prod": "Amarelo Vivo Creme"}, {"n": 46, "lay": "full", "f": "p29", "eye": "Loira e azul", "t": "argola", "s": "azul", "prod": "Argola Azul"}, {"n": 47, "lay": "split", "f": "p56", "eye": "Balconet", "t": "preto", "s": "com cós largo", "prod": "Balconet Preto"}, {"n": 48, "lay": "full", "f": "p05", "eye": "Linha Argola", "t": "rosa", "s": "com tira lateral", "prod": "Argola Rosa"}, {"n": 49, "lay": "split", "f": "p49", "eye": "Costas que falam", "t": "fitness", "s": "nude", "prod": "Conjunto Flare Nude"}, {"n": 50, "lay": "full", "f": "p01", "eye": "Até 6x sem juros", "t": "o verão", "s": "é agora", "prod": "Minimal Black"}, {"n": 51, "lay": "split", "f": "p23", "eye": "Pausa de verão", "t": "água de coco", "s": "e sol no rosto", "prod": "Minimal Laranja"}, {"n": 52, "lay": "full", "f": "p34", "eye": "Refresque", "t": "pausa para", "s": "água de coco", "prod": "Minimal Vermelho"}, {"n": 53, "lay": "list", "f": "", "eye": "Bolsa de praia", "t": "não pode faltar", "s": "", "prod": ""}, {"n": 54, "lay": "split", "f": "p57", "eye": "Gelada", "t": "coco gelado", "s": "fim de tarde", "prod": "Rosa Bebê"}, {"n": 55, "lay": "full", "f": "p61", "eye": "Combinação perfeita", "t": "coco gelado", "s": "biquíni novo", "prod": "Azul Bebê Vivo Creme"}, {"n": 56, "lay": "pattern", "f": "p09", "eye": "Tropical", "t": "verão", "s": "tropical", "prod": "Argola Off White"}, {"n": 57, "lay": "full", "f": "p12", "eye": "Do começo ao fim do dia", "t": "do coco", "s": "ao pôr do sol", "prod": "Argola Azul"}, {"n": 58, "lay": "quote", "f": "", "eye": "", "t": "Verão é água de coco, pé na areia e biquíni WMI.", "s": "", "prod": ""}, {"n": 59, "lay": "split", "f": "p63", "eye": "Doce", "t": "doce", "s": "como coco", "prod": "Amarelo Vivo Creme"}, {"n": 60, "lay": "full", "f": "p17", "eye": "Hidrate-se", "t": "refresque", "s": "o seu verão", "prod": "Balconet Turquesa"}];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fs=(t,big,small)=>t.length>14?small:t.length>9?Math.round((big+small)/2):big;
+/* ícones em traço fino azul */
+function sun(w,c){return `<svg width="${w}" viewBox="0 0 120 50" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"><path d="M4 46h112"/><path d="M34 46a26 26 0 0 1 52 0"/><path d="M60 4v12M40 9l5 11M80 9l-5 11M24 20l9 8M96 20l-9 8M14 34l11 4M106 34l-11 4"/></svg>`;}
+function wave(w,c){return `<svg width="${w}" viewBox="0 0 200 20" fill="none" stroke="${c}" stroke-width="1.6" stroke-linecap="round"><path d="M2 10c16-12 32 12 49 0s32-12 49 0 32 12 49 0 32-12 49 0"/></svg>`;}
+function coco(w,c){return `<svg width="${w}" viewBox="0 0 200 240" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M30 92C22 160 52 232 100 234C148 232 178 160 170 92"/><ellipse cx="100" cy="92" rx="70" ry="21"/><ellipse cx="100" cy="92" rx="56" ry="14"/>
+<path d="M62 112c-2 40 8 82 26 110M138 112c2 40-8 82-26 110M100 114v118" opacity=".5"/>
+<path d="M108 88L142 8M120 88L152 12M142 8l10 4"/>
+<path d="M150 70c18-22 40-24 46-20c-6 14-26 26-46 20zM150 70c16-8 30-14 44-19"/></svg>`;}
+const ICON=[sun,wave,coco];
+let split=0;
+function P(x){
+ const img=`url(fotos/${x.f}.jpg)`;
+ if(x.lay==="capa") return `<div class="p" style="background:var(--cream);color:var(--deep)"><div class="rule"></div>
+  <div style="position:absolute;left:50%;top:420px;width:1100px;height:1100px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,#fff 0 18%,rgba(255,255,255,.6) 38%,transparent 66%)"></div>
+  <p class="eye" style="position:absolute;left:0;right:0;top:92px;text-align:center;color:var(--blue)">${esc(x.eye)}</p>
+  <p class="d" style="position:absolute;left:0;right:0;top:140px;text-align:center;font-size:190px;letter-spacing:.08em;color:var(--deep)">${esc(x.t)}</p>
+  <p class="s" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:104px;color:var(--teal);padding-left:300px">${esc(x.s)}</p>
+  <img src="fotos/capa-modelo.webp" style="position:absolute;left:50%;bottom:0;height:900px;transform:translateX(-50%)">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:260px;background:linear-gradient(transparent,rgba(30,75,104,.85))"></div>
+  <img src="fotos/logo-branco.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:64px;width:300px"></div>`;
+ if(x.lay==="full") return `<div class="p" style="background:var(--deep)"><div class="ph" style="inset:0;background-image:${img}"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,75,104,.35),transparent 20%,transparent 48%,rgba(30,75,104,.88) 100%)"></div>
+  <div class="rule" style="color:#fff"></div>
+  <p class="eye" style="position:absolute;left:0;right:0;top:76px;text-align:center;color:#fff">${esc(x.eye)}</p>
+  <div style="position:absolute;left:0;right:0;bottom:150px;text-align:center;color:#fff">
+   <p class="d" style="font-size:${fs(x.t,132,96)}px">${esc(x.t)}</p>
+   <p class="s" style="font-size:${x.s.length>16?72:98}px;color:var(--sky);margin-top:4px">${esc(x.s)}</p></div>
+  <p class="tag" style="position:absolute;left:76px;bottom:78px;color:#fff">${esc(x.prod)}</p>
+  <img src="fotos/logo-branco.webp" style="position:absolute;right:76px;bottom:62px;width:170px"></div>`;
+ if(x.lay==="split"){ const dark=split%2===1, side=split%4<2?"left":"right"; const ic=ICON[split%3]; split++;
+  const bg=dark?"var(--blue)":"var(--cream)", tc=dark?"var(--paper)":"var(--deep)", ac=dark?"var(--sky)":"var(--teal)", lg=dark?"logo-branco.webp":"logo-azul.webp";
+  return `<div class="p" style="background:${bg};color:${tc}"><div class="ph" style="${side}:0;top:0;bottom:0;width:600px;background-image:${img}"></div>
+  <div style="position:absolute;${side==="left"?"left:600px;right:0":"left:0;right:600px"};top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 40px">
+   <div style="color:${ac}">${ic(ic===coco?120:150,"currentColor")}</div>
+   <p class="eye" style="color:${ac};font-size:15px;margin-top:34px">${esc(x.eye)}</p>
+   <p class="d" style="font-size:${fs(x.t,96,70)}px;margin-top:22px">${esc(x.t)}</p>
+   <p class="s" style="font-size:${x.s.length>14?64:80}px;color:${ac};margin-top:6px">${esc(x.s)}</p>
+   <div style="width:60px;height:1px;background:currentColor;opacity:.5;margin:40px 0 20px"></div>
+   <p class="tag" style="font-size:13px">${esc(x.prod)}</p>
+   <img src="fotos/${lg}" style="width:170px;margin-top:46px"></div></div>`;}
+ if(x.lay==="duo"||x.lay==="trio"){ const fot=x.lay==="trio"?["p08","p04","p02"]:[x.f,{p38:"p37",p25:"p15"}[x.f]||x.f];
+  const w=x.lay==="trio"?300:450;
+  return `<div class="p" style="background:var(--cream);color:var(--deep)"><div class="rule"></div>
+  <p class="eye" style="position:absolute;left:0;right:0;top:92px;text-align:center;color:var(--teal)">${esc(x.eye)}</p>
+  <p class="d" style="position:absolute;left:0;right:0;top:140px;text-align:center;font-size:96px">${esc(x.t)} <span class="s" style="font-size:96px;color:var(--teal)">${esc(x.s)}</span></p>
+  <div style="position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:16px">${fot.map((f,i)=>`<div style="width:${w}px;height:${x.lay==="trio"?720:760}px;background:url(fotos/${f}.jpg) 50% 25%/cover;margin-top:${i%2?50:0}px"></div>`).join("")}</div>
+  <p class="tag" style="position:absolute;left:0;right:0;bottom:150px;text-align:center">${esc(x.prod)}</p>
+  <img src="fotos/logo-azul.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:170px"></div>`;}
+ if(x.lay==="pattern"){let pat="";for(let r=0;r<6;r++)for(let c=0;c<3;c++)pat+=`<div style="position:absolute;left:${610+c*160+(r%2)*70}px;top:${40+r*220}px;color:var(--blue);opacity:.25">${coco(96,"currentColor")}</div>`;
+  return `<div class="p" style="background:var(--cream);color:var(--deep)">${pat}<div class="ph" style="left:0;top:0;bottom:0;width:580px;background-image:${img}"></div>
+  <div style="position:absolute;left:620px;right:40px;top:440px;background:var(--cream);padding:46px 20px;text-align:center;border:1px solid rgba(46,110,151,.35)">
+   <p class="eye" style="color:var(--teal);font-size:15px">${esc(x.eye)}</p><p class="d" style="font-size:112px;margin-top:16px">${esc(x.t)}</p><p class="s" style="font-size:88px;color:var(--teal)">${esc(x.s)}</p>
+   <img src="fotos/logo-azul.webp" style="width:170px;margin-top:30px"></div></div>`;}
+ if(x.lay==="list"){const it=["Biquíni WMI","Protetor solar","Água de coco gelada","Óculos e chapéu"];
+  return `<div class="p" style="background:var(--paper);color:var(--deep)"><div class="rule"></div>
+  <p class="eye" style="position:absolute;left:0;right:0;top:110px;text-align:center;color:var(--teal)">${esc(x.eye)}</p>
+  <p class="d" style="position:absolute;left:0;right:0;top:160px;text-align:center;font-size:104px">${esc(x.t)}</p>
+  <div style="position:absolute;left:50%;top:330px;transform:translateX(-50%);color:var(--blue)">${coco(260,"currentColor")}</div>
+  <div style="position:absolute;left:200px;right:200px;top:700px">${it.map((t,i)=>`<div style="display:flex;align-items:center;gap:26px;padding:22px 0;border-bottom:1px solid rgba(46,110,151,.25);font-size:34px;font-weight:300"><span style="width:50px;height:50px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);display:grid;place-items:center;font-size:22px">${i+1}</span>${esc(t)}</div>`).join("")}</div>
+  <img src="fotos/logo-azul.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:76px;width:180px"></div>`;}
+ if(x.lay==="quote") return `<div class="p" style="background:var(--deep);color:var(--paper)"><div class="rule" style="color:#fff"></div>
+  <div style="position:absolute;left:50%;top:170px;transform:translateX(-50%);color:var(--sky)">${coco(250,"currentColor")}</div>
+  <p class="d" style="position:absolute;left:130px;right:130px;top:560px;text-align:center;font-size:82px;line-height:1.1;font-style:italic">“${esc(x.t)}”</p>
+  <div style="position:absolute;left:50%;transform:translateX(-50%);bottom:250px;color:var(--sky)">${wave(180,"currentColor")}</div>
+  <p class="s" style="position:absolute;left:0;right:0;bottom:160px;text-align:center;font-size:80px;color:var(--sky)">Summer Collection</p>
+  <img src="fotos/logo-branco.webp" style="position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:200px"></div>`;
+}
+document.getElementById("out").innerHTML=L.map(x=>P(x).replace('class="p"',`class="p" id="p${x.n}"`)).join("");
+window.READY=L.map(x=>x.n);
+</script></body></html>
