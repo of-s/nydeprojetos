@@ -58,6 +58,22 @@ def encode(frames_fn, n, W, H, wav, out):
     for k in range(n): p.stdin.write(frames_fn(k).convert('RGB').tobytes())
     p.stdin.close(); p.wait(); print('ok', out)
 
+from faces import F, NOFACE, BAD
+def place(f, iw, ih, W, H, z, band_top):
+    """Escala e posição que deixam o rosto inteiro e acima da logo. Devolve (s, ox, oy, cover)."""
+    x0, y0, x1, y1 = F.get(f, (.3, .3, .7, .6)) if f not in NOFACE else (.5, .5, .5, .5)
+    y0 = max(0, y0 - .3 * (y1 - y0))  # testa e um pouco de cabelo sempre dentro
+    m = 40
+    for cover in (True,):
+        s = (max(W/iw, H/ih) if cover else W/iw) * z
+        dw, dh = iw*s, ih*s
+        cx = (x0+x1)/2*dw; ox = min(0, max(W-dw, W/2-cx))
+        oy_hi = m - y0*dh; oy_lo = band_top - m - y1*dh  # rosto entre m e a faixa da logo
+        lo, hi = (min(0, H-dh), 0) if cover else (-1e9, 1e9)
+        oy = min(hi, max(lo, min(oy_hi, max(oy_lo, (H-dh)*.3))))
+        ok = ox+x0*dw >= 0 and ox+x1*dw <= W and oy+y0*dh >= m-1 and oy+y1*dh <= band_top-m+1
+        if ok: return s, ox, oy, cover
+    raise ValueError(f'{f}: rosto não cabe sem cortar')
 _G = {}
 def GRAD(W, H):
     if (W, H) not in _G:
@@ -67,7 +83,14 @@ def GRAD(W, H):
 # ---------- ACELERA ----------
 def acelera(W, H, name, fotos, panels_every=4):
     seq = [14, 14, 12, 12, 10, 10, 9, 8, 8, 7, 7, 6, 6, 5, 5, 5, 4, 4, 4, 4, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2]
-    imgs = [Image.open(f'fotos/{f}.jpg').convert('RGB') for f in fotos]
+    assert not set(fotos) & BAD, 'foto com rosto cortado na origem'
+    imgs = []
+    for f in fotos:
+        src = Image.open(f'fotos/{f}.jpg').convert('RGB'); bt = int(H * .74 - int(W * .62 * .357) / 2 - 20)
+        try:
+            for z in (1.04, 1.08): place(f, src.width, src.height, W, H, z, bt)
+            imgs.append((f, src))
+        except ValueError: print('  fora deste reel (rosto não cabe inteiro acima da logo):', name, f)
     lw = int(W * .62); logo_w = LW.resize((lw, round(LW.height * lw / LW.width)), Image.LANCZOS)
     logo_b = LB.resize(logo_w.size, Image.LANCZOS)
     pat = Image.open('out/kit/oasis-prata-padrao-escuro.jpg').convert('RGB')
@@ -88,7 +111,13 @@ def acelera(W, H, name, fotos, panels_every=4):
             return im
         i = int(np.searchsorted(cuts, k, side='right') - 1); kind, ph, n = bgs[i]; t = (k - cuts[i]) / max(n, 1)
         if kind == 'foto':
-            im = fit(ph, W, H, 1.04 + .04 * t, .3)
+            fn, src = ph; lhh = int(W * .62 * .357)
+            s, ox, oy, cover = place(fn, src.width, src.height, W, H, 1.04 + .04 * t, int(H * .74 - lhh / 2 - 20))
+            big = src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)
+            im = Image.new('RGB', (W, H))
+            if not cover:
+                im = fit(src, W, H, 1.2).filter(ImageFilter.GaussianBlur(40))
+            im.paste(big, (round(ox), round(oy)))
             im = Image.composite(Image.new('RGB', (W, H), (12, 12, 10)), im, GRAD(W, H)); lg = logo_w
         elif kind == 'padrao': im = fit(pat, W, H, 1.0 + .05 * t); lg = logo_w
         elif kind == 'osso': im = Image.new('RGB', (W, H), OSSO); lg = logo_b
@@ -153,7 +182,7 @@ if __name__ == '__main__':
     acelera(1080, 1920, 'reels-acelera-fotos', tall)
     acelera(1080, 1350, 'feed-acelera-4x5', tall)
     import sys
-    acelera(1080, 1920, 'reels-acelera-dona', ['f52', 'f44', 'f48', 'f47', 'f34', 'f50', 'f45', 'f51', 'f46', 'f33', 'f49'])
+    acelera(1080, 1920, 'reels-acelera-dona', ['f52', 'f44', 'f48', 'f47', 'f34', 'f50', 'f45', 'f51', 'f33'])
     if 'so-acelera' in sys.argv: raise SystemExit
     reveal(1080, 1920, 'logo-revelando-claro')
     reveal(1080, 1920, 'logo-revelando-escuro', PRETO, True)
