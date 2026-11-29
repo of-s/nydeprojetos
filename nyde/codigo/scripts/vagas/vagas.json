@@ -19,23 +19,28 @@
  "ocupadas": [
   {
    "nome": "WMI",
-   "img": "img/wmi.png"
+   "img": "img/wmi.png",
+   "seg": "Loja de biquínis"
   },
   {
    "nome": "Lash",
-   "img": "img/nm.png"
+   "img": "img/nm.png",
+   "seg": "Extensão de cílios"
   },
   {
    "nome": "Penteadeiras",
-   "img": "img/pc.png"
+   "img": "img/pc.png",
+   "seg": "Loja de penteadeiras"
   },
   {
    "nome": "Oasis",
-   "img": "img/oasis.png"
+   "img": "img/oasis.png",
+   "seg": "Loja de pratas"
   },
   {
    "nome": "Em criação",
-   "criacao": true
+   "criacao": true,
+   "seg": "Nova marca"
   }
  ]
 }
