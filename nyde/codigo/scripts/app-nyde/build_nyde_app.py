@@ -117,6 +117,8 @@ def addv(f, c, n, r, cap=None, tip=None):
     vids.append(dict(f=f, t='vid', poster=poster(f), r=r, c=c, n=n, cap=tags5(cap), tip=tip))
 nm = '../../promo-inauguracao/nyde-reel-sua-marca-99.mp4'; FILES.append(nm)
 vids.insert(0, dict(f=nm, t='vid', poster=poster(nm, 2.6), r='9/16', c='promo', n='Reel · Ei, para e olha isso', cap=open(R0 + 'nyde/promo-inauguracao/legenda-reel.txt').read(), tip='Reel da promoção com som próprio. Poste como reel.'))
+nm2 = '../../promo-inauguracao/nyde-reel-colagem.mp4'; FILES.append(nm2)
+vids.insert(1, dict(f=nm2, t='vid', poster=poster(nm2, 5.2), r='9/16', c='promo', n='Reel · Colagem peça por peça', cap=open(R0 + 'nyde/promo-inauguracao/legenda-reel-colagem.txt').read(), tip='Reel em stop motion com som de papel. Poste como reel.'))
 SOM = 'Com som próprio, sem direitos autorais.'
 ri = PID['reel-identidade']; capR = ri['caption']
 for f, n in [('nyde-reel-acelera.mp4', 'Acelera'), ('nyde-reel-acelera-escuro.mp4', 'Acelera escuro'), ('nyde-reel-acelera-claro.mp4', 'Acelera claro'),
