@@ -38,7 +38,13 @@ const mono=(c,h,pt)=>`<svg ${pt?"":`class="lgsvg" data-k="mono"`} width="${h*MW/
 const ink=bg=>bg==='preto'||bg==='musgo'?COL.osso:COL.preto;
 const foto=(f,pos)=>`<div class="ph" style="background-image:url(fotos/${f}.jpg);background-position:${pos||'50% 30%'}"></div>`;
 // padrão de Á (só símbolos inteiros, dentro da área)
-function pattern(c,W,H,step=170,h=78,op=.09,clear=null){let s='';for(let r=0;r*step<H+step;r++)for(let k=0;k*step<W+step;k++){const x=70+k*step+(r%2?step/2:0),y=60+r*step;const w=h*MW/MH;if(x<40||x+w>W-40||y<40||y+h>H-40)continue;if(clear&&x+w>clear[0]-50&&x<clear[2]+50&&y+h>clear[1]-50&&y<clear[3]+50)continue;s+=`<div class="abs" style="left:${x}px;top:${y}px;opacity:${op}">${mono(c,h,1)}</div>`}return s}
+function pattern(c,W,H,step=170,h=78,op=.09,clear=null){
+ // grade centralizada e espelhada: só fileiras inteiras; a fileira que chegaria perto da área livre sai junto com a espelhada dela
+ const w=h*MW/MH,M=60,nr=Math.floor((H-2*M-h)/step)+1,y0=(H-(nr-1)*step-h)/2,nc=Math.floor((W-2*M-w)/step)+1,x0=(W-(nc-1)*step-w)/2;
+ const livre=r=>{const y=y0+r*step;return !clear||!(y+h>clear[1]-30&&y<clear[3]+30)};
+ let s='';for(let r=0;r<nr;r++){if(!livre(r)||!livre(nr-1-r))continue;const odd=r%2,n=odd?nc-1:nc;
+  for(let k=0;k<n;k++){const x=x0+(odd?step/2:0)+k*step,y=y0+r*step;s+=`<div class="abs pt" data-r="${r}" data-nr="${nr}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;opacity:${op}">${mono(c,h,1)}</div>`}}
+ return s}
 const ICON={
  sobre:'<circle cx="50" cy="36" r="14"/><path d="M24 80c3-16 14-24 26-24s23 8 26 24"/>',
  colecoes:'<rect x="22" y="22" width="24" height="24" rx="3"/><rect x="54" y="22" width="24" height="24" rx="3"/><rect x="22" y="54" width="24" height="24" rx="3"/><rect x="54" y="54" width="24" height="24" rx="3"/>',
@@ -159,6 +165,13 @@ previaDestaques:p=>`<div class="abs cen" style="top:110px"><p class="ey" style="
 const id=new URLSearchParams(location.search).get("id"),p=PIECES.find(x=>x.id===id);const st=document.getElementById('st');
 st.style.width=p.w+'px';st.style.height=p.h+'px';st.className='bg-'+(p.bg||'preto');
 st.innerHTML=glyphs(K[p.k](p));
+// fileira do padrão que encosta em texto, logo ou forma sai inteira (com a espelhada): o padrão nunca fica atrás de nada
+(function(){const pts=[...st.querySelectorAll('.pt')];if(!pts.length)return;const S=st.getBoundingClientRect(),g=26;
+ const box=el=>{const r=el.getBoundingClientRect();return [r.left-S.left-g,r.top-S.top-g,r.right-S.left+g,r.bottom-S.top+g]};
+ const cont=[...st.querySelectorAll('*')].filter(el=>!el.closest('.pt')&&el!==st&&(el.matches('p,svg,img')||(getComputedStyle(el).backgroundColor!=='rgba(0, 0, 0, 0)'&&el.getBoundingClientRect().width<S.width*.95))).map(box);
+ const nr=+pts[0].dataset.nr,bad=new Set();
+ pts.forEach(pt=>{const b=box(pt).map((v,i)=>v+(i<2?g:-g));if(cont.some(c=>b[2]>c[0]&&b[0]<c[2]&&b[3]>c[1]&&b[1]<c[3])){bad.add(+pt.dataset.r);bad.add(nr-1-pt.dataset.r)}});
+ pts.forEach(pt=>{if(bad.has(+pt.dataset.r))pt.remove()})})();
 </script>
 <script src="html-to-image.js"></script>
 <script>
