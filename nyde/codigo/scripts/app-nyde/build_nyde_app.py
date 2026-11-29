@@ -226,6 +226,16 @@ s = re.sub(r"const G=\[\['som','Reels com som'.*?\]\];",
 s = s.replace('new File([b],n,', "new File([b],n.split('/').pop(),").replace('a.download=n;', "a.download=n.split('/').pop();")
 s = re.sub(r'filename:n([,}])', lambda mm: "filename:n.split('/').pop()" + mm.group(1), s)
 s = re.sub(r"const SPECIAL=\{[^}]*\};", "const SPECIAL=" + json.dumps(SPECIAL) + ";", s, count=1)
+# versão nos arquivos novos para o celular não mostrar cópia antiga
+import time as _t
+def _ver(m):
+    p = m.group(1); fp = os.path.normpath(DL + p)
+    v = int(os.path.getmtime(fp)) if os.path.exists(fp) else int(_t.time())
+    return '"f":"' + p + '?v=' + str(v) + '"'
+s = re.sub(r'"f":"(\.\./\.\./(?:promo-inauguracao|destaques)/[^"?]+)"', _ver, s)
+s = s.replace("split('/').pop()", "split('/').pop().split('?')[0]")
+if 'http-equiv="Cache-Control"' not in s:
+    s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">', 1)
 open(OUT + 'index.html', 'w').write(s)
 shutil.copy(SCR + '/hub2/a/kit/nyde-avatar-circulo-grafite.png', OUT + 'thumb.jpg') if False else None
 print('posts', len(posts), 'vids', len(vids), 'arquivos', len(FILES))
