@@ -1,2 +1,41 @@
-{"lotes":[{"n":"Lote 01","preco":"R$ 99","total":10},{"n":"Lote 02","preco":"R$ 149","total":5},{"n":"Lote 03","preco":"R$ 199","total":5}],
- "ocupadas":[{"nome":"WMI","img":"img/wmi.png"},{"nome":"Lash","img":"img/nm.png"},{"nome":"Penteadeiras","img":"img/pc.png"},{"nome":"Oasis","txt":"oasis"},{"nome":"Em criação","criacao":true}]}
+{
+ "lotes": [
+  {
+   "n": "Lote 01",
+   "preco": "R$ 99",
+   "total": 10
+  },
+  {
+   "n": "Lote 02",
+   "preco": "R$ 149",
+   "total": 5
+  },
+  {
+   "n": "Lote 03",
+   "preco": "R$ 199",
+   "total": 5
+  }
+ ],
+ "ocupadas": [
+  {
+   "nome": "WMI",
+   "img": "img/wmi.png"
+  },
+  {
+   "nome": "Lash",
+   "img": "img/nm.png"
+  },
+  {
+   "nome": "Penteadeiras",
+   "img": "img/pc.png"
+  },
+  {
+   "nome": "Oasis",
+   "img": "img/oasis.png"
+  },
+  {
+   "nome": "Em criação",
+   "criacao": true
+  }
+ ]
+}
