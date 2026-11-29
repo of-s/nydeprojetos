@@ -129,10 +129,36 @@ img{display:block}
 .ev{display:flex;gap:12px;align-items:center;margin:4px 0 18px;padding:12px 16px;border:1px solid var(--gold);border-radius:14px;background:#FBF8F1;font-size:14px;color:var(--ink)}.ev span{font-size:20px}.ev b{font-weight:500;display:block}.ev small{display:block;color:var(--mute);margin-top:2px;font-size:12.5px}
 .ev.big{background:var(--graf);color:#fff;border-color:var(--gold)}.ev.big b{color:#E3CFA0;font-size:16px}.ev.big small{color:#BDBDC1}
 .mc.mark{outline:2px solid var(--gold);outline-offset:-2px}.mc.mark em{z-index:1;position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:8px;letter-spacing:.06em;text-transform:uppercase;background:var(--gold);color:#fff;text-align:center;padding:2px 0;line-height:1.2}
+
+:root{--marca:#89613A;--marca2:#B58B56;--cafe:#2B2118}
+body{background:radial-gradient(120% 50% at 50% -8%,#FBF8F2 0%,rgba(251,248,242,0) 60%),linear-gradient(180deg,#F7F5F1,#F4F3F0 46%,#F1EEE8)}
+.tabin{grid-template-columns:repeat(5,1fr)!important}.tabs a.on{color:var(--cafe)}.tabs a.on svg{stroke:var(--marca)}
+.chip.on{background:var(--cafe);border-color:var(--cafe)}.grp h2 .ct{font:500 12px var(--body);letter-spacing:.14em;color:var(--marca2);margin-left:8px;vertical-align:middle}
+.morebtn{display:block;margin:12px auto 0;border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:9px 18px;font-size:13px;color:var(--marca)}
+.vb .tx{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;max-height:none!important;overflow:hidden}.vb .tx.open{display:block;-webkit-line-clamp:unset}
+.vm{touch-action:pinch-zoom pan-y}.vm img{touch-action:pinch-zoom;transition:transform .25s}.vm.z{overflow:auto;align-items:flex-start;justify-content:flex-start;touch-action:auto}.vm.z img{max-width:none;max-height:none;width:200%;transition:none}
+/* início */
+.ini{position:relative;min-height:calc(100vh - 160px);display:flex;flex-direction:column;padding:18px 4px 26px}
+.ini::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(dl/pattern-tile.png) 0 0/150px 150px repeat;opacity:.05;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 44%,#000 60%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,transparent 44%,#000 60%,#000 86%,transparent 100%)}
+.ini .por{display:flex;flex-direction:column;align-items:center;gap:9px}.ini .por span{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}.ini .por img{width:104px}
+.ini .fio{width:36px;height:1px;margin:12px auto 0;background:linear-gradient(90deg,transparent,var(--marca2),transparent)}
+.ini .her{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 0 18px}
+.ini .lw{position:relative;padding:14px;border-radius:50%}.ini .lw::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(181,139,86,.22),rgba(181,139,86,0) 72%)}
+.ini .lw::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#F4F3F0;z-index:0}
+.ini .lw img{position:relative;z-index:1;width:184px;filter:drop-shadow(0 12px 22px rgba(43,33,24,.22))}
+.ini .bv{font:500 24px/1.2 var(--display);margin-top:18px;white-space:nowrap}.ini .bv i{font-style:italic;color:var(--marca)}
+.ini .sb{font-size:13px;color:var(--mute);margin:8px auto 0;max-width:270px;line-height:1.5}
+.ini .gd{display:grid;grid-template-columns:1fr 1fr;gap:13px;max-width:520px;width:100%;margin:6px auto 0}
+.ini .bt{position:relative;border:1px solid var(--line);border-radius:18px;padding:17px 15px 16px;display:flex;flex-direction:column;gap:11px;text-decoration:none;color:var(--ink);overflow:hidden;background:linear-gradient(158deg,#fff,#FBFAF8 60%,#F5F2EC);box-shadow:0 8px 22px rgba(43,33,24,.07)}
+.ini .bt::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cafe),var(--marca2))}
+.ini .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#B58B56,#89613A 55%,#59402B);box-shadow:0 5px 12px rgba(89,64,43,.3),inset 0 1px 0 rgba(255,255,255,.18)}
+.ini .ic svg{width:22px;height:22px;fill:none;stroke:#FBF6EE;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.ini .tt{font:600 20px/1 var(--display)}.ini .ds{font-size:11.5px;line-height:1.35;color:var(--mute)}
 </style>
 <header class="top"><div class="tin"><img src="dl/penteadeiras-coutinho-monograma-metalico.svg" alt="" class="tlogo"><div class="tname"><b>Penteadeiras Coutinho</b><span>manual</span></div><button class="tall" id="tall" aria-label="Baixar tudo">Baixar tudo</button></div></header>
 <main id="app"></main>
 <nav class="tabs" aria-label="Seções"><div class="tabin">
+<a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg><span>Início</span></a>
 <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></a>
 <a href="#posts" data-v="posts"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Posts</span></a>
 <a href="#videos" data-v="videos"><svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span>Vídeos</span></a>
@@ -173,18 +199,24 @@ function drawV(){const it=VL[VI];if(!window.claude&&GAL(it.f))getFile(it.f).catc
  const txt=it.cap||it.tip||'';
  vw.innerHTML=`<div class="vt"><button class="x" id="vx" aria-label="Fechar">✕</button><span class="cn">${VL.length>1?(VI+1)+' de '+VL.length:''}</span><span class="nv">${VL.length>1?'<button id="vp" aria-label="Anterior">‹</button><button id="vn" aria-label="Próxima">›</button>':''}</span></div>
  <div class="vm" id="vm">${media}</div>
- <div class="vb">${it.meta?`<span class="meta">${E(it.meta)}</span>`:''}<h3>${E(it.n||'')}</h3>${txt?`<div class="tx" id="vtx">${E(txt)}</div>${txt.length>180?'<button class="more" id="vmore">Ver legenda completa</button>':''}`:''}
+ <div class="vb">${it.meta?`<span class="meta">${E(it.meta)}</span>`:''}<h3>${E(it.n||'')}</h3>${txt?`<div class="tx" id="vtx">${E(txt)}</div>${txt.length>110||txt.split('\n').length>3?'<button class="more" id="vmore">+ Ver legenda completa</button>':''}`:''}
  <div class="acts"><button class="btn" id="vs">${it.t==='vid'?'Salvar vídeo':'Salvar na galeria'}</button>${it.cap?'<button class="btn ghost" id="vc">Copiar legenda</button>':''}${it.svg?'<button class="btn ghost" id="vsvg">Baixar SVG</button>':''}</div>
  ${it.t==='img'&&!it.kit?'<p class="hint">Dica: no Safari, segure o dedo na imagem e toque em Salvar na Fotos.</p>':''}</div>`;
  $('#vx').onclick=closeV;if($('#vp')){$('#vp').onclick=()=>{VI=(VI-1+VL.length)%VL.length;drawV()};$('#vn').onclick=()=>{VI=(VI+1)%VL.length;drawV()}}
  $('#vs').onclick=e=>saveOne(it.f,e.currentTarget);if($('#vc'))$('#vc').onclick=()=>copy(it.cap);if($('#vsvg'))$('#vsvg').onclick=e=>saveOne(it.svg,e.currentTarget);
- if($('#vmore'))$('#vmore').onclick=e=>{$('#vtx').classList.add('open');e.currentTarget.remove()};
- let x0=null;const m=$('#vm');m.ontouchstart=e=>{x0=e.touches[0].clientX};m.ontouchend=e=>{if(x0===null||VL.length<2)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){VI=(VI+(dx<0?1:-1)+VL.length)%VL.length;drawV()}x0=null}}
+ if($('#vmore'))$('#vmore').onclick=e=>{const o=$('#vtx').classList.toggle('open');e.currentTarget.textContent=o?'Ver menos':'+ Ver legenda completa'};
+ let x0=null,lt=0;const m=$('#vm');const zt=()=>{if(m.querySelector('img'))m.classList.toggle('z')};m.ondblclick=zt;m.ontouchstart=e=>{if(e.touches.length>1||m.classList.contains('z')){x0=null;return}x0=e.touches[0].clientX};m.ontouchend=e=>{const n=Date.now();if(n-lt<300&&e.changedTouches.length===1){zt();lt=0;x0=null;return}lt=n;if(x0===null||VL.length<2||(window.visualViewport&&visualViewport.scale>1.05))return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){VI=(VI+(dx<0?1:-1)+VL.length)%VL.length;drawV()}x0=null}}
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')closeV();if(e.key==='ArrowRight'&&VL.length>1){VI=(VI+1)%VL.length;drawV()}if(e.key==='ArrowLeft'&&VL.length>1){VI=(VI-1+VL.length)%VL.length;drawV()}});
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Legenda copiada ✓'),()=>toast('Não deu para copiar. Segure o dedo no texto.'));else toast('Segure o dedo no texto para copiar.')}
 /* ---------- helpers de tela ---------- */
 const thumbSrc=it=>it.t==='vid'?(it.poster?it.poster+'?v='+(DATA.V||''):''):'dl/'+it.f+'?v='+(DATA.V||'');
-const CATN={todos:'Todos',colecao:'Coleção Dezembro',humor:'Humor',mockups:'Mockups',conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',transp:'Logo transparente',antes:'Antes e depois'};
+const CATN={todos:'Tudo',colecao:'Coleção Dezembro',humor:'Humor',mockups:'Mockups',conteudo:'Conteúdo',editorial:'Estilo revista',datas:'Datas comemorativas',estilos:'Estilos',carrossel:'Carrossel',stories:'Stories',feed:'Feed da marca',som:'Reels',logo:'Logo em movimento',transp:'Logo transparente',antes:'Antes e depois'};
+/* ---------- INÍCIO ---------- */
+function inicio(){const ic={agenda:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/>',posts:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',videos:'<rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M10 9.2l5 2.8-5 2.8z"/>',marca:'<path d="M12 2.6l2.4 6.9H21l-5.3 4.2 2 6.9L12 16.8 6.3 20.6l2-6.9L3 9.5h6.6z"/>'};
+ const B=[['agenda','Agenda','O que postar a cada dia, já com a legenda'],['posts','Posts','Todas as artes do feed e dos stories'],['videos','Vídeos','Reels com som e logo em movimento'],['marca','Marca','Logo, cores, fontes e papelaria']];
+ app.innerHTML=`<section class="view wrap ini"><div class="por"><span>identidade criada por</span><img src="dl/nyde-logo-preto.svg" alt="NYDE Creative"></div><div class="fio"></div>
+ <div class="her"><div class="lw"><img src="dl/penteadeiras-coutinho-logo-redonda-cafe.svg" alt="Penteadeiras Coutinho"></div><div class="bv">Bem-vinda à <i>sua marca</i></div><p class="sb">Tudo o que criamos para você, num lugar só. Toque para explorar.</p></div>
+ <div class="gd">${B.map(([k,t,d])=>`<a class="bt" href="#${k}"><span class="ic"><svg viewBox="0 0 24 24">${ic[k]}</svg></span><span class="tt">${t}</span><span class="ds">${d}</span></a>`).join('')}</div></section>`}
 /* ---------- AGENDA ---------- */
 const P=DATA.PLAN;const now=new Date();const tk=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0');
 let SEL=(P.find(p=>p.k===tk&&p.y===now.getFullYear())||P[0]).k,MI=null;
@@ -213,17 +245,24 @@ function posts(){const cats=['todos','colecao','humor','mockups','conteudo','edi
  <div class="chips">${cats.map(c=>`<button class="chip${c===PF?' on':''}" data-c="${c}">${CATN[c]}<small>${DATA.posts.filter(x=>c==='todos'||x.c===c).length}</small></button>`).join('')}</div>
  <div class="bar"><p>${list.length} ${PF==='stories'?'stories':'artes'}${PF==='carrossel'?' · poste na ordem, juntos':''}${PF==='conteudo'?' · a data sugerida aparece na arte':PF==='colecao'?' · poste do Nº 01 ao 12, na ordem, para formar o mosaico':''}${PF==='todos'?' · posts e stories de todas as seções':''}</p><button class="btn ghost sm" id="sall">Salvar todos</button></div>
  <div class="grid">${list.map((x,i)=>`<button class="th" style="aspect-ratio:${r}" data-i="${i}" data-pf="${E(x.t==='img'?x.f:'')}"><img src="${E(thumbSrc(x))}" alt="${E(x.n)}" loading="lazy">${x.d?`<span class="dt">${x.d}</span>`:''}${x.t==='vid'?'<span class="play"></span>':''}</button>`).join('')}</div></section>`;
- app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{PF=b.dataset.c;posts()});app.querySelectorAll('.th').forEach(b=>b.onclick=()=>openV(list,+b.dataset.i));
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{e.preventDefault();PF=b.dataset.c;const x=scrollY;posts();scrollTo(0,x)});app.querySelectorAll('.th').forEach(b=>b.onclick=()=>openV(list,+b.dataset.i));
  $('#sall').onclick=e=>saveMany(list.map(x=>x.f),e.currentTarget);watch()}
 /* ---------- VÍDEOS ---------- */
+let VF='tudo';const OPEN={};
+function more(id,n){return n>8&&!OPEN[id]?`<button class="morebtn" data-more="${id}">+ ver todas (${n})</button>`:''}
 function videos(){const G=[['revel','Vídeos de revelação','No estilo dos vídeos de tendência: papel rasgando, cartaz na parede, adesivo. Servem para Reels e para stories.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['logo','Logo em movimento','Sem som: escolha a música no Instagram.'],['transp','Logo animada transparente','Sem fundo (webm), para colocar a logo animada por cima dos seus vídeos no CapCut ou em outro editor. No iPhone a prévia pode não tocar: baixe e abra no editor.'],['antes','Antes e depois','A logo antes e depois, etiquetas e encerramento para montar com os vídeos das penteadeiras no CapCut.']];
- app.innerHTML=`<section class="view wrap"><p class="eyb">Vídeos</p><h1 class="h1">Reels e <i>animações</i></h1>${G.map(([c,n,d])=>{const l=DATA.vids.filter(x=>x.c===c).map(x=>({...x,meta:n}));return `<div class="grp"><h2>${n}</h2><p>${d}</p><div class="g2">${l.map((x,i)=>`<div><button class="th" style="aspect-ratio:${x.t==='img'?'1/1':'9/16'};${x.dark?'background:#4a4a4e;padding:12%':''}" data-g="${c}" data-i="${i}"><img src="${E(thumbSrc(x)||'')}" alt="" loading="lazy" style="${x.dark?'object-fit:contain':''}">${x.t==='vid'?'<span class="play"></span>':''}</button><p class="cap1">${E(x.n)}</p></div>`).join('')}</div></div>`}).join('')}</section>`;
+ const GG=G.filter(g=>DATA.vids.some(x=>x.c===g[0]));const show=GG.filter(g=>VF==='tudo'||g[0]===VF);
+ app.innerHTML=`<section class="view wrap"><p class="eyb">Vídeos</p><h1 class="h1">Reels e <i>animações</i></h1>
+ <div class="chips"><button class="chip${VF==='tudo'?' on':''}" data-vf="tudo">Tudo<small>${DATA.vids.length}</small></button>${GG.map(g=>`<button class="chip${VF===g[0]?' on':''}" data-vf="${g[0]}">${g[1]}<small>${DATA.vids.filter(x=>x.c===g[0]).length}</small></button>`).join('')}</div>
+ ${show.map(([c,n,d])=>{const all=DATA.vids.filter(x=>x.c===c);const id='v-'+c;const l=(all.length>8&&!OPEN[id])?all.slice(0,6):all;return `<div class="grp"><h2>${n}<span class="ct">${all.length}</span></h2><p>${d}</p><div class="g2">${l.map((x,i)=>`<div><button class="th" style="aspect-ratio:${x.t==='img'?'1/1':(x.r||'9/16')};${x.dark?'background:#4a4a4e;padding:12%':''}" data-g="${c}" data-i="${i}"><img src="${E(thumbSrc(x)||'')}" alt="" loading="lazy" style="${x.dark?'object-fit:contain':''}">${x.t==='vid'?'<span class="play"></span>':''}</button><p class="cap1">${E(x.n)}</p></div>`).join('')}</div>${more(id,all.length)}</div>`}).join('')}</section>`;
+ app.querySelectorAll('[data-vf]').forEach(b=>b.onclick=e=>{e.preventDefault();VF=b.dataset.vf;videos()});
+ app.querySelectorAll('[data-more]').forEach(b=>b.onclick=e=>{e.preventDefault();OPEN[b.dataset.more]=1;const y=scrollY;videos();scrollTo(0,y)});
  app.querySelectorAll('.th').forEach(b=>b.onclick=()=>{const c=b.dataset.g;const l=DATA.vids.filter(x=>x.c===c).map(x=>({...x,meta:G.find(g=>g[0]===c)[1]}));openV(l,+b.dataset.i)})}
 /* ---------- MARCA ---------- */
 function marca(){const M=DATA.M;
  app.innerHTML=`<section class="view wrap"><div class="hero"><img src="dl/penteadeiras-coutinho-logo-metalica.svg" alt="Penteadeiras Coutinho"><p class="sub" style="margin:0">Todos os arquivos da marca. Toque para ver e baixar em PNG ou SVG.</p></div>
- <div class="jump">${[...M.map(s=>[s.id,s.n]),['cores','Cores'],['fontes','Fontes'],['papelaria','Papelaria'],['regras','Regras']].map(([id,n])=>`<a class="chip" href="#marca" data-j="${id}">${n}</a>`).join('')}</div>
- ${M.map((s,si)=>`<div class="grp" id="m-${s.id}"><h2>${s.n}</h2><p>${E(s.d)}</p><div class="kg">${s.it.map((x,i)=>`<button class="kt" data-s="${si}" data-i="${i}"><div class="pv ${x.bg==='chk'?'chk':''} ${x.full?'full':''}" style="${x.bg&&x.bg!=='chk'?'background:'+E(x.bg):''}"><img src="dl/${E(x.pv)}" alt="" loading="lazy"></div><span>${E(x.n)}</span></button>`).join('')}</div></div>`).join('')}
+ <div class="jump">${[['topo','Tudo'],...M.map(s=>[s.id,s.n]),['cores','Cores'],['fontes','Fontes'],['papelaria','Papelaria'],['regras','Regras']].map(([id,n])=>`<a class="chip${id==='topo'?' on':''}" href="#marca" data-j="${id}">${n}</a>`).join('')}</div>
+ ${M.map((s,si)=>`<div class="grp" id="m-${s.id}"><h2>${s.n}<span class="ct">${s.it.length}</span></h2><p>${E(s.d)}</p><div class="kg">${((s.it.length>8&&!OPEN['m-'+s.id])?s.it.slice(0,6):s.it).map((x,i)=>`<button class="kt" data-s="${si}" data-i="${i}"><div class="pv ${x.bg==='chk'?'chk':''} ${x.full?'full':''}" style="${x.bg&&x.bg!=='chk'?'background:'+E(x.bg):''}"><img src="dl/${E(x.pv)}" alt="" loading="lazy"></div><span>${E(x.n)}</span></button>`).join('')}</div>${more('m-'+s.id,s.it.length)}</div>`).join('')}
  <div class="grp" id="m-cores"><h2>Cores</h2><p>Café e creme são a base. O bronze aparece nos detalhes, como um reflexo de metal. Toque para copiar o código.</p><div class="sw">${DATA.cores.map(([n,h,u])=>`<button class="swc" data-hex="${h}"><i style="background:${n==='Bronze'?'linear-gradient(110deg,#89613A,#D8B98A 50%,#89613A)':h}"></i><span><b>${n}</b> <code>${h}</code><br>${u}</span></button>`).join('')}</div></div>
  <div class="grp" id="m-fontes"><h2>Fontes</h2><p>Todas gratuitas no Google Fonts e no Canva.</p>
  <div class="ty"><div style="font:500 52px/1 var(--display)">Aa Bb Cc</div><small>Cormorant Garamond · títulos e frases</small></div>
@@ -232,13 +271,14 @@ function marca(){const M=DATA.M;
  <div class="grp" id="m-papelaria"><h2>Papelaria</h2><p>PDFs com 3 mm de sangria, prontos para a gráfica.</p>${DATA.papel.map((p,pi)=>`<div class="pp"><div class="im"><button data-pp="${pi}" data-w="fr"><img src="dl/${E(p.fr)}" alt="" loading="lazy"></button><button data-pp="${pi}" data-w="vs"><img src="dl/${E(p.vs)}" alt="" loading="lazy"></button></div><div class="tx"><p class="eyb">${E(p.s)} · frente e verso</p><h3>${E(p.n)}</h3><p>${E(p.d)}</p><button class="btn sm" data-pdf="${E(p.pdf)}">Baixar PDF da gráfica</button></div></div>`).join('')}</div>
  <div class="grp" id="m-regras"><h2>Regras de uso</h2><ul class="rules"><li><b>Respiro:</b> deixe espaço livre em volta da logo, do tamanho da letra P de PENTEADEIRAS.</li><li><b>Tamanho mínimo:</b> 3 cm no impresso e 120 px na tela. Abaixo disso, use a versão reforçada ou só o símbolo.</li><li><b>Não faça:</b> esticar, girar, trocar as cores, colocar sombra ou usar a versão escura em fundo escuro.</li><li><b>Sobre foto:</b> a logo fica na parte de baixo ou no centro com véu claro, nunca sobre a peça principal.</li></ul></div></section>`;
  app.querySelectorAll('.kt').forEach(b=>b.onclick=()=>{const s=M[+b.dataset.s];openV(s.it.map(x=>({...x,kit:1,meta:s.n})),+b.dataset.i)});
- app.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById('m-'+a.dataset.j);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})});
+ app.querySelectorAll('[data-more]').forEach(b=>b.onclick=e=>{e.preventDefault();OPEN[b.dataset.more]=1;const y=scrollY;marca();scrollTo(0,y)});
+ app.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();app.querySelectorAll('[data-j]').forEach(z=>z.classList.toggle('on',z===a));if(a.dataset.j==='topo'){scrollTo({top:0,behavior:'smooth'});return}const t=document.getElementById('m-'+a.dataset.j);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})});
  app.querySelectorAll('.swc').forEach(b=>b.onclick=()=>{const h=b.dataset.hex;navigator.clipboard?navigator.clipboard.writeText(h).then(()=>toast('Cor '+h+' copiada'),()=>toast('Código: '+h)):toast('Código: '+h)});
  app.querySelectorAll('[data-pp]').forEach(b=>b.onclick=()=>{const p=DATA.papel[+b.dataset.pp];const l=[{f:p.fr,t:'img',n:p.n+' · frente',meta:'Papelaria'},{f:p.vs,t:'img',n:p.n+' · verso',meta:'Papelaria'}];openV(l,b.dataset.w==='fr'?0:1)});
  app.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>saveOne(b.dataset.pdf,b))}
 /* ---------- rotas ---------- */
-const V={agenda,posts,videos,marca};
-function route(){const v=(location.hash||'#agenda').slice(1);const f=V[v]||agenda;document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===(V[v]?v:'agenda')));closeV();f();if(v!=='marca')scrollTo(0,0)}
+const V={inicio,agenda,posts,videos,marca};
+function route(){const v=(location.hash||'#inicio').slice(1);const f=V[v]||inicio;document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===(V[v]?v:'inicio')));closeV();f();if(v!=='marca')scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 /* baixar tudo (computador) */
 $('#tall').onclick=async e=>{const b=e.currentTarget;if(!window.JSZip){toast('Abra no computador para baixar tudo.');return}if(!confirm||true){}b.disabled=true;const z=new JSZip();let i=0;for(const n of DATA.ALL){b.textContent=(++i)+'/'+DATA.ALL.length;try{const r=await fetch('dl/'+n);z.file(n,await r.blob())}catch(x){}}b.textContent='Compactando…';const blob=await z.generateAsync({type:'blob'});b.disabled=false;b.textContent='Baixar tudo';const dl=await getDl();if(dl){try{await dl.save({filename:'penteadeiras-coutinho-identidade.zip',data:blob})}catch(x){}}else aDown('penteadeiras-coutinho-identidade.zip',blob)};
