@@ -137,5 +137,14 @@ save('padrao-claro', padrao(C['osso'], C['preto'], .14), 2400, jpg=True)
 save('padrao-escuro', padrao(C['preto'], C['prata'], .28), 2400, jpg=True)
 save('padrao-musgo', padrao(C['musgo'], C['osso'], .2), 2400, jpg=True)
 json.dump(jobs, open('out/jobs-kit.json', 'w')); json.dump(files, open('out/files-kit.json', 'w'))
-json.dump(dict(LOGO=LOGO, LB=[LX0, LY0, LW, LH], MONO=MONO, MB=[MX0, MY0, MW, MH], TAG=TAG, TAGW=TAGW, C=C), open('out/shapes.json', 'w'))
+_ms = re.findall(r'M[^M]+', MONO); _ab = [bbox(sp) for sp in _ms]
+ANA = ''.join(sp for sp, bx in zip(_ms, _ab) if bx[3] - bx[2] > 600)  # A sem acento (contorno + miolo)
+_aa = [bx for bx in _ab if bx[3] - bx[2] > 600]
+AX0, AX1, AY0, AY1 = min(b[0] for b in _aa), max(b[1] for b in _aa), min(b[2] for b in _aa), max(b[3] for b in _aa)
+# letra A solta, para usar em frases (com e sem acento)
+for nm, col in [('preto', C['preto']), ('branco', C['branco']), ('musgo', C['musgo'])]:
+    k = 1800 / (AY1 - AY0); w = (AX1 - AX0) * k
+    save(f'letra-a-{nm}', svg(round(w + 120), 1920, f'<path fill="{col}" fill-rule="evenodd" transform="translate(60 60) scale({k:.5f}) translate({-AX0:.1f} {-AY0:.1f})" d="{ANA}"/>'), 1200, transparent=True)
+json.dump(dict(ANA=ANA, AB=[AX0, AY0, AX1 - AX0, AY1 - AY0], LOGO=LOGO, LB=[LX0, LY0, LW, LH], MONO=MONO, MB=[MX0, MY0, MW, MH], TAG=TAG, TAGW=TAGW, C=C), open('out/shapes.json', 'w'))
 print(len(jobs), 'jobs')
+json.dump(jobs, open('out/jobs-kit.json', 'w')); json.dump(files, open('out/files-kit.json', 'w'))

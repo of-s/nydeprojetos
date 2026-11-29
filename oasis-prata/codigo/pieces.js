@@ -23,7 +23,7 @@ add({ id: 'feed-08', cat: 'feed', k: 'paleta', bg: 'osso', n: 'Nossas cores',
   cap: 'Preto, prata, osso e o verde da mata: as cores da Oásis 🌿\n\nTudo o que a gente cria nasce daqui.' + BIO + '\n\n' + H });
 add({ id: 'feed-09', cat: 'feed', k: 'fotoLogo', foto: 'f13', pos: '50% 20%', ey: 'Anel solitário', t: 'Um anel e pronto.', n: 'Anel solitário',
   cap: 'Sabe quando um anel já resolve o look? Esse é o caso 💍\n\nDelicado, brilhante e combina com tudo.' + BIO + '\n\n' + H });
-add({ id: 'feed-10', cat: 'feed', k: 'frase', bg: 'musgo', t: 'Seu <i>oásis</i> de prata.', n: 'Seu oásis de prata',
+add({ id: 'feed-10', cat: 'feed', k: 'frase', bg: 'musgo', t: 'Seu <i>o{Á}sis</i> de prata.', n: 'Seu oásis de prata',
   cap: 'Um cantinho pra você se encontrar no espelho 🌿\n\nBem-vinda ao seu oásis.' + BIO + '\n\n' + H });
 add({ id: 'feed-11', cat: 'feed', k: 'fotoLogo', foto: 'f10', pos: '50% 25%', ey: 'Look branco', t: 'Prata combina com branco. Sempre.', n: 'Look branco',
   cap: 'Look todo branco e prata nos detalhes: não tem como errar 🤍\n\nJá tá pensando no da virada?' + BIO + '\n\n' + H });
@@ -136,5 +136,27 @@ add({ id: 'glow-02', cat: 'colecoes', k: 'mosaico', fotos: ['f50', 'f51', 'f47',
   cap: 'Glow em quatro tempos 💫\n\nQual dessas fotos é a sua cara?' + BIO + '\n\n' + H });
 S({ id: 'story-12', k: 'sZap', bg: 'osso', n: 'Pedidos pelo WhatsApp', tip: 'Cole a figurinha de link (wa.me/5521991820325) no espaço marcado.' });
 S({ id: 'story-11', k: 'sLink', up: 1, lab: 'menção @_millenamarins aqui', foto: 'f48', pos: '50% 30%', ey: 'Quem faz', t: 'Conheça a <i>dona</i>', n: 'Conheça a dona (story)', tip: 'Cole a figurinha de menção @_millenamarins no espaço marcado.' });
+
+
+// ---------- FRASES COM O Á (a letra A da logo dentro do texto) ----------
+const FA = (o) => add(Object.assign({ cat: 'frases', k: 'fraseA' }, o));
+FA({ id: 'frase-01', bg: 'osso', ey: 'Oásis', t: 'Seja o seu próprio <i>o{Á}sis.</i>', n: 'Seja o seu próprio oásis',
+  cap: 'Seja o seu próprio oásis 🌿\n\nAquele lugar onde você respira, se cuida e se enfeita pra você mesma.' + BIO + '\n\n' + H });
+FA({ id: 'frase-02', bg: 'preto', ey: 'Coleção Aura', t: '{A}ura é o que fica <i>quando você sai.</i>', fs: 104, n: 'Aura é o que fica',
+  cap: 'Aura é o que fica quando você sai da sala ✨\n\nA coleção Aura foi feita pra isso.' + BIO + '\n\n' + H });
+add({ id: 'frase-03', cat: 'frases', k: 'fotoLogo', foto: 'f20', pos: '50% 22%', ey: 'Coleção Alura', t: '{A}lura: menos é mais.', n: 'Alura: menos é mais',
+  cap: 'Alura: menos é mais 🤍\n\nPeças delicadas que não gritam, mas marcam.' + BIO + '\n\n' + H });
+FA({ id: 'frase-04', bg: 'musgo', ey: 'Prata', t: 'Pr{a}ta que <i>acompanha</i> você.', n: 'Prata que acompanha você',
+  cap: 'Do café da manhã ao rolê da noite: prata que acompanha você ✨' + BIO + '\n\n' + H });
+add({ id: 'frase-05', cat: 'frases', k: 'fotoLogo', foto: 'f32', pos: '50% 25%', ey: 'Coleção Aura', t: '{A}titude também brilha.', n: 'Atitude também brilha',
+  cap: 'Atitude também brilha, e combina com prata 💫' + BIO + '\n\n' + H });
+FA({ id: 'frase-06', bg: 'osso', ey: 'Você', t: 'Você é um <i>o{Á}sis</i> em pleno deserto.', fs: 108, n: 'Você é um oásis',
+  cap: 'Você é uma pequena região fértil em pleno deserto ✨\n\nNunca esquece disso.' + BIO + '\n\n' + H });
+add({ id: 'frase-07', cat: 'frases', k: 'posterFoto', foto: 'f52', pos: '30% 30%', bg: 'preto', t: '{A}mor-próprio <i>também brilha.</i>', n: 'Amor-próprio também brilha',
+  cap: 'Amor-próprio também brilha 🤍\n\nSe enfeita pra você.' + BIO + '\n\n' + H });
+FA({ id: 'frase-08', bg: 'preto', ey: 'Novidade', t: '{A}cabou de <i>chegar.</i>', n: 'Acabou de chegar',
+  cap: 'Acabou de chegar e já tá no site 👀✨\n\nCorre que tem pouca unidade.' + BIO + '\n\n' + H });
+S({ id: 'story-13', k: 'sFrase', bg: 'osso', t: '{A}cabou de <i>chegar</i>', n: 'Acabou de chegar (story)', tip: 'Poste quando entrar peça nova e cole a figurinha de link embaixo.' });
+S({ id: 'story-14', k: 'sFrase', bg: 'preto', t: 'Seu <i>o{Á}sis</i> de prata', n: 'Seu oásis de prata (story)', tip: 'Bom para abrir a semana ou fechar os stories do dia.' });
 
 if (typeof module !== 'undefined') module.exports = { L, H, D }; else window.PIECES = L, window.DEST = D;

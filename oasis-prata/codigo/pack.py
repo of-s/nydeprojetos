@@ -113,7 +113,7 @@ def vivo(f, seed=0):
     if f not in Vivo.cache: Vivo.cache[f] = Vivo(f, seed)
     return Vivo.cache[f]
 
-def framed(f, W, H, t, z=1.04, band=None, live=True, bw=False):
+def framed(f, W, H, t, z=1.04, band=None, live=False, bw=False):
     """Foto f enquadrada pelo rosto (rosto inteiro, acima da faixa `band`), com fundo vivo."""
     src = vivo(f).frame(t) if (live and f in F) else Image.open(f'fotos/{f}.jpg').convert('RGB')
     band = band if band is not None else H - 40
@@ -176,7 +176,7 @@ def mata_viva(W, H, name, fotos, frase='Seu oásis de prata'):
                 lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
                 spaced(dl, W / 2, H * .74 + W * .12, frase.upper(), jost(int(W * .026), 400), (255, 255, 255, int(255 * e)), W * .012); im.paste(lay, (0, 0), lay)
         return im
-    tot = n / FPS; ev = [(0, wind(tot), .55), (0, pad(tot), .5)] + [(i * seg + seg - fade, chime(880 if i % 2 else 1046.5), .35) for i in range(len(fotos))] + [(len(fotos) * seg, bell(), .5)]
+    tot = n / FPS; ev = [(0, pad(tot), .8)] + [(i * seg + seg - fade, chime(880 if i % 2 else 1046.5), .35) for i in range(len(fotos))] + [(len(fotos) * seg, bell(), .5)]
     encode(frame, n, W, H, ev, f'{OUT}/{P}{name}.mp4')
 
 # ======================= 2. ACELERA com fundo vivo =======================
@@ -199,7 +199,7 @@ def acelera_vivo(W, H, name, fotos, panels=('preto', 'musgo', 'padrao', 'osso'))
         im = Image.new('RGB', (W, H), {'preto': PRETO, 'musgo': MUSGO, 'osso': OSSO}[v]); return logo_on(im, W, H, 'b' if v == 'osso' else 'w')
     ev = []
     for i, c in enumerate(cuts[1:-1]): ev += [(c / FPS - .05, swoosh(.18 + .2 * (seq[i] / 14)), .45), (c / FPS, click(), .55)]
-    ev += [(0, wind(n / FPS), .25), (cuts[-1] / FPS - 1, riser(1), .7), (cuts[-1] / FPS, impact(), 1), (cuts[-1] / FPS + .05, bell(), .5)]
+    ev += [(cuts[-1] / FPS - 1, riser(1), .7), (cuts[-1] / FPS, impact(), 1), (cuts[-1] / FPS + .05, bell(), .5)]
     encode(frame, n, W, H, ev, f'{OUT}/{P}{name}.mp4')
 
 # ======================= 3. LOGO EM MOVIMENTO (6) =======================
@@ -336,7 +336,7 @@ def grade(W, H, name, fotos):
     ev = [(.8 + .2 * j, pop(), .5) for j in range(9)] + [(T_in + (T_col - T_in) * j / 9, click(), .4) for j in range(9)] + [(T_col, riser(1), .5)]
     acc = cut_t
     for dd in cut_d: ev += [(acc, swoosh(.2), .5), (acc, click(), .5)]; acc += dd
-    ev += [(end_t, impact(), .9), (end_t, bell(), .45), (0, wind(n / FPS), .2)]
+    ev += [(end_t, impact(), .9), (end_t, bell(), .45)]
     encode(frame, n, W, H, ev, f'{OUT}/{P}{name}.mp4')
 
 # ======================= 5. ROLETA =======================
@@ -511,15 +511,15 @@ def encerramento(W, H, name, foto):
         spaced(dl, W / 2, H / 2 + W * .21, 'PEÇAS NO LINK DA BIO', jost(int(W * .026), 400), (255, 255, 255, int(220 * e2)), W * .012)
         spaced(dl, W / 2, H / 2 + W * .29, 'WHATSAPP (21) 99182-0325', jost(int(W * .026), 400), (255, 255, 255, int(220 * e2)), W * .01); im.paste(lay, (0, 0), lay)
         return im
-    encode(frame, n, W, H, [(0, wind(3.2), .3), (.5, swoosh(.5), .5), (.9, chime(), .45)], f'{OUT}/{P}{name}.mp4')
+    encode(frame, n, W, H, [(.5, swoosh(.5), .5), (.9, chime(), .45)], f'{OUT}/{P}{name}.mp4')
 
 # ======================= lista do pack =======================
 FOLHAS = ['f04', 'f27', 'f15', 'f20', 'f52', 'f09', 'f13', 'f47', 'f43', 'f02']
 DONA = ['f52', 'f48', 'f50', 'f45', 'f51', 'f34', 'f33', 'f44', 'f47']
 JOBS = {
- 'mata-viva': lambda: mata_viva(1080, 1920, 'reels-mata-viva', FOLHAS[:7]),
- 'mata-viva-4x5': lambda: mata_viva(1080, 1350, 'feed-mata-viva-4x5', FOLHAS[:6]),
- 'mata-viva-dona': lambda: mata_viva(1080, 1920, 'reels-mata-viva-dona', DONA, 'Quem faz a Oásis'),
+ 'suave': lambda: mata_viva(1080, 1920, 'reels-suave', FOLHAS[:7]),
+ 'suave-4x5': lambda: mata_viva(1080, 1350, 'feed-suave-4x5', FOLHAS[:6]),
+ 'suave-dona': lambda: mata_viva(1080, 1920, 'reels-suave-dona', DONA, 'Quem faz a Oásis'),
  'acelera': lambda: acelera_vivo(1080, 1920, 'reels-acelera-fotos', ['f04', 'f20', 'f15', 'f09', 'f27', 'f18', 'f02', 'f13', 'f16', 'f32', 'f43', 'f10', 'f34', 'f12', 'f14']),
  'acelera-4x5': lambda: acelera_vivo(1080, 1350, 'feed-acelera-4x5', ['f04', 'f20', 'f15', 'f09', 'f27', 'f18', 'f02', 'f13', 'f16', 'f32', 'f43', 'f10', 'f34', 'f12', 'f14']),
  'acelera-dona': lambda: acelera_vivo(1080, 1920, 'reels-acelera-dona', DONA),

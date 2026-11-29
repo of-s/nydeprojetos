@@ -28,12 +28,17 @@ body{background:transparent}
 <script>
 const SH=window.SH,[LX,LY,LW,LH]=SH.LB,[MX,MY,MW,MH]=SH.MB;
 const COL={preto:'#141414',osso:'#F4F2ED',branco:'#FFFFFF',musgo:'#565A3A',prata:'#BFC1C0',grafite:'#3A3A38',areia:'#B6966E',pc:'#DCDDDA'};
-const logo=(c,w)=>`<svg width="${w}" height="${w*LH/LW}" viewBox="${LX} ${LY} ${LW} ${LH}"><path fill="${c}" fill-rule="evenodd" d="${SH.LOGO}"/></svg>`;
-const mono=(c,h)=>`<svg width="${h*MW/MH}" height="${h}" viewBox="${MX} ${MY} ${MW} ${MH}"><path fill="${c}" fill-rule="evenodd" d="${SH.MONO}"/></svg>`;
+const logo=(c,w)=>`<svg class="lgsvg" data-k="logo" width="${w}" height="${w*LH/LW}" viewBox="${LX} ${LY} ${LW} ${LH}"><path fill="${c}" fill-rule="evenodd" d="${SH.LOGO}"/></svg>`;
+const [AX,AY,AW,AH]=SH.AB;
+// letra A da marca dentro do texto: {A} sem acento, {Á} com acento (altura da maiúscula da Cormorant)
+const GA=`<svg class="ga" viewBox="${AX} ${AY} ${AW} ${AH}" style="height:.67em;width:${(.67*AW/AH).toFixed(3)}em;vertical-align:0;margin:0 .02em;fill:currentColor;overflow:visible"><path fill-rule="evenodd" d="${SH.ANA}"/></svg>`;
+const GAA=`<svg class="ga" viewBox="${MX} ${MY} ${MW} ${MH}" style="height:${(.67*MH/AH).toFixed(3)}em;width:${(.67*MW/AH).toFixed(3)}em;vertical-align:0;margin:0 .02em;fill:currentColor;overflow:visible"><path fill-rule="evenodd" d="${SH.MONO}"/></svg>`;
+const glyphs=h=>h.replace(/\{[Aa]\}/g,GA).replace(/\{Á\}/g,GAA);
+const mono=(c,h,pt)=>`<svg ${pt?"":`class="lgsvg" data-k="mono"`} width="${h*MW/MH}" height="${h}" viewBox="${MX} ${MY} ${MW} ${MH}"><path fill="${c}" fill-rule="evenodd" d="${SH.MONO}"/></svg>`;
 const ink=bg=>bg==='preto'||bg==='musgo'?COL.osso:COL.preto;
 const foto=(f,pos)=>`<div class="ph" style="background-image:url(fotos/${f}.jpg);background-position:${pos||'50% 30%'}"></div>`;
 // padrão de Á (só símbolos inteiros, dentro da área)
-function pattern(c,W,H,step=170,h=78,op=.09,clear=null){let s='';for(let r=0;r*step<H+step;r++)for(let k=0;k*step<W+step;k++){const x=70+k*step+(r%2?step/2:0),y=60+r*step;const w=h*MW/MH;if(x<40||x+w>W-40||y<40||y+h>H-40)continue;if(clear&&x+w>clear[0]&&x<clear[2]&&y+h>clear[1]&&y<clear[3])continue;s+=`<div class="abs" style="left:${x}px;top:${y}px;opacity:${op}">${mono(c,h)}</div>`}return s}
+function pattern(c,W,H,step=170,h=78,op=.09,clear=null){let s='';for(let r=0;r*step<H+step;r++)for(let k=0;k*step<W+step;k++){const x=70+k*step+(r%2?step/2:0),y=60+r*step;const w=h*MW/MH;if(x<40||x+w>W-40||y<40||y+h>H-40)continue;if(clear&&x+w>clear[0]&&x<clear[2]&&y+h>clear[1]&&y<clear[3])continue;s+=`<div class="abs" style="left:${x}px;top:${y}px;opacity:${op}">${mono(c,h,1)}</div>`}return s}
 const ICON={
  sobre:'<circle cx="50" cy="36" r="14"/><path d="M24 80c3-16 14-24 26-24s23 8 26 24"/>',
  colecoes:'<rect x="22" y="22" width="24" height="24" rx="3"/><rect x="54" y="22" width="24" height="24" rx="3"/><rect x="22" y="54" width="24" height="24" rx="3"/><rect x="54" y="54" width="24" height="24" rx="3"/>',
@@ -49,8 +54,12 @@ const icon=(k,c,s,sw=2.2)=>`<svg width="${s}" height="${s}" viewBox="0 0 100 100
 const K={
 fotoLogo:p=>`${foto(p.foto,p.pos)}<div class="shade"></div>
  <div class="abs cen" style="bottom:76px;color:#fff;display:flex;flex-direction:column;align-items:center"><p class="ey" style="opacity:.9">${p.ey}</p><p class="ttl" style="font-size:62px;margin:20px 110px 0;max-width:860px">${p.t}</p><div class="lg" style="margin-top:44px">${logo('#fff',200)}</div></div>`,
+fraseA:p=>{const c=ink(p.bg);return `<div class="abs cen" style="top:150px;color:${c}"><p class="ey" style="font-size:22px;opacity:.7">${p.ey||''}</p><div class="rule" style="width:60px;margin-top:30px"></div></div>
+ <div class="abs" style="left:100px;right:100px;top:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;color:${c}"><p class="ttl" style="font-size:${p.fs||120}px">${p.t}</p></div>
+ ${p.sub?`<div class="abs cen" style="bottom:230px;color:${c}"><p style="font:300 30px Jost;opacity:.75">${p.sub}</p></div>`:''}
+ <div class="abs cen lg" style="bottom:110px">${logo(c,200)}</div>`},
 frase:p=>{const c=ink(p.bg);return `${pattern(c,1080,1350,180,70,.07,[90,330,990,1040])}
- <div class="abs cen lg" style="top:120px">${mono(c,120)}</div>
+ ${/\{[AaÁ]\}/.test(p.t)?'':`<div class="abs cen lg" style="top:120px">${mono(c,120)}</div>`}
  <div class="abs cen" style="top:470px;color:${c}"><p class="ttl" style="font-size:118px;margin:0 90px">${p.t}</p>${p.sub?`<p class="ey" style="font-size:22px;margin-top:46px;opacity:.75">${p.sub}</p>`:''}</div>
  <div class="abs cen lg" style="bottom:110px">${logo(c,230)}</div>`},
 colecoes:p=>{const cs=[['alura','Alura'],['street','Street'],['glow','Glow'],['aura','Aura']];return `
@@ -137,7 +146,7 @@ sNatal:p=>`${foto(p.foto,p.pos)}<div class="abs" style="inset:0;background:linea
  <div class="abs cen" style="top:1000px;color:#fff"><p class="ey">Natal</p><p class="ttl" style="font-size:88px;margin-top:16px">Garanta o <i>presente</i></p><p style="font:300 32px Jost;margin-top:18px;opacity:.85">com antecedência, pra chegar a tempo</p></div>
  <div class="abs" style="left:240px;right:240px;top:1310px;height:130px;border:2px dashed rgba(255,255,255,.6);border-radius:70px;display:flex;align-items:center;justify-content:center"><p class="ey" style="font-size:20px;color:rgba(255,255,255,.8)">link ou contagem aqui</p></div>
  <div class="abs cen lg" style="bottom:300px">${logo('#fff',200)}</div>`,
-sFrase:p=>{const c=ink(p.bg);return `${pattern(c,1080,1920,180,70,.07,[60,560,1020,1360])}<div class="abs cen" style="top:640px;color:${c}"><div class="lg">${mono(c,130)}</div><p class="ttl" style="font-size:140px;margin-top:50px">${p.t}</p></div><div class="abs cen lg" style="bottom:340px">${logo(c,220)}</div>`},
+sFrase:p=>{const c=ink(p.bg);return `${pattern(c,1080,1920,180,70,.07,[60,560,1020,1360])}<div class="abs cen" style="top:640px;color:${c}"><div class="lg">${/\{[AaÁ]\}/.test(p.t)?'':mono(c,130)}</div><p class="ttl" style="font-size:140px;margin-top:50px">${p.t}</p></div><div class="abs cen lg" style="bottom:340px">${logo(c,220)}</div>`},
 sSemana:p=>`<div class="abs cen" style="top:300px"><p class="ey" style="color:var(--mute)">Segunda-feira</p><p class="ttl" style="font-size:100px;margin-top:16px">Novidades <i>da semana</i></p></div>
  <div class="abs" style="left:110px;right:110px;top:640px;display:grid;grid-template-columns:1fr 1fr;gap:22px">${['f05','f04','f11','f13'].map(f=>`<div style="position:relative;height:440px;border-radius:26px;overflow:hidden">${foto(f,'50% 25%')}</div>`).join('')}</div>
  <div class="abs cen" style="top:1600px"><p style="font:300 32px Jost;color:var(--grafite)">tudo no site · link na bio</p></div>
@@ -149,28 +158,79 @@ previaDestaques:p=>`<div class="abs cen" style="top:110px"><p class="ey" style="
 };
 const id=new URLSearchParams(location.search).get("id"),p=PIECES.find(x=>x.id===id);const st=document.getElementById('st');
 st.style.width=p.w+'px';st.style.height=p.h+'px';st.className='bg-'+(p.bg||'preto');
-st.innerHTML=K[p.k](p);
+st.innerHTML=glyphs(K[p.k](p));
 </script>
 <script src="html-to-image.js"></script>
 <script>
-// ---- modo edição (App): ?edit=1 deixa os textos tocáveis e salva a imagem nova ----
+// ---- modo edição (App): ?edit=1 → textos tocáveis, mover (✥) textos e logo, trocar estilo/cor da logo (+), salvar imagem ----
 (function(){
  const q=new URLSearchParams(location.search); if(!q.get('edit'))return;
  const st=document.getElementById('st'), KEY='oasis-edit-'+q.get('id');
- const nodes=[...st.querySelectorAll('p,span,div')].filter(el=>!el.closest('svg')&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
- let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
- if(saved&&saved.length===nodes.length)nodes.forEach((n,i)=>n.innerHTML=saved[i]);
- const css=document.createElement('style');css.textContent=`html,body{margin:0;background:#0E0E0D;overflow:hidden}[contenteditable]{outline:2px dashed rgba(86,90,58,.0);outline-offset:6px;border-radius:4px;cursor:text}[contenteditable]:hover,[contenteditable]:focus{outline-color:rgba(190,200,140,.95)}`;document.head.appendChild(css);
- nodes.forEach(n=>{n.contentEditable='true';n.spellcheck=false;n.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify(nodes.map(x=>x.innerHTML)))}catch(e){};parent.postMessage({oasis:'edited'},'*')});
+ const texts=[...st.querySelectorAll('p,span,div')].filter(el=>!el.closest('svg')&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+ // cada logo vira uma unidade (span) que pode ser movida e trocada
+ const logos=[...st.querySelectorAll('svg.lgsvg')].map(s=>{const u=document.createElement('span');u.className='lgu';u.style.display='inline-block';s.parentNode.insertBefore(u,s);u.appendChild(s);
+   const w=+s.getAttribute('width'),h=+s.getAttribute('height');u.dataset.lw=s.dataset.k==='logo'?w:h*2.6;u.dataset.k0=s.dataset.k;u.dataset.c0=s.querySelector('path').getAttribute('fill');return u});
+ const units=[...texts,...logos];
+ let S={t:texts.map(n=>n.innerHTML),m:units.map(()=>[0,0]),lg:logos.map(u=>({k:u.dataset.k0,c:u.dataset.c0}))};
+ const ORIG=JSON.parse(JSON.stringify(S));
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(s)&&s.length===texts.length)S.t=s;else if(s&&s.t&&s.t.length===texts.length&&s.m&&s.m.length===units.length)S=s}catch(e){}
+ const COR={preto:'#141414',branco:'#FFFFFF',prata:'#BFC1C0',musgo:'#565A3A',areia:'#B6966E'};
+ function drawLogo(i){const u=logos[i],{k,c}=S.lg[i],L=+u.dataset.lw,dark=c==='#FFFFFF'||c==='#BFC1C0'||c==='#B6966E';
+  let h='';
+  if(k==='logo')h=logo(c,L);
+  else if(k==='mono')h=mono(c,L*.5);
+  else if(k==='assinatura')h=`<span style="display:inline-flex;flex-direction:column;align-items:center;gap:${L*.09}px">${logo(c,L)}<span style="font:400 ${Math.round(L*.062)}px Jost;letter-spacing:.42em;color:${c};white-space:nowrap;padding-left:.42em">PRATA E ACESSÓRIOS</span></span>`;
+  else if(k==='redonda'){const d=L*1.3;h=`<span style="display:inline-flex;width:${d}px;height:${d}px;border-radius:50%;background:${c};align-items:center;justify-content:center">${logo(dark?'#141414':'#FFFFFF',L*.82)}</span>`}
+  else h=`<span style="display:inline-block;width:${L}px;height:${L*.36}px"></span>`;
+  u.innerHTML=h; u.querySelectorAll('svg').forEach(s=>s.classList.remove('lgsvg'))}
+ function apply(){texts.forEach((n,i)=>n.innerHTML=S.t[i]);logos.forEach((u,i)=>drawLogo(i));units.forEach((u,i)=>{u.style.transform=`translate(${S.m[i][0]}px,${S.m[i][1]}px)`;if(getComputedStyle(u).display==='inline')u.style.display='inline-block'})}
+ apply();
+ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};parent.postMessage({oasis:'edited'},'*')};
+ const css=document.createElement('style');css.textContent=`html,body{margin:0;background:#0E0E0D;overflow:hidden;touch-action:none}[contenteditable]{outline:2px dashed rgba(0,0,0,0);outline-offset:6px;border-radius:4px;cursor:text}[contenteditable]:focus,.sel{outline:2px dashed rgba(190,200,140,.95)!important;outline-offset:6px}
+ .ui{position:fixed;z-index:9;width:40px;height:40px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;font:500 20px Jost,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35);touch-action:none}
+ #hm{background:#F4F2ED;color:#141414;cursor:grab}#hp{background:#565A3A;color:#fff}
+ #menu{position:fixed;left:8px;right:8px;bottom:8px;z-index:10;background:#F4F2ED;border-radius:18px;padding:14px;font:300 13px Jost,sans-serif;color:#141414;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+ #menu b{display:block;font:500 10px Jost;letter-spacing:.22em;text-transform:uppercase;color:#8E8C86;margin:4px 0 8px}#menu .r{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+ #menu button{border:1px solid #E4E1DA;background:#fff;border-radius:99px;padding:8px 12px;font:400 13px Jost}#menu button.on{background:#232322;color:#F4F2ED;border-color:#232322}
+ #menu .sw{width:34px;height:34px;padding:0;border-radius:50%}#menu .sw.on{outline:2px solid #232322;outline-offset:2px}#menu .x{float:right;border:0;background:none;font-size:18px;padding:0 4px}`;document.head.appendChild(css);
+ const W=st.offsetWidth,H=st.offsetHeight;let sc=1;
+ function fit(){sc=Math.min(innerWidth/W,innerHeight/H);st.style.transformOrigin='0 0';st.style.transform=`translate(${(innerWidth-W*sc)/2}px,${(innerHeight-H*sc)/2}px) scale(${sc})`;place()}
+ const hm=document.createElement('button');hm.className='ui';hm.id='hm';hm.textContent='✥';hm.setAttribute('aria-label','Mover');hm.hidden=true;
+ const hp=document.createElement('button');hp.className='ui';hp.id='hp';hp.textContent='+';hp.setAttribute('aria-label','Trocar estilo da logo');hp.hidden=true;
+ document.body.append(hm,hp);let cur=-1;
+ function place(){if(cur<0){hm.hidden=hp.hidden=true;return}const u=units[cur],r=(u.querySelector('svg,span')&&cur>=texts.length?u:u).getBoundingClientRect();
+  hm.hidden=false;hm.style.left=Math.max(4,Math.min(innerWidth-44,r.left-46))+'px';hm.style.top=Math.max(4,Math.min(innerHeight-44,r.top+r.height/2-20))+'px';
+  const isL=cur>=texts.length;hp.hidden=!isL;if(isL){hp.style.left=Math.max(4,Math.min(innerWidth-44,r.right+6))+'px';hp.style.top=hm.style.top}}
+ function select(i){units.forEach(u=>u.classList.remove('sel'));cur=i;if(i>=0&&i>=texts.length)units[i].classList.add('sel');place()}
+ texts.forEach((n,i)=>{n.contentEditable='true';n.spellcheck=false;n.addEventListener('focus',()=>select(i));
+   n.addEventListener('input',()=>{S.t[i]=n.innerHTML;save();place()});
    n.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))})});
- const W=st.offsetWidth,H=st.offsetHeight;
- function fit(){const s=Math.min(innerWidth/W,innerHeight/H);st.style.transformOrigin='0 0';st.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`}
+ logos.forEach((u,j)=>u.addEventListener('pointerdown',e=>{e.preventDefault();document.activeElement&&document.activeElement.blur();select(texts.length+j)}));
+ st.addEventListener('pointerdown',e=>{if(!e.target.closest('[contenteditable],.lgu'))select(-1)});
+ // arrastar pelo ✥
+ let drag=null;
+ hm.addEventListener('pointerdown',e=>{if(cur<0)return;e.preventDefault();hm.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,m:[...S.m[cur]]}});
+ hm.addEventListener('pointermove',e=>{if(!drag)return;const i=cur;S.m[i]=[Math.round(drag.m[0]+(e.clientX-drag.x)/sc),Math.round(drag.m[1]+(e.clientY-drag.y)/sc)];units[i].style.transform=`translate(${S.m[i][0]}px,${S.m[i][1]}px)`;place()});
+ const end=()=>{if(drag){drag=null;save()}};hm.addEventListener('pointerup',end);hm.addEventListener('pointercancel',end);
+ // + da logo: estilo e cor
+ let menu=null;
+ function openMenu(){closeMenu();const j=cur-texts.length;if(j<0)return;const o=S.lg[j];
+  menu=document.createElement('div');menu.id='menu';
+  const ks=[['logo','Logo'],['assinatura','Assinatura'],['mono','Monograma Á'],['redonda','Redonda'],['nenhum','Sem logo']];
+  menu.innerHTML=`<button class="x" aria-label="Fechar">✕</button><b>Estilo da logo</b><div class="r">${ks.map(([k,n])=>`<button data-k="${k}" class="${o.k===k?'on':''}">${n}</button>`).join('')}</div>
+  <b>Cor</b><div class="r">${Object.entries(COR).map(([n,c])=>`<button class="sw ${o.c===c?'on':''}" data-c="${c}" title="${n}" aria-label="${n}" style="background:${c};border:1px solid #D2CEC5"></button>`).join('')}</div>`;
+  document.body.appendChild(menu);
+  menu.querySelector('.x').onclick=closeMenu;
+  menu.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{S.lg[j].k=b.dataset.k;drawLogo(j);save();openMenu();place()});
+  menu.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{S.lg[j].c=b.dataset.c;drawLogo(j);save();openMenu();place()})}
+ function closeMenu(){if(menu){menu.remove();menu=null}}
+ hp.addEventListener('click',e=>{e.preventDefault();menu?closeMenu():openMenu()});
  fit();addEventListener('resize',fit);
  addEventListener('message',async e=>{const d=e.data||{};
   if(d.oasis==='reset'){try{localStorage.removeItem(KEY)}catch(x){};location.reload()}
-  if(d.oasis==='save'){document.activeElement&&document.activeElement.blur();
+  if(d.oasis==='save'){document.activeElement&&document.activeElement.blur();select(-1);closeMenu();
    try{await document.fonts.ready;const url=await htmlToImage.toJpeg(st,{width:W,height:H,pixelRatio:1,style:{transform:'none'},backgroundColor:getComputedStyle(st).backgroundColor,quality:.92});const blob=await (await fetch(url)).blob();
     parent.postMessage({oasis:'image',blob,name:'oasis-prata-'+q.get('id')+'-editado.jpg'},'*')}catch(err){parent.postMessage({oasis:'erro',msg:String(err)},'*')}}});
- parent.postMessage({oasis:'pronto',editado:!!saved},'*');
+ parent.postMessage({oasis:'pronto'},'*');
 })();
 </script></body></html>

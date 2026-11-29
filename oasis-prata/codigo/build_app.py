@@ -20,17 +20,17 @@ shutil.copy('/root/.claude/skills/synced/869aadc7-ac78-4843-9a9e-cff775da3181_09
 shutil.copy('/home/user/nydeprojetos/nyde/app/dl/nyde-logo-preto.svg', f'{OUT}/img/nyde-logo-preto.svg')
 shutil.copy('out/kit/oasis-prata-padrao-claro.jpg', f'{OUT}/img/padrao.jpg')
 
-CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
+CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'frases': 'Frases com o Á', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
 posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'
     posts.append(dict(f=f"{P}{p['id']}.jpg", t='img', r=r, c=p['cat'], n=p['n'], cap=p.get('cap', ''), tip=p.get('tip', '')))
 HS = '\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'
 VC = {
- 'reels-mata-viva': ('vivo', 'Mata viva', '9/16', 'As folhas balançam e a luz do sol passa atrás das meninas, que ficam paradas e nítidas. Som de vento e sininho.', 'Prata e um respiro no meio do verde 🌿✨' + HS),
- 'feed-mata-viva-4x5': ('vivo', 'Mata viva · feed 4:5', '4/5', 'Mesma ideia no formato do feed.', 'Seu oásis de prata 🌿' + HS),
- 'reels-mata-viva-dona': ('vivo', 'Mata viva com a dona', '9/16', 'Só a @_millenamarins, com o fundo vivo.', 'Quem faz a Oásis 🤍 Milena Marins (@_millenamarins)' + HS),
- 'reels-acelera-fotos': ('som', 'Acelera com as meninas', '9/16', 'A logo fica fixa e as fotos trocam cada vez mais rápido, com o fundo se mexendo. Som próprio.', 'Prata, verde e muito brilho ✨' + HS),
+ 'reels-suave': ('vivo', 'Suave', '9/16', 'As fotos passam devagar, com zoom leve e transição suave. Som de piano e sininho.', 'Prata e um respiro no meio do verde 🌿✨' + HS),
+ 'feed-suave-4x5': ('vivo', 'Suave · feed 4:5', '4/5', 'Mesma ideia no formato do feed.', 'Seu oásis de prata 🌿' + HS),
+ 'reels-suave-dona': ('vivo', 'Suave com a dona', '9/16', 'Só a Milena, com transições lentas.', 'Quem faz a Oásis 🤍 Milena Marins (@_millenamarins)' + HS),
+ 'reels-acelera-fotos': ('som', 'Acelera com as meninas', '9/16', 'A logo fica fixa e as fotos trocam cada vez mais rápido. Som próprio.', 'Prata, verde e muito brilho ✨' + HS),
  'reels-acelera-claro': ('som', 'Acelera claro', '9/16', 'Versão com painéis claros entre as fotos.', 'Brilho que não pede licença 🤍' + HS),
  'reels-acelera-dona': ('som', 'Acelera com a dona', '9/16', 'Só fotos da @_millenamarins.', 'Quem faz a Oásis 🤍 Milena Marins (@_millenamarins)' + HS),
  'feed-acelera-4x5': ('som', 'Acelera · feed 4:5', '4/5', 'O Acelera no formato do feed.', 'Seu oásis de prata ✨' + HS),
@@ -70,6 +70,8 @@ M = [
       it=[kit('Branca', 'redonda-branca', '#E4E2DC'), kit('Osso', 'redonda-osso', '#E4E2DC'), kit('Preta', 'redonda-preta', '#E4E2DC'), kit('Verde mata', 'redonda-musgo', '#E4E2DC'), kit('Prata', 'redonda-prata', '#E4E2DC')]),
  dict(id='monograma', n='Monograma Á', d='O A com o acento é o símbolo da marca. Para ícone, carimbo, gravação e tamanhos pequenos.',
       it=[kit('Preto', 'monograma-preto', '#F4F2ED'), kit('Branco', 'monograma-branco', '#141414'), kit('Prata', 'monograma-prata', '#141414'), kit('Verde mata', 'monograma-musgo', '#F4F2ED')]),
+ dict(id='letra', n='Letra A da marca', d='O A da logo para usar dentro de frases, no lugar do A de uma palavra-chave (Aura, Alura, Oásis). Uma palavra por frase, nunca em todas.',
+      it=[kit('Preta', 'letra-a-preto', '#F4F2ED'), kit('Branca', 'letra-a-branco', '#141414'), kit('Verde mata', 'letra-a-musgo', '#F4F2ED')]),
  dict(id='aplicacoes', n='Ícones, avatar e selo', d='Foto de perfil, ícone de app e selo redondo para lacre de embalagem.',
       it=[kit('Avatar preto', 'avatar-preto', '#E4E2DC'), kit('Avatar osso', 'avatar-osso', '#E4E2DC'), kit('Ícone preto', 'icone-preto', '#E4E2DC'), kit('Ícone osso', 'icone-osso', '#E4E2DC'), kit('Selo preto', 'selo-preto', '#E4E2DC'), kit('Selo osso', 'selo-osso', '#E4E2DC')]),
  dict(id='site', n='Site e link', d='Ícones da aba do navegador e do celular (só o símbolo, para não virar borrão).',

@@ -110,3 +110,4 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .edt-top button{background:rgba(255,255,255,.1);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:20px}
 .ed iframe{flex:1;border:0;width:100%;background:#0E0E0D}
 .edt-bot{display:flex;gap:10px;justify-content:center;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px))}
+.edt-top span{font-size:12px;line-height:1.35}
