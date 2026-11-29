@@ -77,11 +77,11 @@ NOVOS = [('ei-ei-ei', 'Ei, ei, ei: olha isso', 'Ei, ei, ei… para tudo e olha i
  ('quebra-cabeca', 'Quebra-cabeça na areia', 'Peça por peça, o verão vai se montando 🧩☀️\nQuatro looks, um verão só.\n\nQual tem a sua cara? Comenta aqui 👇'),
  ('ei-ei-ei-3', 'Ei, ei, ei · versão 3', 'Ei, ei, ei… para tudo que chegou cor nova ☀️\nNude, turquesa, neon, amarelo e oliva: tem pra todo gosto.\n\nQual é a sua? Comenta aqui 👇'),
  ('quebra-cabeca-3', 'Quebra-cabeça · versão 3', 'Peça por peça, look por look 🧩☀️\nDo azul ao preto básico, cada uma com o seu estilo.\n\nQual você montaria? Comenta aqui 👇'),
- ('caca-palavras-3', 'Caça-palavras · versão 3', 'Achou as três? 👀☀️\nBronze, sol e areia: a receita do verão perfeito.\n\nMarca quem vai com você pra praia 👇'),
+ ('caca-palavras-3', 'Caça-palavras · versão 3', 'Achou as quatro? 👀☀️\nBronze, sol, areia e WMI: a receita do verão perfeito.\n\nMarca quem vai com você pra praia 👇'),
  ('ei-ei-ei-2', 'Ei, ei, ei · versão 2', 'Ei, ei, ei… olha isso aqui ☀️\nCinco looks, cinco praias e um verão inteiro pela frente.\n\nQual você levaria? Comenta aqui 👇'),
  ('quebra-cabeca-2', 'Quebra-cabeça · versão 2', 'Monta aí o seu verão 🧩🌊\nDo rosa ao turquesa, peça por peça.\n\nQual tem a sua cara? Comenta aqui 👇'),
- ('caca-palavras-2', 'Caça-palavras · versão 2', 'Achou as três? 👀\nBiquíni, verão e praia: o resumo perfeito do fim de ano.\n\nMarca quem já tá na contagem pro verão 👇'),
- ('caca-palavras', 'Caça-palavras na beira-mar', 'Achou? 👀\nBiquíni, verão e praia: tudo o que a gente mais ama em três palavras.\n\nMarca aquela amiga que já tá contando os dias pro verão 👇')]
+ ('caca-palavras-2', 'Caça-palavras · versão 2', 'Achou as quatro? 👀\nBiquíni, verão, praia e WMI: o resumo perfeito do fim de ano.\n\nMarca quem já tá na contagem pro verão 👇'),
+ ('caca-palavras', 'Caça-palavras na beira-mar', 'Achou? 👀\nBiquíni, verão, praia… e no fim, WMI. Tudo o que a gente mais ama num caça-palavras só.\n\nMarca aquela amiga que já tá contando os dias pro verão 👇')]
 for kk, n, c in NOVOS:
     f = put(W + f'reels/wmi-reel-{kk}.mp4', f'wmibeachwear-reel-{kk}.mp4')
     vids.insert(0, dict(f=f, t='vid', poster=poster(f, 2.5 if kk.startswith('quebra') else 0.0), r='9/16', c='som', n=n, cap=c + RB, tip='Com som próprio, sem direitos autorais. Fundo de praia real (Pexels).'))

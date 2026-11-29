@@ -14,7 +14,7 @@ document.getElementById('FIM').outerHTML=FIM;document.getElementById('tagig').in
 const NC=10,NR=12,X0=80,Y0=340,SX=(1080-160)/(NC-1),SY=90;
 let rs=11;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
 const AB='ABCDEFGHJKLMNPRSTUVXZ';const G=[];for(let r=0;r<NR;r++){G.push([]);for(let c=0;c<NC;c++)G[r].push(AB[Math.floor(rnd()*AB.length)])}
-const W=[{w:'BIQUÍNI',r:2,c:1,dir:'h'},{w:'VERÃO',r:4,c:8,dir:'v'},{w:'PRAIA',r:10,c:2,dir:'h'}];
+const W=[{w:'BIQUÍNI',r:2,c:1,dir:'h'},{w:'VERÃO',r:4,c:8,dir:'v'},{w:'PRAIA',r:10,c:2,dir:'h'},{w:'WMI',r:0,c:4,dir:'h'}];
 W.forEach(o=>[...o.w].forEach((ch,i)=>{const r=o.dir==='h'?o.r:o.r+i,c=o.dir==='h'?o.c+i:o.c;G[r][c]=ch}));
 const g=document.getElementById('grid');const L=[];
 for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const e=document.createElement('div');e.className='l';e.textContent=G[r][c];e.style.left=(X0+c*SX)+'px';e.style.top=(Y0+r*SY-25)+'px';g.appendChild(e);L.push({e,r,c})}
@@ -27,7 +27,7 @@ const P=[
  {d:loop(px(8),(py(4)+py(8))/2,54,(py(8)-py(4))/2+46,5),a:2.6,dur:.95},
  {d:loop((px(2)+px(6))/2,py(10),(px(6)-px(2))/2+60,54,9),a:4.0,dur:.95},
  // linha que sai do PRAIA e desce fazendo uma volta até o mar
- {d:`M${px(6)+48},${py(10)+44} C ${px(6)+51},${py(11)-20} ${px(6)+51},${py(11)+30} ${px(6)+60},${py(11)+90} C ${px(7)+20},${py(11)+190} ${px(6)},${py(11)+240} ${px(5)},${py(11)+215} C ${px(4)},${py(11)+190} ${px(4)+30},${py(11)+110} ${px(5)+30},${py(11)+130} C ${px(6)+40},${py(11)+150} ${px(5)},${py(11)+250} ${px(3)},${py(11)+275}`,a:5.4,dur:1.5}];
+ {d:loop((px(4)+px(6))/2,py(0),(px(6)-px(4))/2+60,54,13),a:5.4,dur:.95}];
 P.forEach(p=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('class','d');e.setAttribute('d',p.d);ov.appendChild(e);p.e=e;p.len=e.getTotalLength();e.style.strokeDasharray=p.len});
 const inW=(r,c,k)=>{const o=W[k];return o.dir==='h'?(r===o.r&&c>=o.c&&c<o.c+o.w.length):(c===o.c&&r>=o.r&&r<o.r+o.w.length)};
 window.setT=function(t){
