@@ -158,7 +158,7 @@ Marque tudo antes de publicar. Itens em **negrito** eram de um projeto só e ago
 1. Kit: principal em todas as cores, **reforçada**, horizontal, logotipo, **assinatura**, monograma (com e sem traço), símbolo, selo, avatar, ícones, favicon 32/180/512, fundos, sobre foto 4:5 e 9:16, **pranchetas (cada versão em cada cor)**, **marca d'água**, padrões, **vetores PDF + EPS + SVG**.
 2. Papelaria: cartão de visita, **fidelidade**, **cuidados**, **agradecimento**, **tag**, **adesivo lacre**, etiquetas antes/depois, guia de uso; todos com PDF da gráfica (e faca quando tiver recorte).
 3. Mockups: desenhados (cartões, copos, fachada, totem, caderno, papelaria) **e com foto real** (etapa 13).
-4. Instagram: feed 12, carrossel até 20 (pode ter vídeo), conteúdo do nicho, pôsteres na paleta, humor, datas, estilos, stories, **capas de destaque**, agenda, **PDFs para o Canva**.
+4. Instagram: feed 12, carrossel até 20 (pode ter vídeo), conteúdo do nicho, pôsteres na paleta, humor, datas, estilos, stories, **capas de destaque e foto de perfil (etapa 18)**, agenda, **PDFs para o Canva**.
 5. Vídeos: logo em movimento 9:16 + 4:5 + **transparente**, Acelera com som, manifesto, **revelação**, **grade**, **teclado**, **vitrine/arraste**, antes e depois.
 6. Site (se tiver): prévia de link, ícones, **site rodando no celular** e, se tiver loja, painel.
 7. Portfólio NYDE (etapa 14): brand board, carrossel case com vídeos, reel do case 9:16 e 4:5, selo "n" em cada peça.
@@ -214,3 +214,10 @@ Formato padrão do feed (1080 × 1350), sempre com som criado em numpy (sem dire
 ## 17. Outros formatos já entregues (também fazem parte do compilado)
 - **Ensina Banco** (`ensina-banco/`): central de conteúdo e feed planejado com reels (ex.: script com foto da gerente ao telefone). Use como modelo para negócios de serviço/educação: posts educativos em série, capa padronizada, reels de "dica rápida".
 - **NYDE (marca própria)**: capa de revista com a foto da pessoa, sequência de lançamento (9 posts sem contador), carrossel "por que o nome", mockups em alta (mosaico claro/escuro + 8 aplicações), reel do símbolo, "a marca em todo lugar", Acervo central. Para profissionais liberais, ofereça essas peças de apresentação pessoal também.
+
+## 18. Ícones do Instagram (sempre no pacote)
+- **Capas de destaque**: 1080 × 1920 com o desenho dentro do **círculo central seguro** (≈ 600 px de diâmetro), porque o Instagram mostra só um círculo. Ícones de **traço fino** (mesma espessura em todos), na cor da marca, em **duas versões**: fundo claro (osso/creme) com ícone escuro e fundo escuro com ícone claro; opcional terceira versão com textura/foto da marca. Nada de emoji.
+- **Conjunto padrão (8 a 12, ajuste ao nicho)**: Sobre, Serviços/Produtos, Antes e depois/Resultados, Avaliações, Agenda/Horários, Dúvidas, Cuidados/Como usar, Promoções, Endereço, Bastidores, Coleção/Novidades, Contato. Use os pilares da pesquisa do nicho (etapa 0b) para escolher.
+- Entregue também o **nome curto de cada destaque** (até ~10 letras, para não cortar) e uma **prévia em fila** como aparece no perfil (bolinhas lado a lado com o nome embaixo), para ela ver o conjunto antes de subir.
+- **Foto de perfil**: avatar com monograma ou logo centralizado (1080 × 1080, com prévia em círculo), em versão clara e escura.
+- Coloque tudo na aba **Marca** e no filtro **Stories/Destaques** do App, com "Salvar todos".
