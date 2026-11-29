@@ -5,3 +5,5 @@ Três reels 9:16 com fundo real de praia (vídeos do Pexels por ID) e som própr
 - `r3.html` **Caça-palavras**: grade de letras sobre a beira-mar vista de cima; círculos feitos à mão em BIQUÍNI, VERÃO e PRAIA e uma linha que desce até o mar.
 Como gerar: `node render.js r1.html f1 14 30` (quadros PNG transparentes) e depois `ffmpeg` junta o vídeo de fundo (recortado em 1080×1920, com um véu na cor da marca), os quadros e o som. Comandos usados estão no histórico do projeto WMI.
 Regras: o primeiro quadro já mostra texto (é a capa), nada importante nos 250 px de cima e 300 de baixo, texto nunca em cima do rosto, círculo nunca encosta nas letras vizinhas, escurecer o fundo quando houver espuma branca atrás de letra branca.
+
+Variar sempre: há 64 fotos da WMI. Não repetir as mesmas meninas e fotos de um reel para o outro; usar outras modelos, outros looks e outras praias (versões 2: r1b.html e r2b.html).
