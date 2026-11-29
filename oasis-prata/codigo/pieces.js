@@ -1,6 +1,6 @@
 // Todas as artes da Oásis Prata (feed, conteúdo, stories, destaques). Usado por art.html (render) e pelo app.
 const H = '#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas';
-const BIO = '\n\n👇 Peças no link da bio';
+const BIO = '\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325';
 const L = [];
 const add = (o) => L.push(Object.assign({ w: 1080, h: 1350 }, o));
 
@@ -115,15 +115,15 @@ add({ id: 'pecas-13', cat: 'pecas', k: 'mosaico', fotos: ['f38', 'f39', 'f41', '
 add({ id: 'pecas-14', cat: 'conteudo', k: 'posterFoto', foto: 'f31', pos: '62% 40%', bg: 'preto', t: 'Já parou pra pensar no que você <i>reflete?</i>', n: 'O que você reflete',
   cap: 'Já parou pra pensar no que você reflete? 🪞\n\nAs pessoas te olham e veem o que você mostra. Mostra o seu brilho.' + BIO + '\n\n' + H });
 add({ id: 'pecas-15', cat: 'dona', k: 'fotoLogo', foto: 'f34', pos: '50% 30%', ey: 'Presença', t: 'Presença, prazer & poder.', n: 'Presença, prazer e poder',
-  cap: 'Presença, prazer & poder: é isso que a Oásis quer que você sinta 🐚\n\nQuem tá na foto é a dona da marca, a @_millenamarins, com brinco, colar de concha e anel.' + BIO + '\n\n' + H });
+  cap: 'Presença, prazer & poder: é isso que a Oásis quer que você sinta 🐚\n\nQuem tá na foto é a dona da marca, a Milena Marins (@_millenamarins), com brinco, colar de concha e anel.' + BIO + '\n\n' + H });
 S({ id: 'story-10', k: 'sLink', foto: 'f35', pos: '50% 30%', ey: 'Coleção Aura', t: 'Choker <i>ondulada</i>', n: 'Choker ondulada (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
 
 
 // ---------- QUEM FAZ A OÁSIS (a dona, @_millenamarins) e GLOW ----------
 add({ id: 'dona-01', cat: 'dona', k: 'posterFoto', foto: 'f45', pos: '30% 30%', bg: 'musgo', t: 'Uma pequena região fértil <i>em pleno deserto.</i>', n: 'Por que Oásis',
   cap: 'Por que Oásis? 🌿\n\nOásis é uma pequena região fértil em pleno deserto. E é isso que você é ✨\n\nCada peça foi escolhida pra te lembrar disso todo dia.' + BIO + '\n\n' + H });
-add({ id: 'dona-02', cat: 'dona', k: 'fotoLogo', foto: 'f50', pos: '50% 30%', ey: '@_millenamarins', t: 'Quem escolhe cada peça da Oásis.', n: 'Quem faz a Oásis',
-  cap: 'Prazer, por trás da Oásis tem a @_millenamarins 🤍\n\nÉ ela quem escolhe cada peça, pensa em cada coleção e cuida de cada pedido.' + BIO + '\n\n' + H });
+add({ id: 'dona-02', cat: 'dona', k: 'fotoLogo', foto: 'f50', pos: '50% 30%', ey: 'Milena Marins', t: 'Quem escolhe cada peça da Oásis.', n: 'Quem faz a Oásis',
+  cap: 'Prazer, por trás da Oásis tem a Milena Marins (@_millenamarins) 🤍\n\nÉ ela quem escolhe cada peça, pensa em cada coleção e cuida de cada pedido.' + BIO + '\n\n' + H });
 add({ id: 'dona-03', cat: 'dona', k: 'fotoLogo', foto: 'f44', pos: '50% 30%', ey: 'Oásis', t: 'Você é o seu próprio oásis.', n: 'Seu próprio oásis',
   cap: 'Você é uma pequena região fértil em pleno deserto! ✨\n\nCuida de você, se enfeita pra você.' + BIO + '\n\n' + H });
 add({ id: 'dona-04', cat: 'colecoes', k: 'fotoLogo', foto: 'f48', pos: '50% 30%', ey: 'Coleção Oásis', t: 'Brilho até no sorriso de lado.', n: 'Coleção Oásis',
@@ -134,6 +134,7 @@ add({ id: 'glow-01', cat: 'colecoes', k: 'fotoLogo', foto: 'f52', pos: '50% 25%'
   cap: 'Coleção Glow veio com tudo ✨\n\nBrinco gota, colar e pulseira pra brilhar do começo ao fim do look.' + BIO + '\n\n' + H });
 add({ id: 'glow-02', cat: 'colecoes', k: 'mosaico', fotos: ['f50', 'f51', 'f47', 'f52'], bg: 'osso', t: 'Coleção <i>Glow</i>', sub: 'brilho do começo ao fim do look', n: 'Coleção Glow em mosaico',
   cap: 'Glow em quatro tempos 💫\n\nQual dessas fotos é a sua cara?' + BIO + '\n\n' + H });
+S({ id: 'story-12', k: 'sZap', bg: 'osso', n: 'Pedidos pelo WhatsApp', tip: 'Cole a figurinha de link (wa.me/5521991820325) no espaço marcado.' });
 S({ id: 'story-11', k: 'sLink', up: 1, lab: 'menção @_millenamarins aqui', foto: 'f48', pos: '50% 30%', ey: 'Quem faz', t: 'Conheça a <i>dona</i>', n: 'Conheça a dona (story)', tip: 'Cole a figurinha de menção @_millenamarins no espaço marcado.' });
 
 if (typeof module !== 'undefined') module.exports = { L, H, D }; else window.PIECES = L, window.DEST = D;

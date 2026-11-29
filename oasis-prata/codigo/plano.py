@@ -19,6 +19,7 @@ def plan():
         if k in ('24/12', '25/12'): s = 'story-06'
         elif k in ('31/12', '01/01'): s = 'story-07'
         elif wd == 1: s = 'story-08'
+        elif wd == 5: s = 'story-12'
         elif d.month == 12 and d.day <= 23 and i % 3 == 0: s = 'story-05'
         else: s = ['story-01', 'story-11', 'story-02', 'story-09', 'story-04', 'story-10', 'story-03'][i % 7]
         if wd in (3, 6) or i == 0:

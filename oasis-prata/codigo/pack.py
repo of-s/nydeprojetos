@@ -508,7 +508,8 @@ def encerramento(W, H, name, foto):
         logo_on(im, W, H, 'w', e, cy=H / 2)
         lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay); e2 = ease((t - .9) / .6)
         spaced(dl, W / 2, H / 2 + W * .14, '@oasis.prata', jost(int(W * .04), 300), (255, 255, 255, int(255 * e2)), W * .004)
-        spaced(dl, W / 2, H / 2 + W * .21, 'PEÇAS NO LINK DA BIO', jost(int(W * .026), 400), (255, 255, 255, int(220 * e2)), W * .012); im.paste(lay, (0, 0), lay)
+        spaced(dl, W / 2, H / 2 + W * .21, 'PEÇAS NO LINK DA BIO', jost(int(W * .026), 400), (255, 255, 255, int(220 * e2)), W * .012)
+        spaced(dl, W / 2, H / 2 + W * .29, 'WHATSAPP (21) 99182-0325', jost(int(W * .026), 400), (255, 255, 255, int(220 * e2)), W * .01); im.paste(lay, (0, 0), lay)
         return im
     encode(frame, n, W, H, [(0, wind(3.2), .3), (.5, swoosh(.5), .5), (.9, chime(), .45)], f'{OUT}/{P}{name}.mp4')
 

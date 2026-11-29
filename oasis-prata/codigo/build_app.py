@@ -25,14 +25,14 @@ posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'
     posts.append(dict(f=f"{P}{p['id']}.jpg", t='img', r=r, c=p['cat'], n=p['n'], cap=p.get('cap', ''), tip=p.get('tip', '')))
-HS = '\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'
+HS = '\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'
 VC = {
  'reels-mata-viva': ('vivo', 'Mata viva', '9/16', 'As folhas balançam e a luz do sol passa atrás das meninas, que ficam paradas e nítidas. Som de vento e sininho.', 'Prata e um respiro no meio do verde 🌿✨' + HS),
  'feed-mata-viva-4x5': ('vivo', 'Mata viva · feed 4:5', '4/5', 'Mesma ideia no formato do feed.', 'Seu oásis de prata 🌿' + HS),
- 'reels-mata-viva-dona': ('vivo', 'Mata viva com a dona', '9/16', 'Só a @_millenamarins, com o fundo vivo.', 'Quem faz a Oásis 🤍 @_millenamarins' + HS),
+ 'reels-mata-viva-dona': ('vivo', 'Mata viva com a dona', '9/16', 'Só a @_millenamarins, com o fundo vivo.', 'Quem faz a Oásis 🤍 Milena Marins (@_millenamarins)' + HS),
  'reels-acelera-fotos': ('som', 'Acelera com as meninas', '9/16', 'A logo fica fixa e as fotos trocam cada vez mais rápido, com o fundo se mexendo. Som próprio.', 'Prata, verde e muito brilho ✨' + HS),
  'reels-acelera-claro': ('som', 'Acelera claro', '9/16', 'Versão com painéis claros entre as fotos.', 'Brilho que não pede licença 🤍' + HS),
- 'reels-acelera-dona': ('som', 'Acelera com a dona', '9/16', 'Só fotos da @_millenamarins.', 'Quem faz a Oásis 🤍 @_millenamarins' + HS),
+ 'reels-acelera-dona': ('som', 'Acelera com a dona', '9/16', 'Só fotos da @_millenamarins.', 'Quem faz a Oásis 🤍 Milena Marins (@_millenamarins)' + HS),
  'feed-acelera-4x5': ('som', 'Acelera · feed 4:5', '4/5', 'O Acelera no formato do feed.', 'Seu oásis de prata ✨' + HS),
  'reels-manifesto': ('som', 'Manifesto', '9/16', '"Você é uma pequena região fértil em pleno deserto", palavra por palavra, as coleções e a logo.', 'Você é uma pequena região fértil em pleno deserto ✨' + HS),
  'reels-grade': ('som', 'Grade 3×3', '9/16', 'As fotos entram numa grade em preto e branco, ganham cor e a câmera entra na do meio.', 'Qual dessas é a sua cara? 👀' + HS),
@@ -81,8 +81,8 @@ M = [
 ]
 cores = [['Ônix', '#141414', 'A cor da logo. Textos e fundos escuros.'], ['Prata', '#BFC1C0', 'O brilho da marca. Detalhes e logo sobre preto.'], ['Osso', '#F4F2ED', 'Fundo claro principal.'],
          ['Mata', '#565A3A', 'O verde do ensaio. Fundo de destaque.'], ['Areia', '#B6966E', 'Tom quente, só em detalhes.'], ['Grafite', '#3A3A38', 'Textos de apoio.']]
-bios = ['Oásis Prata e Acessórios ✨\nPrata pra usar todo dia, do básico ao brilho\nColeções Alura · Street · Glow · Aura\n👇 Peças no site',
-        '🤍 Seu oásis de prata\nPeças delicadas e marcantes pra todo look\nOwner @_millenamarins\n👇 Compre pelo link',
+bios = ['Oásis Prata e Acessórios ✨\nPrata pra usar todo dia, do básico ao brilho\n📲 Pedidos: (21) 99182-0325\n👇 Peças no site',
+        '🤍 Seu oásis de prata\nPeças delicadas e marcantes pra todo look\nPor @_millenamarins · 📲 (21) 99182-0325\n👇 Compre pelo link',
         'Prata que acompanha você 🌿\nBrincos, colares, anéis e pulseiras\nNovidades toda semana no site\n👇 Garanta a sua']
 PL = plan()
 def item(kind, key, lab):
@@ -93,7 +93,7 @@ for d in PL:
     d['items'] = [item(k, key, lab) for (k, key), lab in zip(d['items'], ['Feed', 'Stories', 'Extra'])]
 ALL = sorted(files)
 RES = json.load(open('pesquisa.json'))
-DATA = dict(res=RES, posts=posts, vids=vids, M=M, cores=cores, bios=bios, PLAN=PL, ALL=ALL, CATN=CATN, P=P)
+DATA = dict(zap={'num': '(21) 99182-0325', 'url': 'https://wa.me/5521991820325', 'nome': 'Milena Marins'}, res=RES, posts=posts, vids=vids, M=M, cores=cores, bios=bios, PLAN=PL, ALL=ALL, CATN=CATN, P=P)
 CSS = open('app/app.css').read(); JS = open('app/client.js').read()
 html = f'''<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
