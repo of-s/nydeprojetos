@@ -93,7 +93,16 @@ for d in PL:
     d['items'] = [item(k, key, lab) for (k, key), lab in zip(d['items'], ['Feed', 'Stories', 'Extra'])]
 ALL = sorted(files)
 RES = json.load(open('pesquisa.json'))
-DATA = dict(zap={'num': '(21) 99182-0325', 'url': 'https://wa.me/5521991820325', 'nome': 'Milena Marins'}, res=RES, posts=posts, vids=vids, M=M, cores=cores, bios=bios, PLAN=PL, ALL=ALL, CATN=CATN, P=P)
+# editor: cópia do modelo das artes, fontes, fotos leves e html-to-image
+ED = f'{OUT}/ed'; os.makedirs(f'{ED}/fotos', exist_ok=True); os.makedirs(f'{ED}/fonts', exist_ok=True)
+for fn in ('art.html', 'shapes.js', 'pieces.js', 'html-to-image.js'): shutil.copy(fn, f'{ED}/{fn}')
+for fn in os.listdir('fonts'): shutil.copy(f'fonts/{fn}', f'{ED}/fonts/{fn}')
+from PIL import Image as _I
+for fn in os.listdir('fotos'):
+    if not os.path.exists(f'{ED}/fotos/{fn}') or os.path.getmtime(f'fotos/{fn}') > os.path.getmtime(f'{ED}/fotos/{fn}'):
+        _I.open(f'fotos/{fn}').convert('RGB').save(f'{ED}/fotos/{fn}', quality=82, optimize=True)
+EDITAVEIS = [p['id'] for p in pieces if p['cat'] != 'destaques']
+DATA = dict(editaveis=EDITAVEIS, zap={'num': '(21) 99182-0325', 'url': 'https://wa.me/5521991820325', 'nome': 'Milena Marins'}, res=RES, posts=posts, vids=vids, M=M, cores=cores, bios=bios, PLAN=PL, ALL=ALL, CATN=CATN, P=P)
 CSS = open('app/app.css').read(); JS = open('app/client.js').read()
 html = f'''<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">

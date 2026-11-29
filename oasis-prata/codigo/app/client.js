@@ -31,22 +31,47 @@ let VL=[],VI=0;const vw=$('#vw');
 function openV(list,i){VL=list;VI=i;drawV();vw.hidden=false;document.body.style.overflow='hidden'}
 function closeV(){vw.hidden=true;vw.innerHTML='';document.body.style.overflow=''}
 const step=d=>{VI=(VI+d+VL.length)%VL.length;drawV()};
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const capOf=it=>LS.get('oasis-cap-'+it.f)??it.cap;
+const artId=it=>{const m=/^oasis-prata-(.+)\.jpg$/.exec(it.f||'');return m&&DATA.editaveis.includes(m[1])?m[1]:null};
 function drawV(){const it=VL[VI];if(!window.claude&&GAL(it.f))getFile(it.f).catch(()=>{});
  const media=it.t==='vid'?`<video src="dl/${E(it.f)}" ${it.poster?`poster="${E(it.poster)}"`:''} controls autoplay playsinline></video>`:it.kit?`<div class="kbg" style="background:${E(it.bg||'#F4F2ED')};${it.full?'padding:0':''}"><img src="dl/${E(it.pv||it.f)}" alt=""></div>`:`<img src="dl/${E(it.f)}" alt="${E(it.n)}">`;
- const txt=it.cap||it.tip||'';
+ const capE=it.cap?capOf(it):'';const txt=capE||it.tip||'';const ed=it.cap&&LS.get('oasis-cap-'+it.f)!==null;const aid=it.t==='img'&&!it.kit?artId(it):null;
  vw.innerHTML=`<div class="vt"><button id="vx" aria-label="Fechar">✕</button><span class="cn">${VL.length>1?(VI+1)+' de '+VL.length:''}</span><span class="nv">${VL.length>1?'<button id="vp" aria-label="Anterior">‹</button><button id="vn" aria-label="Próxima">›</button>':''}</span></div>
  <div class="vm" id="vm">${media}</div>
- <div class="vb">${it.meta?`<span class="meta">${E(it.meta)}</span>`:''}<h3>${E(it.n||'')}</h3>${txt?`<div class="tx" id="vtx">${E(txt)}</div><button class="lmore" id="vmore" hidden>+ Ver legenda completa</button>`:''}
- <div class="acts"><button class="btn" id="vs">${it.t==='vid'?'Salvar vídeo':'Salvar na galeria'}</button>${it.cap?'<button class="btn ghost" id="vc">Copiar legenda</button>':''}${it.svg?'<button class="btn ghost" id="vsvg">Baixar SVG</button>':''}</div>
+ <div class="vb">${it.meta?`<span class="meta">${E(it.meta)}</span>`:''}<h3>${E(it.n||'')}${ed?' <small class="edt">legenda editada</small>':''}</h3>${txt?`<div class="tx" id="vtx">${E(txt)}</div><button class="lmore" id="vmore" hidden>+ Ver legenda completa</button>`:''}<div id="vced" hidden><textarea id="vcta" rows="8" aria-label="Legenda"></textarea><div class="acts"><button class="btn sm" id="vcok">Salvar legenda</button><button class="btn ghost sm" id="vcno">Cancelar</button>${ed?'<button class="btn ghost sm" id="vcrs">Voltar ao original</button>':''}</div></div>
+ <div class="acts"><button class="btn" id="vs">${it.t==='vid'?'Salvar vídeo':'Salvar na galeria'}</button>${it.cap?'<button class="btn ghost" id="vc">Copiar legenda</button><button class="btn ghost" id="vce">Editar legenda</button>':''}${aid?'<button class="btn ghost" id="vae">Editar texto da arte</button>':''}${it.svg?'<button class="btn ghost" id="vsvg">Baixar SVG</button>':''}</div>
  ${it.t==='img'&&!it.kit?'<p class="hint">Toque na imagem para ampliar. No Safari, segure o dedo nela e toque em Salvar na Fotos.</p>':''}</div>`;
  $('#vx').onclick=closeV;if($('#vp')){$('#vp').onclick=()=>step(-1);$('#vn').onclick=()=>step(1)}
- $('#vs').onclick=e=>saveOne(it.f,e.currentTarget);if($('#vc'))$('#vc').onclick=()=>copy(it.cap);if($('#vsvg'))$('#vsvg').onclick=e=>saveOne(it.svg,e.currentTarget);
+ $('#vs').onclick=e=>saveOne(it.f,e.currentTarget);if($('#vc'))$('#vc').onclick=()=>copy(capOf(it));
+ if($('#vce'))$('#vce').onclick=()=>{$('#vced').hidden=false;$('#vcta').value=capOf(it);$('#vtx').hidden=true;if($('#vmore'))$('#vmore').hidden=true;$('#vcta').focus()};
+ if($('#vcok'))$('#vcok').onclick=()=>{LS.set('oasis-cap-'+it.f,$('#vcta').value);toast('Legenda salva neste celular ✓');drawV()};
+ if($('#vcno'))$('#vcno').onclick=()=>drawV();
+ if($('#vcrs'))$('#vcrs').onclick=()=>{LS.del('oasis-cap-'+it.f);toast('Legenda original de volta');drawV()};
+ if($('#vae'))$('#vae').onclick=()=>openEd(aid,it);if($('#vsvg'))$('#vsvg').onclick=e=>saveOne(it.svg,e.currentTarget);
  const tx=$('#vtx'),mb=$('#vmore');if(tx&&mb){requestAnimationFrame(()=>{if(tx.scrollHeight>tx.clientHeight+2)mb.hidden=false});mb.onclick=()=>{const o=tx.classList.toggle('open');mb.textContent=o?'Ver menos':'+ Ver legenda completa'}}
  const m=$('#vm'),im=m.querySelector('img');let x0=null,y0=null,moved=false,multi=false;
  m.ontouchstart=e=>{multi=e.touches.length>1;x0=e.touches[0].clientX;y0=e.touches[0].clientY;moved=false};
  m.ontouchmove=e=>{if(e.touches.length>1)multi=true;if(Math.abs(e.touches[0].clientX-x0)>8)moved=true};
  m.ontouchend=e=>{if(x0===null||multi||(im&&im.classList.contains('z')))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)&&VL.length>1){step(dx<0?1:-1)}x0=null};
  if(im&&!it.kit)im.onclick=()=>{if(!moved)im.classList.toggle('z')}}
+/* ---------- editor de texto da arte ---------- */
+let EDW=null;
+function openEd(id,it){
+ const o=document.createElement('div');o.className='ed';o.innerHTML=`<div class="edt-top"><button id="edx" aria-label="Fechar">✕</button><span>Toque no texto da arte para mudar</span></div>
+ <iframe id="edf" title="Editar arte" src="ed/art.html?edit=1&id=${encodeURIComponent(id)}"></iframe>
+ <div class="edt-bot"><button class="btn ghost sm" id="edr">Voltar ao original</button><button class="btn" id="eds" disabled>Salvar imagem</button></div>`;
+ document.body.appendChild(o);EDW=o;const fr=o.querySelector('#edf'),bs=o.querySelector('#eds');
+ o.querySelector('#edx').onclick=closeEd;o.querySelector('#edr').onclick=()=>fr.contentWindow.postMessage({oasis:'reset'},'*');
+ bs.onclick=()=>{bs.disabled=true;bs.textContent='Gerando…';fr.contentWindow.postMessage({oasis:'save'},'*')};
+ o._msg=async e=>{if(e.source!==fr.contentWindow)return;const d=e.data||{};
+  if(d.oasis==='pronto'){bs.disabled=false}
+  if(d.oasis==='erro'){bs.disabled=false;bs.textContent='Salvar imagem';toast('Não deu para gerar agora. Tente de novo.')}
+  if(d.oasis==='image'){const f=new File([d.blob],d.name,{type:'image/jpeg'});FC[d.name]=f;bs.disabled=false;bs.textContent='Salvar imagem';
+   const dl=await getDl();if(dl){try{await dl.save({filename:d.name,data:f});toast('Arte editada salva ✓')}catch(x){if(x&&x.code&&x.code!=='declined')toast('Abra no Safari para salvar.')}return}
+   if(shareNow([f]))return;if(canShare([f])===false)aDown(d.name,f);toast('Arte editada pronta ✓')}};
+ addEventListener('message',o._msg)}
+function closeEd(){if(!EDW)return;removeEventListener('message',EDW._msg);EDW.remove();EDW=null}
 document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')closeV();if(VL.length>1&&e.key==='ArrowRight')step(1);if(VL.length>1&&e.key==='ArrowLeft')step(-1)});
 function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado ✓'),()=>toast('Não deu para copiar. Segure o dedo no texto.'));else toast('Segure o dedo no texto para copiar.')}
 const thumbSrc=it=>it.t==='vid'?(it.poster||''):'dl/'+it.f;

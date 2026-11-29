@@ -1,0 +1,140 @@
+// Todas as artes da Oásis Prata (feed, conteúdo, stories, destaques). Usado por art.html (render) e pelo app.
+const H = '#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas';
+const BIO = '\n\n👇 Peças no link da bio\n📲 Pedidos pelo WhatsApp (21) 99182-0325';
+const L = [];
+const add = (o) => L.push(Object.assign({ w: 1080, h: 1350 }, o));
+
+// ---------- FEED DA MARCA (12, xadrez foto/painel) ----------
+add({ id: 'feed-01', cat: 'feed', k: 'fotoLogo', foto: 'f02', pos: '50% 30%', ey: 'Voltamos', t: 'A reposição chegou.', n: 'Voltamos',
+  cap: 'VOLTAMOS! 🤍\n\nA reposição tá no ar e as peças que vocês mais pediram voltaram. Corre que tem pouca unidade de cada.' + BIO + '\n\n' + H });
+add({ id: 'feed-02', cat: 'feed', k: 'frase', bg: 'osso', t: 'Brilho que não <i>pede licença.</i>', n: 'Brilho que não pede licença',
+  cap: 'Prata é aquele detalhe que muda o look inteiro sem fazer esforço nenhum ✨\n\nQual peça não sai do seu corpo?' + BIO + '\n\n' + H });
+add({ id: 'feed-03', cat: 'feed', k: 'fotoLogo', foto: 'f01', pos: '50% 30%', ey: 'Detalhes', t: 'É no detalhe que mora o charme.', n: 'Detalhes',
+  cap: 'Pulseira com laço, anel delicado e aquele brilho no pulso 🎀\n\nDetalhe pequeno, efeito gigante.' + BIO + '\n\n' + H });
+add({ id: 'feed-04', cat: 'feed', k: 'colecoes', bg: 'branco', n: 'Nossas coleções',
+  cap: 'Quatro coleções, quatro jeitos de usar prata 🤍\n\nAlura, Street, Glow e Aura. Tá tudo separadinho nos destaques e no site. Qual é a sua cara?' + BIO + '\n\n' + H });
+add({ id: 'feed-05', cat: 'feed', k: 'fotoLogo', foto: 'f04', pos: '50% 22%', ey: 'Brinco leque', t: 'Pra iluminar o rosto.', n: 'Brinco leque',
+  cap: 'O brinco que ilumina o rosto na hora 🐚\n\nCom cabelo preso ou solto, ele aparece do mesmo jeito.' + BIO + '\n\n' + H });
+add({ id: 'feed-06', cat: 'feed', k: 'padraoLogo', bg: 'osso', n: 'A marca',
+  cap: 'Oásis Prata e Acessórios 🤍\n\nPeças pensadas pra acompanhar você do dia a dia até a festa.' + BIO + '\n\n' + H });
+add({ id: 'feed-07', cat: 'feed', k: 'fotoLogo', foto: 'f12', pos: '50% 25%', ey: 'Mix de prata', t: 'Muito brilho, zero esforço.', n: 'Mix de prata',
+  cap: 'Colar, brinco, anel e pulseira: quando é prata, combina tudo 💫\n\nMix sem medo, sem regra.' + BIO + '\n\n' + H });
+add({ id: 'feed-08', cat: 'feed', k: 'paleta', bg: 'osso', n: 'Nossas cores',
+  cap: 'Preto, prata, osso e o verde da mata: as cores da Oásis 🌿\n\nTudo o que a gente cria nasce daqui.' + BIO + '\n\n' + H });
+add({ id: 'feed-09', cat: 'feed', k: 'fotoLogo', foto: 'f13', pos: '50% 20%', ey: 'Anel solitário', t: 'Um anel e pronto.', n: 'Anel solitário',
+  cap: 'Sabe quando um anel já resolve o look? Esse é o caso 💍\n\nDelicado, brilhante e combina com tudo.' + BIO + '\n\n' + H });
+add({ id: 'feed-10', cat: 'feed', k: 'frase', bg: 'musgo', t: 'Seu <i>oásis</i> de prata.', n: 'Seu oásis de prata',
+  cap: 'Um cantinho pra você se encontrar no espelho 🌿\n\nBem-vinda ao seu oásis.' + BIO + '\n\n' + H });
+add({ id: 'feed-11', cat: 'feed', k: 'fotoLogo', foto: 'f10', pos: '50% 25%', ey: 'Look branco', t: 'Prata combina com branco. Sempre.', n: 'Look branco',
+  cap: 'Look todo branco e prata nos detalhes: não tem como errar 🤍\n\nJá tá pensando no da virada?' + BIO + '\n\n' + H });
+add({ id: 'feed-12', cat: 'feed', k: 'redonda', bg: 'preto', n: 'Loja no link',
+  cap: 'Tudo o que você viu aqui tá no site, com foto de cada peça 🔗\n\nÉ só tocar no link da bio e escolher a sua.' + BIO + '\n\n' + H });
+
+// ---------- CONTEÚDO ----------
+add({ id: 'cont-01', cat: 'conteudo', k: 'checklist', bg: 'osso', n: 'Como cuidar da sua prata',
+  t: 'Como cuidar da <i>sua prata</i>', items: ['Guarde cada peça separada, num saquinho', 'Tire antes do mar, da piscina e do banho', 'Primeiro o perfume e o creme, depois a joia', 'Limpe com flanela macia depois de usar', 'Nada de esponja ou pasta abrasiva'],
+  cap: 'Salva esse post pra não esquecer 📌\n\nCom esses cuidados a sua prata fica brilhando por muito mais tempo. Prata escurecer é natural e tem volta: uma flanela já ajuda muito.' + BIO + '\n\n' + H });
+add({ id: 'cont-02', cat: 'conteudo', k: 'perguntaFoto', foto: 'f03', pos: '50% 10%', n: 'Por que a prata escurece',
+  t: 'Por que a prata <i>escurece?</i>', items: ['O ar tem enxofre, que reage com a prata', 'Suor, cloro e cosméticos aceleram', 'Acontece até com a peça guardada'], foot: 'É natural e tem volta: flanela macia e pronto.',
+  cap: 'Sua prata escureceu? Calma que não é defeito 🤍\n\nÉ uma reação natural do metal com o ar, o suor e alguns cosméticos. Guardando certinho e limpando com flanela, o brilho volta.\n\nFicou alguma dúvida? Manda aqui nos comentários.' + BIO + '\n\n' + H });
+add({ id: 'cont-03', cat: 'conteudo', k: 'menu', bg: 'branco', n: 'Cardápio do dia',
+  cap: 'Hoje o cardápio tá servido 🍽️✨\n\nQual prato você pediria primeiro?' + BIO + '\n\n' + H });
+add({ id: 'cont-04', cat: 'conteudo', k: 'conversa', bg: 'osso', n: 'Conversa das amigas',
+  cap: 'Toda vez que alguém usa Oásis 😂🤍\n\nMarca aqui a amiga que sempre pergunta de onde é.' + BIO + '\n\n' + H });
+add({ id: 'cont-05', cat: 'conteudo', k: 'ligacao', bg: 'preto', n: 'Chamada do brinco',
+  cap: 'Atende, vai 📞✨\n\nSeu brinco favorito tá pedindo pra sair hoje.' + BIO + '\n\n' + H });
+add({ id: 'cont-06', cat: 'conteudo', k: 'posterFoto', foto: 'f14', pos: '15% 30%', bg: 'preto', n: 'Menos é mais',
+  t: 'Menos é mais.<br><i>Mas prata é sempre.</i>',
+  cap: 'Pode ser minimalista, mas sem abrir mão do brilho 🤍' + BIO + '\n\n' + H });
+add({ id: 'cont-07', cat: 'conteudo', k: 'camadas', bg: 'osso', n: 'Como montar o mix de colares',
+  cap: 'Colar em camadas tá em alta e é mais fácil do que parece 💫\n\n1. Comece com um fio fininho rente ao pescoço\n2. Depois um médio com pingente\n3. Feche com um mais longo\n\nSalva pra testar no próximo look!' + BIO + '\n\n' + H });
+add({ id: 'cont-08', cat: 'conteudo', k: 'humor', bg: 'branco', n: 'Só uma olhadinha',
+  cap: 'Quem nunca 🙈😂\n\nMarca aqui quem é assim também.' + BIO + '\n\n' + H });
+add({ id: 'cont-09', cat: 'conteudo', k: 'revista', foto: 'f41', pos: '50% 50%', n: 'Capa de revista',
+  cap: 'Edição de verão da Oásis ☀️\n\nPrata, look branco e muito verde em volta. Esse ensaio tá um sonho!' + BIO + '\n\n' + H });
+
+// ---------- DATAS (Natal e Ano Novo) ----------
+add({ id: 'natal-01', cat: 'datas', k: 'presentes', bg: 'musgo', n: 'Guia de presentes',
+  cap: 'Natal chegando e você sem ideia de presente? A gente ajuda 🎁\n\nPra mãe, pra amiga, pra irmã... e pra você também, porque ninguém é de ferro.' + BIO + '\n\n' + H });
+add({ id: 'natal-02', cat: 'datas', k: 'fotoLogo', foto: 'f08', pos: '50% 20%', ey: 'Natal', t: 'Presente que brilha.', n: 'Presente que brilha',
+  cap: 'Presente bom é aquele que ela vai usar todo dia 🎄✨\n\nGaranta o seu com antecedência.' + BIO + '\n\n' + H });
+add({ id: 'natal-03', cat: 'datas', k: 'frase', bg: 'preto', t: 'Feliz <i>Natal</i>', sub: 'Com carinho, Oásis Prata', n: 'Feliz Natal',
+  cap: 'Feliz Natal! 🤍🎄\n\nObrigada por cada pedido, cada foto e cada carinho esse ano. Que a sua noite seja leve e cheia de brilho.\n\n' + H });
+add({ id: 'ano-01', cat: 'datas', k: 'fotoLogo', foto: 'f10', pos: '50% 20%', ey: 'Réveillon', t: 'De branco e de prata na virada.', n: 'Réveillon de branco',
+  cap: 'O look da virada já tá decidido: branco com prata 🥂✨\n\nEscolhe a sua peça pra entrar em 2027 brilhando.' + BIO + '\n\n' + H });
+add({ id: 'ano-02', cat: 'datas', k: 'frase', bg: 'osso', t: 'Feliz <i>2027</i>', sub: 'Que o novo ano brilhe como prata', n: 'Feliz 2027',
+  cap: 'Feliz 2027! 🥂🤍\n\nQue esse ano venha leve, cheio de brilho e de coisa boa.\n\n' + H });
+
+// ---------- STORIES (9:16) ----------
+const S = (o) => add(Object.assign({ w: 1080, h: 1920, cat: 'stories' }, o));
+S({ id: 'story-01', k: 'sCaixinha', bg: 'osso', n: 'Caixinha de dúvidas', tip: 'Cole a figurinha de perguntas no espaço em branco.' });
+S({ id: 'story-02', k: 'sEnquete', bg: 'preto', fotos: ['f05', 'f14'], n: 'Enquete: qual você usaria?', tip: 'Cole a figurinha de enquete (A ou B) no espaço marcado.' });
+S({ id: 'story-03', k: 'sLink', foto: 'f09', pos: '50% 20%', n: 'Reposição no site', tip: 'Cole a figurinha de link (o site) no espaço marcado.' });
+S({ id: 'story-04', k: 'sDicas', bg: 'musgo', n: '3 dicas de cuidado', tip: 'Story educativo. Bom para os destaques "Cuidados".' });
+S({ id: 'story-05', k: 'sNatal', foto: 'f07', pos: '50% 20%', n: 'Presente de Natal', tip: 'Cole a figurinha de link ou de contagem regressiva para o Natal.' });
+S({ id: 'story-06', k: 'sFrase', bg: 'preto', t: 'Feliz <i>Natal</i>', n: 'Feliz Natal (story)', tip: 'Poste no dia 24 e 25/12.' });
+S({ id: 'story-07', k: 'sFrase', bg: 'osso', t: 'Feliz <i>2027</i>', n: 'Feliz 2027 (story)', tip: 'Poste no dia 31/12 e 01/01.' });
+S({ id: 'story-08', k: 'sSemana', bg: 'branco', n: 'Novidades da semana', tip: 'Segunda-feira: conte o que chegou ou o que voltou no site.' });
+
+// ---------- DESTAQUES ----------
+const D = [['sobre', 'Sobre'], ['colecoes', 'Coleções'], ['alura', 'Alura'], ['street', 'Street'], ['glow', 'Glow'], ['aura', 'Aura'], ['cuidados', 'Cuidados'], ['envios', 'Envios'], ['avaliacoes', 'Avaliações'], ['duvidas', 'Dúvidas']];
+D.forEach(([ic, nm]) => ['osso', 'preto'].forEach(bg => add({ id: `destaque-${ic}-${bg}`, cat: 'destaques', k: 'destaque', ic, nm, bg, w: 1080, h: 1920, n: `${nm} · fundo ${bg === 'osso' ? 'claro' : 'escuro'}`, tip: `Nome do destaque: ${nm}` })));
+add({ id: 'destaques-previa', cat: 'destaques', k: 'previaDestaques', bg: 'osso', w: 1080, h: 1350, n: 'Prévia dos destaques no perfil', tip: 'Assim fica a fila de destaques no seu perfil.' });
+
+
+// ---------- PEÇAS E COLEÇÕES (fotos novas, sem preço) ----------
+add({ id: 'pecas-01', cat: 'colecoes', k: 'fotoLogo', foto: 'f20', pos: '50% 22%', ey: 'Coleção Alura', t: 'Peças que não gritam, mas marcam.', n: 'Coleção Alura',
+  cap: '✨ Alura nasceu pra quem entende que menos é mais.\n\nPeças delicadas, que acompanham você todo dia e fazem diferença no detalhe.' + BIO + '\n\n' + H });
+add({ id: 'pecas-02', cat: 'colecoes', k: 'posterFoto', foto: 'f20', pos: '40% 30%', bg: 'musgo', t: 'Um brilho pra levar <i>no peito.</i>', n: 'Colar Alura',
+  cap: 'Aquele colar que você coloca de manhã e esquece de tirar 🤍\n\nDa coleção Alura.' + BIO + '\n\n' + H });
+add({ id: 'pecas-03', cat: 'pecas', k: 'fotoLogo', foto: 'f23', pos: '50% 50%', ey: 'Bracelete duo', t: 'Prata e dourado no mesmo pulso.', n: 'Bracelete duo',
+  cap: 'O bracelete é um curinga no visual: prata e dourado juntos, sem medo de misturar ✨\n\nConhece o Bracelete duo?' + BIO + '\n\n' + H });
+add({ id: 'pecas-04', cat: 'pecas', k: 'mosaico', fotos: ['f21', 'f24', 'f25', 'f26'], bg: 'osso', t: 'Bracelete <i>duo</i>', sub: 'com o anel que vira assunto', n: 'Bracelete duo em mosaico',
+  cap: 'Quatro jeitos de ver o mesmo brilho 💫\n\nBracelete duo + anel: a dupla que combina com branco, com preto, com tudo.' + BIO + '\n\n' + H });
+add({ id: 'pecas-05', cat: 'pecas', k: 'fotoLogo', foto: 'f15', pos: '50% 22%', ey: 'Statement', t: 'Brinco grande, atitude maior.', n: 'Brinco statement',
+  cap: 'Tem dia que pede brinco grande 💥\n\nColar, pulseira e anel pra acompanhar. Prata do jeito que você gosta.' + BIO + '\n\n' + H });
+add({ id: 'pecas-06', cat: 'colecoes', k: 'fotoLogo', foto: 'f27', pos: '50% 20%', ey: 'Dourados', t: 'Sim, a Oásis também tem dourado.', n: 'Coleção de dourados',
+  cap: 'Quem diria, Oásis com uma coleção de dourados? ✨\n\nNem a gente esperava, mas ficou lindo demais. Já viu no site?' + BIO + '\n\n' + H });
+add({ id: 'pecas-07', cat: 'pecas', k: 'fotoLogo', foto: 'f28', pos: '50% 40%', ey: 'Anéis finos', t: 'Pra empilhar sem medo.', n: 'Anéis finos',
+  cap: 'Um, dois, três anéis... quem disse que tem limite? 💍\n\nAnéis finos foram feitos pra empilhar.' + BIO + '\n\n' + H });
+add({ id: 'pecas-08', cat: 'colecoes', k: 'fotoLogo', foto: 'f18', pos: '50% 20%', ey: 'Alura', t: 'Sorriso e prata: combinação que não falha.', n: 'Alura com sorriso',
+  cap: 'Peça delicada, sorriso aberto 🤍\n\nColar e ear cuff da coleção Alura.' + BIO + '\n\n' + H });
+S({ id: 'story-09', k: 'sLink', up: 1, foto: 'f24', pos: '40% 50%', ey: 'Novidade', t: 'Bracelete <i>duo</i>', n: 'Bracelete duo (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
+
+
+add({ id: 'pecas-09', cat: 'colecoes', k: 'fotoLogo', foto: 'f32', pos: '50% 25%', ey: 'Coleção Aura', t: 'Peças pra você chamar de sua.', n: 'Coleção Aura',
+  cap: 'A coleção Aura tá no ar 🚨\n\nPeças imperdíveis pra você chamar de sua. Choker, pulseira e anel pra montar o look do verão.' + BIO + '\n\n' + H });
+add({ id: 'pecas-10', cat: 'pecas', k: 'fotoLogo', foto: 'f37', pos: '50% 30%', ey: 'Choker ondulada', t: 'Uma onda de prata no pescoço.', n: 'Choker ondulada',
+  cap: 'A choker ondulada é aquele detalhe que muda o look inteiro 🌊\n\nUsa sozinha ou com um colar mais longo por baixo.' + BIO + '\n\n' + H });
+add({ id: 'pecas-11', cat: 'pecas', k: 'mosaico', fotos: ['f35', 'f36', 'f40', 'f32'], bg: 'osso', t: 'Choker <i>ondulada</i>', sub: 'do jeito que você quiser usar', n: 'Choker ondulada em mosaico',
+  cap: 'Quatro looks, uma choker 💫\n\nCom regata, com óculos branco, com muito sol. Qual é o seu?' + BIO + '\n\n' + H });
+add({ id: 'pecas-12', cat: 'pecas', k: 'fotoLogo', foto: 'f43', pos: '50% 30%', ey: 'Colar veneziano bolinhas', t: 'Fininho e cheio de brilho.', n: 'Colar veneziano bolinhas',
+  cap: 'O colar veneziano de bolinhas tem 60 cm e cai lindo em qualquer decote ✨\n\nCombina com tudo, do biquíni ao look da noite.' + BIO + '\n\n' + H });
+add({ id: 'pecas-13', cat: 'pecas', k: 'mosaico', fotos: ['f38', 'f39', 'f41', 'f42'], bg: 'osso', t: 'Colar <i>veneziano</i>', sub: 'bolinhas · 60 cm', n: 'Colar veneziano em mosaico',
+  cap: 'Fininho, longo e cheio de brilho 🤍\n\nO colar veneziano de bolinhas em quatro looks de verão.' + BIO + '\n\n' + H });
+add({ id: 'pecas-14', cat: 'conteudo', k: 'posterFoto', foto: 'f31', pos: '62% 40%', bg: 'preto', t: 'Já parou pra pensar no que você <i>reflete?</i>', n: 'O que você reflete',
+  cap: 'Já parou pra pensar no que você reflete? 🪞\n\nAs pessoas te olham e veem o que você mostra. Mostra o seu brilho.' + BIO + '\n\n' + H });
+add({ id: 'pecas-15', cat: 'dona', k: 'fotoLogo', foto: 'f34', pos: '50% 30%', ey: 'Presença', t: 'Presença, prazer & poder.', n: 'Presença, prazer e poder',
+  cap: 'Presença, prazer & poder: é isso que a Oásis quer que você sinta 🐚\n\nQuem tá na foto é a dona da marca, a Milena Marins (@_millenamarins), com brinco, colar de concha e anel.' + BIO + '\n\n' + H });
+S({ id: 'story-10', k: 'sLink', foto: 'f35', pos: '50% 30%', ey: 'Coleção Aura', t: 'Choker <i>ondulada</i>', n: 'Choker ondulada (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
+
+
+// ---------- QUEM FAZ A OÁSIS (a dona, @_millenamarins) e GLOW ----------
+add({ id: 'dona-01', cat: 'dona', k: 'posterFoto', foto: 'f45', pos: '30% 30%', bg: 'musgo', t: 'Uma pequena região fértil <i>em pleno deserto.</i>', n: 'Por que Oásis',
+  cap: 'Por que Oásis? 🌿\n\nOásis é uma pequena região fértil em pleno deserto. E é isso que você é ✨\n\nCada peça foi escolhida pra te lembrar disso todo dia.' + BIO + '\n\n' + H });
+add({ id: 'dona-02', cat: 'dona', k: 'fotoLogo', foto: 'f50', pos: '50% 30%', ey: 'Milena Marins', t: 'Quem escolhe cada peça da Oásis.', n: 'Quem faz a Oásis',
+  cap: 'Prazer, por trás da Oásis tem a Milena Marins (@_millenamarins) 🤍\n\nÉ ela quem escolhe cada peça, pensa em cada coleção e cuida de cada pedido.' + BIO + '\n\n' + H });
+add({ id: 'dona-03', cat: 'dona', k: 'fotoLogo', foto: 'f44', pos: '50% 30%', ey: 'Oásis', t: 'Você é o seu próprio oásis.', n: 'Seu próprio oásis',
+  cap: 'Você é uma pequena região fértil em pleno deserto! ✨\n\nCuida de você, se enfeita pra você.' + BIO + '\n\n' + H });
+add({ id: 'dona-04', cat: 'colecoes', k: 'fotoLogo', foto: 'f48', pos: '50% 30%', ey: 'Coleção Oásis', t: 'Brilho até no sorriso de lado.', n: 'Coleção Oásis',
+  cap: 'Coleção Oásis tá lançada! ✨\n\nArgolinhas, ear cuff e colar fininho pra usar todo dia.' + BIO + '\n\n' + H });
+add({ id: 'dona-05', cat: 'pecas', k: 'fotoLogo', foto: 'f47', pos: '50% 55%', ey: 'Ear cuff', t: 'Brilho na orelha, sem furo novo.', n: 'Ear cuff',
+  cap: 'Quer mais brilho na orelha sem fazer furo novo? Ear cuff resolve 💫\n\nCombina com as argolinhas e fica lindo com cabelo preso.' + BIO + '\n\n' + H });
+add({ id: 'glow-01', cat: 'colecoes', k: 'fotoLogo', foto: 'f52', pos: '50% 25%', ey: 'Coleção Glow', t: 'Veio com tudo.', n: 'Coleção Glow',
+  cap: 'Coleção Glow veio com tudo ✨\n\nBrinco gota, colar e pulseira pra brilhar do começo ao fim do look.' + BIO + '\n\n' + H });
+add({ id: 'glow-02', cat: 'colecoes', k: 'mosaico', fotos: ['f50', 'f51', 'f47', 'f52'], bg: 'osso', t: 'Coleção <i>Glow</i>', sub: 'brilho do começo ao fim do look', n: 'Coleção Glow em mosaico',
+  cap: 'Glow em quatro tempos 💫\n\nQual dessas fotos é a sua cara?' + BIO + '\n\n' + H });
+S({ id: 'story-12', k: 'sZap', bg: 'osso', n: 'Pedidos pelo WhatsApp', tip: 'Cole a figurinha de link (wa.me/5521991820325) no espaço marcado.' });
+S({ id: 'story-11', k: 'sLink', up: 1, lab: 'menção @_millenamarins aqui', foto: 'f48', pos: '50% 30%', ey: 'Quem faz', t: 'Conheça a <i>dona</i>', n: 'Conheça a dona (story)', tip: 'Cole a figurinha de menção @_millenamarins no espaço marcado.' });
+
+if (typeof module !== 'undefined') module.exports = { L, H, D }; else window.PIECES = L, window.DEST = D;

@@ -150,4 +150,27 @@ previaDestaques:p=>`<div class="abs cen" style="top:110px"><p class="ey" style="
 const id=new URLSearchParams(location.search).get("id"),p=PIECES.find(x=>x.id===id);const st=document.getElementById('st');
 st.style.width=p.w+'px';st.style.height=p.h+'px';st.className='bg-'+(p.bg||'preto');
 st.innerHTML=K[p.k](p);
+</script>
+<script src="html-to-image.js"></script>
+<script>
+// ---- modo edição (App): ?edit=1 deixa os textos tocáveis e salva a imagem nova ----
+(function(){
+ const q=new URLSearchParams(location.search); if(!q.get('edit'))return;
+ const st=document.getElementById('st'), KEY='oasis-edit-'+q.get('id');
+ const nodes=[...st.querySelectorAll('p,span,div')].filter(el=>!el.closest('svg')&&[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim()));
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+ if(saved&&saved.length===nodes.length)nodes.forEach((n,i)=>n.innerHTML=saved[i]);
+ const css=document.createElement('style');css.textContent=`html,body{margin:0;background:#0E0E0D;overflow:hidden}[contenteditable]{outline:2px dashed rgba(86,90,58,.0);outline-offset:6px;border-radius:4px;cursor:text}[contenteditable]:hover,[contenteditable]:focus{outline-color:rgba(190,200,140,.95)}`;document.head.appendChild(css);
+ nodes.forEach(n=>{n.contentEditable='true';n.spellcheck=false;n.addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify(nodes.map(x=>x.innerHTML)))}catch(e){};parent.postMessage({oasis:'edited'},'*')});
+   n.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))})});
+ const W=st.offsetWidth,H=st.offsetHeight;
+ function fit(){const s=Math.min(innerWidth/W,innerHeight/H);st.style.transformOrigin='0 0';st.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`}
+ fit();addEventListener('resize',fit);
+ addEventListener('message',async e=>{const d=e.data||{};
+  if(d.oasis==='reset'){try{localStorage.removeItem(KEY)}catch(x){};location.reload()}
+  if(d.oasis==='save'){document.activeElement&&document.activeElement.blur();
+   try{await document.fonts.ready;const url=await htmlToImage.toJpeg(st,{width:W,height:H,pixelRatio:1,style:{transform:'none'},backgroundColor:getComputedStyle(st).backgroundColor,quality:.92});const blob=await (await fetch(url)).blob();
+    parent.postMessage({oasis:'image',blob,name:'oasis-prata-'+q.get('id')+'-editado.jpg'},'*')}catch(err){parent.postMessage({oasis:'erro',msg:String(err)},'*')}}});
+ parent.postMessage({oasis:'pronto',editado:!!saved},'*');
+})();
 </script></body></html>
