@@ -73,6 +73,12 @@ GI = json.loads(re.search(r'^const I=(\[.*\]);$', open(W + 'galeria.html' if os.
 for x in [g for g in GI if g['g'] == 'reels']:
     fn = x['src'].split('/')[-1].split('?')[0]; f = put(W + 'reels/' + fn, fn.replace('wmi-', 'wmibeachwear-'))
     vids.append(dict(f=f, t='vid', poster=poster(f, 1.2 if 'grade' not in f else 1.5), r='9/16', c='som', n=x['nome'].replace('Reel ', ''), cap=RCAP(f), tip='Com som próprio, sem direitos autorais.'))
+NOVOS = [('ei-ei-ei', 'Ei, ei, ei: olha isso', 'Ei, ei, ei… para tudo e olha isso ☀️\nBiquíni novo pro verão que tá chegando, cada um com a sua cara.\n\nQual você levaria? Comenta aqui 👇'),
+ ('quebra-cabeca', 'Quebra-cabeça na areia', 'Peça por peça, o verão vai se montando 🧩☀️\nQuatro looks, um verão só.\n\nQual tem a sua cara? Comenta aqui 👇'),
+ ('caca-palavras', 'Caça-palavras na beira-mar', 'Achou? 👀\nBiquíni, verão e praia: tudo o que a gente mais ama em três palavras.\n\nMarca aquela amiga que já tá contando os dias pro verão 👇')]
+for kk, n, c in NOVOS:
+    f = put(W + f'reels/wmi-reel-{kk}.mp4', f'wmibeachwear-reel-{kk}.mp4')
+    vids.insert(0, dict(f=f, t='vid', poster=poster(f, 0.0 if kk != 'quebra-cabeca' else 2.5), r='9/16', c='som', n=n, cap=c + RB, tip='Com som próprio, sem direitos autorais. Fundo de praia real (Pexels).'))
 AN = [('mar', 'Mar ilustrado'), ('modelo', 'Milena no mar'), ('onda', 'Onda'), ('sol', 'Sol nascendo'), ('brilho', 'Brilho'), ('cascata', 'Cascata'), ('traco', 'Traço'), ('mono', 'Monograma')]
 for a, n in AN:
     f = k(f'logo-animado-{a}-story', 'mp4'); vids.append(dict(f=f, t='vid', poster=poster(f, 3), r='9/16', c='logo', n=n + ' · 9:16', tip='Sem som: escolha a música no Instagram.'))
