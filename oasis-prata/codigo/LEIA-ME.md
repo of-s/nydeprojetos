@@ -8,3 +8,4 @@
 Fontes (Jost e Cormorant Garamond) baixadas do Google Fonts para `fonts/`. Fotos em `fotos/` recortadas dos prints do perfil @oasis.prata.
 
 5. `python3 audit.py` antes de publicar: confere que nenhum rosto sai cortado nem fica embaixo de texto/logo (caixas em `faces.py`).
+6. `python3 pack.py` · pack de vídeos com fundo vivo (precisa das máscaras em out/masks, geradas com rembg u2net_human_seg).

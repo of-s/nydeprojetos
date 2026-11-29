@@ -15,7 +15,7 @@ for f in glob.glob('out/kit/*'):
 for f in glob.glob('out/posts/*.jpg'): cp(f)
 for f in glob.glob('out/videos/*.mp4'):
     n = cp(f); poster = f'{OUT}/img/p-{n[:-4]}.jpg'
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '3.2' if 'logo' in n else '0', '-i', f, '-frames:v', '1', '-q:v', '3', '-vf', 'scale=540:-1', poster])
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', '3.8' if 'logo' in n else ('2.0' if 'encerramento' in n else '0'), '-i', f, '-frames:v', '1', '-q:v', '3', '-vf', 'scale=540:-1', poster])
 shutil.copy('/root/.claude/skills/synced/869aadc7-ac78-4843-9a9e-cff775da3181_095b9031-0f7c-42da-8519-c51c9db12a79/criacao-de-logos/scripts/jszip.min.js', OUT)
 shutil.copy('/home/user/nydeprojetos/nyde/app/dl/nyde-logo-preto.svg', f'{OUT}/img/nyde-logo-preto.svg')
 shutil.copy('out/kit/oasis-prata-padrao-claro.jpg', f'{OUT}/img/padrao.jpg')
@@ -25,16 +25,38 @@ posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'
     posts.append(dict(f=f"{P}{p['id']}.jpg", t='img', r=r, c=p['cat'], n=p['n'], cap=p.get('cap', ''), tip=p.get('tip', '')))
-VC = {'reels-acelera-dona': ('som', 'Acelera com a dona da marca', '9/16', 'Só a @_millenamarins: a logo fixa e as fotos dela trocando cada vez mais rápido. Som próprio.',
-        'Quem faz a Oásis 🤍 @_millenamarins\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
-      'reels-acelera-fotos': ('som', 'Acelera com as fotos do ensaio', '9/16', 'A logo fica fixa e as fotos trocam cada vez mais rápido. Som próprio, sem direitos autorais.',
-        'Prata, verde e muito brilho 🌿✨\n\nTudo o que você viu tá no site.\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
-      'feed-acelera-4x5': ('som', 'Acelera para o feed (4:5)', '4/5', 'Mesmo vídeo no formato do feed, para aparecer inteiro no perfil.',
-        'Seu oásis de prata 🤍\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
-      'logo-revelando-claro': ('logo', 'Logo revelando · claro', '9/16', 'As letras sobem uma a uma, o acento cai e a assinatura aparece. Com som.', 'Oásis Prata e Acessórios ✨\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
-      'logo-revelando-escuro': ('logo', 'Logo revelando · escuro', '9/16', 'Mesma animação no fundo preto. Boa para abrir ou fechar Reels.', 'Oásis Prata e Acessórios 🤍\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
-      'logo-revelando-4x5': ('logo', 'Logo revelando · feed 4:5', '4/5', 'Versão para o feed ou para o carrossel.', 'Oásis Prata e Acessórios ✨\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas')}
-vids = [dict(f=f'{P}{k}.mp4', t='vid', poster=f'img/p-{P}{k}.jpg', c=c, n=n, r=r, tip=tip, cap=cap) for k, (c, n, r, tip, cap) in VC.items()]
+HS = '\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'
+VC = {
+ 'reels-mata-viva': ('vivo', 'Mata viva', '9/16', 'As folhas balançam e a luz do sol passa atrás das meninas, que ficam paradas e nítidas. Som de vento e sininho.', 'Prata e um respiro no meio do verde 🌿✨' + HS),
+ 'feed-mata-viva-4x5': ('vivo', 'Mata viva · feed 4:5', '4/5', 'Mesma ideia no formato do feed.', 'Seu oásis de prata 🌿' + HS),
+ 'reels-mata-viva-dona': ('vivo', 'Mata viva com a dona', '9/16', 'Só a @_millenamarins, com o fundo vivo.', 'Quem faz a Oásis 🤍 @_millenamarins' + HS),
+ 'reels-acelera-fotos': ('som', 'Acelera com as meninas', '9/16', 'A logo fica fixa e as fotos trocam cada vez mais rápido, com o fundo se mexendo. Som próprio.', 'Prata, verde e muito brilho ✨' + HS),
+ 'reels-acelera-claro': ('som', 'Acelera claro', '9/16', 'Versão com painéis claros entre as fotos.', 'Brilho que não pede licença 🤍' + HS),
+ 'reels-acelera-dona': ('som', 'Acelera com a dona', '9/16', 'Só fotos da @_millenamarins.', 'Quem faz a Oásis 🤍 @_millenamarins' + HS),
+ 'feed-acelera-4x5': ('som', 'Acelera · feed 4:5', '4/5', 'O Acelera no formato do feed.', 'Seu oásis de prata ✨' + HS),
+ 'reels-manifesto': ('som', 'Manifesto', '9/16', '"Você é uma pequena região fértil em pleno deserto", palavra por palavra, as coleções e a logo.', 'Você é uma pequena região fértil em pleno deserto ✨' + HS),
+ 'reels-grade': ('som', 'Grade 3×3', '9/16', 'As fotos entram numa grade em preto e branco, ganham cor e a câmera entra na do meio.', 'Qual dessas é a sua cara? 👀' + HS),
+ 'reels-roleta': ('som', 'Roleta', '9/16', 'Um quadradinho acende até parar no Bracelete duo. Sem preço.', 'Deixei a roleta escolher… e deu Bracelete duo 💫 Qual você ia querer?' + HS),
+ 'reels-teclado': ('som', 'Teclado', '9/16', 'Cada tecla vira uma peça, com som de discar, e a ligação abre as peças em tela cheia.', 'Liga pra Oásis 📞✨' + HS),
+ 'reels-vitrine': ('som', 'Vitrine', '9/16', 'As meninas recortadas passam como numa vitrine, com o nome da peça embaixo.', 'Passa pro lado e escolhe a sua 👉' + HS),
+ 'logo-revelando-claro': ('logo', 'Máscara · claro', '9/16', 'As letras sobem uma a uma e o acento cai.', 'Oásis Prata e Acessórios ✨' + HS),
+ 'logo-revelando-escuro': ('logo', 'Máscara · escuro', '9/16', 'A mesma animação no fundo preto.', 'Oásis Prata e Acessórios 🤍' + HS),
+ 'logo-desenho': ('logo', 'Desenho', '9/16', 'O Á se desenha, encolhe e vira a letra da logo.', 'Oásis ✨' + HS),
+ 'logo-padrao': ('logo', 'Padrão', '9/16', 'Os Á giram, se alinham e a câmera entra até a logo.', 'Oásis ✨' + HS),
+ 'logo-cores': ('logo', 'Cores', '9/16', 'A logo passa pelas cores da marca.', 'Oásis ✨' + HS),
+ 'logo-selo': ('logo', 'Selo', '9/16', 'O anel se desenha, o texto gira e o Á entra.', 'Oásis ✨' + HS),
+ 'logo-cortina': ('logo', 'Cortina', '9/16', 'Um painel sobe e revela a logo.', 'Oásis ✨' + HS),
+ 'logo-cortina-escuro': ('logo', 'Cortina · escuro', '9/16', 'A cortina no fundo preto.', 'Oásis ✨' + HS),
+ 'logo-revelando-4x5': ('logo4', 'Máscara · 4:5', '4/5', 'Para o feed ou carrossel.', 'Oásis ✨' + HS),
+ 'logo-desenho-4x5': ('logo4', 'Desenho · 4:5', '4/5', 'Para o feed ou carrossel.', 'Oásis ✨' + HS),
+ 'logo-padrao-4x5': ('logo4', 'Padrão · 4:5', '4/5', 'Para o feed ou carrossel.', 'Oásis ✨' + HS),
+ 'logo-cores-4x5': ('logo4', 'Cores · 4:5', '4/5', 'Para o feed ou carrossel.', 'Oásis ✨' + HS),
+ 'logo-selo-4x5': ('logo4', 'Selo · 4:5', '4/5', 'Para o feed ou carrossel.', 'Oásis ✨' + HS),
+ 'logo-cortina-4x5': ('logo4', 'Cortina · 4:5', '4/5', 'Para o feed ou carrossel.', 'Oásis ✨' + HS),
+ 'reels-encerramento': ('final', 'Encerramento com @', '9/16', 'Cole no fim dos seus Reels: logo, @oasis.prata e "peças no link da bio".', ''),
+}
+vids = [dict(f=f'{P}{k}.mp4', t='vid', poster=f'img/p-{P}{k}.jpg', c=c, n=n, r=r, tip=tip, cap=cap) for k, (c, n, r, tip, cap) in VC.items() if os.path.exists(f'out/videos/{P}{k}.mp4')]
+if os.path.exists(f'out/videos/{P}logo-desenho-transparente.webm'): cp(f'out/videos/{P}logo-desenho-transparente.webm'); vids.append(dict(f=f'{P}logo-desenho-transparente.webm', t='file', c='final', n='Logo animada transparente (webm)', r='9/16', tip='Fundo transparente para usar no CapCut ou no editor por cima dos seus vídeos.', poster='img/p-transparente.jpg', cap=''))
 VIDK = {v['f']: v for v in vids}
 def kit(n, b, bg=None, full=False):
     ext = '.png' if os.path.exists(f'out/kit/{P}{b}.png') else '.jpg'
@@ -70,7 +92,8 @@ def item(kind, key, lab):
 for d in PL:
     d['items'] = [item(k, key, lab) for (k, key), lab in zip(d['items'], ['Feed', 'Stories', 'Extra'])]
 ALL = sorted(files)
-DATA = dict(posts=posts, vids=vids, M=M, cores=cores, bios=bios, PLAN=PL, ALL=ALL, CATN=CATN, P=P)
+RES = json.load(open('pesquisa.json'))
+DATA = dict(res=RES, posts=posts, vids=vids, M=M, cores=cores, bios=bios, PLAN=PL, ALL=ALL, CATN=CATN, P=P)
 CSS = open('app/app.css').read(); JS = open('app/client.js').read()
 html = f'''<!doctype html><html lang="pt-br"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
