@@ -149,7 +149,7 @@ def reveal(W, H, name, bg=OSSO, dark=False):
     encode(frame, tot, W, H, wav, f'out/videos/oasis-prata-{name}.mp4')
 
 if __name__ == '__main__':
-    tall = ['f04', 'f20', 'f15', 'f09', 'f27', 'f18', 'f02', 'f13', 'f16', 'f10', 'f12', 'f14']
+    tall = ['f04', 'f20', 'f15', 'f09', 'f27', 'f18', 'f02', 'f13', 'f16', 'f32', 'f43', 'f10', 'f34', 'f12', 'f14']
     acelera(1080, 1920, 'reels-acelera-fotos', tall)
     acelera(1080, 1350, 'feed-acelera-4x5', tall)
     import sys

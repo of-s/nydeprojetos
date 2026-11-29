@@ -20,7 +20,7 @@ shutil.copy('/root/.claude/skills/synced/869aadc7-ac78-4843-9a9e-cff775da3181_09
 shutil.copy('/home/user/nydeprojetos/nyde/app/dl/nyde-logo-preto.svg', f'{OUT}/img/nyde-logo-preto.svg')
 shutil.copy('out/kit/oasis-prata-padrao-claro.jpg', f'{OUT}/img/padrao.jpg')
 
-CATN = {'feed': 'Feed da marca', 'pecas': 'Peças e coleções', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
+CATN = {'feed': 'Feed da marca', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
 posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'

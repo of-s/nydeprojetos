@@ -83,9 +83,9 @@ add({ id: 'destaques-previa', cat: 'destaques', k: 'previaDestaques', bg: 'osso'
 
 
 // ---------- PEÇAS E COLEÇÕES (fotos novas, sem preço) ----------
-add({ id: 'pecas-01', cat: 'pecas', k: 'fotoLogo', foto: 'f20', pos: '50% 22%', ey: 'Coleção Alura', t: 'Peças que não gritam, mas marcam.', n: 'Coleção Alura',
+add({ id: 'pecas-01', cat: 'colecoes', k: 'fotoLogo', foto: 'f20', pos: '50% 22%', ey: 'Coleção Alura', t: 'Peças que não gritam, mas marcam.', n: 'Coleção Alura',
   cap: '✨ Alura nasceu pra quem entende que menos é mais.\n\nPeças delicadas, que acompanham você todo dia e fazem diferença no detalhe.' + BIO + '\n\n' + H });
-add({ id: 'pecas-02', cat: 'pecas', k: 'posterFoto', foto: 'f19', pos: '100% 30%', bg: 'musgo', t: 'Um brilho pra levar <i>no peito.</i>', n: 'Colar Alura',
+add({ id: 'pecas-02', cat: 'colecoes', k: 'posterFoto', foto: 'f19', pos: '100% 30%', bg: 'musgo', t: 'Um brilho pra levar <i>no peito.</i>', n: 'Colar Alura',
   cap: 'Aquele colar que você coloca de manhã e esquece de tirar 🤍\n\nDa coleção Alura.' + BIO + '\n\n' + H });
 add({ id: 'pecas-03', cat: 'pecas', k: 'fotoLogo', foto: 'f23', pos: '50% 50%', ey: 'Bracelete duo', t: 'Prata e dourado no mesmo pulso.', n: 'Bracelete duo',
   cap: 'O bracelete é um curinga no visual: prata e dourado juntos, sem medo de misturar ✨\n\nConhece o Bracelete duo?' + BIO + '\n\n' + H });
@@ -93,12 +93,29 @@ add({ id: 'pecas-04', cat: 'pecas', k: 'mosaico', fotos: ['f21', 'f24', 'f25', '
   cap: 'Quatro jeitos de ver o mesmo brilho 💫\n\nBracelete duo + anel: a dupla que combina com branco, com preto, com tudo.' + BIO + '\n\n' + H });
 add({ id: 'pecas-05', cat: 'pecas', k: 'fotoLogo', foto: 'f15', pos: '50% 22%', ey: 'Statement', t: 'Brinco grande, atitude maior.', n: 'Brinco statement',
   cap: 'Tem dia que pede brinco grande 💥\n\nColar, pulseira e anel pra acompanhar. Prata do jeito que você gosta.' + BIO + '\n\n' + H });
-add({ id: 'pecas-06', cat: 'pecas', k: 'fotoLogo', foto: 'f27', pos: '50% 20%', ey: 'Dourados', t: 'Sim, a Oásis também tem dourado.', n: 'Coleção de dourados',
+add({ id: 'pecas-06', cat: 'colecoes', k: 'fotoLogo', foto: 'f27', pos: '50% 20%', ey: 'Dourados', t: 'Sim, a Oásis também tem dourado.', n: 'Coleção de dourados',
   cap: 'Quem diria, Oásis com uma coleção de dourados? ✨\n\nNem a gente esperava, mas ficou lindo demais. Já viu no site?' + BIO + '\n\n' + H });
 add({ id: 'pecas-07', cat: 'pecas', k: 'fotoLogo', foto: 'f28', pos: '50% 40%', ey: 'Anéis finos', t: 'Pra empilhar sem medo.', n: 'Anéis finos',
   cap: 'Um, dois, três anéis... quem disse que tem limite? 💍\n\nAnéis finos foram feitos pra empilhar.' + BIO + '\n\n' + H });
-add({ id: 'pecas-08', cat: 'pecas', k: 'fotoLogo', foto: 'f18', pos: '50% 20%', ey: 'Alura', t: 'Sorriso e prata: combinação que não falha.', n: 'Alura com sorriso',
+add({ id: 'pecas-08', cat: 'colecoes', k: 'fotoLogo', foto: 'f18', pos: '50% 20%', ey: 'Alura', t: 'Sorriso e prata: combinação que não falha.', n: 'Alura com sorriso',
   cap: 'Peça delicada, sorriso aberto 🤍\n\nColar e ear cuff da coleção Alura.' + BIO + '\n\n' + H });
 S({ id: 'story-09', k: 'sLink', up: 1, foto: 'f24', pos: '40% 50%', ey: 'Novidade', t: 'Bracelete <i>duo</i>', n: 'Bracelete duo (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
+
+
+add({ id: 'pecas-09', cat: 'colecoes', k: 'fotoLogo', foto: 'f32', pos: '50% 25%', ey: 'Coleção Aura', t: 'Peças pra você chamar de sua.', n: 'Coleção Aura',
+  cap: 'A coleção Aura tá no ar 🚨\n\nPeças imperdíveis pra você chamar de sua. Choker, pulseira e anel pra montar o look do verão.' + BIO + '\n\n' + H });
+add({ id: 'pecas-10', cat: 'pecas', k: 'fotoLogo', foto: 'f37', pos: '50% 30%', ey: 'Choker ondulada', t: 'Uma onda de prata no pescoço.', n: 'Choker ondulada',
+  cap: 'A choker ondulada é aquele detalhe que muda o look inteiro 🌊\n\nUsa sozinha ou com um colar mais longo por baixo.' + BIO + '\n\n' + H });
+add({ id: 'pecas-11', cat: 'pecas', k: 'mosaico', fotos: ['f35', 'f36', 'f40', 'f32'], bg: 'osso', t: 'Choker <i>ondulada</i>', sub: 'do jeito que você quiser usar', n: 'Choker ondulada em mosaico',
+  cap: 'Quatro looks, uma choker 💫\n\nCom regata, com óculos branco, com muito sol. Qual é o seu?' + BIO + '\n\n' + H });
+add({ id: 'pecas-12', cat: 'pecas', k: 'fotoLogo', foto: 'f43', pos: '50% 30%', ey: 'Colar veneziano bolinhas', t: 'Fininho e cheio de brilho.', n: 'Colar veneziano bolinhas',
+  cap: 'O colar veneziano de bolinhas tem 60 cm e cai lindo em qualquer decote ✨\n\nCombina com tudo, do biquíni ao look da noite.' + BIO + '\n\n' + H });
+add({ id: 'pecas-13', cat: 'pecas', k: 'mosaico', fotos: ['f38', 'f39', 'f41', 'f42'], bg: 'osso', t: 'Colar <i>veneziano</i>', sub: 'bolinhas · 60 cm', n: 'Colar veneziano em mosaico',
+  cap: 'Fininho, longo e cheio de brilho 🤍\n\nO colar veneziano de bolinhas em quatro looks de verão.' + BIO + '\n\n' + H });
+add({ id: 'pecas-14', cat: 'conteudo', k: 'posterFoto', foto: 'f31', pos: '62% 40%', bg: 'preto', t: 'Já parou pra pensar no que você <i>reflete?</i>', n: 'O que você reflete',
+  cap: 'Já parou pra pensar no que você reflete? 🪞\n\nAs pessoas te olham e veem o que você mostra. Mostra o seu brilho.' + BIO + '\n\n' + H });
+add({ id: 'pecas-15', cat: 'pecas', k: 'fotoLogo', foto: 'f34', pos: '50% 30%', ey: 'Presença', t: 'Presença, prazer & poder.', n: 'Presença, prazer e poder',
+  cap: 'Presença, prazer & poder: é isso que a Oásis quer que você sinta 🐚\n\nBrinco, colar com pingente de concha e anel pra fechar.' + BIO + '\n\n' + H });
+S({ id: 'story-10', k: 'sLink', foto: 'f35', pos: '50% 30%', ey: 'Coleção Aura', t: 'Choker <i>ondulada</i>', n: 'Choker ondulada (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
 
 if (typeof module !== 'undefined') module.exports = { L, H, D }; else window.PIECES = L, window.DEST = D;
