@@ -93,7 +93,16 @@ function inicio(){const B=[['agenda','Agenda','O que postar a cada dia, já com 
  app.innerHTML=`<section class="wrap home"><div class="porNyde"><span class="rot">identidade criada por</span><img src="img/nyde-logo-preto.svg" alt="NYDE Creative"></div><div class="fio"></div>
  <div class="hero"><div class="halo"><img src="dl/${P}redonda-branca.png" alt="Oásis Prata"></div><div class="bemvinda">Bem-vinda à <i>sua marca</i></div><p class="sub">Tudo o que criamos para a Oásis, num lugar só. Toque para explorar.</p></div>
  <a class="zap" href="${DATA.zap.url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.6 1.9 3.6 4.5 4.6l1.3-1.2 1.7.9-.4 1.6c-3.9.2-7.6-3.6-7.6-7.4l1.6-.4.9 1.7z"/></svg><span><b>Pedidos pelo WhatsApp</b><small>${E(DATA.zap.nome)} · ${E(DATA.zap.num)}</small></span></a>
- <div class="grade">${B.map(([h,t,d])=>`<a class="gbtn" href="#${h}"><span class="ic"><svg viewBox="0 0 24 24">${ic[h]}</svg></span><b>${t}</b><small>${d}</small></a>`).join('')}</div></section>`}
+ <div class="grade">${B.map(([h,t,d])=>`<a class="gbtn" href="#${h}"><span class="ic"><svg viewBox="0 0 24 24">${ic[h]}</svg></span><b>${t}</b><small>${d}</small></a>`).join('')}</div><div class="pat" aria-hidden="true"></div></section>`;
+ const lg=app.querySelector('.halo img');if(lg&&!lg.complete)lg.onload=homePat;homePat()}
+/* padrão de Á só nos espaços vazios: nenhum símbolo encosta na logo, nos textos, nos botões ou na borda (nunca aparece cortado) */
+function homePat(){const sec=app.querySelector('.home'),pat=sec&&sec.querySelector('.pat');if(!pat)return;pat.innerHTML='';
+ const R=sec.getBoundingClientRect(),W=sec.clientWidth,H=sec.scrollHeight,h=36,w=Math.round(h*.6),step=66,m=12;
+ const av=[...sec.querySelectorAll('.porNyde,.fio,.halo img,.bemvinda,.sub,.zap,.gbtn')].map(el=>{const r=el.getBoundingClientRect(),g=el.matches('.halo img')?30:14;return [r.left-R.left-g,r.top-R.top-g,r.right-R.left+g,r.bottom-R.top+g]});
+ let s='';for(let y=m,row=0;y+h<=H-m;y+=step,row++)for(let x=m+(row%2?step/2:0);x+w<=W-m;x+=step){if(av.some(([a,b,c,d])=>x+w>a&&x<c&&y+h>b&&y<d))continue;s+=`<img src="dl/${P}monograma-preto.png" alt="" style="left:${x}px;top:${y}px;height:${h}px">`}
+ pat.innerHTML=s}
+addEventListener('resize',()=>{if(app.querySelector('.home'))homePat()});
+
 /* ---------- AGENDA ---------- */
 const PL=DATA.PLAN;const now=new Date();const tk=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0');
 let SEL=(PL.find(p=>p.k===tk&&p.y===now.getFullYear())||PL[0]).k,MI=null;
