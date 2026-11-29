@@ -8,7 +8,7 @@ const VX=540,VY=560;const TOT=11.2;
 const EV=[[0,'engine',TOT-3.6],[.9,'creak'],[1.7,'creak'],[2.4,'creak'],[2.9,'creak'],[2.9,'honk'],[3.0,'whoosh'],[4.2,'thud'],[4.5,'lift'],[5.8,'settle'],[7.4,'impact'],[9.3,'chime']];
 window.EVENTS=EV;window.TOTAL=TOT;
 function drawLogo(cx,cy,w,col){const s=w/LW;x.save();x.translate(cx-w/2,cy-LH*s/2);x.scale(s,s);x.fillStyle=col;x.fill(LOGO,'evenodd');x.restore()}
-function txt(s,cx,y,size,col,w=600,ls=.1,a=1){x.save();x.globalAlpha=a;x.font=`${w} ${size}px Jost`;x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.letterSpacing=(size*ls)+'px';x.fillText(s,cx,y);x.restore()}
+function txt(s,cx,y,size,col,w=600,ls=.1,a=1){x.save();x.globalAlpha=a;x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;x.font=`${w} ${size}px Jost`;x.fillStyle=col;x.textAlign='center';x.textBaseline='middle';x.letterSpacing=(size*ls)+'px';x.fillText(s,cx,y);x.restore()}
 // texturas geradas uma vez
 const OFF={};function noiseCanvas(w,h,base,amp,seed){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const d=g.createImageData(w,h);let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
  for(let i=0;i<w*h;i++){const v=base+(r()-.5)*amp;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}g.putImageData(d,0,0);return c}
@@ -53,15 +53,9 @@ function vegetation(t,side){ // side: -1 esquerda, 1 direita
  const items=[];for(let k=0;k<9;k++){const d=((k/9)+t*.6+(side>0?.05:0))%1;items.push([d,k])}
  items.sort((a,b)=>a[0]-b[0]).forEach(([d,k])=>{const p=Pw(d);const px=side<0?lerp(VX-140,-560,p):lerp(VX+140,W+560,p);const py=lerp(VY,H+60,p);const s=.1+1.9*p;
    if(k%3==0)tree(px,py,s,k*97+(side>0?7:3));else bush(px,py,s*.9,k*53+(side>0?11:5))})}
-function scene(t){sky(t);road(t);vegetation(t,-1);vegetation(t,1);
- // carro claro à esquerda, com detalhes
- x.save();x.translate(0,0);x.fillStyle='rgba(0,0,0,.25)';x.filter='blur(10px)';x.fillRect(-60,1150,280,30);x.filter='none';
- const cg=x.createLinearGradient(0,1000,0,1170);cg.addColorStop(0,'#efefec');cg.addColorStop(1,'#c9c8c4');x.fillStyle=cg;x.beginPath();x.roundRect(-70,1010,270,160,30);x.fill();
- x.fillStyle='#6c6d6f';x.beginPath();x.roundRect(-50,1032,220,56,14);x.fill();x.fillStyle='rgba(255,255,255,.25)';x.fillRect(-40,1036,90,20);
- x.fillStyle='#8a2f2f';x.globalAlpha=.6;x.fillRect(150,1100,40,14);x.globalAlpha=1;x.fillStyle='#1b1b1c';x.fillRect(-60,1160,60,26);x.fillRect(150,1160,50,26);x.restore();
- // capô da câmera com reflexo
- const hg=x.createLinearGradient(0,1260,0,H);hg.addColorStop(0,'#2b2b2d');hg.addColorStop(1,'#141415');x.fillStyle=hg;x.beginPath();x.ellipse(540,1440,860,190,0,0,7);x.fill();
- x.fillStyle='rgba(255,255,255,.07)';x.beginPath();x.ellipse(420,1300,380,26,-.05,0,7);x.fill();
+function scene(t){ // foto real da estrada, avançando em direção ao ponto de fuga
+ const im=IMGS.road,sc=1350/im.height*1.02;const z=1+.16*Math.min(1,t/9.2);const S=sc*z;const vx=1433,vy=1117;const fx=540,fy=754;
+ x.drawImage(im,fx-vx*S,fy-vy*S,im.width*S,im.height*S);
 }
 function wheelPair(cx,cy){ // rodas duplas vistas por trás
  for(const dx of[-27,27]){const g=x.createLinearGradient(cx+dx-24,0,cx+dx+24,0);g.addColorStop(0,'#0c0c0d');g.addColorStop(.5,'#2a2a2c');g.addColorStop(1,'#0c0c0d');x.fillStyle=g;x.beginPath();x.roundRect(cx+dx-24,cy-58,48,64,10);x.fill();
@@ -100,12 +94,12 @@ function frame(t){
   // ângulo do caminhão "seu negócio"
   let a=0;if(t>.5&&t<4.2){const u=seg(t,.5,3.6);a=(u*.27+Math.sin(t*7)*.05*u)}if(t>=4.2&&t<4.5)a=.27;if(t>=4.5){const u=eio(seg(t,4.5,5.8));a=.27*(1-u)+(t>5.8&&t<6.3?Math.sin((t-5.8)*25)*.02*(6.3-t)*2:0)}
   // caminhão NYDE chegando
-  let nb={x:1180,y:1420,s:1.9};if(t>2.8){const u=eio(seg(t,2.8,4.2));nb={x:lerp(1180,800,u),y:lerp(1420,860,u),s:lerp(1.9,1,u)}}if(t>4.5){const u=eio(seg(t,4.5,5.8));nb.x=800-14*Math.sin(u*Math.PI)}
-  truck(380,860+bob,1,a,['#d9d6cf','#EFEDE8'],C.INK,'',false);
+  let nb={x:1180,y:1420,s:1.9};if(t>2.8){const u=eio(seg(t,2.8,4.2));nb={x:lerp(1180,632,u),y:lerp(1500,838,u),s:lerp(2.0,.52,u)}}if(t>4.5){const u=eio(seg(t,4.5,5.8));nb.x=632-8*Math.sin(u*Math.PI)}
+  truck(458,838+bob*.5,.52,a,['#d9d6cf','#EFEDE8'],C.INK,'',false);
   if(t>2.8)truck(nb.x,nb.y+bob,nb.s,0,['#1e1e20','#3a3a3d'],'#ECEBE8','',true);
   // textos
-  if(t>.4&&t<3.9)txt('QUANDO O SEU NEGÓCIO BALANÇA...',540,200,38,C.INK,600,.08,eo(seg(t,.4,.8))*(1-seg(t,3.5,3.9)));
-  if(t>4.6&&t<7.5)txt('...A GENTE SEGURA.',540,200,52,C.INK,700,.06,eo(seg(t,4.6,5.0))*(1-seg(t,7.2,7.5)));
+  if(t>.4&&t<3.9)txt('QUANDO O SEU NEGÓCIO BALANÇA...',540,200,38,'#FFFFFF',600,.08,eo(seg(t,.4,.8))*(1-seg(t,3.5,3.9)));
+  if(t>4.6&&t<7.5)txt('...A GENTE SEGURA.',540,200,52,'#FFFFFF',700,.06,eo(seg(t,4.6,5.0))*(1-seg(t,7.2,7.5)));
   if(t>7.4){const u=eo(seg(t,7.4,8.0));x.fillStyle=`rgba(14,14,15,${.88*u})`;x.fillRect(0,0,W,H);x.globalAlpha=u;drawLogo(540,620,620,C.P);x.globalAlpha=1;
     txt('DESIGN QUE SUSTENTA O SEU NEGÓCIO',540,840,26,C.MIST,400,.22,u)}
   x.setTransform(1,0,0,1,0,0);film(t);
@@ -115,5 +109,5 @@ function frame(t){
   x.save();x.translate(-36,-56);x.scale(.34,.34);x.strokeStyle=C.P;x.lineWidth=50;x.stroke(ARCH);x.fillStyle=C.P;x.fillRect(0,300,212,11);x.restore();x.restore();
   txt('@NYDE.CREATIVE',540,775,28,C.P,500,.18,u)}
 }
-window.frame=frame;window.IMGS={};window.init=async()=>{await Promise.all([['sky','real-531767.jpg'],['campo','campo.jpg']].map(([k,f])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMGS[k]=i;r()};i.src=f})));prep();await document.fonts.load('700 50px Jost');await document.fonts.load('400 20px Jost');return [TOT,EV]};
+window.frame=frame;window.IMGS={};window.init=async()=>{await Promise.all([['sky','real-531767.jpg'],['campo','campo.jpg'],['road','road-1563356.jpg']].map(([k,f])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMGS[k]=i;r()};i.src=f})));prep();await document.fonts.load('700 50px Jost');await document.fonts.load('400 20px Jost');return [TOT,EV]};
 </script></body></html>
