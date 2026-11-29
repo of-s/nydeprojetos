@@ -1,0 +1,120 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Jost;src:url(jost.woff2) format('woff2');font-weight:100 900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;font-family:Jost;font-weight:300}
+#s{position:absolute;inset:0;overflow:hidden}.a{position:absolute}
+.sm{position:absolute;font-size:15px;letter-spacing:.3em;text-transform:uppercase}
+</style></head><body><div id="s"></div><script>
+const ARCH="M25 225V107a82 82 0 0 1 164 0v118";
+const CX=540,CY=900;
+// monograma n com traço; w = largura
+const mono=(c,w,extra='',bar=true)=>{const h=w*315/215;return `<svg class="a" style="left:${CX-w/2}px;top:${CY-h/2}px;${extra}" width="${w}" height="${h}" viewBox="0 0 215 315"><path d="${ARCH}" fill="none" stroke="${c}" stroke-width="50"/>${bar?`<rect x="0" y="300" width="212" height="11" rx="5.5" fill="${c}"/>`:''}</svg>`};
+const monoG=(w,inner)=>{const h=w*315/215;return `<g transform="translate(${CX-w/2} ${CY-h/2}) scale(${w/215})">${inner}</g>`};
+const grain=(o=.35)=>`<svg class="a" style="inset:0;mix-blend-mode:multiply;opacity:${o}" width="1080" height="1920"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .6 0"/></filter><rect width="1080" height="1920" filter="url(#gr)"/></svg>`;
+const handle=c=>`<div class="sm" style="right:70px;top:150px;color:${c};font-size:13px;letter-spacing:.18em">@nyde.creative</div>`;
+const rockSVG=(dim=1)=>`<svg class="a" style="inset:0" width="1080" height="1920"><defs>
+ <filter id="rk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".009 .016" numOctaves="6" seed="21" result="n"/><feDiffuseLighting in="n" surfaceScale="12" lighting-color="${dim<1?'#5a5654':'#8f8a87'}"><feDistantLight azimuth="235" elevation="34"/></feDiffuseLighting><feComposite in2="SourceGraphic" operator="in"/></filter>
+ <filter id="sh"><feGaussianBlur stdDeviation="40"/></filter>
+ <filter id="em"><feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/><feSpecularLighting in="b" surfaceScale="-6" specularConstant=".7" specularExponent="18" lighting-color="#b9b4b0" result="s"><feDistantLight azimuth="235" elevation="40"/></feSpecularLighting><feComposite in="s" in2="SourceAlpha" operator="in"/></filter></defs>
+ <polygon points="250,520 700,430 930,760 860,1330 420,1450 150,1010" fill="#000" opacity=".7" filter="url(#sh)" transform="translate(40 70)"/>
+ <polygon points="250,520 700,430 930,760 860,1330 420,1450 150,1010" fill="#fff" filter="url(#rk)" transform="rotate(-12 540 940)"/>
+ ${monoG(300,`<g opacity=".55"><path d="${ARCH}" fill="none" stroke="#000" stroke-width="50" transform="translate(3 3)" opacity=".7"/><rect x="0" y="300" width="212" height="11" rx="5.5" fill="#000" transform="translate(3 3)" opacity=".7"/></g><g filter="url(#em)"><path d="${ARCH}" fill="none" stroke="#000" stroke-width="50"/><rect x="0" y="300" width="212" height="11" rx="5.5"/></g>`)}</svg>`;
+const SC={
+ paperCard:()=>`<div class="a" style="inset:0;background:#cfd0d0"></div><svg class="a" style="inset:0" width="1080" height="1920"><filter id="cp"><feTurbulence type="fractalNoise" baseFrequency=".006 .01" numOctaves="5" seed="3" result="n"/><feDiffuseLighting in="n" surfaceScale="6" lighting-color="#f2f2f0"><feDistantLight azimuth="120" elevation="45"/></feDiffuseLighting></filter><rect width="1080" height="1920" filter="url(#cp)"/></svg>
+   <div class="a" style="left:300px;top:560px;width:480px;height:660px;border-radius:44px;background:#ECEBE8;transform:rotate(-7deg);box-shadow:40px 60px 80px rgba(0,0,0,.35)"></div>${mono('#1C1C1D',260,'transform:rotate(-7deg)')}${grain(.3)}`,
+ rock:()=>`<div class="a" style="inset:0;background:radial-gradient(circle at 50% 45%,#262426,#0b0b0c 70%)"></div>${rockSVG()}${handle('#57565A')}${grain(.4)}`,
+ gridLight:()=>`<div class="a" style="inset:0;background:#ECEBE8"></div>${grid('#9A9994','#57565A')}${mono('#1C1C1D',270)}`,
+ gridDark:()=>`<div class="a" style="inset:0;background:#18181a"></div>${grid('#3a3a3d','#9A9994')}${mono('#F7F7F5',270)}${handle('#57565A')}`,
+ badge:()=>`<div class="a" style="inset:0;background:radial-gradient(circle at 50% 50%,#2c2c2e,#0d0d0e 70%)"></div>
+   <div class="a" style="left:505px;top:0;width:70px;height:470px;background:#D6D5D1;box-shadow:0 0 40px rgba(247,247,245,.25)"></div>
+   <div class="a" style="left:518px;top:450px;width:44px;height:70px;border:8px solid #9a9994;border-radius:22px"></div>
+   <div class="a" style="left:300px;top:560px;width:460px;height:620px;border-radius:30px;background:#cfcecb;transform:rotate(-9deg) translate(-40px,40px)"></div>
+   <div class="a" style="left:310px;top:540px;width:460px;height:640px;border-radius:30px;background:#F2F1EE;box-shadow:0 0 120px rgba(247,247,245,.35),0 40px 80px rgba(0,0,0,.6)"></div>
+   <div class="a" style="left:430px;top:510px;width:220px;height:46px;border-radius:23px;background:#18181a"></div>${mono('#1C1C1D',240)}
+   <div class="sm" style="left:310px;width:460px;top:1120px;text-align:center;color:#57565A;font-size:13px">nyde · creative studio</div>${handle('#57565A')}`,
+ tote:()=>`<div class="a" style="inset:0;background:linear-gradient(#1a1a1b,#0c0c0d)"></div>
+   <div class="a" style="left:120px;top:0;width:840px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#2b2b2d,#121213 70%)"></div>
+   <svg class="a" style="inset:0" width="1080" height="1920" fill="none" stroke="#D6D5D1" stroke-width="34"><path d="M380 560 C380 300 470 260 470 420"/><path d="M700 560 C700 300 610 260 610 420"/></svg>
+   <div class="a" style="left:250px;top:540px;width:580px;height:700px;background:#E3E2DE;clip-path:polygon(2% 0,98% 0,100% 100%,0 100%);box-shadow:inset 0 -60px 80px rgba(0,0,0,.12)"></div>
+   ${mono('#1C1C1D',250)}${grain(.45)}${handle('#57565A')}`,
+ glass:()=>`<div class="a" style="inset:0;background:linear-gradient(160deg,#9a9994,#3b3b3d)"></div>
+   <div class="a" style="left:150px;top:700px;width:300px;height:300px;border-radius:50%;background:#F7F7F5;filter:blur(30px);opacity:.6"></div><div class="a" style="left:640px;top:1000px;width:280px;height:280px;border-radius:50%;background:#1C1C1D;filter:blur(30px);opacity:.6"></div>
+   <div class="a" style="left:290px;top:560px;width:500px;height:680px;border-radius:40px;background:rgba(247,247,245,.14);backdrop-filter:blur(26px);border:3px solid rgba(247,247,245,.55);box-shadow:0 40px 90px rgba(0,0,0,.35)"></div>
+   ${mono('rgba(247,247,245,.75)',240,'filter:drop-shadow(2px 3px 0 rgba(0,0,0,.25))')}${handle('#D6D5D1')}`,
+ glow:()=>`<div class="a" style="inset:0;background:radial-gradient(circle at 50% 47%,#3a3a3d,#141415 45%,#060607 80%)"></div>
+   <div class="a" style="left:240px;top:600px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(247,247,245,.35),transparent 65%)"></div>
+   ${mono('#FFFFFF',240,'filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 50px rgba(247,247,245,.8))')}
+   <svg class="a" style="inset:0" width="1080" height="1920" stroke="#F7F7F5" stroke-linecap="round"><path d="M0 1500 L330 1050" stroke-width="3" opacity=".25"/><path d="M1080 300 L750 750" stroke-width="3" opacity=".25"/></svg>${handle('#57565A')}`,
+ app:()=>`<div class="a" style="inset:0;background:#0f0f10"></div>
+   <div class="a" style="left:-220px;top:380px;width:1100px;height:2000px;border-radius:150px;border:26px solid #4a4a4d;background:linear-gradient(160deg,#2a2a2c,#121213);box-shadow:inset 0 0 0 6px #77767a"></div>
+   <div class="a" style="left:-60px;top:760px;width:1200px;height:300px;border-radius:70px;background:rgba(255,255,255,.06)"></div>
+   <div class="a" style="left:400px;top:770px;width:280px;height:280px;border-radius:68px;background:linear-gradient(160deg,#F2F1EE,#cfcecb);box-shadow:0 20px 40px rgba(0,0,0,.5)"></div>${mono('#1C1C1D',150)}
+   <div class="a" style="left:740px;top:770px;width:280px;height:280px;border-radius:68px;background:#57565A"></div><div class="a" style="left:60px;top:770px;width:280px;height:280px;border-radius:68px;background:#3a3a3d"></div>`,
+ gradient:()=>`<div class="a" style="inset:0;background:linear-gradient(#0c0c0d 20%,#2a2a2c 65%,#9a9994)"></div>${mono('#F7F7F5',240)}${handle('#57565A')}`,
+ tag:()=>`<div class="a" style="inset:0;background:#E8E4DC"></div>
+   <div class="a" style="left:220px;top:320px;width:640px;height:1280px;border-radius:60px;background:repeating-linear-gradient(90deg,#efebe3 0 22px,#d9d4ca 22px 30px);box-shadow:30px 50px 80px rgba(0,0,0,.25)"></div>
+   <div class="a" style="left:200px;top:770px;width:680px;height:270px;background:#1C1C1D;box-shadow:0 20px 40px rgba(0,0,0,.3)"></div>${mono('#ECEBE8',150)}
+   <svg class="a" style="inset:0" width="1080" height="1920"><path d="M860 820 C930 860 940 920 905 980" fill="none" stroke="#57565A" stroke-width="4"/></svg>
+   <div class="a" style="left:870px;top:960px;width:90px;height:170px;background:#57565A;clip-path:polygon(50% 0,100% 18%,100% 100%,0 100%,0 18%);transform:rotate(10deg)"></div>${grain(.3)}`,
+ end:()=>`<div class="a" style="inset:0;background:#060607"></div><div class="a" style="inset:0;opacity:.35">${rockSVG(.5)}</div>
+   <div class="a" style="left:450px;top:800px;width:180px;height:180px;border-radius:44px;border:8px solid #F7F7F5;display:flex;align-items:center;justify-content:center"><svg width="70" height="102" viewBox="0 0 215 315"><path d="${ARCH}" fill="none" stroke="#F7F7F5" stroke-width="50"/><rect x="0" y="300" width="212" height="11" rx="5.5" fill="#F7F7F5"/></svg></div>
+   <div class="a" style="left:0;right:0;top:1020px;text-align:center;color:#F7F7F5;font-size:30px;font-weight:500;letter-spacing:.12em">@NYDE.CREATIVE</div>`
+};
+
+// mão em silhueta: ponta do indicador na origem apontando para a esquerda
+const handG=(tx,ty,rot,sc,fill='#0a0a0b',rim='rgba(247,247,245,.35)',fy=1)=>`<g transform="translate(${tx} ${ty}) rotate(${rot}) scale(${sc} ${sc*fy})" style="filter:drop-shadow(0 0 3px ${rim}) drop-shadow(0 0 14px rgba(247,247,245,.12))" fill="${fill}">
+ <rect x="0" y="-19" width="215" height="38" rx="19"/><rect x="70" y="-21" width="50" height="42" rx="20"/>
+ <rect x="190" y="-60" width="200" height="135" rx="58"/>
+ <rect x="170" y="10" width="120" height="32" rx="16" transform="rotate(8 230 26)"/><rect x="180" y="38" width="115" height="32" rx="16" transform="rotate(14 240 54)"/><rect x="200" y="64" width="100" height="30" rx="15" transform="rotate(20 250 79)"/>
+ <rect x="185" y="-82" width="120" height="40" rx="20" transform="rotate(-16 245 -62)"/>
+ <path d="M360 -55 L1100 -95 L1100 115 L360 78 Z"/></g>`;
+SC.hands=()=>`<div class="a" style="inset:0;background:radial-gradient(circle at 50% 47%,#4a4a4d,#1c1c1d 38%,#070708 75%)"></div>
+ <div class="a" style="left:190px;top:550px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(247,247,245,.32),transparent 62%)"></div>
+ <svg class="a" style="inset:0" width="1080" height="1920">${handG(420,1060,135,1.15,'#0a0a0b','rgba(247,247,245,.4)',-1)}${handG(660,740,-45,1.15)}</svg>
+ ${mono('#FFFFFF',150,'filter:drop-shadow(0 0 14px #fff) drop-shadow(0 0 40px rgba(247,247,245,.9))')}${handle('#57565A')}`;
+SC.phoneHand=()=>`<div class="a" style="inset:0;background:radial-gradient(circle at 50% 42%,#3c3c3f,#121213 60%)"></div>
+ <div class="a" style="left:330px;top:520px;width:420px;height:860px;border-radius:64px;background:#0b0b0c;border:10px solid #3a3a3d;box-shadow:0 0 0 2px #77767a,0 50px 90px rgba(0,0,0,.6);transform:rotate(-8deg)">
+  <div class="a" style="left:18px;top:18px;right:18px;bottom:18px;border-radius:48px;background:radial-gradient(circle at 50% 45%,#2c2c2e,#0e0e0f 70%)"></div>
+  <div class="a" style="left:150px;top:30px;width:100px;height:28px;border-radius:14px;background:#000"></div></div>
+ <div class="a" style="left:430px;top:780px;width:220px;height:220px;border-radius:54px;background:linear-gradient(160deg,#F7F7F5,#cfcecb);box-shadow:0 0 60px rgba(247,247,245,.45);transform:rotate(-8deg)"></div>${mono('#1C1C1D',118,'transform:rotate(-8deg)')}
+ <svg class="a" style="inset:0" width="1080" height="1920"><g fill="#0a0a0b" style="filter:drop-shadow(0 0 3px rgba(247,247,245,.3))">
+  <path d="M250 1920 L300 1330 C310 1250 380 1210 430 1240 L560 1330 L700 1290 C760 1280 800 1330 770 1380 L690 1470 L760 1560 L700 1920 Z"/>
+  <rect x="690" y="1050" width="150" height="58" rx="29" transform="rotate(-20 765 1079)"/><rect x="700" y="1130" width="140" height="56" rx="28" transform="rotate(-14 770 1158)"/><rect x="700" y="1210" width="130" height="54" rx="27" transform="rotate(-8 765 1237)"/>
+  <rect x="250" y="1120" width="170" height="60" rx="30" transform="rotate(-50 335 1150)"/></g></svg>${handle('#57565A')}`;
+SC.coffee=()=>`<div class="a" style="inset:0;background:linear-gradient(120deg,#d8d6d1,#8f8d89)"></div>
+ <div class="a" style="inset:0;background:linear-gradient(115deg,rgba(255,255,255,.45) 0 30%,transparent 30% 38%,rgba(255,255,255,.3) 38% 52%,transparent 52%);filter:blur(18px)"></div>
+ <div class="a" style="left:170px;top:1250px;width:740px;height:190px;border-radius:50%;background:#e8e6e1;box-shadow:0 40px 60px rgba(0,0,0,.3)"></div>
+ <svg class="a" style="inset:0" width="1080" height="1920"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#b9b7b2"/><stop offset=".35" stop-color="#F7F7F5"/><stop offset=".7" stop-color="#e2e0db"/><stop offset="1" stop-color="#9a9894"/></linearGradient><filter id="stm"><feGaussianBlur stdDeviation="10"/></filter></defs>
+  <path d="M820 820 C990 820 990 1100 790 1110" fill="none" stroke="#d6d4cf" stroke-width="46"/>
+  <path d="M300 700 L780 700 L740 1230 C735 1300 345 1300 340 1230 Z" fill="url(#cg)"/>
+  <ellipse cx="540" cy="700" rx="240" ry="48" fill="#ECEBE8"/><ellipse cx="540" cy="706" rx="212" ry="36" fill="#3a2f2a"/><ellipse cx="540" cy="702" rx="120" ry="18" fill="#6b5a4e" opacity=".6"/>
+  <g filter="url(#stm)" fill="none" stroke="#fff" stroke-width="14" opacity=".55"><path d="M490 640 C450 560 540 520 500 430"/><path d="M590 650 C630 560 540 520 590 420"/></g></svg>
+ ${mono('#1C1C1D',150,'top:860px')}${grain(.3)}`;
+SC.laptop=()=>`<div class="a" style="inset:0;background:radial-gradient(circle at 50% 40%,#3a3a3d,#0c0c0d 70%)"></div>
+ <svg class="a" style="inset:0" width="1080" height="1920"><defs><linearGradient id="ls" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1e20"/><stop offset="1" stop-color="#0a0a0b"/></linearGradient></defs>
+  <polygon points="120,560 960,560 960,1110 120,1110" fill="#77767a"/><polygon points="140,580 940,580 940,1090 140,1090" fill="url(#ls)"/>
+  <polygon points="120,1110 960,1110 1060,1330 20,1330" fill="#b9b8b4"/><polygon points="150,1135 930,1135 1000,1280 80,1280" fill="#8f8e8a"/>
+  <rect x="430" y="1290" width="220" height="24" rx="6" fill="#a3a29e"/><polygon points="20,1330 1060,1330 1040,1352 40,1352" fill="#5d5c60"/></svg>
+ <div class="a" style="left:240px;top:600px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(247,247,245,.25),transparent 60%)"></div>
+ ${mono('#FFFFFF',170,'top:735px;filter:drop-shadow(0 0 16px rgba(255,255,255,.8))')}
+ <div class="a" style="left:0;right:0;top:1030px;text-align:center;color:#9a9994;font-size:20px;letter-spacing:.3em;text-transform:uppercase">nyde.creative</div>`;
+SC.phoneFull=()=>`<div class="a" style="inset:0;background:#0a0a0b"></div>
+ <div class="a" style="left:230px;top:330px;width:620px;height:1260px;border-radius:96px;background:#111;border:14px solid #2f2f31;box-shadow:0 0 0 3px #6b6a6e,0 0 140px rgba(247,247,245,.12)">
+  <div class="a" style="left:22px;top:22px;right:22px;bottom:22px;border-radius:76px;background:radial-gradient(circle at 50% 46%,#57565A,#1C1C1D 55%,#0c0c0d)"></div>
+  <div class="a" style="left:225px;top:40px;width:140px;height:40px;border-radius:20px;background:#000"></div>
+  <div class="a" style="left:0;right:0;bottom:80px;text-align:center;color:#D6D5D1;font-size:22px;letter-spacing:.32em;text-transform:uppercase">nyde creative</div></div>
+ ${mono('#FFFFFF',260,'filter:drop-shadow(0 0 18px rgba(255,255,255,.7))')}`;
+SC.toteLit=()=>`<div class="a" style="inset:0;background:radial-gradient(ellipse at 50% 30%,#4a4a4d,#141415 55%,#060607)"></div>
+ <div class="a" style="left:240px;top:0;width:600px;height:1920px;background:linear-gradient(rgba(247,247,245,.16),transparent 70%);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)"></div>
+ <svg class="a" style="inset:0" width="1080" height="1920" fill="none" stroke="#e8e6e1" stroke-width="34"><path d="M380 560 C380 300 470 260 470 420"/><path d="M700 560 C700 300 610 260 610 420"/></svg>
+ <div class="a" style="left:250px;top:540px;width:580px;height:700px;background:linear-gradient(100deg,#bdbbb6,#F2F1EE 40%,#d6d4cf 75%,#9f9d98);clip-path:polygon(2% 0,98% 0,100% 100%,0 100%)"></div>
+ <div class="a" style="left:200px;top:1240px;width:680px;height:80px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(20px)"></div>
+ ${mono('#1C1C1D',250)}${grain(.4)}${handle('#57565A')}`;
+
+function grid(line,txt){return `<svg class="a" style="inset:0" width="1080" height="1920" fill="none" stroke="${line}" stroke-width="2">
+ <circle cx="${CX}" cy="${CY}" r="330"/><circle cx="${CX}" cy="${CY}" r="190" stroke-dasharray="6 8"/>
+ <path d="M${CX-330} 0V1920M${CX+330} 0V1920M0 ${CY-330}H1080M0 ${CY+330}H1080"/><path d="M${CX-135} ${CY-200}V${CY+200}M${CX+135} ${CY-200}V${CY+200}" stroke-dasharray="4 6"/>
+ <path d="M${CX-330} ${CY+400}H${CX+330}M${CX-330} ${CY+390}v20M${CX+330} ${CY+390}v20"/></svg>
+ <div class="sm" style="left:${CX-20}px;top:${CY+412}px;color:${txt};font-size:13px">8x</div><div class="sm" style="left:${CX-410}px;top:${CY-10}px;color:${txt};font-size:13px">3x</div>
+ <div class="sm" style="left:70px;top:150px;color:${txt};font-size:13px">nyde · brand system</div><div class="sm" style="left:70px;top:1760px;color:${txt};font-size:12px">identidade visual</div><div class="sm" style="right:70px;top:1760px;color:${txt};font-size:12px">2026</div>`}
+window.show=k=>{document.getElementById('s').innerHTML=SC[k]()};
+</script></body></html>

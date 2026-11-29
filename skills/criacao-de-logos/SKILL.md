@@ -137,6 +137,13 @@ Marque tudo antes de publicar. Itens em **negrito** eram de um projeto só e ago
 - **Teclado**: teclas do celular viram fotos dos produtos com som de discar, chamada, produtos em tela cheia com o nome, final com @.
 - **Vitrine em U no celular**: pessoas recortadas (rembg `u2net_human_seg` + alpha matting; dissolva a parte de baixo do recorte) em U, bolinha arrastando, toque, tamanho, sacola. Três montagens: celular flutuando na praia em movimento; pessoas grandes atrás do celular (a favorita); vitrine sem celular.
 - **Site no celular**: gravação quadro a quadro do site real (scroll, arrastar carrossel, abrir produto, escolher tamanho, sacola) dentro de um celular.
+- **Roleta** (`reel_roleta.py`): grade 3×4 em P&B, um quadradinho acende por vez desacelerando até a peça escolhida, que abre em tela cheia com "Escolhido ✓"; depois todos coloridos com "Ou leva todos?".
+- **Acelera com fotos e Suave** (`reel_acelera_fotos_e_suave.py`): fotos trocando cada vez mais rápido, ou em transição lenta com som de ondas.
+
+### 12b. Lista completa de vídeos (o que já existe e onde está)
+- **Com script na skill**: logo em movimento (desenho, máscara, padrão, cores, selo, cortina, 9:16 e 4:5), Acelera (escuro, claro, retrato, com fotos), Suave, manifesto, grade (cliente e case NYDE), teclado, vitrine em U, celular flutuando, pessoas atrás do celular, vitrine na praia, site no celular, roleta, reel do símbolo e reel "a marca em todo lugar" (`scripts/reels-nyde/`), slides do case em vídeo.
+- **Só com receita escrita** (`referencias/receitas-videos.md`, os MP4 de referência estão no GitHub): revelação (papel rasgando em estrela, rasgado no meio, folha da parede, cartazes, texto em círculo, adesivos), discagem, escolha o seu procedimento, abrindo os olhos, modelo antes e depois, transição com fundo verde, encerramento com @, abertura do logo, agenda aberta, monograma em loop, papelaria em movimento, **logo antes e depois** (reposicionamento).
+- **Feitos em outra conversa para a WMI** (Manual de Marca no Claude): logo animado mar, onda, sol, brilho, cascata, traço, mono e modelo, em quadrado, story e transparente (webm), e o pôster animado. Recriar com `logo_motion.html` trocando o fundo (mar ilustrado com ondas, sol nascendo) e exportando também em webm com transparência (`-c:v libvpx-vp9 -pix_fmt yuva420p`).
 - Regras: **o 1º quadro é a capa** (nunca preto); **sem mão recortada** (fica feia): use celular desenhado; **bolinha nunca sobre o corpo**; nada de preço sem confirmação; fundo de praia com nuvens andando (céu espelhado deslocando) e mar com ondulação (remap).
 
 ## 13. Mockups com foto real (scripts/mockups-foto/)
