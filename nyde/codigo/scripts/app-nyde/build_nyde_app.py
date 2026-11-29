@@ -115,6 +115,8 @@ vids = []
 def addv(f, c, n, r, cap=None, tip=None):
     f = put(A + 'reel/' + f) if os.path.exists(A + 'reel/' + f) else put(A + 'motion/' + f)
     vids.append(dict(f=f, t='vid', poster=poster(f), r=r, c=c, n=n, cap=tags5(cap), tip=tip))
+nm = '../../promo-inauguracao/nyde-reel-sua-marca-99.mp4'; FILES.append(nm)
+vids.insert(0, dict(f=nm, t='vid', poster=poster(nm, 2.6), r='9/16', c='promo', n='Reel · Ei, para e olha isso', cap=open(R0 + 'nyde/promo-inauguracao/legenda-reel.txt').read(), tip='Reel da promoção com som próprio. Poste como reel.'))
 SOM = 'Com som próprio, sem direitos autorais.'
 ri = PID['reel-identidade']; capR = ri['caption']
 for f, n in [('nyde-reel-acelera.mp4', 'Acelera'), ('nyde-reel-acelera-escuro.mp4', 'Acelera escuro'), ('nyde-reel-acelera-claro.mp4', 'Acelera claro'),
@@ -222,7 +224,7 @@ s = s.replace("const cats=['tudo','feed','pcol','pcor','pfra','conteudo','humor'
               "const cats=['tudo','promo','destaques','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockpx','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','mockups']")
 s = s.replace("const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':'4/5';", "const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':(x.r||'4/5');")
 s = re.sub(r"const G=\[\['som','Reels com som'.*?\]\];",
-  "const G=[['proj','Projetos de clientes','Reels dos cases para postar no feed da NYDE.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['feed45','Vídeos para o feed · 4:5','No tamanho certo do feed, com som.'],['logo','Logo em movimento · 9:16','Para stories e reels. Sem som: escolha a música no Instagram.']];", s, count=1, flags=re.S)
+  "const G=[['promo','Promoção · Inauguração','Reel da promoção com som próprio.'],['proj','Projetos de clientes','Reels dos cases para postar no feed da NYDE.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['feed45','Vídeos para o feed · 4:5','No tamanho certo do feed, com som.'],['logo','Logo em movimento · 9:16','Para stories e reels. Sem som: escolha a música no Instagram.']];", s, count=1, flags=re.S)
 s = s.replace('new File([b],n,', "new File([b],n.split('/').pop(),").replace('a.download=n;', "a.download=n.split('/').pop();")
 s = re.sub(r'filename:n([,}])', lambda mm: "filename:n.split('/').pop()" + mm.group(1), s)
 s = re.sub(r"const SPECIAL=\{[^}]*\};", "const SPECIAL=" + json.dumps(SPECIAL) + ";", s, count=1)
