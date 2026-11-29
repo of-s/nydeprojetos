@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap">
+<style>*{margin:0;box-sizing:border-box}html,body{background:transparent;width:1080px;height:1920px;overflow:hidden}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;color:#fff}
+.w{position:absolute;font-family:'Cormorant Garamond',serif;font-weight:500;line-height:1;white-space:nowrap;text-shadow:0 4px 30px rgba(6,40,55,.25)}
+.sc{position:absolute;inset:0;opacity:0;overflow:hidden}.sc .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sc .m{position:absolute;left:50%;bottom:0;transform:translateX(-50%)}
+.isso{position:absolute;font:500 190px 'Cormorant Garamond',serif;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+#tag{position:absolute;right:70px;top:270px;display:flex;align-items:center;gap:12px;font:400 24px Jost;color:#fff;opacity:.9}
+</style></head><body><div id="s">
+<div class="w" id="e1" style="left:130px;top:560px;font-size:250px">Ei</div>
+<div class="w" id="e2" style="left:420px;top:800px;font-size:250px">ei</div>
+<div class="w" id="e3" style="left:200px;top:1040px;font-size:250px">ei</div>
+<div class="w" id="p1" style="left:0;right:0;top:600px;text-align:center;font-size:210px;letter-spacing:.04em;font-weight:600">PARA</div>
+<div class="w" id="p2" style="left:0;right:0;top:830px;text-align:center;font-size:210px;letter-spacing:.04em;font-weight:600">PARA</div>
+<div class="w" id="p3" style="left:0;right:0;top:1060px;text-align:center;font-size:220px;font-style:italic">para</div>
+<img id="sol" src="a/wmibeachwear-sol-branco.svg" style="position:absolute;left:50%;top:700px;width:520px;margin-left:-260px;opacity:0;filter:drop-shadow(0 8px 30px rgba(0,0,0,.25))">
+<div class="w" id="o1" style="left:150px;top:700px;font-size:240px">Olha</div>
+<div class="w" id="o2" style="left:150px;top:960px;font-size:240px;font-style:italic">isso<span id="dots"></span></div>
+<div class="sc" id="c1"><img class="bg" src="a/n1.jpg"><img class="m" src="a/np04.png" style="height:1250px;bottom:-10px"><div class="isso" style="left:90px;top:360px">Isso</div></div>
+<div class="sc" id="c2"><img class="bg" src="a/n2.jpg"><img class="m" src="a/np37.png" style="height:1550px;bottom:-310px"><div class="isso" style="right:90px;top:360px">Isso</div></div>
+<div class="sc" id="c3"><img class="bg" src="a/n3.jpg"><img class="m" src="a/np47.png" style="height:1500px;bottom:-260px"><div class="isso" style="left:90px;top:360px">Isso</div></div>
+<div class="sc" id="c4"><img class="bg" src="a/n4.jpg"><img class="m" src="a/np65.png" style="height:1700px;bottom:-340px"><div class="isso" style="right:90px;top:360px">Isso</div></div>
+<div class="w" id="big" style="top:520px;font-size:980px;font-style:italic;left:1080px">verão</div>
+<div class="sc" id="c5"><img class="bg" src="a/n5.jpg"><img class="m" src="a/np20.png" style="height:1250px;bottom:-10px"><div class="isso" id="i5" style="left:90px;top:360px">Isso</div></div>
+<div id="tag"><div style="width:34px;height:34px" id="tagig"></div>@wmibeachwear_</div>
+<div id="FIM"></div>
+</div>
+<script src="comum.js"></script><script>
+document.getElementById('FIM').outerHTML=FIM;document.getElementById('tagig').innerHTML=IG;
+const $=i=>document.getElementById(i);
+function pop(el,t,a,out){const k=prog(t,a,.22);el.style.opacity=(t>=a&&t<out)?Math.min(1,k*2):0;el.style.transform=`scale(${1.25-.25*back(k)})`;el.style.transformOrigin='0 50%'}
+window.setT=function(t){
+ // A: Ei ei ei
+ pop($('e1'),t,-.3,1.5);pop($('e2'),t,.5,1.5);pop($('e3'),t,.85,1.5);
+ // B: PARA PARA para + o sol cai por cima
+ [['p1',1.55],['p2',1.8],['p3',2.05]].forEach(([i,a])=>{const e=$(i),k=prog(t,a,.18);e.style.opacity=(t>=a&&t<2.95)?1:0;e.style.transform=`translateY(${(1-ease(k))*60}px)`});
+ const ks=prog(t,2.2,.4),so=$('sol');so.style.opacity=(t>=2.2&&t<2.95)?1:0;so.style.transform=`translateY(${(1-back(ks))*-500}px) rotate(${(1-ks)*-40}deg)`;
+ // C: Olha isso......
+ $('o1').style.opacity=(t>=3.0&&t<4.05)?1:0;$('o1').style.transform=`translateX(${(1-ease(prog(t,3.0,.25)))*-80}px)`;
+ $('o2').style.opacity=(t>=3.25&&t<4.05)?1:0;$('dots').textContent='.'.repeat(Math.max(0,Math.min(6,Math.floor((t-3.4)/0.1)+1)));
+ // D: cenas "Isso"
+ ['c1','c2','c3','c4'].forEach((i,n)=>{const a=4.05+n*1.0,e=$(i),on=t>=a&&t<a+1.0;e.style.opacity=on?1:0;const k=prog(t,a,.35);e.style.transform=`scale(${1.1-.1*ease(k)})`;
+  const is=e.querySelector('.isso');is.style.opacity=prog(t,a+.12,.15);is.style.transform=`translateY(${(1-ease(prog(t,a+.12,.3)))*40}px)`});
+ // E: verão atravessando
+ const kb=prog(t,8.05,1.25),bg=$('big');bg.style.opacity=(t>=8.05&&t<9.3)?1:0;bg.style.left=(1080-eio(kb)*(1080+2550))+'px';
+ // F: Milena
+ const c5=$('c5');c5.style.opacity=t>=9.3?1:0;c5.style.transform=`scale(${1.08-.08*ease(prog(t,9.3,.5))})`;$('i5').style.opacity=prog(t,9.55,.25);$('i5').style.transform=`translateY(${(1-ease(prog(t,9.55,.35)))*40}px)`;
+ $('tag').style.opacity=t<11.2?.9:0;
+ fim(t,11.3)};
+window.READY=1;
+</script></body></html>
