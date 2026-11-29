@@ -7,7 +7,7 @@ from pypdf.annotations import Link
 fs = sorted(glob.glob('pg2/*.png'))
 ims = [Image.open(f).convert('RGB') for f in fs]
 # 1620 x 2880 px a 144 dpi = 810 x 1440 pt
-ims[0].save('promo2_img.pdf', save_all=True, append_images=ims[1:], resolution=144, quality=88)
+ims[0].save('promo2_img.pdf', save_all=True, append_images=ims[1:], resolution=192, quality=86)
 r = PdfReader('promo2_img.pdf')
 w = PdfWriter()
 for pg in r.pages:

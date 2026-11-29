@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+for(const [id,h] of [['post',1350],['story',1920]]){const p=await b.newPage({viewport:{width:1080,height:h},deviceScaleFactor:2});await p.goto('file://'+process.cwd()+'/'+id+'.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(800);await p.screenshot({path:id+'@2x.png'});await p.close()}await b.close()})();
