@@ -1,0 +1,45 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Allura&display=swap">
+<style>
+:root{--areia:#F4EEE4;--turq:#0290A8;--mar:#01657A;--deep:#0B3D4F;--abismo:#062631;--espuma:#E4F2F3}
+*{box-sizing:border-box;margin:0}body{background:#777}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;font-family:Jost,sans-serif;color:var(--deep);background:var(--areia)}
+.s.dk{background:var(--deep);color:#fff}
+.eye{position:absolute;left:80px;top:72px;font:400 17px Jost;letter-spacing:.34em;text-transform:uppercase;opacity:.7}
+.num{position:absolute;right:80px;top:72px;font:400 17px Jost;letter-spacing:.2em;opacity:.55}
+.h{font:400 76px/1.02 'Cormorant Garamond',serif;letter-spacing:-.01em}
+.h i{font-style:italic;color:var(--turq)}.dk .h i{color:#9FD3DE}
+.p{font:300 29px/1.5 Jost}
+.bg{position:absolute;background-size:cover;background-position:center}
+.ph{position:absolute;border-radius:54px;background:#111;padding:14px;box-shadow:0 30px 60px rgba(6,38,49,.28)}
+.ph .sc{display:block;border-radius:42px;background:#000}.ph img{display:block;width:100%;border-radius:42px}
+.br{position:absolute;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px rgba(6,38,49,.25)}
+.br .bar{height:38px;background:#E9E6E1;display:flex;align-items:center;gap:8px;padding-left:16px}.br .bar i{width:12px;height:12px;border-radius:50%;background:#cfcac3}
+.br img{display:block;width:100%}
+.cap{position:absolute;left:80px;right:80px}
+.lab{font:400 15px Jost;letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-top:14px;text-align:center}
+</style></head><body>
+<div class="s dk" id="v3" style="background:linear-gradient(180deg,#062934 0 135px,#062934 135px,#062934 1215px,#062630 1215px)">
+ <p class="eye">A nova logo</p><p class="num">03/16</p>
+ <p class="cap p" style="bottom:42px;text-align:center;font-size:24px;opacity:.9">O sol nascendo na água, com a assinatura “moda praia” à mão.</p>
+</div>
+<div class="s" id="v11" style="background:var(--espuma)">
+ <p class="eye">O site</p><p class="num">11/16</p>
+ <p class="cap h" style="top:140px;font-size:60px;text-align:center">Feito para <i>comprar pelo celular</i></p>
+ <div class="ph" style="left:318px;top:270px;width:444px"><div class="sc" id="s11" style="width:416px;height:900px"></div></div>
+ <p class="cap p" style="bottom:56px;font-size:24px;text-align:center">Fotos 9:16 em carrossel, sacola e cupom com validade.</p>
+</div>
+<div class="s dk" id="v12">
+ <p class="eye">Painel da loja</p><p class="num">12/16</p>
+ <p class="cap h" style="top:140px;font-size:60px">A loja organizada <i>num toque</i></p>
+ <div class="ph" style="left:80px;top:290px;width:440px"><div class="sc" id="s12" style="width:412px;height:892px"></div></div>
+ <div style="position:absolute;left:580px;top:560px"><p class="p" style="font-size:30px;line-height:2">Estoque com + e −<br>Reservas<br>Cupons com validade<br>Mais vendidos<br>Alerta de estoque baixo</p></div>
+</div>
+<div class="s dk" id="v14" style="background:var(--mar)">
+ <p class="eye">Em movimento</p><p class="num">14/16</p>
+ <p class="cap h" style="top:140px;font-size:60px">Logo animada e <i>reels com som</i></p>
+ <div class="ph" style="left:110px;top:300px;width:410px"><div class="sc" id="s14a" style="width:382px;height:679px"></div></div>
+ <div class="ph" style="left:560px;top:300px;width:410px"><div class="sc" id="s14b" style="width:382px;height:679px"></div></div>
+ <p class="cap p" style="bottom:70px;font-size:24px;text-align:center">A Milena no mar ilustrado e o reel com as fotos da coleção.</p>
+</div>
+<script>window.R={};for(const id of ['s11','s12','s14a','s14b']){const e=document.getElementById(id),r=e.getBoundingClientRect(),s=e.closest('.s').getBoundingClientRect();window.R[id]=[Math.round(r.left-s.left),Math.round(r.top-s.top),Math.round(r.width),Math.round(r.height)];}</script></body></html>

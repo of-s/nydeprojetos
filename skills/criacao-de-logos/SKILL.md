@@ -1,17 +1,22 @@
 ---
 name: criacao-de-logos
-description: Skill de criação de design de logos da Stephany (padrão NYDE Creative) - vetoriza o logo (também quando ele vem sobre foto ou textura), gera as variações monocromáticas e nas cores da marca em PNG e SVG, favicon legível, prévia de link para WhatsApp e kit para o site, manual de marca com downloads, feed e carrossel 4:5 com mockups, logo em movimento, reels de identidade com som (estilo Acelera e tipografia em movimento), app da marca com agenda de postagens (3 posts por dia) e um Acervo único com tudo. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
+description: Skill de criação de design de logos da Stephany (padrão NYDE Creative) - vetoriza o logo (também sobre foto ou textura), gera o kit completo (variações, reforçadas, horizontal, assinatura, monograma, selo, pranchetas, marca d'água, vetores PDF/EPS/SVG, favicon), papelaria, mockups desenhados e com foto real, feed, carrossel, agenda de posts, logo em movimento (9:16, 4:5 e transparente), reels com som (Acelera, manifesto, revelação, grade, teclado, vitrine no celular), peças de portfólio para a NYDE e entrega tudo num APP da marca com abas. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
 ---
 
 # Criação de design de logos (padrão NYDE)
 
-Reproduz o que foi feito para a NYDE Creative: logo vetorizado, folha de variações monocromáticas com download e feed de apresentação. Exemplos do resultado em `exemplo/`.
+Reproduz tudo o que já foi entregue para a NYDE e para as clientes **Nathalia Matos (lash)**, **Penteadeiras Coutinho** e **WMI Beachwear**. O inventário completo, com o que cada projeto tinha e o que faltava, está em `referencias/inventario-3-projetos.md`: a regra agora é **entregar a soma dos três** em toda marca nova, adaptando ao nicho. Exemplos do resultado em `exemplo/`.
+
+**Forma de entrega padrão: o App da marca (etapa 10).** A cliente recebe um link que abre como aplicativo no celular e vai tocando para ver tudo o que foi feito.
 
 ## 0. Mini-entrevista (AskUserQuestion, uma vez)
 - **Marca**: nome, arquivo do logo (PNG/JPG/SVG) e, se tiver, foto para a versão "sobre foto".
 - **Paleta**: monocromática em cinzas (padrão NYDE: #F7F7F5, #ECEBE8, #D6D5D1, #9A9994, #57565A, #262628, #1C1C1D) ou tirar as cores do logo. Se a marca tem cor (ex.: WMI, azul #2E6E97 e turquesa #0791AA), gere as duas famílias: cinzas e cores da marca.
 - **Monograma**: qual letra ou símbolo (na NYDE foi o arco do "n" com traço embaixo, redesenhado em vetor).
-- **Entregas**: (a) folha de variações com download (recomendado), (b) feed de apresentação 4:5, (c) ambos, (d) kit para site (ícones + prévia de link), (e) salvar também no GitHub do cliente, (f) app da marca com agenda de postagens (etapa 10, recomendado quando a cliente vai postar sozinha)
+- **Tipo de projeto**: marca nova ou **reposicionamento** (a cliente já tinha marca; nesse caso faça o "antes e depois" da logo e, nos textos da NYDE, diga "reposicionamento", nunca "criamos a marca").
+- **Nicho e conteúdo**: o que a cliente vende, datas importantes do período, se tem site/loja, @ do Instagram (confira por print do perfil) e se os preços podem aparecer (por padrão, **não mostre preço** em vídeo nem post sem confirmação).
+- **Fotos**: da cliente (protagonista) e de produtos. Em peças da NYDE, mostre a marca e **só a cliente**; outras modelos só dentro de prints do site ou em grade.
+- **Entregas**: por padrão o **Pacote completo** (etapa 11) dentro do **App da marca** (etapa 10). Pergunte só o que tirar.
 
 ## 1. Vetorizar o logo
 `pip install potracer pillow numpy` e depois `python3 scripts/vectorize.py logo.png logo.svg`.
@@ -107,6 +112,43 @@ Quando a cliente for postar sozinha, entregue o manual como **app de celular**, 
 - **Não use** `backdrop-filter` no cabeçalho fixo: no iPhone, com vídeos na página, ele fica preto. Use fundo sólido.
 - **Sombra em SVG** (feDropShadow): aumente a região do filtro (`x="-60%" y="-60%" width="220%" height="240%"`), senão a sombra corta e vira um risco embaixo do objeto.
 - Publique no artifact (com `downloads`) e no GitHub Pages (`nydeprojetos/nome-da-cliente/`, com prévia de link e ícones no `<head>`); teste em 390 px.
+
+
+### 10b. O que entra em cada aba do app (soma dos 3 projetos)
+- **Agenda**: 3 sugestões por dia (Feed, Stories, Extra) por 30 a 60 dias, com datas especiais (ponto dourado) e legenda pronta (5 hashtags + link da bio).
+- **Posts** (filtros): Feed da marca (12), Carrossel da marca, Conteúdo do nicho, Pôsteres na paleta (intercalando foto inteira e painel, variando a logo: original, horizontal, monograma, selo, logotipo, sol), Humor, Datas comemorativas e coleção do mês, Estilos (checklist, menu, citação, conversa, lembretes, ligação, três celulares, revista), Stories, **Capas de destaque**, Mockups com foto.
+- **Vídeos** (grupos): Reels com som (Acelera escuro/claro/retrato, manifesto, grade, teclado, vitrine, site no celular), Vídeos de revelação (papel rasgando, cartaz, adesivo, texto em círculo), Logo em movimento 9:16 e 4:5 (+ montagem da cliente no cenário ilustrado), **Logo animada transparente** (webm, para editor), Antes e depois (logo antiga x nova quando for reposicionamento; modelo, chroma, encerramento com @, etiquetas).
+- **Marca** (blocos): Logo, Tamanhos pequenos (reforçada), Horizontal, Logotipo, **Assinatura**, Monograma, Símbolo, Selo, Fundos e foto, **Pranchetas**, **Marca d'água**, Padrões, Aplicações (mockups desenhados), **Mockups com foto real**, Papelaria (cartão de visita, fidelidade, cuidados, agradecimento, tag com faca, adesivo lacre com faca, com PDF da gráfica), Guia de uso, Site e link (favicon 32/180/512, prévia 1200×630), **Vetores para gráfica e Canva** (SVG, PDF, EPS e PDFs do Canva em lista para baixar), Cores com copiar código, Fontes, Regras de uso.
+- Se a cliente tiver **site/loja**: atalho "Ver o site" no topo e, se houver, o painel da loja.
+
+## 11. Pacote completo (checklist da entrega)
+Marque tudo antes de publicar. Itens em **negrito** eram de um projeto só e agora valem para todos.
+1. Kit: principal em todas as cores, **reforçada**, horizontal, logotipo, **assinatura**, monograma (com e sem traço), símbolo, selo, avatar, ícones, favicon 32/180/512, fundos, sobre foto 4:5 e 9:16, **pranchetas (cada versão em cada cor)**, **marca d'água**, padrões, **vetores PDF + EPS + SVG**.
+2. Papelaria: cartão de visita, **fidelidade**, **cuidados**, **agradecimento**, **tag**, **adesivo lacre**, etiquetas antes/depois, guia de uso; todos com PDF da gráfica (e faca quando tiver recorte).
+3. Mockups: desenhados (cartões, copos, fachada, totem, caderno, papelaria) **e com foto real** (etapa 13).
+4. Instagram: feed 12, carrossel até 20 (pode ter vídeo), conteúdo do nicho, pôsteres na paleta, humor, datas, estilos, stories, **capas de destaque**, agenda, **PDFs para o Canva**.
+5. Vídeos: logo em movimento 9:16 + 4:5 + **transparente**, Acelera com som, manifesto, **revelação**, **grade**, **teclado**, **vitrine/arraste**, antes e depois.
+6. Site (se tiver): prévia de link, ícones, **site rodando no celular** e, se tiver loja, painel.
+7. Portfólio NYDE (etapa 14): brand board, carrossel case com vídeos, reel do case 9:16 e 4:5, selo "n" em cada peça.
+8. Entrega: App da marca (artifact com downloads + GitHub Pages `nydeprojetos/cliente/`), cartão no Acervo NYDE.
+
+## 12. Reels novos (scripts/reels-novos/, veja o LEIA-ME)
+- **Grade**: grade 3×3 P&B, trocas, cor célula a célula, zoom na do meio, cortes com borrão, final desfocado com logo, Instagram piscando e @. Versões 9:16 e 4:5.
+- **Teclado**: teclas do celular viram fotos dos produtos com som de discar, chamada, produtos em tela cheia com o nome, final com @.
+- **Vitrine em U no celular**: pessoas recortadas (rembg `u2net_human_seg` + alpha matting; dissolva a parte de baixo do recorte) em U, bolinha arrastando, toque, tamanho, sacola. Três montagens: celular flutuando na praia em movimento; pessoas grandes atrás do celular (a favorita); vitrine sem celular.
+- **Site no celular**: gravação quadro a quadro do site real (scroll, arrastar carrossel, abrir produto, escolher tamanho, sacola) dentro de um celular.
+- Regras: **o 1º quadro é a capa** (nunca preto); **sem mão recortada** (fica feia): use celular desenhado; **bolinha nunca sobre o corpo**; nada de preço sem confirmação; fundo de praia com nuvens andando (céu espelhado deslocando) e mar com ondulação (remap).
+
+## 13. Mockups com foto real (scripts/mockups-foto/)
+Fotos gratuitas do Pexels com objetos em branco + logo aplicada em perspectiva, mantendo sombra e textura. Liberar `images.pexels.com` na rede do ambiente se estiver bloqueado; guardar os créditos.
+
+## 14. Portfólio da NYDE (scripts/portfolio-nyde/)
+Para o perfil @nyde.creative, salvo **só na pasta da NYDE** (nunca na pasta da cliente):
+- **Brand board**: 6 pranchas em mosaico (logo, paleta com códigos, padrão, cliente com monograma, mockups reais, perfil da marca, fechamento "Identidade visual" ou "Reposicionamento de marca · NYDE Creative").
+- **Carrossel case** de 10 a 20 slides com vídeos no meio (logo animada, site rolando, painel, reels).
+- **Reel do case** na grade, 9:16 e 4:5, terminando com a logo da NYDE e @nyde.creative.
+- Selo redondo com o "n" da NYDE no canto de baixo de cada peça.
+- Legenda da NYDE com 5 hashtags (#nydecreative + nicho) e chamada "fale com a NYDE pelo link da bio".
 
 ## Salvar tudo no celular (sem zip)
 Zip é ruim no iPhone. Ofereça **"Salvar todas na galeria"**: pré-carregue os arquivos como `File` e chame `navigator.share({files})` no toque (abre o menu do iPhone com "Salvar imagens/vídeos"); se não for possível, salve um por um com `downloads.save` em sequência, mostrando "Salvando 3 de 20…" e continuando de onde parou. Mantenha o .zip só como opção para computador.

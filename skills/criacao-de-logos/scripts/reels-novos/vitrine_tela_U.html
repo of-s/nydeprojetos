@@ -1,0 +1,95 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:390px;height:844px;overflow:hidden;background:#FBF8F5;font-family:Jost,sans-serif;color:#0B3D4F}
+.sb{position:absolute;top:0;left:0;right:0;height:46px;display:flex;justify-content:space-between;align-items:center;padding:12px 28px 0;font:500 15px Jost}
+.hd{position:absolute;top:50px;left:0;right:0;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.hd img{height:34px}
+.bag{position:relative;width:26px;height:26px}.bdg{position:absolute;right:-7px;top:-6px;width:18px;height:18px;border-radius:50%;background:#0290A8;color:#fff;font:500 11px/18px Jost;text-align:center;transform:scale(0)}
+#list{position:absolute;inset:102px 0 0 0}
+.ttl{text-align:center;margin-top:14px}.ttl p{font:400 12px Jost;letter-spacing:.32em;text-transform:uppercase;opacity:.6}.ttl h2{font:400 34px/1 'Cormorant Garamond';margin-top:6px}.ttl h2 i{color:#0290A8}
+.stage{position:absolute;left:0;right:0;top:92px;height:440px;background:linear-gradient(180deg,#E4F2F3,#F4EEE4);overflow:hidden}
+.rail{display:none;position:absolute;left:0;right:0;top:26px;height:2px;background:rgba(11,61,79,.25)}
+.row{position:absolute;top:0;left:0;height:100%}
+.g{position:absolute;bottom:-6px;transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center}
+.g .hk{display:none;width:2px;height:22px;background:rgba(11,61,79,.35);margin-bottom:-2px}
+.g img{display:block;object-fit:contain;object-position:50% 100%;-webkit-mask-image:linear-gradient(#000 68%,transparent 97%);mask-image:linear-gradient(#000 68%,transparent 97%)}
+.g.b{display:none;bottom:95px;filter:saturate(.55) brightness(1.18) blur(.6px);opacity:.3}
+.fade{position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(transparent,#F4EEE4)}
+.info{position:absolute;left:0;right:0;top:548px;text-align:center}
+.info h3{font:400 28px/1.05 'Cormorant Garamond';padding:0 20px;min-height:30px}.info .pr{font:500 17px Jost;margin-top:8px;color:#0290A8}
+.info .dots{display:flex;gap:7px;justify-content:center;margin-top:16px}.info .dots i{width:7px;height:7px;border-radius:50%;background:rgba(11,61,79,.2)}.info .dots i.on{background:#0B3D4F;width:20px;border-radius:4px}
+.cta{position:absolute;left:24px;right:24px;bottom:34px;height:52px;border-radius:26px;background:#0B3D4F;color:#fff;font:500 13px/52px Jost;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+#pdp{position:absolute;inset:102px 0 0 0;background:#FBF8F5;opacity:0}
+.pst{position:absolute;left:0;right:0;top:0;height:430px;background:linear-gradient(180deg,#E4F2F3,#F4EEE4);overflow:hidden;display:flex;justify-content:center;align-items:flex-end}
+.pst img{height:470px;margin-bottom:-40px}
+.pin{position:absolute;left:24px;right:24px;top:446px}
+.pin .tag{font:500 11px Jost;letter-spacing:.24em;text-transform:uppercase;color:#0290A8}
+.pin h3{font:400 30px/1.05 'Cormorant Garamond';margin-top:6px}.pin .pr{font:500 18px Jost;margin-top:8px}.pin .in{font:400 12px Jost;opacity:.6;margin-top:2px}
+.lb{font:500 11px Jost;letter-spacing:.2em;text-transform:uppercase;margin:16px 0 8px;opacity:.7}
+.sz{display:flex;gap:10px}.sz b{width:52px;height:40px;border-radius:20px;border:1px solid rgba(11,61,79,.3);font:500 14px/38px Jost;text-align:center}
+.sz b.on{background:#0B3D4F;color:#fff;border-color:#0B3D4F}
+#add{position:absolute;left:24px;right:24px;bottom:34px;height:54px;border-radius:27px;background:#0290A8;color:#fff;font:500 13px/54px Jost;letter-spacing:.2em;text-transform:uppercase;text-align:center}
+#toast{position:absolute;left:24px;right:24px;top:112px;background:#0B3D4F;color:#fff;border-radius:14px;padding:14px 16px;font:400 14px Jost;display:flex;gap:12px;align-items:center;opacity:0;transform:translateY(-20px)}
+#toast img{height:46px;border-radius:8px;background:#E4F2F3}
+#dot{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(11,61,79,.35);box-shadow:0 6px 18px rgba(0,0,0,.2);backdrop-filter:blur(2px);opacity:0;pointer-events:none;z-index:9}
+.info .dots{margin-top:12px}</style></head><body>
+<div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+<div class="hd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B3D4F" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg><img src="lv-logo-profundo.webp"><div class="bag"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B3D4F" stroke-width="1.5"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><div class="bdg" id="bdg">1</div></div></div>
+<div id="list">
+ <div class="ttl"><p>Summer collection</p><h2>Escolha o seu <i>verão</i></h2></div>
+ <div class="stage"><div class="rail"></div><div class="row" id="back"></div><div class="row" id="row"></div><div class="fade"></div></div>
+ <div class="info"><h3 id="nm"></h3><p class="pr" id="pr" style="display:none"></p><div class="dots" id="dots"></div></div>
+ <div class="cta">Ver biquíni</div>
+</div>
+<div id="pdp"><div class="pst"><img id="pimg"></div>
+ <div class="pin"><p class="tag">New · Summer</p><h3 id="pnm"></h3>
+  <p class="lb">Tamanho</p><div class="sz"><b id="zP">P</b><b id="zM">M</b><b id="zG">G</b><b id="zGG">GG</b></div></div>
+ <div id="add">Adicionar à sacola</div>
+</div>
+<div id="toast"><img id="timg"><div><b style="font-weight:500">Adicionado à sacola</b><br><span id="tnm" style="opacity:.8;font-size:13px"></span></div></div>
+<div id="dot"></div>
+<script>
+const G=[["p08","Biquíni Minimal Black"],["p17","Biquíni Balconet Turquesa"],["p09","Biquíni Argola Off White"],["p02","Biquíni Minimal Nude"],["p23","Biquíni Minimal Laranja"],["p07","Conjunto Argola Rosa com Saia","R$ 219,90"],["p12","Biquíni Argola Azul"],["p16","Biquíni Lilás Amarração"],["p34","Biquíni Minimal Vermelho"],["p24","Biquíni Cropped Rosa Vivo"],["p26","Biquíni Minimal Prata"],["p19","Biquíni Minimal Turquesa"],["p15","Biquíni Pink Neon"],["p28","Biquíni Rosa Vivo Vermelho"],["p37","Tomara que Caia Faixa Amarelo"],["p44","Biquíni Balconet Oliva"],["p42","Tomara que Caia Argola Royal"]];
+const SL=104, CX=195;
+const row=document.getElementById('row');
+const back=document.getElementById('back');back.innerHTML=G.concat(G).map((g,i)=>`<div class="g b" id="b${i}"><img src="${g[0]}.png" style="width:110px;height:230px"></div>`).join('');
+row.innerHTML=G.map((g,i)=>`<div class="g" id="g${i}"><div class="hk"></div><img src="${g[0]}.png" style="width:150px;height:330px"></div>`).join('');
+document.getElementById('dots').innerHTML=G.map((g,i)=>`<i id="d${i}"></i>`).join('');
+const FIN=16; document.getElementById('pimg').src=G[FIN][0]+'.png';document.getElementById('timg').src=G[FIN][0]+'.png';
+document.getElementById('pnm').textContent=G[FIN][1];document.getElementById('tnm').textContent=G[FIN][1]+' · M';
+const e=t=>t<0?0:t>1?1:t*t*(3-2*t), eo=t=>{t=Math.max(0,Math.min(1,t));return 1-Math.pow(1-t,3)};
+// arrastes: [início, duração, de, para]
+const DR=[[1.0,.7,0,1],[1.9,.65,1,2],[2.7,.6,2,3],[3.4,.75,3,5],[4.25,.75,5,7],[5.1,.8,7,10],[6.0,.85,10,13],[6.95,.8,13,16]];
+function pos(t){let p=0;for(const [s,d,a,b] of DR){if(t>=s+d){p=b;continue}if(t>=s){p=a+(b-a)*eo((t-s)/d);}break;}return p;}
+function dot(x,y,a,s){const d=document.getElementById('dot');d.style.left=x+'px';d.style.top=y+'px';d.style.opacity=a;d.style.transform=`scale(${s||1})`;}
+window.setT=function(t){
+ const p=pos(t);
+ G.forEach((g,i)=>{const el=document.getElementById('g'+i);const dx=(i-p)*SL;const k=Math.max(0,1-Math.abs(i-p));const sc=.72+.28*k;
+  el.style.left=(CX+(i-p)*SL*(1-.07*Math.min(4,Math.abs(i-p)))-75)+'px';el.style.width='150px';const ad=Math.abs(i-p);const sc2=Math.max(.32,1.15-.25*ad);el.style.transform=`scale(${sc2})`;el.style.opacity=Math.max(0,Math.min(1,1.15-.22*ad));el.style.bottom=(-6+Math.min(170,22*ad*ad+30*ad))+'px';el.style.zIndex=Math.round(100-ad*10);el.style.zIndex=Math.round(k*10);});
+ for(let i=0;i<G.length*2;i++){const el=document.getElementById('b'+i);el.style.left=(CX-55+(i-6.5-p*.55)*92)+'px';}
+ const ci=Math.round(p);document.getElementById('nm').textContent=G[ci][1];document.getElementById('pr').textContent=G[ci][2]||'R$ 139,90';
+ G.forEach((g,i)=>document.getElementById('d'+i).className=i===ci?'on':'');
+ // bolinha do dedo
+ let shown=false;
+ for(const [s,d] of DR){ if(t>=s-.18&&t<=s+d+.12){const u=e((t-s)/d);const a=t<s?e((t-s+.18)/.18):t>s+d?1-e((t-s-d)/.12):1;dot(300-210*u,330,a,1);shown=true;}}
+ // toque na menina (6.0) e transição
+ const tp=8.3;
+ if(t>=tp-.2&&t<tp+.4){const a=t<tp?e((t-tp+.2)/.2):1-e((t-tp-.15)/.25);dot(CX,330,a,1-.18*Math.sin(Math.min(1,(t-tp)/.2)*Math.PI));shown=true;}
+ const tr=e((t-8.55)/.5);document.getElementById('pdp').style.opacity=tr;document.getElementById('list').style.opacity=1-tr;
+ document.querySelector('#pdp .pst img').style.transform=`scale(${.9+.1*tr})`;
+ // tamanho M (7.4) e adicionar (8.4)
+ const zM=document.getElementById('zM'),add=document.getElementById('add');
+ const mr=document.getElementById('zM').getBoundingClientRect();
+ if(t>=9.5&&t<10.2){const a=t<9.7?e((t-9.5)/.2):1-e((t-9.9)/.3);dot(mr.left+mr.width/2,mr.top+mr.height/2,a,1-.18*Math.sin(Math.min(1,Math.max(0,(t-9.7)/.2))*Math.PI));shown=true;}
+ zM.className=t>=9.75?'on':'';
+ const ar=add.getBoundingClientRect();
+ if(t>=10.5&&t<11.2){const a=t<10.7?e((t-10.5)/.2):1-e((t-10.9)/.3);dot(ar.left+ar.width/2,ar.top+ar.height/2,a,1-.18*Math.sin(Math.min(1,Math.max(0,(t-10.7)/.2))*Math.PI));shown=true;}
+ if(t>=10.75){add.textContent='Adicionado ✓';add.style.background='#0B3D4F';}else{add.textContent='Adicionar à sacola';add.style.background='#0290A8';}
+ const bd=document.getElementById('bdg');const bb=Math.max(0,Math.min(1,(t-10.85)/.25));bd.style.transform=`scale(${bb<1?bb*1.25:1})`;
+ const to=document.getElementById('toast');const ta=e((t-10.9)/.3);to.style.opacity=ta;to.style.transform=`translateY(${-20+20*ta}px)`;
+ if(!shown)document.getElementById('dot').style.opacity=0;
+};
+window.setT(0);window.READY=1;
+</script></body></html>
