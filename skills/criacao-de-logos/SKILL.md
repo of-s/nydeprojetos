@@ -1,6 +1,6 @@
 ---
 name: criacao-de-logos
-description: Compilado de TUDO o que a Stephany (NYDE Creative) já entregou nos projetos NYDE, Nathalia Matos, Penteadeiras Coutinho, WMI Beachwear e Ensina Banco - pesquisa o nicho, cria a logo do zero em todos os estilos já usados (ou vetoriza a existente), kit completo, papelaria, mockups desenhados e com foto real, posts e carrosséis nos padrões aprovados, agenda, legendas, todos os vídeos (logo em movimento, reels com som, manifesto, revelação, feed 4:5, antes e depois) e entrega tudo num App da marca com abas. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
+description: Compilado de TUDO o que a Stephany (NYDE Creative) já entregou nos projetos NYDE, Nathalia Matos, Penteadeiras Coutinho, WMI Beachwear e Ensina Banco - pesquisa o nicho, cria a logo do zero em todos os estilos já usados (ou vetoriza a existente), kit completo, papelaria, mockups desenhados e com foto real, posts e carrosséis nos padrões aprovados, agenda, legendas, todos os vídeos (logo em movimento, reels com som, manifesto, revelação, feed 4:5, antes e depois) e entrega num App da marca (com aba Criar e 4:5 ou 1:1); também monta a venda: lotes, mensagem e perguntas, catálogo AIDAS e banner de vagas. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
 ---
 
 # Criação de design de logos (padrão NYDE) · COMPILADO
@@ -15,9 +15,10 @@ description: Compilado de TUDO o que a Stephany (NYDE Creative) já entregou nos
 5. **Posts** (etapas 5, 7, 10b): feed 12, carrossel, conteúdo do nicho, pôsteres, humor, datas, estilos, stories, capas de destaque, agenda de 30 a 60 dias, legendas.
 6. **Vídeos** (etapas 6, 8, 12, 16): logo em movimento (9:16, 4:5, transparente), Acelera com som, manifesto, revelação, grade, teclado, vitrine, feed 4:5 (holofote, traço, caminhões), antes e depois.
 7. **Entrega**: App da marca (etapa 10) + GitHub Pages `nydeprojetos/nome-do-cliente/` + cartão no Acervo NYDE. Depois, **peças de portfólio da NYDE** (etapa 14).
-8. Confira o **Pacote completo** (etapa 11) antes de entregar. Mostre o progresso por etapas e entregue prévias no caminho (não suma por muito tempo).
+8. Para vender o pacote: mensagem, perguntas, catálogo AIDAS e banner de vagas (etapa 19); conteúdo extra do feed (etapa 20).
+9. Confira o **Pacote completo** (etapa 11) antes de entregar. Mostre o progresso por etapas e entregue prévias no caminho (não suma por muito tempo).
 
-**Regras fixas dela (valem para tudo):** visual minimalista chique, Jost light, paleta da marca (nada de fundos coloridos aleatórios, recortes ou molduras); posts de um mesmo perfil formam um **feed que conversa** e sempre vem com **ordem/plano de postagem**; legendas com **no máximo 5 hashtags** e chamada para o **link da bio**; não mostrar preço sem confirmação; em peças da NYDE sobre clientes, mostrar a marca e **só a cliente**; reel favorito = **Acelera** com som; fundos **reais e em movimento** sempre que possível (fotos do Pexels por ID); PDFs no estilo do site, nunca "pdf corporativo"; nada de copiar vídeo de outro criador.
+**Regras fixas dela (valem para tudo):** visual minimalista chique, Jost light, paleta da marca (nada de fundos coloridos aleatórios, recortes ou molduras); posts de um mesmo perfil formam um **feed que conversa** e sempre vem com **ordem/plano de postagem**; legendas com **no máximo 5 hashtags** e chamada para o **link da bio** (nos posts da própria NYDE, **"Me chama no direct"**); decorações sempre **nas cores da logo** e minimalistas; texto de conteúdo em **linguagem simples**, para leigo entender; não mostrar preço sem confirmação; em peças da NYDE sobre clientes, mostrar a marca e **só a cliente**; reel favorito = **Acelera** com som; fundos **reais e em movimento** sempre que possível (fotos do Pexels por ID); PDFs no estilo do site, nunca "pdf corporativo"; nada de copiar vídeo de outro criador.
 
 ## 0. Mini-entrevista (AskUserQuestion, uma vez)
 - **Marca**: nome, arquivo do logo (PNG/JPG/SVG) e, se tiver, foto para a versão "sobre foto".
@@ -221,3 +222,46 @@ Formato padrão do feed (1080 × 1350), sempre com som criado em numpy (sem dire
 - Entregue também o **nome curto de cada destaque** (até ~10 letras, para não cortar) e uma **prévia em fila** como aparece no perfil (bolinhas lado a lado com o nome embaixo), para ela ver o conjunto antes de subir.
 - **Foto de perfil**: avatar com monograma ou logo centralizado (1080 × 1080, com prévia em círculo), em versão clara e escura.
 - Coloque tudo na aba **Marca** e no filtro **Stories/Destaques** do App, com "Salvar todos".
+
+## 19. Venda: promoção, mensagem para o cliente e catálogo AIDAS (scripts/catalogo-promocao/, scripts/vagas/)
+Para vender o pacote (modelo aprovado: inauguração da NYDE em lotes, nov/2026).
+- **Oferta em lotes**: lote 01 (10 vagas, R$ 99), lote 02 (5, R$ 149), lote 03 (5, R$ 199); "valor promocional para os primeiros"; "acabou o lote, o preço sobe". Preço de mercado só com fonte (Catálogo de Serviços da NYDE: logo R$ 1.500 no mercado, R$ 790 na NYDE). Nunca inventar valor de mercado.
+- **O que vem no pacote** (texto padrão): logo exclusiva, versões claro e escuro, símbolo/monograma, paleta e fontes, foto de perfil, PNG e SVG, mockups; **30 posts** para o mês com legenda e plano; **8 vídeos** (6 logo em movimento + 2 reels com som próprio); tudo num **app da marca**. Prazo da marca: até 7 dias úteis; posts e vídeos depois da aprovação.
+- **Mensagem de direct pronta** (copiar e colar): saudação, o que recebe em blocos com ✔, como funciona em 4 passos, investimento e fechamento com pergunta ("Posso te mandar as perguntas para a gente começar? ✨").
+- **Perguntas do briefing** (curtas, cada uma com exemplo embaixo, pode responder por áudio): nome da marca; o que vende (ex.: biquínis, bolos, cílios); quem compra; já tem logo (manda foto); cores que ama ou não quer; uma palavra (delicada, moderna, elegante, divertida, simples); um Instagram de referência (@); seu @; WhatsApp que aparece nos posts; site; 5 a 10 fotos do celular.
+- **Catálogo PDF curto no método AIDAS** (8 páginas, tamanho celular 1080 × 1920, `cat2.html`): 1 **Atenção** capa preta com a foto dela, "Sua marca nova por R$ 99" e "Restam X vagas"; 2 **Interesse** dores do cliente com ✕ ("Seu Instagram passa confiança?"); 3 **Desejo** o que recebe com ✓; 4 **Desejo** prova: portfólio com vídeos clicáveis; 5 banner de vagas (prova social + escassez); 6 **Ação** preço riscado, R$ 99 enorme, escadinha dos lotes; 7 **Satisfação** "Você só aprova" em 3 passos + garantia (ajustes até aprovar); 8 **Ação** fechamento: "Me manda 'QUERO' no direct", botão clicável. Poucas palavras por página, letra grande, uma ideia por página, uma ação só no fim. Guarde também a versão completa (com perguntas e condições) para mandar depois que fechar.
+- **Exportar o PDF** (`mkpdf2.js` + `mkpdf2.py`): cada página vira imagem de página inteira (1620 × 2880, 144 dpi) e os links (`data-link`) viram áreas clicáveis (direct `https://ig.me/m/<perfil>`, Instagram, `https://wa.me/55...`, vídeos). Assim o iPhone **não mostra borda branca** nas páginas escuras. **Não use box-shadow** em PDF: o leitor do iPhone desenha um retângulo cinza.
+- **Banner de vagas** (`vagas/gen.py` + `vagas.json`): bolinhas por lote; ocupadas com o avatar/logo da cliente e o nome, "em criação" com listras, livres tracejadas com "livre"; "Restam X vagas no lote 01" calculado sozinho. Post 4:5 e story. A cada cliente fechado, atualize o `vagas.json` e gere de novo.
+- **Página de prova** no catálogo: celulares lado a lado com os apps de todas as marcas já criadas; prints de vídeos com as peças mais bonitas (na WMI, as meninas de biquíni chamam atenção), cada print com link para o vídeo e um botão "ver todos os vídeos".
+
+## 20. Posts de conteúdo para o feed (scripts/conteudo/)
+Além da marca, o feed precisa de conteúdo. Pacote padrão (NYDE, nov/2026: 49 artes, 48 soltas e 1 carrossel):
+- **Dicas de marca** (fundo osso) e **dicas para loja** (névoa): ícone de traço + etiqueta, título grande com uma palavra em destaque, linha, explicação curta, "Salve para lembrar".
+- **Como começar a sua marca**: carrossel de 7 (capa preta, 5 passos com número vazado gigante, fechamento com botão).
+- **Para lembrar** (frases de vida, carreira, empreendedorismo): fundo preto, aspas grandes em grafite, monograma no canto.
+- **Humor "Vida de quem empreende"**: cartão estilo post de texto (avatar com monograma, nome e @) sobre névoa; um pode quebrar o cartão com a logo gigante ("pode deixar a logo um pouquinho maior?").
+- **Com foto**: fotos reais do Pexels em **preto e branco** (mesa, café, notebook, mulheres trabalhando, embalando pedidos) em 3 layouts: foto inteira com frase embaixo, foto em cima e texto embaixo, foto com cartão claro.
+- **Linguagem simples**: uma ideia por post, frases curtas, exemplos do dia a dia, sem jargão; um leigo precisa entender. Sem travessão.
+- Legendas: até 5 hashtags por categoria; nos posts da NYDE a chamada é **"Me chama no direct"**. Plano de 1 post por dia alternando dica, humor, foto e frase, com a promoção e os reels intercalados; página com abas, copiar legenda e salvar.
+
+## 21. App: aba Criar (editar o texto) e escolha 4:5 / 1:1 (scripts/app-criar/)
+Inspirado no app Oasis que ela aprovou. Vale para o app da NYDE e para os apps novos.
+- **Aba Criar** (6ª aba, ícone de lápis, `criar.js`): escolhe o modelo (dica de marca, dica para loja, frase, humor, com foto), o tamanho (**4:5, 1:1, story**), edita etiqueta, texto principal e texto de apoio; `**palavra**` vira destaque; no modelo com foto escolhe entre as fotos da marca ou **"+ Sua foto"** do celular; prévia ao vivo em canvas; "Salvar na galeria". Fonte Jost local (`jost.woff2` ao lado do app) para o desenho sair igual sem internet.
+- **"Editar texto"** no visualizador de cada post de conteúdo: abre a aba Criar já com o texto daquele post.
+- **Seletor 4:5 · 1:1** em Posts: troca as miniaturas e o "Salvar todos" para a versão quadrada. As versões 1:1 saem do mesmo motor (`render_sq.js`, Chromium com `--allow-file-access-from-files`, senão o canvas fica "tainted").
+- `patch_criar.py` liga tudo no build do app (aba, rota, seletor, botão e o campo `ed` com o texto de cada post).
+- Com arquivos versionados (`?v=` no nome para o celular não mostrar a cópia antiga), tire o `?v=` antes de testar a extensão (`.jpg`, `.mp4`), senão "Salvar na galeria" para de funcionar.
+
+## 22. Carrossel contínuo (scripts/carrossel-continuo/)
+Uma panorâmica cortada em slides 4:5 para dar a sensação de continuar ao arrastar.
+- **Nunca cortar conteúdo nas emendas** (mockups, fotos de portfólio, textos): cada um fica inteiro no seu slide. A ponte entre slides é feita por **decoração** (bolas de Natal, fio, confete, galhos), que pode cruzar a emenda.
+- Decoração **sempre nas cores da logo** e **minimalista**: na NYDE, bolas lisas pretas, grafite e prata, acetinadas, penduradas por fio fino, com sombra suave (`orn.py` renderiza a bola com tampinha e sombra). Foto real de outra cor deve ser recolorida para a paleta antes de usar.
+- Capa **chamativa**: fundo preto, logo da marca em branco, "Sua marca por R$ 99" com o 99 enorme e os lotes logo abaixo; o "n" do monograma pode ir dentro de uma bolinha. Chamada final para o **direct**, não para o link da bio.
+
+## 23. Reels de venda (scripts/reel-ei-para-olha/, scripts/reel-colagem/)
+- **"Ei, para, olha isso"** (14 s): "Ei / Ei" saltando, "PARA" com ✋, "PARA PARA para", "Olha 👀 isso......" (emojis em cinza para ficar na paleta), cortes de 0,5 s com fotos dos **projetos das clientes** em 4:5 sobre fundo preto e a palavra "Isso" **por cima da foto** (preta nas fotos claras, branca com sombra nas escuras), "R$ 99" gigante atravessando a tela com "valor promocional para os primeiros", final com logo, ícone do Instagram, @, oferta e botão "Chama no direct". Som próprio: estalos, batida, whoosh e brilho.
+- **Colagem stop motion** (17 s): quadradinhos de papel impresso (grade 5 × 8, sombra, textura, leve tremido a 12 fps) montam as fotos das clientes uma a uma sobre mesa cinza, trocam de foto, viram blocos pretos com o **selo da marca** e são retirados; final com Instagram e oferta. Som de papel em cada peça.
+- Formato e ritmo vêm da referência que ela mandar; o conteúdo é sempre dela (fotos, marca, texto). Nada de copiar o vídeo.
+
+## 24. Mockups novos com foto real (scripts/mockups-foto/mockups_pexels_v2.py)
+10 cenas do Pexels por ID (caneca, dupla de canecas, cartões pretos em pé com hot stamping, caderno espiral, cartões na pedra, cartões no fundo preto, bloco na cortiça, bloco com flores secas, sacola kraft, ecobag). Modos: `ink` (impressão que mantém brilho e textura), `scr` (claro sobre papel escuro) e `cyl` (logo curvada na caneca). Entregue em 4:5 (dupla de canecas em 1:1) e **não apague os mockups antigos**; créditos em `creditos-fotos-pexels-v2.txt`.
