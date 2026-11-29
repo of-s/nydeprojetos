@@ -189,7 +189,7 @@ h2{font-size:30px}
 <section class="view" id="v-agenda" hidden>
   <div class="head"><span class="rot">Plano de postagem</span><h2>O que postar <i>cada dia</i></h2>
   <p class="lead">Três posts por semana, alternando claro e escuro para o perfil ficar harmônico.</p></div>
-  <div class="dica"><b>Dezembro:</b> dia 1º, retrospectiva, gratidão, véspera de Natal, Natal, último dia do ano, Ano Novo e planos para 2027 já estão nas datas certas (ponto dourado). <b>Terça e quinta:</b> posts escritos à mão, a caneta ou a lápis. <b>Ritmo:</b> segunda é citação com o nome do autor, quarta alterna entre um post com a sua foto e uma frase de atitude, e sexta alterna entre um post com foto e um de leveza no trabalho. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
+  <div class="dica"><b>Dezembro:</b> dia 1º, retrospectiva, gratidão, véspera de Natal, Natal, último dia do ano, Ano Novo e planos para 2027 já estão nas datas certas (ponto dourado). <b>Sábado:</b> foto de natureza com uma frase curta (opcional). <b>Terça e quinta:</b> posts escritos à mão, a caneta ou a lápis. <b>Ritmo:</b> segunda é citação com o nome do autor, quarta alterna entre um post com a sua foto e uma frase de atitude, e sexta alterna entre um post com foto e um de leveza no trabalho. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
   <div id="agenda"></div>
 </section>
 
@@ -307,6 +307,7 @@ let HWF=HWFONTS.pen[0];
 
 
 const CATS={
+  natureza:{nome:'Natureza',rot:'',tags:'#Carreira #Crescimento #Reflexao #DesenvolvimentoPessoal #LinkedInBrasil'},
   caderno:{nome:'Escrito à mão',rot:'',tags:'#Aprendizado #DesenvolvimentoProfissional #Carreira #Reflexao #LinkedInBrasil'},
   citacoes:{nome:'Citações',rot:'CITAÇÃO',tags:'#Aprendizado #DesenvolvimentoProfissional #Carreira #Inspiracao #LinkedInBrasil'},
   atitude:{nome:'Atitude',rot:'ATITUDE',tags:'#Disciplina #Constancia #Aprendizado #Carreira #LinkedInBrasil'},
@@ -318,8 +319,8 @@ const CATS={
   datas:{nome:'Datas',rot:'DATA ESPECIAL',tags:'#FimDeAno #Gratidao #Carreira #NovoCiclo #LinkedInBrasil'}
 };
 
-const ESTILOS={caderno:'Caderno',impacto:'Impacto',marcador:'Marca-texto',muro:'Muro',postit:'Post-it',tweet:'Tweet',foto:'Foto',lado:'Lado a lado',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
-const FOTO_ST=['foto','lado','nota','escrito','revista','postit','caderno'];
+const ESTILOS={natureza:'Natureza',caderno:'Caderno',impacto:'Impacto',marcador:'Marca-texto',muro:'Muro',postit:'Post-it',tweet:'Tweet',foto:'Foto',lado:'Lado a lado',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
+const FOTO_ST=['foto','lado','nota','escrito','revista','postit','caderno','natureza'];
 const NEW_ST=['impacto','marcador','muro','tweet'];
 const FOTOS=[
  {k:'eu1',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu2',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu3',tone:'escuro',zone:'bottom',busy:1,eu:1},
@@ -330,6 +331,7 @@ const FOTOS=[
  {k:'p13',id:5717444,tone:'escuro',zone:'center',busy:1},{k:'p14',id:29957856,tone:'escuro',zone:'center',busy:1},{k:'p15',id:15800092,tone:'claro',zone:'center',busy:1},
  {k:'p16',id:26647836,tone:'claro',zone:'center',busy:1},{k:'p17',id:4284574,tone:'escuro',zone:'top'},{k:'p18',id:8641296,tone:'claro',zone:'bottom'},
  {k:'p19',id:19574717,tone:'escuro',zone:'top'},
+ {k:'n1',id:36509133,tone:'escuro',zone:'top',nat:1},{k:'n2',id:40065053,tone:'escuro',zone:'bottom',nat:1},{k:'n3',id:2871478,tone:'escuro',zone:'bottom',nat:1},{k:'n4',id:32578129,tone:'claro',zone:'top',nat:1},{k:'n5',id:29623796,tone:'claro',zone:'top',nat:1},{k:'n6',id:23228215,tone:'escuro',zone:'top',nat:1,bw:0.32},{k:'n7',id:32724919,tone:'claro',zone:'bottom',nat:1},{k:'n8',id:9478933,tone:'claro',zone:'top',nat:1},{k:'n9',id:2553397,tone:'claro',zone:'top',nat:1},{k:'n10',id:35063166,tone:'escuro',zone:'top',nat:1},{k:'n11',id:1105382,tone:'escuro',zone:'top',nat:1},{k:'n12',id:401213,tone:'escuro',zone:'top',nat:1},{k:'n13',id:19305030,tone:'claro',zone:'top',nat:1},{k:'n14',id:4088333,tone:'escuro',zone:'bottom',nat:1},
  {k:'h1',id:164642,tone:'claro',zone:'center',area:[540,780,840,800,0],ink:'pen'},{k:'h2',id:4207708,tone:'claro',zone:'center',area:[525,838,400,560,-0.43],ink:'blue'},
  {k:'h3',id:265052,tone:'claro',zone:'center',area:[580,585,540,270,0],ink:'pencil'},{k:'h4',id:4210787,tone:'claro',zone:'center',area:[565,725,470,550,0],ink:'pen'},
  {k:'h5',id:8947763,tone:'claro',zone:'center',area:[580,940,380,480,0],ink:'pencil'},{k:'h6',id:942873,tone:'claro',zone:'center',area:[440,575,640,750,0.05],ink:'pencil'},
@@ -341,6 +343,22 @@ function loadFotos(){return Promise.all(FOTOS.concat([{k:'muro'},{k:'muro-sombra
 
 
 const RAW={
+natureza:[
+["Cresça no seu tempo.\nA luz *sempre chega*.", "Como lidar com o tempo do próprio crescimento?\n\nRespeitando o seu ritmo. Cada carreira tem estações diferentes, e comparar a sua com a dos outros só tira a paz.\n\nEu aprendi que, quem segue firme, uma hora vê a luz chegar.\n\nEm que estação da carreira você tá agora?", "natureza", "n1"],
+["Nem todo dia é claro.\nMas raiz firme *fica de pé*.", "Como manter a firmeza nos dias difíceis?\n\nCuidando da raiz: valores, propósito e as pessoas que caminham com a gente. É isso que sustenta quando o dia está nublado.\n\nDia cinza passa. O que é firme, fica.\n\nO que te mantém de pé nos dias mais difíceis?", "natureza", "n2"],
+["Raiz forte, galhos longe.\nQuem se prepara *vai longe*.", "Por que a preparação é tão importante na carreira?\n\nPorque ninguém vê a raiz, mas é ela que permite a árvore crescer. Estudo, prática e dedicação são a nossa raiz.\n\nQuanto mais eu me preparo, mais longe eu consigo ir.\n\nComo você tem se preparado pro próximo passo?", "natureza", "n3"],
+["Destaque não é sorte.\nÉ *cultivo*.", "Como se destacar profissionalmente?\n\nCultivando todos os dias: aprendendo, entregando bem feito e cuidando das relações. Destaque é consequência de constância.\n\nÉ como uma árvore no campo: ela não nasceu grande, ela cresceu.\n\nO que você tem cultivado na sua carreira?", "natureza", "n4"],
+["Até no lugar mais difícil\ndá pra *florescer*.", "Dá pra crescer em um momento difícil?\n\nDá, sim. Os momentos desafiadores costumam ser os que mais ensinam. Adaptação, paciência e foco fazem a gente florescer onde ninguém esperava.\n\nAlgumas das minhas maiores evoluções vieram de fases difíceis.\n\nQual fase difícil te fez crescer?", "natureza", "n5"],
+["Cresce quem encontra\num jeito e *não desiste*.", "O que faz uma pessoa continuar crescendo?\n\nA persistência de encontrar um jeito. Nem sempre o caminho está pronto, mas quem procura uma saída e segue firme, cresce.\n\nÉ isso que eu admiro e procuro praticar.\n\nO que te faz não desistir?", "natureza", "n6"],
+["Floresça\n*onde estiver*.", "Como fazer a diferença no lugar onde você está?\n\nDando o seu melhor aqui e agora. Não precisa esperar o cenário ideal pra mostrar quem você é.\n\nCada lugar por onde passo é uma oportunidade de deixar algo bonito.\n\nComo você tem florescido onde está?", "natureza", "n7"],
+["Não precisa ver o caminho inteiro.\nSó *o próximo passo*.", "Como tomar decisões quando o futuro não está claro?\n\nFocando no próximo passo. Nem sempre dá pra enxergar o caminho todo, e tudo bem. A clareza vem enquanto a gente anda.\n\nFoi assim em muitas fases da minha vida.\n\nQual é o seu próximo passo?", "natureza", "n8"],
+["Caminho com curvas\ntambém *leva lá em cima*.", "Carreira precisa ser uma linha reta?\n\nNão. Muitas carreiras bonitas têm curvas, mudanças de rota e recomeços. Cada curva ensina alguma coisa.\n\nO importante é continuar subindo, no seu ritmo.\n\nQual curva da sua carreira mais te ensinou?", "natureza", "n9"],
+["Seja luz\n*pra quem está chegando*.", "Como ajudar quem está começando na carreira?\n\nCompartilhando o que você sabe com paciência e generosidade. Um conselho, uma explicação ou uma palavra de incentivo podem mudar o dia de alguém.\n\nEu lembro de quem foi luz pra mim no começo.\n\nQuem foi luz no começo da sua carreira?", "natureza", "n10"],
+["Firme no propósito,\nmesmo quando *o mar muda*.", "Como manter o propósito em meio às mudanças?\n\nLembrando por que você começou. Cenários mudam, mas propósito é o que guia as decisões quando tudo ao redor se mexe.\n\nO meu propósito é o que me mantém firme.\n\nQual é o propósito que guia o seu trabalho?", "natureza", "n11"],
+["Todo grande começo\né *pequeno*.", "Por que valorizar os pequenos começos?\n\nPorque tudo que é grande começou pequeno. O primeiro curso, o primeiro atendimento, o primeiro passo.\n\nNão subestime o seu começo: ele é a semente de tudo.\n\nQual pequeno começo você tá cultivando agora?", "natureza", "n12"],
+["Depois da névoa,\n*a clareza*.", "Como encontrar clareza em momentos de dúvida?\n\nDando tempo ao tempo e seguindo em frente com calma. A dúvida faz parte, e a clareza costuma chegar com o movimento.\n\nToda névoa passa.\n\nO que te ajuda a clarear as ideias?", "natureza", "n13"],
+["Quem cuida da raiz\n*colhe sombra e fruto*.", "Quais são os resultados de investir no básico?\n\nQuem cuida da base, como conhecimento, valores e relacionamentos, colhe resultado duradouro.\n\nÉ um cuidado diário, que nem sempre aparece, mas sempre volta.\n\nO que você tem feito pra cuidar da sua base?", "natureza", "n14"]
+],
 caderno:[
 ["Lembrete pra mim mesma:\n*um passo de cada vez*.", "Como não se sobrecarregar no trabalho?\n\nDividindo o caminho em passos pequenos. Quando eu tento abraçar tudo de uma vez, perco o foco. Quando faço uma coisa de cada vez, rende muito mais.\n\nDeixei esse lembrete escrito pra não esquecer.\n\nQual lembrete você deixaria pra você mesmo hoje?", "caderno", "h1"],
 ["Hoje eu aprendi que pedir ajuda\ntambém é *ser forte*.", "Pedir ajuda no trabalho é sinal de fraqueza?\n\nNão. Pedir ajuda mostra maturidade, vontade de acertar e respeito pelo trabalho em equipe.\n\nDemorei pra entender isso, mas hoje é uma das coisas que mais me fazem crescer.\n\nVocê tem facilidade de pedir ajuda?", "caderno", "h3"],
@@ -477,12 +495,12 @@ datas:[
 ["Bem-vindo,\n*dezembro*.","Como aproveitar o último mês do ano?\n\nDezembro é um convite pra desacelerar, olhar pra trás com gratidão e pra frente com esperança. É o mês de fechar ciclos, celebrar o que deu certo e entender o que ficou de aprendizado.\n\nNão precisa dar conta de tudo. Precisa terminar o ano em paz com o caminho que percorreu.\n\nO que você quer levar de 2026 pro próximo ano?","foto","p19",null,"O último mês do ano é um convite pra olhar pra trás com gratidão e pra frente com esperança."]
 ]};
 
-const STY={caderno:['caderno'],citacoes:['impacto'],atitude:['marcador'],eu:['foto'],organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
+const STY={natureza:['natureza'],caderno:['caderno'],citacoes:['impacto'],atitude:['marcador'],eu:['foto'],organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
 const POSTS=[];
-const PREF={caderno:'w',citacoes:'q',atitude:'a',eu:'e',organico:'o',motivacao:'m',humor:'h',crescimento:'c',datas:'d'};
-const DEF_PAL={caderno:['marrom'],citacoes:['marrom','terracota','marrom','oceano','marrom','salvia','marrom'],atitude:['marrom','rose','marrom','grafite','terracota'],eu:['marrom','terracota','marrom','salvia'],organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
+const PREF={natureza:'n',caderno:'w',citacoes:'q',atitude:'a',eu:'e',organico:'o',motivacao:'m',humor:'h',crescimento:'c',datas:'d'};
+const DEF_PAL={natureza:['marrom'],caderno:['marrom'],citacoes:['marrom','terracota','marrom','oceano','marrom','salvia','marrom'],atitude:['marrom','rose','marrom','grafite','terracota'],eu:['marrom','terracota','marrom','salvia'],organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
   crescimento:['oceano','marrom','salvia','terracota','grafite','marrom'],datas:['marrom','terracota','marrom','terracota','marrom','salvia','marrom','rose','marrom','oceano']};
-const DEF_FO={caderno:['classica'],citacoes:['classica'],atitude:['classica'],eu:['classica','editorial','moderna','classica','elegante'],organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
+const DEF_FO={natureza:['classica'],caderno:['classica'],citacoes:['classica'],atitude:['classica'],eu:['classica','editorial','moderna','classica','elegante'],organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
   humor:['limpa','moderna','forte'],crescimento:['editorial','limpa','elegante','forte','classica'],datas:['elegante','classica']};
 Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
   const k=POSTS.length;
@@ -643,6 +661,19 @@ function drawFotoStyle(ctx,p,st,W,H){
     const rv=rich(ctx,p.t,{x:m,y:m+ph+36,w:W-2*m,h:H-2*m-ph-110-shR},{fam:'serif',max:p.t.replace(/[*\n]/g,'').length<28?100:76,min:40,lh:1.12,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
     if(shR)subText(ctx,p.sub,m,rv.bottom+14,W-2*m,'left',C.mute,28);
     smallSig(ctx,m,H-m+6,'left',C.mute);
+    return;
+  }
+  if(st==='natureza'){
+    const nf=f.nat?f:FK['n'+(((p.n||1)-1)%14+1)];
+    photo(ctx,nf.k,0,0,W,H);const dk=nf.tone==='escuro',top=nf.zone!=='bottom';
+    const g=top?ctx.createLinearGradient(0,0,0,H*0.45):ctx.createLinearGradient(0,H,0,H*0.55);
+    const c=dk?'15,10,8':'250,246,240';g.addColorStop(0,`rgba(${c},${dk?.35:.3})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const bh=H*0.24,bw=W*(nf.bw||0.74),box=top?{x:m,y:m+30,w:bw,h:bh}:{x:m,y:H-m-90-bh,w:bw,h:bh};
+    ctx.save();if(dk){ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;}
+    const rn=rich(ctx,p.t,box,{fam:'sansm',max:H>1100?64:56,min:34,lh:1.24,color:dk?'#FFFFFF':'#2A211C',accent:dk?'#FFFFFF':'#2A211C',align:'left',valign:top?'top':'bottom'});
+    if(p.au){ctx.font='400 26px Jost, Arial, sans-serif';ctx.fillStyle=dk?'#F6F0E8':'#3A2A21';ctx.fillText(p.au,m,rn.bottom+44);}
+    ctx.restore();
+    smallSig(ctx,m,top?H-m+6:m+10,'left',dk?'#F6F0E8':C.cafe,1);
     return;
   }
   if(st==='caderno'){
@@ -919,7 +950,7 @@ async function copy(text){
   catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'Legenda copiada':'Não deu para copiar. Segure o dedo no texto');}
 }
-const SLUG={caderno:'escrito-a-mao',citacoes:'citacao',atitude:'atitude',eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'leveza',crescimento:'crescimento',datas:'datas'};
+const SLUG={natureza:'natureza',caderno:'escrito-a-mao',citacoes:'citacao',atitude:'atitude',eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'leveza',crescimento:'crescimento',datas:'datas'};
 const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
 
 /* ---------- miniaturas ---------- */
@@ -970,7 +1001,7 @@ function refreshAll(){if(!booted)return;renderFiltros();refreshLists();if(!$('fs
 
 /* ---------- Posts ---------- */
 let filtro='tudo',fmt='45';
-const filtros=[['tudo','Tudo'],['caderno','Escrito à mão'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro'],['naopost','Ainda não postei'],['postados','Já postei']];
+const filtros=[['tudo','Tudo'],['natureza','Natureza'],['caderno','Escrito à mão'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro'],['naopost','Ainda não postei'],['postados','Já postei']];
 const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
 function lista(){
   if(filtro==='tudo')return POSTS;
@@ -1026,12 +1057,13 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const PLANO=[];
 const ESPECIAIS={'2026-12-01':'d11','2026-12-02':'d3','2026-12-07':'d4','2026-12-14':'d5','2026-12-18':'d6','2026-12-24':'d8','2026-12-25':'d1','2026-12-28':'d7','2026-12-31':'d9','2027-01-01':'d2','2027-01-04':'d10'};
 (function(){
-  const start=new Date(2026,10,30),end=new Date(2027,0,31);let w=0,tq=0;
+  const start=new Date(2026,10,30),end=new Date(2027,0,31);let w=0,tq=0,ts=0;
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
-    const wd=d.getDay(),k=iso(d);if(![1,2,3,4,5].includes(wd)&&!ESPECIAIS[k])continue;
+    const wd=d.getDay(),k=iso(d);if(![1,2,3,4,5,6].includes(wd)&&!ESPECIAIS[k])continue;
     let id;
     if(ESPECIAIS[k])id=ESPECIAIS[k];
     else if(wd===2||wd===4){id='w'+(tq%20+1);tq++;}
+    else if(wd===6){id='n'+(ts%14+1);ts++;}
     else id=wd===1?'q'+((w%15)+1):wd===3?(w%2===0?'e'+((w/2|0)%9+1):'a'+((w/2|0)%10+1)):(w%2===0?'o'+((w/2|0)%16+1):'h'+((w/2|0)%12+1));
     PLANO.push({date:new Date(d),key:k,id,esp:id[0]==='d'});
     if(wd===5)w++;
