@@ -98,6 +98,10 @@ proj('ppc', pcd, cp, lambda i, f: f'Case Penteadeiras · {i+1:02d} de {len(cp)}'
 proj('ppc', pcd, [x for x in L(pcd) if 'brandboard' in x], lambda i, f: f'Brand board Penteadeiras · {i+1:02d}', capP)
 proj('ppc', pcd, [x for x in L(pcd) if '-foto-' in x], lambda i, f: 'Mockup com foto · ' + f.split('-foto-')[1][:-4].replace('-', ' '), capP)
 proj('pstory', pcd, [x for x in L(pcd) if x.startswith('story-')], lambda i, f: 'Story Penteadeiras · ' + f[9:-4].replace('-', ' '), None)
+CAPV = open(R0 + 'nyde/promo-inauguracao/legenda-vagas.txt').read()
+for fn, rr, nn in [('nyde-vagas-story.jpg', '9/16', 'Vagas · story'), ('nyde-vagas-post.jpg', '4/5', 'Vagas · post')]:
+    nm = '../../promo-inauguracao/' + fn; FILES.append(nm)
+    posts.insert(0, dict(f=nm, t='img', r=rr, c='promo', n=nn, cap=CAPV, tip='Atualize as bolinhas a cada marca fechada.'))
 CAPC = open(R0 + 'nyde/promo-inauguracao/legenda-carrossel.txt').read()
 for i in range(10, 0, -1):
     nm = '../../promo-inauguracao/nyde-carrossel-inauguracao-%02d.jpg' % i; FILES.append(nm)
