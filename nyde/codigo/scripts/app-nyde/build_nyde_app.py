@@ -102,6 +102,11 @@ for it in json.load(open(R0 + 'nyde/promo-inauguracao/legendas.json')):
     nm = '../../promo-inauguracao/' + it['f']; FILES.append(nm)
     posts.insert(0, dict(f=nm, t='img', r='4/5', c='promo', n=it['f'][11:13] + ' · ' + it['t'], cap=it['c'], tip='Postar em ' + it['d'] + ' (ordem de 01 a 10).'))
 posts[:10] = sorted(posts[:10], key=lambda p: p['f'])
+DN = {'sobre': 'Sobre', 'servicos': 'Serviços', 'portfolio': 'Portfólio', 'logos': 'Logos', 'sites': 'Sites', 'avaliacoes': 'Avaliações', 'promo': 'Promoção', 'processo': 'Processo', 'duvidas': 'Dúvidas', 'contato': 'Contato'}
+for v in ('claro', 'escuro', 'grafite'):
+    for k, nmk in DN.items():
+        nm = '../../destaques/nyde-destaque-%s-%s.jpg' % (v, k); FILES.append(nm)
+        posts.append(dict(f=nm, t='img', r='9/16', c='destaques', n='Destaque ' + v + ' · ' + nmk, cap=None, tip='Capa de destaque: no Instagram, Destaques > Editar destaque > Editar capa. Nome curto: ' + nmk + '.'))
 
 CATN_EXTRA = {'promo': 'Promoção · Inauguração', 'pwmi': 'Projeto · WMI Beachwear', 'pnat': 'Projeto · Nathalia Matos', 'ppc': 'Projeto · Penteadeiras Coutinho', 'pstory': 'Projeto · Stories', 'lanc': 'Lançamento', 'carlogo': 'Carrossel · Criação de logo', 'carmarca': 'Carrossel · Marca com vídeos', 'mockdes': 'Mockups · Estúdio', 'mockfoto': 'Mockups · Foto real', 'mockpx': 'Mockups · Fotos reais (novos)'}
 
@@ -214,7 +219,7 @@ for a, b in R:
 # categorias novas dos posts e dos vídeos
 s = s.replace("const CATN={tudo:'Tudo',posteres:'Pôsteres',", "const CATN={tudo:'Tudo',posteres:'Pôsteres'," + ','.join(f"{k}:'{v}'" for k, v in CATN_EXTRA.items()) + ",")
 s = s.replace("const cats=['tudo','feed','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']",
-              "const cats=['tudo','promo','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockpx','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']")
+              "const cats=['tudo','promo','destaques','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockpx','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','mockups']")
 s = s.replace("const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':'4/5';", "const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':(x.r||'4/5');")
 s = re.sub(r"const G=\[\['som','Reels com som'.*?\]\];",
   "const G=[['proj','Projetos de clientes','Reels dos cases para postar no feed da NYDE.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['feed45','Vídeos para o feed · 4:5','No tamanho certo do feed, com som.'],['logo','Logo em movimento · 9:16','Para stories e reels. Sem som: escolha a música no Instagram.']];", s, count=1, flags=re.S)
