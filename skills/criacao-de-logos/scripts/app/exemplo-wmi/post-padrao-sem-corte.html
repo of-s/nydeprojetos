@@ -1,0 +1,12 @@
+<!doctype html><html><body style="margin:0"><div id="a" style="width:1080px;height:1350px;background:#0292AA;position:relative;overflow:hidden"></div>
+<script>
+const a=document.getElementById('a');const W=1080,H=1350,M=80,S=96;
+// grade intercalada: cada sol inteiro dentro da margem de 80 px, sem nenhum sol na area da logo
+const cols=6,rows=8,gx=(W-2*M-S)/(cols-1),gy=(H-2*M-S*0.5)/(rows-1);
+for(let r=0;r<rows;r++)for(let c=0;c<cols-(r%2);c++){
+ const x=M+c*gx+(r%2?gx/2:0),y=M+r*gy;
+ const cx=x+S/2,cy=y+S/4;if(Math.abs(cx-W/2)<300&&Math.abs(cy-H/2)<230)continue;
+ const i=document.createElement('img');i.src='wmibeachwear-sol-branco.svg';
+ Object.assign(i.style,{position:'absolute',left:x+'px',top:(y-S*0.25)+'px',width:S+'px',height:S+'px',opacity:.5});a.appendChild(i)}
+const l=document.createElement('img');l.src='wmibeachwear-monograma-traco-branco.svg';Object.assign(l.style,{position:'absolute',left:(W/2-210)+'px',top:(H/2-210)+'px',width:'420px',height:'420px'});a.appendChild(l);
+</script></body></html>
