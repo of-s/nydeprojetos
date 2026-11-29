@@ -37,24 +37,36 @@ const artId=it=>{const m=/^oasis-prata-(.+)\.jpg$/.exec(it.f||'');return m&&DATA
 function drawV(){const it=VL[VI];if(!window.claude&&GAL(it.f))getFile(it.f).catch(()=>{});
  const media=it.t==='vid'?`<video src="dl/${E(it.f)}" ${it.poster?`poster="${E(it.poster)}"`:''} controls autoplay playsinline></video>`:it.kit?`<div class="kbg" style="background:${E(it.bg||'#F4F2ED')};${it.full?'padding:0':''}"><img src="dl/${E(it.pv||it.f)}" alt=""></div>`:`<img src="dl/${E(it.f)}" alt="${E(it.n)}">`;
  const capE=it.cap?capOf(it):'';const txt=capE||it.tip||'';const ed=it.cap&&LS.get('oasis-cap-'+it.f)!==null;const aid=it.t==='img'&&!it.kit?artId(it):null;
+ const inC=!!window.claude;const isImg=it.t==='img'&&!it.kit;
+ const dica=it.t==='vid'?(inC?'Dentro do app do Claude o vídeo vai para Arquivos. Pelo link do site no Safari, vai direto para as Fotos.':'Abre o menu do iPhone: toque em Salvar vídeo.'):(inC?'Dentro do app do Claude a imagem vai para Arquivos. Pelo link do site no Safari, toque em Salvar Imagem e ela vai direto para as Fotos.':'Abre o menu do iPhone: toque em Salvar Imagem e ela vai direto para as Fotos.');
  vw.innerHTML=`<div class="vt"><button id="vx" aria-label="Fechar">✕</button><span class="cn">${VL.length>1?(VI+1)+' de '+VL.length:''}</span><span class="nv">${VL.length>1?'<button id="vp" aria-label="Anterior">‹</button><button id="vn" aria-label="Próxima">›</button>':''}</span></div>
  <div class="vm" id="vm">${media}</div>
- <div class="vb">${it.meta?`<span class="meta">${E(it.meta)}</span>`:''}<h3>${E(it.n||'')}${ed?' <small class="edt">legenda editada</small>':''}</h3>${txt?`<div class="tx" id="vtx">${E(txt)}</div><button class="lmore" id="vmore" hidden>+ Ver legenda completa</button>`:''}<div id="vced" hidden><textarea id="vcta" rows="8" aria-label="Legenda"></textarea><div class="acts"><button class="btn sm" id="vcok">Salvar legenda</button><button class="btn ghost sm" id="vcno">Cancelar</button>${ed?'<button class="btn ghost sm" id="vcrs">Voltar ao original</button>':''}</div></div>
- <div class="acts"><button class="btn" id="vs">${it.t==='vid'?'Salvar vídeo':'Salvar na galeria'}</button>${it.cap?'<button class="btn ghost" id="vc">Copiar legenda</button><button class="btn ghost" id="vce">Editar legenda</button>':''}${aid?'<button class="btn ghost" id="vae">Editar texto da arte</button>':''}${it.svg?'<button class="btn ghost" id="vsvg">Baixar SVG</button>':''}</div>
- ${it.t==='img'&&!it.kit?'<p class="hint">Toque na imagem para ampliar. No Safari, segure o dedo nela e toque em Salvar na Fotos.</p>':''}</div>`;
+ <button class="vpill" id="vpill">⌄ Legenda e opções</button>
+ <div class="vb" id="vb">${it.meta?`<span class="meta">${E(it.meta)}</span>`:''}<h3>${E(it.n||'')}${ed?' <small class="edt">legenda editada</small>':''}</h3>
+  <section class="vs"><button class="btn" id="vs">${it.t==='vid'?'Salvar vídeo':'Salvar na galeria'}</button><p class="hint">${dica}</p></section>
+  ${txt?`<section class="vs"><p class="sh">${it.cap?'Legenda':'Como usar'}</p><div class="tx open" id="vtx">${E(txt)}</div>
+   <div id="vced" hidden><textarea id="vcta" rows="8" aria-label="Legenda"></textarea><div class="acts"><button class="btn sm" id="vcok">Salvar legenda</button><button class="btn ghost sm" id="vcno">Cancelar</button>${ed?'<button class="btn ghost sm" id="vcrs">Voltar ao original</button>':''}</div></div>
+   ${it.cap?'<div class="acts" id="vcacts"><button class="btn ghost sm" id="vc">Copiar legenda</button><button class="btn ghost sm" id="vce">Editar legenda</button></div>':''}</section>`:''}
+  ${aid||it.svg?`<section class="vs"><p class="sh">${aid?'Arte':'Arquivo'}</p><div class="acts">${aid?'<button class="btn ghost sm" id="vae">Editar texto e logo da arte</button>':''}${it.svg?'<button class="btn ghost sm" id="vsvg">Baixar SVG</button>':''}</div></section>`:''}
+ </div>`;
  $('#vx').onclick=closeV;if($('#vp')){$('#vp').onclick=()=>step(-1);$('#vn').onclick=()=>step(1)}
  $('#vs').onclick=e=>saveOne(it.f,e.currentTarget);if($('#vc'))$('#vc').onclick=()=>copy(capOf(it));
- if($('#vce'))$('#vce').onclick=()=>{$('#vced').hidden=false;$('#vcta').value=capOf(it);$('#vtx').hidden=true;if($('#vmore'))$('#vmore').hidden=true;$('#vcta').focus()};
+ if($('#vce'))$('#vce').onclick=()=>{$('#vced').hidden=false;$('#vcta').value=capOf(it);$('#vtx').hidden=true;$('#vcacts').hidden=true;$('#vcta').focus()};
  if($('#vcok'))$('#vcok').onclick=()=>{LS.set('oasis-cap-'+it.f,$('#vcta').value);toast('Legenda salva neste celular ✓');drawV()};
  if($('#vcno'))$('#vcno').onclick=()=>drawV();
  if($('#vcrs'))$('#vcrs').onclick=()=>{LS.del('oasis-cap-'+it.f);toast('Legenda original de volta');drawV()};
  if($('#vae'))$('#vae').onclick=()=>openEd(aid,it);if($('#vsvg'))$('#vsvg').onclick=e=>saveOne(it.svg,e.currentTarget);
- const tx=$('#vtx'),mb=$('#vmore');if(tx&&mb){requestAnimationFrame(()=>{if(tx.scrollHeight>tx.clientHeight+2)mb.hidden=false});mb.onclick=()=>{const o=tx.classList.toggle('open');mb.textContent=o?'Ver menos':'+ Ver legenda completa'}}
+ $('#vpill').onclick=()=>$('#vb').scrollIntoView({behavior:'smooth',block:'start'});vw.scrollTop=0;
  const m=$('#vm'),im=m.querySelector('img');let x0=null,y0=null,moved=false,multi=false;
  m.ontouchstart=e=>{multi=e.touches.length>1;x0=e.touches[0].clientX;y0=e.touches[0].clientY;moved=false};
  m.ontouchmove=e=>{if(e.touches.length>1)multi=true;if(Math.abs(e.touches[0].clientX-x0)>8)moved=true};
  m.ontouchend=e=>{if(x0===null||multi||(im&&im.classList.contains('z')))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)&&VL.length>1){step(dx<0?1:-1)}x0=null};
- if(im&&!it.kit)im.onclick=()=>{if(!moved)im.classList.toggle('z')}}
+ if(im)im.onclick=()=>{if(!moved)openLB(it.kit?(it.pv||it.f):it.f,it.kit?(it.bg||'#F4F2ED'):null)}}
+/* ---------- imagem em tela cheia ---------- */
+function openLB(f,bg){const o=document.createElement('div');o.className='lb';o.innerHTML=`<button class="lbx" aria-label="Fechar">✕</button><div class="lbs"><img src="dl/${E(f)}" alt="" style="${bg?'background:'+E(bg)+';padding:8%':''}"></div><p class="lbh">Toque duas vezes para aproximar · toque para fechar</p>`;
+ document.body.appendChild(o);const s=o.querySelector('.lbs'),im=o.querySelector('img');let tm=null,z=false;
+ const close=()=>o.remove();o.querySelector('.lbx').onclick=close;
+ s.onclick=e=>{if(tm){clearTimeout(tm);tm=null;z=!z;const r=im.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;im.classList.toggle('z',z);if(z){s.scrollLeft=im.offsetWidth*fx-s.clientWidth/2;s.scrollTop=im.offsetHeight*fy-s.clientHeight/2}return}tm=setTimeout(()=>{tm=null;if(!z)close()},280)}}
 /* ---------- editor de texto da arte ---------- */
 let EDW=null;
 function openEd(id,it){

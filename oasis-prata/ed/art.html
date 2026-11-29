@@ -38,7 +38,7 @@ const mono=(c,h,pt)=>`<svg ${pt?"":`class="lgsvg" data-k="mono"`} width="${h*MW/
 const ink=bg=>bg==='preto'||bg==='musgo'?COL.osso:COL.preto;
 const foto=(f,pos)=>`<div class="ph" style="background-image:url(fotos/${f}.jpg);background-position:${pos||'50% 30%'}"></div>`;
 // padrão de Á (só símbolos inteiros, dentro da área)
-function pattern(c,W,H,step=170,h=78,op=.09,clear=null){let s='';for(let r=0;r*step<H+step;r++)for(let k=0;k*step<W+step;k++){const x=70+k*step+(r%2?step/2:0),y=60+r*step;const w=h*MW/MH;if(x<40||x+w>W-40||y<40||y+h>H-40)continue;if(clear&&x+w>clear[0]&&x<clear[2]&&y+h>clear[1]&&y<clear[3])continue;s+=`<div class="abs" style="left:${x}px;top:${y}px;opacity:${op}">${mono(c,h,1)}</div>`}return s}
+function pattern(c,W,H,step=170,h=78,op=.09,clear=null){let s='';for(let r=0;r*step<H+step;r++)for(let k=0;k*step<W+step;k++){const x=70+k*step+(r%2?step/2:0),y=60+r*step;const w=h*MW/MH;if(x<40||x+w>W-40||y<40||y+h>H-40)continue;if(clear&&x+w>clear[0]-50&&x<clear[2]+50&&y+h>clear[1]-50&&y<clear[3]+50)continue;s+=`<div class="abs" style="left:${x}px;top:${y}px;opacity:${op}">${mono(c,h,1)}</div>`}return s}
 const ICON={
  sobre:'<circle cx="50" cy="36" r="14"/><path d="M24 80c3-16 14-24 26-24s23 8 26 24"/>',
  colecoes:'<rect x="22" y="22" width="24" height="24" rx="3"/><rect x="54" y="22" width="24" height="24" rx="3"/><rect x="22" y="54" width="24" height="24" rx="3"/><rect x="54" y="54" width="24" height="24" rx="3"/>',
@@ -66,7 +66,7 @@ colecoes:p=>{const cs=[['alura','Alura'],['street','Street'],['glow','Glow'],['a
  <div class="abs cen" style="top:120px"><p class="ey" style="color:var(--mute)">Nossas</p><p class="ttl" style="font-size:112px;margin-top:14px">Coleções</p></div>
  <div class="abs" style="left:110px;right:110px;top:410px;display:grid;grid-template-columns:1fr 1fr;gap:34px">${cs.map(([k,n])=>`<div class="card" style="height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--osso);box-shadow:none;border:1px solid #E3E0D8">${icon(k,'#141414',110,2)}<p class="ttl" style="font-size:54px">${n}</p></div>`).join('')}</div>
  <div class="abs cen lg" style="bottom:100px">${logo('#141414',200)}</div>`},
-padraoLogo:p=>`${pattern('#141414',1080,1350,170,80,.11,[220,420,860,930])}
+padraoLogo:p=>`${pattern('#141414',1080,1350,170,80,.11,[280,415,800,935])}
  <div class="abs" style="left:300px;top:435px;width:480px;height:480px;border-radius:50%;background:#fff;box-shadow:0 30px 70px rgba(20,20,20,.12);display:flex;align-items:center;justify-content:center">${logo('#141414',340)}</div>
  <div class="abs cen" style="bottom:120px"><p class="ey" style="font-size:22px;color:var(--grafite)">Prata e acessórios</p></div>`,
 paleta:p=>{const sw=[['Ônix','#141414'],['Prata','#BFC1C0'],['Osso','#F4F2ED'],['Mata','#565A3A'],['Areia','#B6966E'],['Grafite','#3A3A38']];return `
