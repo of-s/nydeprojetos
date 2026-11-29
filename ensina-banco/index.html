@@ -144,6 +144,21 @@ html{scroll-behavior:smooth}
 .ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
 .ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
 .progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
 </style>
 </head>
 <body>
@@ -228,10 +243,9 @@ Comenta &quot;eu&quot; se já passou por essa e marca o colega.
 <section class="post feedpost" id="post-05-seguros" data-slug="05-seguros" data-prog-id="05-seguros">
  <header class="phead"><div class="date"><b>5/12</b><span>Sáb · 17h</span></div><div class="pinfo"><h2>Seguros para 2027</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 5 slides</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="05-seguros" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/05-seguros.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/05-seguros/slide-01.png" alt="Seguros para 2027, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="img/feed/05-seguros/slide-01.png" download="05-seguros-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/05-seguros/slide-02.png" alt="Seguros para 2027, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="img/feed/05-seguros/slide-02.png" download="05-seguros-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/05-seguros/slide-03.png" alt="Seguros para 2027, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="img/feed/05-seguros/slide-03.png" download="05-seguros-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/05-seguros/slide-04.png" alt="Seguros para 2027, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="img/feed/05-seguros/slide-04.png" download="05-seguros-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/05-seguros/slide-05.png" alt="Seguros para 2027, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="img/feed/05-seguros/slide-05.png" download="05-seguros-05.png">Baixar</a></figcaption></figure></div>
+<div class="ctabox" data-folder="05-seguros" data-cta='{&quot;pill_y&quot;: 780, &quot;word&quot;: &quot;SEGUROS&quot;, &quot;bg&quot;: &quot;#FFFFFF&quot;, &quot;fg&quot;: &quot;#0E3A47&quot;, &quot;btn&quot;: &quot;grad&quot;, &quot;btnfg&quot;: &quot;#06170F&quot;, &quot;slide&quot;: &quot;slide-05.png&quot;}' data-cap="cap-6"><div class="ctaseg"><button type="button" data-mode="off">Sem CTA</button><button type="button" data-mode="on">Com CTA</button></div><label>Palavra que a pessoa comenta <input list="cta-words" class="ctaword" maxlength="14"></label><button type="button" class="btn ghost ctadl">Baixar slide com CTA (PNG)</button></div>
  <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-6">Seguro não se vende com medo. Se vende com tranquilidade.
 Dezembro está cheio de ganchos: férias, carro novo, casa vazia nas festas, família reunida. É só perguntar o que o cliente quer garantir em 2027.
-
-Comenta SEGUROS que a gente te envia o material completo.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Seguros #VendaConsultiva</pre><button type="button" class="btn ghost copy" data-copy="cap-6">Copiar legenda</button></details>
 </section>
@@ -287,26 +301,24 @@ Conheça a Central da Ensina Banco com as abordagens certas para cada produto. L
 <section class="post feedpost" id="post-11-consorcio" data-slug="11-consorcio" data-prog-id="11-consorcio">
  <header class="phead"><div class="date"><b>11/12</b><span>Sex · 17h</span></div><div class="pinfo"><h2>Consórcio para 2027</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 5 slides</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="11-consorcio" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/11-consorcio.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/11-consorcio/slide-01.png" alt="Consórcio para 2027, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="img/feed/11-consorcio/slide-01.png" download="11-consorcio-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/11-consorcio/slide-02.png" alt="Consórcio para 2027, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="img/feed/11-consorcio/slide-02.png" download="11-consorcio-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/11-consorcio/slide-03.png" alt="Consórcio para 2027, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="img/feed/11-consorcio/slide-03.png" download="11-consorcio-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/11-consorcio/slide-04.png" alt="Consórcio para 2027, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="img/feed/11-consorcio/slide-04.png" download="11-consorcio-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/11-consorcio/slide-05.png" alt="Consórcio para 2027, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="img/feed/11-consorcio/slide-05.png" download="11-consorcio-05.png">Baixar</a></figcaption></figure></div>
+<div class="ctabox" data-folder="11-consorcio" data-cta='{&quot;pill_y&quot;: 780, &quot;word&quot;: &quot;CONSÓRCIO&quot;, &quot;bg&quot;: &quot;#FFFFFF&quot;, &quot;fg&quot;: &quot;#0A1F17&quot;, &quot;btn&quot;: &quot;#0A1F17&quot;, &quot;btnfg&quot;: &quot;#35E08F&quot;, &quot;slide&quot;: &quot;slide-05.png&quot;}' data-cap="cap-11"><div class="ctaseg"><button type="button" data-mode="off">Sem CTA</button><button type="button" data-mode="on">Com CTA</button></div><label>Palavra que a pessoa comenta <input list="cta-words" class="ctaword" maxlength="14"></label><button type="button" class="btn ghost ctadl">Baixar slide com CTA (PNG)</button></div>
  <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-11">Dezembro é o mês em que todo mundo faz planos: carro novo, reforma, imóvel, viagem. E cliente com plano é cliente aberto a conversar sobre consórcio.
 
 O segredo é começar pelo sonho, não pela cota. E apresentar com clareza: não tem juros, mas tem taxa de administração; a contemplação é por sorteio ou lance; e é ideal pra quem planeja.
 
 Foto da capa: Rafa Neddermeyer/Agência Brasil.
 
-Comenta CONSÓRCIO que a gente te envia a apostila completa.
-
 #EnsinaBanco #Bancarios #Cooperativismo #Consorcio #VendaConsultiva</pre><button type="button" class="btn ghost copy" data-copy="cap-11">Copiar legenda</button></details>
 </section>
 <section class="post feedpost" id="post-12-invest13" data-slug="12-invest13" data-prog-id="12-invest13">
  <header class="phead"><div class="date"><b>12/12</b><span>Sáb · 17h</span></div><div class="pinfo"><h2>13º: investir com segurança</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 5 slides</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="12-invest13" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/12-invest13.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/12-invest13/slide-01.png" alt="13º: investir com segurança, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="img/feed/12-invest13/slide-01.png" download="12-invest13-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/12-invest13/slide-02.png" alt="13º: investir com segurança, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="img/feed/12-invest13/slide-02.png" download="12-invest13-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/12-invest13/slide-03.png" alt="13º: investir com segurança, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="img/feed/12-invest13/slide-03.png" download="12-invest13-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/12-invest13/slide-04.png" alt="13º: investir com segurança, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="img/feed/12-invest13/slide-04.png" download="12-invest13-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/12-invest13/slide-05.png" alt="13º: investir com segurança, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="img/feed/12-invest13/slide-05.png" download="12-invest13-05.png">Baixar</a></figcaption></figure></div>
+<div class="ctabox" data-folder="12-invest13" data-cta='{&quot;pill_y&quot;: 700, &quot;word&quot;: &quot;INVESTIR&quot;, &quot;bg&quot;: &quot;#0F1419&quot;, &quot;fg&quot;: &quot;#35E08F&quot;, &quot;btn&quot;: &quot;#35E08F&quot;, &quot;btnfg&quot;: &quot;#06170F&quot;, &quot;slide&quot;: &quot;slide-05.png&quot;}' data-cap="cap-12"><div class="ctaseg"><button type="button" data-mode="off">Sem CTA</button><button type="button" data-mode="on">Com CTA</button></div><label>Palavra que a pessoa comenta <input list="cta-words" class="ctaword" maxlength="14"></label><button type="button" class="btn ghost ctadl">Baixar slide com CTA (PNG)</button></div>
  <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-12">O 13º caiu e o cliente quer investir. Antes de oferecer produto, ajuda ele a seguir a ordem certa: quitar o que é caro, montar a reserva e só então investir para os objetivos.
 
 E não esquece de explicar a garantia: o FGC (bancos) e o FGCoop (cooperativas) cobrem até R$ 250 mil por CPF, por instituição, nos produtos garantidos.
 
 Fonte: Fundo Garantidor de Créditos (fgc.org.br) e FGCoop (fgcoop.coop.br).
-
-Comenta INVESTIR que a gente te envia o material completo.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Investimentos #DecimoTerceiro</pre><button type="button" class="btn ghost copy" data-copy="cap-12">Copiar legenda</button></details>
 </section>
@@ -333,10 +345,9 @@ Marca o colega que vive isso.
 <section class="post feedpost" id="post-16-credito" data-slug="16-credito" data-prog-id="16-credito">
  <header class="phead"><div class="date"><b>16/12</b><span>Qua · 17h</span></div><div class="pinfo"><h2>Crédito de janeiro</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 5 slides</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="16-credito" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/16-credito.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/16-credito/slide-01.png" alt="Crédito de janeiro, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="img/feed/16-credito/slide-01.png" download="16-credito-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/16-credito/slide-02.png" alt="Crédito de janeiro, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="img/feed/16-credito/slide-02.png" download="16-credito-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/16-credito/slide-03.png" alt="Crédito de janeiro, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="img/feed/16-credito/slide-03.png" download="16-credito-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/16-credito/slide-04.png" alt="Crédito de janeiro, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="img/feed/16-credito/slide-04.png" download="16-credito-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/16-credito/slide-05.png" alt="Crédito de janeiro, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="img/feed/16-credito/slide-05.png" download="16-credito-05.png">Baixar</a></figcaption></figure></div>
+<div class="ctabox" data-folder="16-credito" data-cta='{&quot;pill_y&quot;: 780, &quot;word&quot;: &quot;CRÉDITO&quot;, &quot;bg&quot;: &quot;#FFFFFF&quot;, &quot;fg&quot;: &quot;#0E3A47&quot;, &quot;btn&quot;: &quot;grad&quot;, &quot;btnfg&quot;: &quot;#06170F&quot;, &quot;slide&quot;: &quot;slide-05.png&quot;}' data-cap="cap-15"><div class="ctaseg"><button type="button" data-mode="off">Sem CTA</button><button type="button" data-mode="on">Com CTA</button></div><label>Palavra que a pessoa comenta <input list="cta-words" class="ctaword" maxlength="14"></label><button type="button" class="btn ghost ctadl">Baixar slide com CTA (PNG)</button></div>
  <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-15">Janeiro chega com dois pedidos de crédito clássicos: viajar e quitar dívida. A linha pode ser a mesma, mas a conversa não.
 Entenda o motivo, compare o CET (não só a parcela) e ajude o cliente a escolher algo que caiba no orçamento depois.
-
-Comenta CRÉDITO que a gente te envia o material completo.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Credito #VendaConsultiva</pre><button type="button" class="btn ghost copy" data-copy="cap-15">Copiar legenda</button></details>
 </section>
@@ -389,10 +400,9 @@ Manda pro colega que vai fechar o ano com tudo.
 <section class="post feedpost" id="post-22-comece" data-slug="22-comece" data-prog-id="22-comece">
  <header class="phead"><div class="date"><b>22/12</b><span>Ter · 17h</span></div><div class="pinfo"><h2>Comece 2027 preparado</h2><div class="tags"><span class="tag cat">Virada</span><span class="tag">Carrossel · 5 slides</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="22-comece" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/22-comece.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/22-comece/slide-01.png" alt="Comece 2027 preparado, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="img/feed/22-comece/slide-01.png" download="22-comece-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/22-comece/slide-02.png" alt="Comece 2027 preparado, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="img/feed/22-comece/slide-02.png" download="22-comece-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/22-comece/slide-03.png" alt="Comece 2027 preparado, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="img/feed/22-comece/slide-03.png" download="22-comece-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/22-comece/slide-04.png" alt="Comece 2027 preparado, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="img/feed/22-comece/slide-04.png" download="22-comece-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/22-comece/slide-05.png" alt="Comece 2027 preparado, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="img/feed/22-comece/slide-05.png" download="22-comece-05.png">Baixar</a></figcaption></figure></div>
+<div class="ctabox" data-folder="22-comece" data-cta='{&quot;pill_y&quot;: 780, &quot;word&quot;: &quot;PREPARADO&quot;, &quot;bg&quot;: &quot;#0F1419&quot;, &quot;fg&quot;: &quot;#35E08F&quot;, &quot;btn&quot;: &quot;#35E08F&quot;, &quot;btnfg&quot;: &quot;#06170F&quot;, &quot;slide&quot;: &quot;slide-05.png&quot;}' data-cap="cap-20"><div class="ctaseg"><button type="button" data-mode="off">Sem CTA</button><button type="button" data-mode="on">Com CTA</button></div><label>Palavra que a pessoa comenta <input list="cta-words" class="ctaword" maxlength="14"></label><button type="button" class="btn ghost ctadl">Baixar slide com CTA (PNG)</button></div>
  <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-20">Janeiro chega com cliente cheio de pedidos: viagem, carro, casa, quitar dívida. Quem chega sabendo a abordagem de cada produto não improvisa. Conduz.
 A Central da Ensina Banco reúne abordagens prontas, scripts e materiais por produto para você começar 2027 preparado.
-
-Comenta PREPARADO que a gente te manda os detalhes.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Planejamento2027 #VendaConsultiva</pre><button type="button" class="btn ghost copy" data-copy="cap-20">Copiar legenda</button></details>
 </section>
@@ -462,10 +472,9 @@ Manda pro colega que fez parte desse caminho com você.
 <section class="post feedpost" id="post-29-prepare" data-slug="29-prepare" data-prog-id="29-prepare">
  <header class="phead"><div class="date"><b>29/12</b><span>Ter · 17h</span></div><div class="pinfo"><h2>Prepare seu 2027</h2><div class="tags"><span class="tag cat">Virada</span><span class="tag">Carrossel · 5 slides</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="29-prepare" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/29-prepare.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/29-prepare/slide-01.png" alt="Prepare seu 2027, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="img/feed/29-prepare/slide-01.png" download="29-prepare-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/29-prepare/slide-02.png" alt="Prepare seu 2027, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="img/feed/29-prepare/slide-02.png" download="29-prepare-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/29-prepare/slide-03.png" alt="Prepare seu 2027, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="img/feed/29-prepare/slide-03.png" download="29-prepare-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/29-prepare/slide-04.png" alt="Prepare seu 2027, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="img/feed/29-prepare/slide-04.png" download="29-prepare-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/feed/29-prepare/slide-05.png" alt="Prepare seu 2027, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="img/feed/29-prepare/slide-05.png" download="29-prepare-05.png">Baixar</a></figcaption></figure></div>
+<div class="ctabox" data-folder="29-prepare" data-cta='{&quot;pill_y&quot;: 780, &quot;word&quot;: &quot;2027&quot;, &quot;bg&quot;: &quot;#FFFFFF&quot;, &quot;fg&quot;: &quot;#0E3A47&quot;, &quot;btn&quot;: &quot;grad&quot;, &quot;btnfg&quot;: &quot;#06170F&quot;, &quot;slide&quot;: &quot;slide-05.png&quot;}' data-cap="cap-27"><div class="ctaseg"><button type="button" data-mode="off">Sem CTA</button><button type="button" data-mode="on">Com CTA</button></div><label>Palavra que a pessoa comenta <input list="cta-words" class="ctaword" maxlength="14"></label><button type="button" class="btn ghost ctadl">Baixar slide com CTA (PNG)</button></div>
  <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-27">Em janeiro todo mundo começa do zero. Quem se prepara em dezembro começa na frente.
 Abordagem de cada produto, scripts prontos e respostas para as objeções mais comuns: tudo isso num lugar só, na Central da Ensina Banco.
-
-Comenta 2027 que a gente te manda os detalhes.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Planejamento2027 #Carreira</pre><button type="button" class="btn ghost copy" data-copy="cap-27">Copiar legenda</button></details>
 </section>
@@ -616,13 +625,13 @@ document.addEventListener('click', async (e) => {
   function draw() {
     const d = +r.value; const list = P.filter(p => p.d <= d && (rc.checked || p.k !== 'reel')).reverse();
     g.innerHTML = '';
-    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
+    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
       const im = document.createElement('img'); im.src = p.src; im.alt = p.t; im.loading = 'lazy'; f.appendChild(im);
       if (p.k !== 'img') { const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = p.k === 'reel' ? '▶' : '▣'; f.appendChild(ic); }
       const dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = p.d + '/12'; f.appendChild(dt);
       f.title = p.d + '/12 · ' + p.t; g.appendChild(f); });
     const wd = new Date(2026, 11, d).getDay(); dy.innerHTML = d + ' de dezembro <small>' + ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][wd] + '</small>';
-    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
+    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
   }
   r.addEventListener('input', draw); rc.addEventListener('change', draw);
   document.getElementById('mz-end').onclick = () => { r.value = 31; draw(); };
@@ -700,6 +709,69 @@ document.addEventListener('click', async (e) => {
   paint();
 })();
 </script>
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+
 
 
 
