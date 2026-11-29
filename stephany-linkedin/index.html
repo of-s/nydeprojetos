@@ -1,0 +1,1064 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body><title>Studio LinkedIn</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Caveat:wght@500&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,wght@0,400;1,400&family=Playfair+Display:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Anton&family=Jost:wght@300;400;500;600;700&family=Special+Elite&display=swap">
+<style>
+/* Layout: app de celular com 5 abas fixas embaixo; banners desenhados em canvas na paleta café, caramelo, areia, creme e branco */
+:root{
+  --cafe:#3A2A21; --marrom:#6E4B37; --caramelo:#B07D5B; --ouro:#C29A6B;
+  --areia:#E6D6C6; --creme:#F6F0E8; --branco:#FFFFFF; --linha:#E8DED3; --mute:#8C7B6E;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--creme);color:var(--cafe);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--caramelo);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-block:22px 110px}
+.view[hidden]{display:none!important}
+.rot{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);font-weight:400}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;line-height:1.1}
+h1 i,h2 i{color:var(--caramelo)}
+h2{font-size:30px}
+.lead{font-size:14px;line-height:1.55;color:var(--mute);margin:6px 0 0;max-width:46ch}
+.head{display:flex;flex-direction:column;gap:6px;margin:6px 0 18px}
+
+/* Início */
+.credit{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.credit svg{width:22px;height:22px}
+.fio{width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);margin:14px auto 0}
+.hero{text-align:center;padding:22px 0 18px}
+.hero h1{font-size:40px}
+.hero .lead{margin:10px auto 0}
+.hoje{display:flex;gap:14px;align-items:center;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:12px;margin:8px 0 16px;box-shadow:0 8px 22px rgba(58,42,33,.06);width:100%;text-align:left}
+.hoje canvas,.hoje img{width:76px;height:95px;border-radius:8px;flex:none;object-fit:cover;background:var(--areia)}
+.hoje .tt{font-family:var(--serif);font-size:20px;font-weight:600}
+.hoje .ds{font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:3px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{position:relative;border:1px solid var(--linha);border-radius:18px;padding:17px 15px 16px;display:flex;flex-direction:column;gap:11px;text-decoration:none;color:var(--cafe);overflow:hidden;
+  background:linear-gradient(158deg,#FFFFFF 0%,#FCF9F5 60%,#F7F1EA 100%);box-shadow:0 8px 22px rgba(58,42,33,.06);text-align:left}
+.btn::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cafe),var(--ouro))}
+.chip{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#5A4033,#3A2A21 60%,#2A1E17);box-shadow:0 5px 12px rgba(58,42,33,.25)}
+.chip svg{width:22px;height:22px;color:#F6F0E8}
+.btn .tt{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1}
+.btn .ds{font-size:11.5px;line-height:1.35;color:var(--mute)}
+
+/* filtros */
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:8px 15px;font-size:13px;white-space:nowrap}
+.pill.on{background:var(--cafe);border-color:var(--cafe);color:var(--creme)}
+.pill .n{opacity:.6;margin-left:4px;font-size:11.5px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px;flex-wrap:wrap}
+.cnt{font-size:12.5px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:999px;background:var(--branco);padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font-size:12px}
+.seg button.on{background:var(--areia);font-weight:400}
+.solid{border:0;background:var(--cafe);color:var(--creme);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:400}
+.ghost{border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:9px 16px;font-size:13px}
+
+/* grade de posts */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.th{position:relative;border:0;padding:0;background:var(--areia);border-radius:6px;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.th.sq{aspect-ratio:1/1}
+.th canvas{width:100%;height:100%;display:block}
+.th .tag{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.92);color:var(--cafe);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;border-radius:5px}
+
+/* agenda */
+.dica{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.dica b{font-weight:500}
+.sem{margin:20px 0 8px;display:flex;align-items:baseline;justify-content:space-between}
+.dia{display:flex;gap:12px;align-items:center;background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:10px;margin-bottom:8px;width:100%;text-align:left}
+.dia.hj{border-color:var(--caramelo);box-shadow:0 0 0 2px rgba(176,125,91,.18)}
+.dia .dt{width:46px;flex:none;text-align:center}
+.dia .dt b{display:block;font-family:var(--sans);font-size:22px;font-weight:400;line-height:1}
+.dia .dt span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.dia canvas{width:52px;height:65px;border-radius:6px;flex:none;background:var(--areia)}
+.dia .tx{min-width:0;flex:1}
+.dia .ct{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--caramelo);font-weight:400}
+.dia .fr{font-family:var(--serif);font-size:16.5px;line-height:1.25;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dia .esp{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ouro);margin-left:6px;vertical-align:middle}
+
+/* capas */
+.capas{display:flex;flex-direction:column;gap:12px}
+.capa{border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--areia);aspect-ratio:1584/396;max-width:100%;width:100%}
+.capa canvas{width:100%;height:100%;display:block}
+
+/* criar */
+.form{display:grid;gap:14px;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:16px}
+.form label{display:grid;gap:6px;font-size:12.5px;color:var(--mute)}
+.form textarea,.form input,.form select{font:inherit;font-size:15px;color:var(--cafe);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:var(--creme);width:100%}
+.form textarea{min-height:96px;resize:vertical;font-family:var(--serif);font-size:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prev{margin:16px auto 0;max-width:360px}
+.prev canvas{width:100%;border-radius:10px;display:block;box-shadow:0 10px 26px rgba(58,42,33,.14)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hint{font-size:12px;color:var(--mute);line-height:1.45}
+
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#F3ECE3;border-top:1px solid var(--linha);display:flex;justify-content:space-around;
+  padding:8px max(6px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);font-size:10.5px;text-decoration:none;padding:2px 8px;position:relative}
+.tab svg{width:21px;height:21px}
+.tab.on{color:var(--cafe);font-weight:400}
+.tab.on::before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:2px;background:var(--caramelo);border-radius:2px}
+
+/* tela cheia */
+.fs{position:fixed;inset:0;z-index:20;background:#17110D;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#F6F0E8}
+.fs[hidden]{display:none!important}
+.fs .top{position:sticky;top:0;z-index:4;background:#17110D;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:13px}
+.fs .x{border:0;background:rgba(255,255,255,.1);color:#F6F0E8;border-radius:999px;width:36px;height:36px;font-size:18px}
+.fs .stage{position:relative;display:flex;justify-content:center;padding:4px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.fs .stage img{display:block;width:100%;max-width:520px;height:auto;border-radius:8px;cursor:zoom-in;user-select:none;-webkit-user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.desce{display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(246,240,232,.6);font-size:11.5px;letter-spacing:.08em;padding:2px 0 14px}
+.desce span{font-size:16px;line-height:1}
+.lupa{position:fixed;inset:0;z-index:30;background:#000;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:flex-start}
+.lupa[hidden]{display:none!important}
+.lupa img{display:block;width:100%;height:auto;margin:auto;touch-action:pinch-zoom pan-x pan-y;cursor:zoom-in}
+.lupa.big img{width:220%;max-width:none;cursor:zoom-out}
+.lupa .x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:2;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;width:40px;height:40px;font-size:20px}
+.lupa .dica2{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none}
+.lupa .dica2 span{display:inline-block;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:6px 12px;border-radius:999px}
+.fs .nav{background:rgba(23,17,13,.55)!important}
+.fs .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.12);color:#F6F0E8;width:34px;height:34px;border-radius:50%;font-size:18px;z-index:2}
+.fs .nav.l{left:max(6px,env(safe-area-inset-left,0px))}.fs .nav.r{right:max(6px,env(safe-area-inset-right,0px))}
+.fs .nav{z-index:2}
+.panel{background:var(--creme);color:var(--cafe);border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;min-height:60vh}
+.panel .ct{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--caramelo);font-weight:400}
+.cap{font-size:13.5px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cap.open{display:block}
+.mais{border:0;background:none;padding:0;color:var(--marrom);font-size:12.5px;font-weight:400;justify-self:start;text-decoration:underline;text-underline-offset:3px}
+.estilos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.estilos::-webkit-scrollbar{display:none}
+.estilos .pill{padding:6px 12px;font-size:12px}
+.cores{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cores::-webkit-scrollbar{display:none}
+.sw{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--branco);box-shadow:0 0 0 1px var(--linha);padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--cafe)}
+.fotos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.fotos::-webkit-scrollbar{display:none}
+.fotos .ft{flex:none;width:44px;height:55px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:var(--areia)}
+.fotos .ft.on{border-color:var(--cafe)}
+.fotos .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.cred{font-size:11.5px;color:var(--mute);line-height:1.5;margin-top:16px;text-align:center}
+.cred a{color:var(--marrom)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cafe);color:var(--creme);padding:10px 16px;border-radius:999px;font-size:13px;z-index:40;max-width:90vw;text-align:center}
+.toast[hidden]{display:none!important}
+@media (min-width:560px){.posts{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:no-preference){.th,.dia,.btn{transition:transform .15s}.th:active,.dia:active,.btn:active{transform:scale(.98)}}
+</style>
+
+<div class="wrap">
+
+<!-- INÍCIO -->
+<section class="view" id="v-inicio">
+  <div class="credit">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#3A2A21"/><path d="M18 46V30a10 10 0 0 1 20 0v16" fill="none" stroke="#F6F0E8" stroke-width="6" stroke-linecap="round"/><circle cx="47" cy="44" r="3" fill="#C29A6B"/></svg>
+    <span class="rot">criado por NYDE Creative</span>
+  </div>
+  <div class="fio"></div>
+  <div class="hero">
+    <span class="rot">LinkedIn · marrom e branco</span>
+    <h1 style="margin-top:10px">Seu <i>estúdio</i> de posts</h1>
+    <p class="lead">Frases com a sua foto e com fotos reais de fundo, do jeito que a gente posta no dia a dia, mais motivação, leveza e crescimento. Toque em qualquer banner para trocar o estilo, a cor, a fonte e a foto, e salvar.</p>
+  </div>
+  <span class="rot">Post de hoje</span>
+  <button class="hoje" id="hoje" type="button"></button>
+  <div class="grade">
+    <a class="btn" href="#agenda"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span><span class="tt">Agenda</span><span class="ds">Seg, qua e sex até janeiro, com legenda</span></a>
+    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">88 banners, 15 citações</span></a>
+    <a class="btn" href="#capas"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="7" cy="14.5" r="2.2"/></svg></span><span class="tt">Capas</span><span class="ds">Banner do topo do perfil</span></a>
+    <a class="btn" href="#criar"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="tt">Criar</span><span class="ds">Escreva a sua frase e gere o banner</span></a>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="view" id="v-agenda" hidden>
+  <div class="head"><span class="rot">Plano de postagem</span><h2>O que postar <i>cada dia</i></h2>
+  <p class="lead">Três posts por semana, alternando claro e escuro para o perfil ficar harmônico.</p></div>
+  <div class="dica"><b>Ritmo:</b> segunda é citação com o nome do autor, quarta alterna entre um post com a sua foto e uma frase de atitude, e sexta alterna entre um post com foto e um de leveza no trabalho. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
+  <div id="agenda"></div>
+</section>
+
+<!-- POSTS -->
+<section class="view" id="v-posts" hidden>
+  <div class="head"><span class="rot">Banners</span><h2>Todos os <i>posts</i></h2></div>
+  <div class="pills" id="filtros"></div>
+  <div class="bar">
+    <span class="cnt" id="cnt"></span>
+    <div class="seg" id="fmtSeg"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
+  </div>
+  <div class="posts" id="grid"></div>
+  <div class="acts" style="margin-top:18px"><button class="ghost" type="button" id="salvarTodos">Salvar todos deste filtro</button></div>
+  <p class="cred">Fotos do <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, de uso gratuito. Créditos no arquivo creditos-fotos.txt.</p>
+</section>
+
+<!-- CAPAS -->
+<section class="view" id="v-capas" hidden>
+  <div class="head"><span class="rot">1584 × 396 px</span><h2>Capa do <i>perfil</i></h2>
+  <p class="lead">O texto fica do lado direito porque a sua foto de perfil cobre o canto esquerdo da capa. Nome e cargo mudam na aba Criar.</p></div>
+  <div class="capas" id="capas"></div>
+</section>
+
+<!-- CRIAR -->
+<section class="view" id="v-criar" hidden>
+  <div class="head"><span class="rot">Editor</span><h2>Crie o seu <i>banner</i></h2></div>
+  <div class="form">
+    <label for="fFrase">Frase (coloque *asteriscos* na palavra que vai ganhar destaque)
+      <textarea id="fFrase">um dia de cada vez,
+sempre *aprendendo*.</textarea></label>
+    <div class="row2">
+      <label for="fCat">Tema<select id="fCat"><option value="citacoes">Citação</option><option value="atitude">Atitude</option><option value="organico">Com foto</option><option value="motivacao">Motivação</option><option value="humor">Leveza</option><option value="crescimento">Crescimento</option></select></label>
+      <label for="fEst">Estilo<select id="fEst"></select></label>
+    </div>
+    <div class="row2">
+      <label for="fPal">Cor<select id="fPal"></select></label>
+      <label for="fFo">Fonte<select id="fFo"></select></label>
+    </div>
+    <label for="fFoto">Foto de fundo (nos estilos Foto, Papel, À mão e Revista)<select id="fFoto"></select></label>
+    <div class="row2">
+      <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Guimarães"></label>
+      <label for="fCargo">Cargo ou frase curta<input id="fCargo" type="text" value="Gerente de Relacionamento · C-Pro R"></label>
+    </div>
+    <label for="fLi">Seu LinkedIn (aparece no rodapé de todos os posts; deixe vazio para tirar)<input id="fLi" type="text" value="in/stephanyguimaraes"></label>
+    <p class="hint">Nome, cargo e LinkedIn aparecem em todos os banners. Ficam salvos neste aparelho.</p>
+  </div>
+  <div class="prev"><canvas id="prev" width="1080" height="1350"></canvas></div>
+  <div class="acts">
+    <div class="seg" id="fmtCriar"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
+    <button class="solid" type="button" id="salvarCriar">Salvar imagem</button>
+  </div>
+</section>
+</div>
+
+<nav class="tabs" id="tabs">
+  <a class="tab" href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Início</a>
+  <a class="tab" href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>Agenda</a>
+  <a class="tab" href="#posts" data-v="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Posts</a>
+  <a class="tab" href="#capas" data-v="capas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="7" cy="14.5" r="2.2"/></svg>Capas</a>
+  <a class="tab" href="#criar" data-v="criar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Criar</a>
+</nav>
+
+<div class="fs" id="fs" hidden>
+  <div class="top"><span id="fsCnt"></span><button class="x" type="button" id="fsX" aria-label="Fechar">×</button></div>
+  <div class="stage" id="stage"><img id="fsImg" alt="" title="Toque para ampliar">
+    <button class="nav l" type="button" id="fsL" aria-label="Anterior">‹</button>
+    <button class="nav r" type="button" id="fsR" aria-label="Próximo">›</button></div>
+  <div class="desce" aria-hidden="true">toque na arte para ampliar · role para ver a legenda<span>⌄</span></div>
+  <div class="panel">
+    <span class="ct" id="fsCat"></span>
+    <div class="acts" style="justify-content:flex-start;margin-top:0">
+      <button class="solid" type="button" id="fsSalvar">Salvar imagem</button>
+      <button class="ghost" type="button" id="fsCopiar">Copiar legenda</button>
+      <div class="seg" id="fsFmt"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
+    </div>
+    <span class="rot" style="margin-top:6px">Legenda</span>
+    <div class="cap" id="fsCap"></div>
+    <button class="mais" type="button" id="fsMais">+ Ver legenda completa</button>
+    <span class="rot" style="margin-top:10px">Personalizar</span>
+    <div class="estilos" id="fsEst"></div>
+    <div class="cores" id="fsCor"></div>
+    <div class="estilos" id="fsFon"></div>
+    <div class="fotos" id="fsFoto"></div>
+  </div>
+</div>
+<div class="lupa" id="lupa" hidden><button class="x" type="button" id="lupaX" aria-label="Fechar zoom">×</button><img id="lupaImg" alt=""><div class="dica2"><span>toque para aproximar · use dois dedos para dar zoom</span></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const BASE={cafe:'#3A2A21',cafe2:'#4A3529',marrom:'#6E4B37',caramelo:'#B07D5B',ouro:'#C29A6B',areia:'#E6D6C6',creme:'#F6F0E8',branco:'#FFFFFF',mute:'#8C7B6E',linha:'#E3D6C8'};
+let C=BASE;
+const PALS={
+  marrom:{nome:'Café'},
+  terracota:{nome:'Terracota',cafe:'#4A2318',marrom:'#A4492F',caramelo:'#C8623F',ouro:'#E7A27C',areia:'#EBC9B5',creme:'#F8EDE6',mute:'#93705F',linha:'#EBD5C8'},
+  salvia:{nome:'Sálvia',cafe:'#2F3A2E',marrom:'#5F7257',caramelo:'#6F8A60',ouro:'#C9D6AE',areia:'#D9DFCC',creme:'#F2F2EA',mute:'#77806F',linha:'#DCE0D2'},
+  oceano:{nome:'Oceano',cafe:'#1F3440',marrom:'#3E6375',caramelo:'#4F8299',ouro:'#A9CBD8',areia:'#D3E0E4',creme:'#F1F5F5',mute:'#6E8792',linha:'#D6E2E6'},
+  rose:{nome:'Rosé',cafe:'#4A2B30',marrom:'#9C5C63',caramelo:'#B5666E',ouro:'#EDB9B5',areia:'#EED5D2',creme:'#FAF1EF',mute:'#94767A',linha:'#EEDAD7'},
+  mostarda:{nome:'Mostarda',cafe:'#3B3220',marrom:'#8A6A20',caramelo:'#B88A1E',ouro:'#E6C36A',areia:'#EADDB8',creme:'#FAF5E6',mute:'#8D8263',linha:'#ECE2C6'},
+  grafite:{nome:'Grafite',cafe:'#232325',marrom:'#55555A',caramelo:'#8C7A66',ouro:'#CDBFAE',areia:'#DDDBD6',creme:'#F5F4F1',mute:'#7E7D7A',linha:'#E2E0DB'}
+};
+const FONTS={
+  classica:{nome:'Clássica',css:'"Cormorant Garamond"',reg:'500 {s}px "Cormorant Garamond", Georgia, serif',it:'italic 500 {s}px "Cormorant Garamond", Georgia, serif',k:1},
+  editorial:{nome:'Editorial',css:'"Playfair Display"',reg:'500 {s}px "Playfair Display", Georgia, serif',it:'italic 500 {s}px "Playfair Display", Georgia, serif',k:.84},
+  forte:{nome:'Forte',css:'"DM Serif Display"',reg:'400 {s}px "DM Serif Display", Georgia, serif',it:'italic 400 {s}px "DM Serif Display", Georgia, serif',k:.88},
+  moderna:{nome:'Moderna',css:'Fraunces',reg:'400 {s}px Fraunces, Georgia, serif',it:'italic 400 {s}px Fraunces, Georgia, serif',k:.84},
+  elegante:{nome:'Elegante',css:'"Bodoni Moda"',reg:'500 {s}px "Bodoni Moda", Georgia, serif',it:'italic 500 {s}px "Bodoni Moda", Georgia, serif',k:.84},
+  limpa:{nome:'Limpa',css:'Jost',reg:'400 {s}px Jost, "Helvetica Neue", Arial, sans-serif',it:'italic 500 {s}px "Cormorant Garamond", Georgia, serif',k:.88,itk:1.18}
+};
+let F=FONTS.classica;
+
+
+const CATS={
+  citacoes:{nome:'Citações',rot:'CITAÇÃO',tags:'#Aprendizado #DesenvolvimentoProfissional #Carreira #Inspiracao #LinkedInBrasil'},
+  atitude:{nome:'Atitude',rot:'ATITUDE',tags:'#Disciplina #Constancia #Aprendizado #Carreira #LinkedInBrasil'},
+  eu:{nome:'Com você',rot:'',tags:'#MercadoFinanceiro #Pessoas #Negocios #Carreira #LinkedInBrasil'},
+  organico:{nome:'Com foto',rot:'',tags:'#Carreira #DesenvolvimentoPessoal #Constancia #Motivacao #LinkedInBrasil'},
+  motivacao:{nome:'Motivação',rot:'MOTIVAÇÃO',tags:'#Motivacao #Carreira #Mindset #Desenvolvimento #LinkedInBrasil'},
+  humor:{nome:'Leveza',rot:'LEVEZA NO TRABALHO',tags:'#BomHumor #RotinaDeTrabalho #Produtividade #Carreira #LinkedInBrasil'},
+  crescimento:{nome:'Crescimento',rot:'CRESCIMENTO',tags:'#CrescimentoProfissional #Carreira #Aprendizado #Lideranca #LinkedInBrasil'},
+  datas:{nome:'Datas',rot:'DATA ESPECIAL',tags:'#FimDeAno #Gratidao #Carreira #NovoCiclo #LinkedInBrasil'}
+};
+
+const ESTILOS={impacto:'Impacto',marcador:'Marca-texto',muro:'Muro',postit:'Post-it',tweet:'Tweet',foto:'Foto',lado:'Lado a lado',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
+const FOTO_ST=['foto','lado','nota','escrito','revista','postit'];
+const NEW_ST=['impacto','marcador','muro','tweet'];
+const FOTOS=[
+ {k:'eu1',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu2',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu3',tone:'escuro',zone:'bottom',busy:1,eu:1},
+ {k:'p1',id:8516749,tone:'claro',zone:'top'},{k:'p2',id:25685899,tone:'claro',zone:'top'},{k:'p3',id:4226806,tone:'claro',zone:'top'},
+ {k:'p4',id:28584802,tone:'claro',zone:'top'},{k:'p5',id:7794364,tone:'claro',zone:'center'},{k:'p6',id:18358732,tone:'claro',zone:'center'},
+ {k:'p7',id:733852,tone:'claro',zone:'bottom'},{k:'p8',id:6423451,tone:'claro',zone:'top'},{k:'p9',id:28941794,tone:'escuro',zone:'top'},
+ {k:'p10',id:34621046,tone:'escuro',zone:'top'},{k:'p11',id:24285683,tone:'escuro',zone:'center',busy:1},{k:'p12',id:4901050,tone:'escuro',zone:'bottom',busy:1},
+ {k:'p13',id:5717444,tone:'escuro',zone:'center',busy:1},{k:'p14',id:29957856,tone:'escuro',zone:'center',busy:1},{k:'p15',id:15800092,tone:'claro',zone:'center',busy:1},
+ {k:'p16',id:26647836,tone:'claro',zone:'center',busy:1},{k:'p17',id:4284574,tone:'escuro',zone:'top'},{k:'p18',id:8641296,tone:'claro',zone:'bottom'}
+];
+const FK=Object.fromEntries(FOTOS.map(f=>[f.k,f]));
+const IMG={};
+function loadFotos(){return Promise.all(FOTOS.concat([{k:'muro'},{k:'muro-sombra'}]).map(f=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[f.k]=im;r();};im.onerror=()=>r();im.src='fotos/'+f.k+'.jpg';})));}
+
+
+const RAW={
+citacoes:[
+['Seja tão bom que não possam *te ignorar*.','Pra mim, essa frase resume o que eu acredito: o melhor marketing pessoal é fazer um trabalho bem feito, todos os dias.\n\nVocê concorda?','impacto','p5','Steve Martin'],
+['Nós somos o que fazemos repetidamente. A excelência, então, não é um ato, mas um *hábito*.','Will Durant escreveu isso resumindo Aristóteles. Gosto porque lembra que constância vale mais do que um dia brilhante.\n\nQual hábito tem feito diferença na sua carreira?','marcador','p5','Will Durant'],
+['Ninguém ignora tudo. Ninguém sabe tudo. Todos nós sabemos alguma coisa. Todos nós ignoramos alguma coisa. Por isso *aprendemos sempre*.','Paulo Freire me lembra que todo mundo tem algo a ensinar e algo a aprender. No trabalho também, todos os dias.\n\nO que você aprendeu com alguém essa semana?','muro','p5','Paulo Freire'],
+['A educação é a arma mais poderosa que você pode usar para *mudar o mundo*.','Estudar sempre foi o meu caminho para crescer. Cada curso, cada leitura e cada conversa abre uma porta nova.\n\nO que você está estudando agora?','postit','p7','Nelson Mandela'],
+['Não é o mais forte nem o mais inteligente que sobrevive, mas aquele que melhor *se adapta* às mudanças.','Essa frase costuma circular com o nome de Darwin, mas a ideia é do professor Leon C. Megginson. Adaptabilidade é uma das habilidades que eu mais valorizo.\n\nComo você lida com as mudanças?','tweet','p5','Leon C. Megginson'],
+['A vida é como andar de bicicleta. Para manter o equilíbrio, é preciso se manter *em movimento*.','Einstein escreveu isso numa carta para o filho. Pra mim vale para a carreira também: seguir aprendendo é o que mantém o equilíbrio.\n\nO que te mantém em movimento?','impacto','p5','Albert Einstein'],
+['A única maneira de fazer um ótimo trabalho é *amar o que você faz*.','Quando a gente gosta do que faz, o cuidado aparece nos detalhes.\n\nO que você mais gosta no seu trabalho?','marcador','p5','Steve Jobs'],
+['Gentileza gera *gentileza*.','Frase pintada nos viadutos do Rio. Atender bem, tratar bem e ouvir com respeito: isso sempre volta.\n\nQual gentileza marcou o seu dia?','muro','p5','Profeta Gentileza'],
+['Nenhum vento é favorável para quem não sabe *aonde vai*.','Sêneca escreveu isso há quase dois mil anos e continua atual. Clareza de direção ajuda a aproveitar cada oportunidade.\n\nVocê sabe para onde quer levar a sua carreira?','postit','p15','Sêneca'],
+['Disciplina é *liberdade*.','Quanto mais organizada é a minha rotina, mais leve fica o meu dia.\n\nVocê concorda?','impacto','p5','Jocko Willink'],
+['Faça o teu melhor, na condição que você tem, enquanto você não tem condições melhores para fazer *melhor ainda*.','Cortella fala sobre não esperar o cenário perfeito para dar o melhor. É assim que eu procuro trabalhar.\n\nComo você faz o seu melhor no dia a dia?','tweet','p5','Mario Sergio Cortella'],
+['Tudo vale a pena se a alma *não é pequena*.','Verso de Mar Português. Me lembra que todo esforço vale quando a gente coloca propósito no que faz.\n\nO que faz o seu trabalho valer a pena?','marcador','p5','Fernando Pessoa'],
+['A mente que se abre a uma nova ideia jamais voltará ao seu *tamanho original*.','Essa frase costuma circular com o nome de Einstein, mas é do escritor Oliver Wendell Holmes. Cada aprendizado muda a forma como a gente enxerga o trabalho.\n\nQual ideia nova mudou a sua forma de pensar?','impacto','p5','Oliver Wendell Holmes'],
+['O talento vence jogos, mas o trabalho em equipe e a inteligência *vencem campeonatos*.','Ninguém ganha sozinho. No trabalho é igual: equipe unida chega mais longe.\n\nQuem faz parte do seu time?','muro','p5','Michael Jordan'],
+['Feliz aquele que transfere o que sabe e aprende *o que ensina*.','Cora Coralina fala de troca. Ensinar e aprender andam juntos, e é isso que eu busco todos os dias.\n\nO que você já ensinou e acabou aprendendo junto?','postit','p6','Cora Coralina']
+],
+atitude:[
+['Quem aprende rápido se adapta *a qualquer lugar*.','Aprender rápido não é saber tudo. É ter curiosidade, perguntar e colocar em prática.\n\nComo você aprende algo novo?','marcador','p5'],
+['Constância é fazer bem feito *até quando ninguém está olhando*.','O cuidado com os detalhes que ninguém vê é o que constrói confiança.\n\nVocê concorda?','impacto','p5'],
+['Ser referência é ser lembrado pelo *jeito que você trabalha*.','Mais do que o cargo, o que fica é a forma como a gente entrega, trata as pessoas e cumpre o combinado.\n\nPelo que você quer ser lembrado?','tweet','p5'],
+['Disciplina hoje.\n*Evolução* amanhã.','Os pequenos compromissos de hoje viram as conquistas de amanhã.\n\nQual disciplina você está construindo?','muro','p5'],
+['Mudou o cenário?\nEu *aprendo de novo*.','Mudança faz parte. Prefiro encarar como uma oportunidade de aprender algo novo.\n\nComo você se adapta às mudanças?','postit','p7'],
+['Pergunta não é fraqueza. É o *começo do aprendizado*.','Perguntar mostra interesse e vontade de fazer certo.\n\nVocê tem o hábito de perguntar?','marcador','p5'],
+['Faço o simples\ncom *excelência*.','Atender com atenção, responder no prazo e organizar bem. O básico bem feito faz toda a diferença.\n\nQual é o seu básico bem feito?','impacto','p5'],
+['Adaptar-se também é uma *habilidade*.','E, como toda habilidade, dá para treinar todos os dias.\n\nQual habilidade você está desenvolvendo?','tweet','p5'],
+['Um pouco melhor\ndo que *ontem*.','Não preciso ser perfeita. Preciso evoluir um pouco a cada dia.\n\nO que você melhorou essa semana?','muro','p5'],
+['Aprender com quem sabe mais é *inteligência*.','Ter referências por perto acelera o crescimento. Gosto de observar, perguntar e aprender com quem tem experiência.\n\nQuem é uma referência pra você?','postit','p15']
+],
+eu:[
+['por trás de cada número,\ntem uma *pessoa*.','No mercado financeiro, cada atendimento envolve planos, sonhos e decisões importantes. Por isso gosto de olhar pra pessoa com atenção e cuidado.\n\nPra você, o que faz um atendimento ser inesquecível?','foto','eu3'],
+['confiança não se pede.\nse *constrói*.','Ela vem de um atendimento por vez: de cumprir o que foi combinado, de explicar com clareza, de dar retorno mesmo quando a notícia não é a que a pessoa queria.\n\nO que te faz confiar em um profissional?','lado','eu1'],
+['mercado financeiro\ntambém é sobre *gente*.','Os números importam, e o que fica na memória é como a pessoa foi tratada.\n\nVocê concorda?','foto','eu2'],
+['ouvir bem é metade\nda *solução*.','Muitas vezes a pessoa chega com uma dúvida e, ouvindo com calma, a gente descobre que a necessidade é outra.\n\nVocê se considera uma pessoa que escuta bem?','revista','eu1'],
+['cada cliente me ensina\nalguma coisa *nova*.','Sobre paciência, sobre negociação, sobre a vida. Atender gente é uma escola diária.\n\nQual foi a maior lição que alguém já te ensinou no trabalho?','lado','eu3'],
+['relação bem cuidada\né o melhor *resultado*.','Gosto de construir relações de confiança: atender com atenção, explicar com clareza e acompanhar de perto. É isso que faz o trabalho valer a pena.\n\nO que você mais valoriza num bom atendimento?','foto','eu1'],
+['aprendo todo dia:\ncom números, com pessoas\ne com os meus *erros*.','Ninguém chega pronto. Cada semana traz uma situação nova, e é isso que me faz crescer.\n\nO que você aprendeu essa semana?','lado','eu2'],
+['negócio bom é aquele em que\nos dois lados *saem bem*.','Pra mim, uma negociação só deu certo quando o cliente sai satisfeito e a relação continua.\n\nVocê pensa assim também?','revista','eu3'],
+['escolhi crescer aqui.\ne todo dia escolho *de novo*.','Carreira é feita de escolhas repetidas: estudar mais um pouco, atender melhor, aprender com quem está do lado.\n\nO que te motiva a continuar crescendo?','foto','eu2']
+],
+organico:[
+['ainda tô aprendendo.\ne tá tudo *bem*.','Por muito tempo achei que precisava saber tudo antes de me posicionar. Hoje entendo que aprender em público também é crescer.\n\nO que você está aprendendo agora?','foto','p2'],
+['hoje eu escolhi fazer o simples *bem feito*.','Nem todo dia dá pra fazer algo grandioso. Mas dá pra fazer o básico com capricho, e isso já muda muita coisa.\n\nQual foi o simples bem feito do seu dia?','nota','p14'],
+['não foi rápido.\nmas foi *meu*.','Teve atalho que eu não peguei e etapa que demorou mais do que eu queria. Mesmo assim, cada parte do caminho tem a minha cara.\n\nO que você construiu devagar e hoje tem orgulho?','escrito','p6'],
+['devagar também *chega*.','Cada pessoa tem a sua estrada e o seu tempo. O importante é seguir aprendendo e evoluindo.\n\nO que você conquistou passo a passo e hoje tem orgulho?','foto','p9'],
+['tem dia que a vitória é\n*não desistir*.','Nem todo dia é fácil, mas cada dia de dedicação soma. Seguir firme também é uma conquista.\n\nO que te ajuda a manter o foco nos dias mais puxados?','revista','p3'],
+['a gente cresce no que *ninguém tá vendo*.','Estudo, treino, conversa difícil, recomeço. Quase nada disso aparece no feed, mas é onde a mudança acontece de verdade.\n\nQual parte do seu processo ninguém vê?','foto','p17'],
+['mais calma,\nmais *presença*.','Tô tentando fazer uma coisa de cada vez, com atenção de verdade. Tem me deixado mais leve e mais produtiva.\n\nO que te ajuda a manter o foco?','foto','p1'],
+['eu não sei tudo.\nmas sei por onde *começar*.','Não ter todas as respostas não me impede de dar o primeiro passo. A clareza vem com o movimento.\n\nQual é o primeiro passo que você vem adiando?','nota','p13'],
+['um café, uma prioridade,\num passo de *cada vez*.','Minha rotina de segunda: café, lista curta e uma prioridade bem definida. Funciona melhor do que qualquer plano gigante.\n\nComo você começa a sua semana?','foto','p10'],
+['o que é seu tá sendo construído.\ncom *calma*.','Tem coisa que não aparece de um dia pro outro. Mas tá ali, tomando forma, um pouco a cada semana.\n\nO que você está construindo agora?','escrito','p5'],
+['fiz com medo *mesmo*.','Se eu fosse esperar o medo passar, ainda estaria no mesmo lugar. Fui com ele do lado e deu certo.\n\nQual foi a última coisa que você fez com medo?','foto','p8'],
+['descansar também faz parte do *trabalho*.','Aprendi que pausa não é preguiça. É o que me permite voltar com a cabeça boa e ideias melhores.\n\nVocê tem respeitado o seu descanso?','revista','p16'],
+['nem todo progresso é *visível*.','Às vezes parece que nada mudou. Aí você olha pra trás e percebe o quanto já andou.\n\nO que mudou em você esse ano?','foto','p4'],
+['começar de novo não é voltar pro *zero*.','Recomeçar com tudo o que eu já aprendi é bem diferente de começar do nada. A experiência vem junto.\n\nVocê já recomeçou alguma coisa?','nota','p11'],
+['o básico, todo dia,\nmuda *tudo*.','Responder com atenção, entregar no prazo, aprender um pouco por dia. Parece pouco, mas é isso que constrói confiança.\n\nQual hábito simples mais te ajuda no trabalho?','foto','p7'],
+['constância vale mais que *intensidade*.','Prefiro fazer um pouco todo dia do que muito de vez em quando. É o ritmo que se sustenta.\n\nVocê é mais de constância ou de arrancada?','nota','p15']
+],
+motivacao:[
+['Ninguém vê os bastidores. Mas é lá que *tudo* acontece.','O resultado que aparece no feed é só a ponta. O que sustenta é o que ninguém aplaude: estudo, treino, recomeço.\n\nQual bastidor seu ninguém conhece?'],
+['Começa com o que você tem. O resto a gente *aprende* no caminho.','Esperar o cenário perfeito é o jeito mais elegante de não sair do lugar. Começa pequeno, ajusta depois.\n\nO que você está adiando esperando estar pronto?'],
+['Disciplina é fazer mesmo quando a vontade *não aparece*.','Motivação vem e vai. O hábito é que segura a onda nos dias em que a vontade tira folga.\n\nQual hábito tem te salvado ultimamente?'],
+['Seu ritmo não precisa ser o de ninguém. Só precisa ser *seu*.','Tem gente correndo, tem gente caminhando. O importante é não parar e não se comparar o tempo todo.\n\nVocê já se pegou correndo no ritmo dos outros?'],
+['Dia ruim não é vida ruim. Respira e *recomeça*.','Tem dia que nada encaixa. Tudo bem. Amanhã a página vira e você continua.\n\nO que te ajuda a virar a chave depois de um dia difícil?'],
+['Quem planta constância colhe *resultado*.','Não é o dia mais produtivo que muda a sua carreira. É a soma de dias comuns bem feitos.\n\nO que você tem plantado esse ano?'],
+['Ninguém começa pronto. A gente fica pronto *fazendo*.','A segurança chega depois da primeira tentativa, não antes. Coragem primeiro, confiança depois.\n\nQual foi a última coisa que você fez com medo e deu certo?'],
+['O medo vai junto. Só não deixa ele *dirigir*.','Sentir medo é normal. O problema é deixar ele decidir por você.\n\nQual decisão você tomaria hoje se o medo não estivesse no volante?'],
+['Pequenos passos todo dia ainda são *passos*.','Um capítulo, uma conversa, uma tarefa. Parece pouco, mas no fim do mês vira muita coisa.\n\nQual foi o seu pequeno passo de hoje?'],
+['Cansou? Descansa. Desistir não está no *plano*.','Descanso faz parte da estratégia. Pausar é diferente de parar.\n\nComo você tem cuidado do seu descanso?'],
+['Acredita no processo, mesmo quando ele parece *lento*.','Bambu passa anos criando raiz antes de crescer. Tem fase que é assim, e tudo bem.\n\nQue fase você está vivendo agora?'],
+['A segunda-feira não é inimiga. É a chance de fazer *diferente*.','Semana nova, página em branco. Escolhe uma coisa só para fazer melhor do que na semana passada.\n\nQual é a sua prioridade dessa semana?']
+],
+humor:[
+['Lista de tarefas riscada até o fim: a melhor *sensação* da semana.','Nada como fechar o dia com tudo feito e a cabeça leve. Organização é o meu jeito de cuidar do trabalho e de mim.\n\nVocê é do time da lista no papel ou no celular?'],
+['Quando a planilha fecha de primeira, eu comemoro *em silêncio*.','Pequenas vitórias também merecem ser comemoradas. Elas mostram que o cuidado com os detalhes vale a pena.\n\nQual foi a sua pequena vitória de hoje?'],
+['Aprendi algo novo no trabalho e já quero ensinar pra *todo mundo*.','Conhecimento bom é conhecimento compartilhado. Ensinar também é um jeito de aprender de novo.\n\nO que você aprendeu recentemente e achou incrível?'],
+['Segunda-feira chegou.\nCafé na mão e *disposição* de sobra.','Semana nova, energia renovada. Gosto de começar sabendo qual é a prioridade número um.\n\nComo você se prepara para a semana?'],
+['Agenda organizada,\nmente *tranquila*.','Separar uns minutos para planejar o dia muda completamente o meu rendimento.\n\nVocê planeja o dia de manhã ou na noite anterior?'],
+['Quando o cliente sai satisfeito, o meu dia já *valeu*.','Resolver a necessidade de alguém com atenção e clareza é uma das partes que eu mais gosto do meu trabalho.\n\nO que mais te dá satisfação na sua rotina?'],
+['Eu e o meu bloquinho de anotações: *dupla imbatível*.','Anotar ajuda a não esquecer nada, a organizar ideias e a dar retorno no prazo.\n\nVocê também não vive sem as suas anotações?'],
+['Feedback recebido:\nanotado, agradecido e *aplicado*.','Cada feedback é uma chance de melhorar. Prefiro ouvir, refletir e colocar em prática.\n\nComo você costuma lidar com feedback?'],
+['Sexta-feira com a sensação de *dever cumprido*.','Semana encerrada com entregas feitas e aprendizados na bagagem. Agora é descansar pra voltar com tudo.\n\nQual foi a melhor parte da sua semana?'],
+['Trabalho em equipe: quando um ajuda, *todo mundo* chega mais longe.','Ninguém cresce sozinho. Ter gente boa do lado faz toda a diferença no resultado e no dia a dia.\n\nQuem te ajudou a crescer esse ano?'],
+['Meu passatempo favorito: transformar dúvida em *aprendizado*.','Toda pergunta que eu não sei responder vira uma pesquisa, uma conversa ou um curso novo.\n\nQual foi a última coisa que você foi atrás de aprender?'],
+['Café quentinho, prioridades claras e *bora* fazer acontecer.','Rotina simples, foco no que importa e disposição para entregar o melhor.\n\nQual é o seu ritual pra começar bem o dia?']
+],
+crescimento:[
+['Quem para de aprender começa a *ficar para trás*.','O mercado muda rápido. Curiosidade virou habilidade profissional.\n\nO que você aprendeu de novo esse mês?'],
+['Pede feedback. Dói um pouco e faz você *crescer* muito.','Feedback é um atalho: mostra o que você não consegue enxergar sozinho.\n\nQual foi o feedback que mais mudou a sua carreira?'],
+['Seu networking é feito de gente que lembra *como você trata* os outros.','Contato não é número na lista. É a impressão que você deixa em cada conversa.\n\nQuem marcou a sua trajetória pelo jeito de tratar as pessoas?'],
+['Crescer também é escolher bem as *prioridades*.','Quando a gente sabe o que é mais importante, entrega melhor e com mais qualidade.\n\nQual é a sua prioridade profissional para 2027?'],
+['Conhecimento guardado não rende. *Compartilha.*','Ensinar é a forma mais rápida de aprender de novo. E ainda ajuda quem vem atrás.\n\nO que você poderia ensinar hoje?'],
+['O cargo muda. O que te sustenta é a sua *reputação*.','O jeito que você trabalha, trata as pessoas e cumpre o combinado é o que fica.\n\nPelo que você quer ser lembrado?'],
+['Errar rápido, ajustar rápido, *evoluir* rápido.','Erro que vira aprendizado não é fracasso, é dado.\n\nQual erro te ensinou mais?'],
+['Antes de pedir oportunidade, mostra *o que você já faz*.','Visibilidade é parte do trabalho. Quem não mostra, não é lembrado.\n\nO que você fez esse ano que merece ser mostrado?'],
+['Comparação tira o foco. Referência *dá direção*.','Olhar para quem está à frente pode inspirar ou paralisar. A escolha é sua.\n\nQuem é a sua referência profissional?'],
+['Um curso novo por mês e o conhecimento *só cresce*.','Aprender um pouco de cada vez cabe na rotina e faz diferença lá na frente.\n\nQual curso está na sua lista?'],
+['Liderar é fazer o outro *crescer junto*.','Liderança não é cargo. É o quanto as pessoas evoluem perto de você.\n\nQuem foi o melhor líder que você já teve?'],
+['Ano que vem você vai agradecer o que começou *hoje*.','Não precisa esperar janeiro. O melhor dia para começar é o de hoje.\n\nO que você vai começar ainda esse ano?']
+],
+datas:[
+['Que o próximo ano venha com mais *propósito*, saúde e boas conquistas.\nFeliz Natal.','Obrigada por cada conversa, troca e aprendizado por aqui esse ano.\n\nDesejo a você e à sua família um Natal cheio de paz.'],
+['2027 chegou. Página em branco e caneta na *mão*.','Ano novo, mesma vontade de crescer e mais clareza sobre o caminho.\n\nQual é a sua palavra para 2027?']
+]};
+
+const STY={citacoes:['impacto'],atitude:['marcador'],eu:['foto'],organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
+const POSTS=[];
+const PREF={citacoes:'q',atitude:'a',eu:'e',organico:'o',motivacao:'m',humor:'h',crescimento:'c',datas:'d'};
+const DEF_PAL={citacoes:['marrom','terracota','marrom','oceano','marrom','salvia','marrom'],atitude:['marrom','rose','marrom','grafite','terracota'],eu:['marrom','terracota','marrom','salvia'],organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
+  crescimento:['oceano','marrom','salvia','terracota','grafite','marrom'],datas:['marrom','terracota']};
+const DEF_FO={citacoes:['classica'],atitude:['classica'],eu:['classica','editorial','moderna','classica','elegante'],organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
+  humor:['limpa','moderna','forte'],crescimento:['editorial','limpa','elegante','forte','classica'],datas:['elegante','classica']};
+Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
+  const k=POSTS.length;
+  POSTS.push({au:r[4]||'',id:PREF[cat]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(k*7)%FOTOS.length].k,n:i+1,
+    pal:DEF_PAL[cat][i%DEF_PAL[cat].length],fo:DEF_FO[cat][i%DEF_FO[cat].length]});
+}));
+const byId=Object.fromEntries(POSTS.map(p=>[p.id,p]));
+const fullCap=p=>(p.au?'“'+p.t.replace(/\*/g,'').replace(/\n/g,' ')+'” ('+p.au+')':p.t.replace(/\*/g,'').replace(/\n/g,' '))+'\n\n'+p.cap+'\n\n'+CATS[p.cat].tags;
+
+/* ---------- configurações ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('stl_'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('stl_'+k,v)}catch(e){}}};
+const cfg={nome:store.get('nome2','Stephany Guimarães'),cargo:store.get('cargo2','Gerente de Relacionamento · C-Pro R'),li:store.get('li','in/stephanyguimaraes')};
+let CUR_W=1080;
+let ver=0;
+
+/* ---------- desenho ---------- */
+function tokens(text){
+  const words=[];let cur=[],it=false,buf='';
+  const flush=()=>{if(buf){cur.push({s:buf,it});buf='';}};
+  const end=()=>{flush();if(cur.length){words.push(cur);cur=[];}};
+  for(const ch of text){
+    if(ch==='*'){flush();it=!it;}
+    else if(ch===' '){end();}
+    else if(ch==='\n'){end();words.push('BR');}
+    else buf+=ch;
+  }
+  end();return words;
+}
+function fontFor(fam,it,s){
+  if(fam==='type') return `400 ${s}px "Special Elite", "Courier New", monospace`;
+  if(fam==='impact') return `400 ${s}px Anton, Impact, "Arial Narrow", sans-serif`;
+  if(fam==='bold') return `700 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`;
+  if(fam==='sansm'&&!it) return `500 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`;
+  if(fam==='hand') return `500 ${s}px Caveat, "Segoe Print", cursive`;
+  const sz=Math.round(s*F.k);
+  if(it) return F.it.replace('{s}',Math.round(sz*(F.itk||1)*(fam==='sans'?1.16/F.k:1)));
+  return fam==='sans'?`300 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`:F.reg.replace('{s}',sz);
+}
+function wordW(ctx,w,fam,s){let t=0;for(const r of w){ctx.font=fontFor(fam,r.it,s);t+=ctx.measureText(r.s).width;}return t;}
+function rich(ctx,text,box,o){
+  const words=tokens(text);let s=o.max,lines,lh,sp;
+  for(;;){
+    ctx.font=fontFor(o.fam,false,s);sp=ctx.measureText(' ').width;lh=s*o.lh;
+    lines=[[]];let lw=0;
+    for(const w of words){
+      if(w==='BR'){lines.push([]);lw=0;continue;}
+      const ww=wordW(ctx,w,o.fam,s);const L=lines[lines.length-1];
+      if(L.length&&lw+sp+ww>box.w){lines.push([{w,ww}]);lw=ww;}
+      else{lw+=(L.length?sp:0)+ww;L.push({w,ww});}
+    }
+    lines=lines.filter((l,i)=>l.length||i<lines.length-1);
+    const fits=lines.length*lh<=box.h&&lines.every(l=>l.reduce((a,b)=>a+b.ww,0)+sp*(l.length-1)<=box.w+1);
+    if(fits||s<=o.min)break;s-=2;
+  }
+  const total=lines.length*lh;
+  const y0=o.valign==='top'?box.y:o.valign==='bottom'?box.y+box.h-total:box.y+(box.h-total)/2;
+  ctx.textBaseline='alphabetic';
+  lines.forEach((l,i)=>{
+    const lw=l.reduce((a,b)=>a+b.ww,0)+sp*Math.max(0,l.length-1);
+    let x=o.align==='center'?box.x+(box.w-lw)/2:o.align==='right'?box.x+box.w-lw:box.x;
+    const y=y0+i*lh+lh*0.74;
+    l.forEach(({w},wi)=>{for(const r of w){ctx.font=fontFor(o.fam,r.it,s);const rw=ctx.measureText(r.s).width;
+      if(r.it&&o.hl){ctx.save();ctx.fillStyle=o.hl;ctx.beginPath();ctx.roundRect(x-8,y-s*0.5,rw+16+(wi<l.length-1&&l[wi+1].w[0].it?sp:0),s*0.46,6);ctx.fill();ctx.restore();}
+      ctx.fillStyle=r.it?o.accent:o.color;ctx.fillText(r.s,x,y);x+=rw;}x+=sp;});
+  });
+  return {top:y0,bottom:y0+total,size:s};
+}
+function spaced(ctx,text,x,y,sp,align){
+  const ws=[...text].map(ch=>ctx.measureText(ch).width);
+  const tot=ws.reduce((a,b)=>a+b,0)+sp*(ws.length-1);
+  let cx=align==='center'?x-tot/2:align==='right'?x-tot:x;
+  [...text].forEach((ch,i)=>{ctx.fillText(ch,cx,y);cx+=ws[i]+sp;});
+  return tot;
+}
+function initials(n){const p=n.trim().split(/\s+/);return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase();}
+function liW(ctx,size){ctx.font=`400 ${size}px Jost, Arial, sans-serif`;return cfg.li?size*1.35+10+ctx.measureText(cfg.li).width:0;}
+function linked(ctx,x,y,align,color,size){
+  if(!cfg.li)return 0;size=size||21;const w=liW(ctx,size),b=size*1.35;
+  const sx=align==='center'?x-w/2:align==='right'?x-w:x;
+  ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.6,size*0.09);ctx.beginPath();ctx.roundRect(sx,y-b+size*0.28,b,b,b*0.24);ctx.stroke();
+  ctx.fillStyle=color;ctx.font=`600 ${Math.round(size*0.9)}px Jost, Arial, sans-serif`;
+  const iw=ctx.measureText('in').width;ctx.fillText('in',sx+(b-iw)/2,y+size*0.02);
+  ctx.fillStyle=color;ctx.font=`400 ${size}px Jost, Arial, sans-serif`;ctx.fillText(cfg.li,sx+b+10,y);
+  ctx.restore();return w;
+}
+function sig(ctx,x,y,align,cName,cRole){
+  if(align==='center'&&cfg.li)y-=34;
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  ctx.fillStyle=cName;ctx.font='500 30px Jost, Arial, sans-serif';
+  const nw=ctx.measureText(cfg.nome).width;
+  ctx.fillText(cfg.nome,align==='center'?x-nw/2:align==='right'?x-nw:x,y);
+  ctx.fillStyle=cRole;ctx.font='400 19px Jost, Arial, sans-serif';
+  spaced(ctx,cfg.cargo.toUpperCase(),x,y+36,3.2,align);
+  if(align==='center')linked(ctx,x,y+80,'center',cRole,20);
+  else linked(ctx,CUR_W-Math.round(CUR_W*0.088),y+36,'right',cRole,20);
+}
+function grain(ctx,W,H,a){
+  ctx.save();ctx.globalAlpha=a;
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<W*H/900;i++){ctx.fillStyle=rnd()>.5?'#000':'#fff';ctx.fillRect(rnd()*W,rnd()*H,1.6,1.6);}
+  ctx.restore();
+}
+function label(ctx,text,x,y,color,align){ctx.fillStyle=color;ctx.font='400 22px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';return spaced(ctx,text,x,y,6,align||'left');}
+
+function photo(ctx,k,x,y,w,h){
+  const im=IMG[k];if(!im){ctx.fillStyle=C.areia;ctx.fillRect(x,y,w,h);return;}
+  const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;
+  ctx.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);
+}
+function smallSig(ctx,x,y,align,color,pill){
+  ctx.save();ctx.globalAlpha=.9;ctx.fillStyle=color;ctx.font='400 20px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';
+  const nm=cfg.nome.toUpperCase(),nw=[...nm].reduce((a,ch)=>a+ctx.measureText(ch).width,0)+4*(nm.length-1);
+  const lw=liW(ctx,20),gap=cfg.li?28:0,tot=nw+gap+lw;
+  const sx=align==='center'?x-tot/2:align==='right'?x-tot:x;
+  if(pill){const light=[C.creme,'#F6F0E8','#FFFFFF'].includes(color);ctx.save();ctx.globalAlpha=1;ctx.fillStyle=light?'rgba(20,14,10,.42)':'rgba(246,240,232,.82)';ctx.beginPath();ctx.roundRect(sx-18,y-27,tot+36,40,20);ctx.fill();ctx.restore();}
+  ctx.font='400 20px Jost, Arial, sans-serif';spaced(ctx,nm,sx,y,4,'left');
+  linked(ctx,sx+nw+gap,y,'left',color,20);ctx.restore();
+}
+function torn(ctx,x,y,w,h,seed){
+  let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  ctx.beginPath();ctx.moveTo(x,y+rnd()*6);
+  for(let i=1;i<=40;i++)ctx.lineTo(x+w*i/40,y+(rnd()*14-4));
+  for(let i=1;i<=14;i++)ctx.lineTo(x+w+(rnd()*4-2),y+h*i/14);
+  for(let i=39;i>=0;i--)ctx.lineTo(x+w*i/40,y+h+(rnd()*16-6));
+  for(let i=13;i>=1;i--)ctx.lineTo(x+(rnd()*4-2),y+h*i/14);
+  ctx.closePath();
+}
+function drawFotoStyle(ctx,p,st,W,H){
+  const f=FK[p.ph]||FOTOS[0],dark=f.tone==='escuro',m=Math.round(W*0.088);
+  if(st==='lado'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const pw=Math.round(W*0.46);photo(ctx,f.k,0,0,pw,H);
+    ctx.fillStyle=C.caramelo;ctx.fillRect(pw,0,6,H);
+    const x0=pw+66;
+    ctx.fillStyle=C.caramelo;ctx.fillRect(x0,m+14,56,2);
+    linked(ctx,x0,m+62,'left',C.caramelo,19);
+    rich(ctx,p.t,{x:x0,y:m+70,w:W-x0-m+10,h:H-2*m-220},{fam:'serif',max:H>1100?72:62,min:34,lh:1.14,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    ctx.fillStyle=C.cafe;ctx.font='500 26px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';ctx.fillText(cfg.nome,x0,H-m-22-(ctx.measureText(cfg.cargo).width>300?26:0));
+    ctx.fillStyle=C.mute;ctx.font='400 17px Jost, Arial, sans-serif';
+    const maxW=W-x0-m+20,lines=[''];
+    cfg.cargo.toUpperCase().split(/\s*·\s*/).filter(Boolean).forEach(t=>{const L=lines[lines.length-1],c=L?L+' · '+t:t;
+      if(L&&ctx.measureText(c).width+c.length*3>maxW)lines.push(t);else lines[lines.length-1]=c;});
+    lines.forEach((t,i)=>spaced(ctx,t,x0,H-m+12+i*26,3,'left'));
+    return;
+  }
+  if(st==='revista'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const ph=Math.round(H*0.6);photo(ctx,f.k,m,m,W-2*m,ph);
+    rich(ctx,p.t,{x:m,y:m+ph+44,w:W-2*m,h:H-2*m-ph-120},{fam:'serif',max:76,min:40,lh:1.12,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    smallSig(ctx,m,H-m+6,'left',C.mute);
+    return;
+  }
+  photo(ctx,f.k,0,0,W,H);
+  if(st==='postit'){
+    ctx.fillStyle='rgba(20,14,10,.10)';ctx.fillRect(0,0,W,H);
+    const nw=W*0.7,nh=nw*(H>1100?1.02:0.92),nx=(W-nw)/2,ny=(H-nh)/2;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(0.03);ctx.translate(-W/2,-H/2);
+    ctx.save();ctx.shadowColor='rgba(20,14,10,.35)';ctx.shadowBlur=26;ctx.shadowOffsetY=14;ctx.fillStyle=C.areia;ctx.fillRect(nx,ny,nw,nh);ctx.restore();
+    const gg=ctx.createLinearGradient(0,ny,0,ny+nh);gg.addColorStop(0,'rgba(255,255,255,.18)');gg.addColorStop(1,'rgba(0,0,0,.06)');ctx.fillStyle=gg;ctx.fillRect(nx,ny,nw,nh);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.save();ctx.translate(W/2,ny);ctx.rotate(-0.05);ctx.fillRect(-90,-22,180,44);ctx.restore();
+    const r=rich(ctx,p.t,{x:nx+50,y:ny+60,w:nw-100,h:nh-(p.au?170:120)},{fam:'hand',max:84,min:40,lh:1.05,color:C.cafe,accent:C.marrom,align:'center',valign:'center'});
+    if(p.au){ctx.fillStyle=C.marrom;ctx.font='500 42px Caveat, cursive';ctx.textAlign='right';ctx.fillText(p.au,nx+nw-50,ny+nh-46);ctx.textAlign='left';}
+    ctx.restore();
+    smallSig(ctx,m,H-m+6,'left','#F6F0E8',1);
+    return;
+  }
+  if(st==='foto'){
+    const a=f.eu?.9:f.busy?.78:.62;const top=f.zone!=='bottom';
+    const g=top?ctx.createLinearGradient(0,0,0,H*0.62):ctx.createLinearGradient(0,H,0,H*(f.eu?0.3:0.38));
+    const c=dark?'30,20,14':'246,240,232';
+    g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    if(f.zone==='center'){ctx.fillStyle=`rgba(${c},${f.busy?.45:.25})`;ctx.fillRect(0,0,W,H);}
+    const bh=H*0.36;
+    const box=f.zone==='top'?{x:m,y:m+10,w:W-2*m-60,h:bh}:f.zone==='bottom'?{x:m,y:H-m-60-bh,w:W-2*m-60,h:bh}:{x:m,y:(H-bh)/2,w:W-2*m,h:bh};
+    rich(ctx,p.t,box,{fam:'serif',max:H>1100?92:80,min:44,lh:1.1,color:dark?C.creme:C.cafe,accent:dark?C.ouro:C.marrom,align:f.zone==='center'?'center':'left',valign:f.zone==='bottom'?'bottom':f.zone==='top'?'top':'center'});
+    smallSig(ctx,f.zone==='center'?W/2:m,f.zone==='bottom'?m+10:H-m+6,f.zone==='center'?'center':'left',dark?C.creme:C.cafe,1);
+  }else if(st==='nota'){
+    ctx.fillStyle='rgba(20,14,10,.12)';ctx.fillRect(0,0,W,H);
+    const pw=W*0.78,phh=H*(H>1100?0.38:0.44),px=(W-pw)/2,py=(H-phh)/2;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.026);ctx.translate(-W/2,-H/2);
+    ctx.save();ctx.shadowColor='rgba(20,14,10,.35)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;
+    torn(ctx,px,py,pw,phh,p.n*97+11);ctx.fillStyle='#FBF8F2';ctx.fill();ctx.restore();
+    ctx.save();torn(ctx,px,py,pw,phh,p.n*97+11);ctx.clip();grain(ctx,W,H,.05);ctx.restore();
+    rich(ctx,p.t,{x:px+60,y:py+56,w:pw-120,h:phh-150},{fam:'type',max:54,min:30,lh:1.3,color:'#2E241E',accent:C.caramelo,align:'left',valign:'center'});
+    ctx.fillStyle=C.marrom;ctx.font='500 40px Caveat, cursive';ctx.textAlign='right';ctx.fillText(cfg.nome.split(' ')[0].toLowerCase(),px+pw-60,py+phh-42);ctx.textAlign='left';
+    ctx.restore();
+    smallSig(ctx,m,H-m+6,'left',dark||f.busy?'#F6F0E8':C.cafe,1);
+  }else if(st==='escrito'){
+    const c=dark?'30,20,14':'246,240,232';
+    if(f.busy){ctx.fillStyle=`rgba(${c},.4)`;ctx.fillRect(0,0,W,H);}
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.04);ctx.translate(-W/2,-H/2);
+    const bh=H*0.42,y=f.zone==='top'?m+20:f.zone==='bottom'?H-m-bh-60:(H-bh)/2;
+    rich(ctx,p.t,{x:m+10,y,w:W-2*m-20,h:bh},{fam:'hand',max:H>1100?120:104,min:56,lh:1.02,color:dark?C.creme:'#3A2A21',accent:dark?C.ouro:'#8A5A3C',align:'center',valign:'center'});
+    ctx.restore();
+    ctx.fillStyle=dark?C.creme:C.marrom;ctx.font='500 38px Caveat, cursive';ctx.textAlign='right';ctx.fillText('~ '+cfg.nome.split(' ')[0].toLowerCase(),W-m,H-m+4);ctx.textAlign='left';
+    {const w=liW(ctx,20);ctx.save();ctx.fillStyle=dark?'rgba(20,14,10,.42)':'rgba(246,240,232,.82)';ctx.beginPath();ctx.roundRect(m-18,H-m+4-27,w+36,40,20);ctx.fill();ctx.restore();
+    linked(ctx,m,H-m+4,'left',dark?C.creme:C.cafe,20);}
+  }
+}
+function author(ctx,p,x,y,align,color,line){
+  if(!p.au)return;ctx.save();ctx.textBaseline='alphabetic';
+  ctx.fillStyle=line||color;const lx=align==='center'?x-24:align==='right'?x-48:x;ctx.fillRect(lx,y-34,48,3);
+  ctx.fillStyle=color;ctx.font='500 28px Jost, Arial, sans-serif';spaced(ctx,p.au.toUpperCase(),x,y+8,3,align);ctx.restore();
+}
+function drawNew(ctx,p,st,W,H){
+  const m=Math.round(W*0.088),up=t=>t.toUpperCase();
+  if(st==='impacto'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.05);
+    ctx.fillStyle=C.caramelo;ctx.font='400 300px Anton, Impact, sans-serif';ctx.textBaseline='alphabetic';ctx.fillText('“',m-10,m+250);
+    const r=rich(ctx,up(p.t),{x:m,y:m+270,w:W-2*m,h:H-2*m-(p.au?470:390)},{fam:'impact',max:H>1100?128:110,min:52,lh:1.04,color:C.cafe,accent:C.caramelo,align:'left',valign:'top'});
+    author(ctx,p,m,r.bottom+70,'left',C.marrom,C.caramelo);
+    smallSig(ctx,m,H-m+6,'left',C.mute);
+  }else if(st==='marcador'){
+    ctx.fillStyle='#FCFBF9';ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const hl=C.ouro+'88';
+    const r=rich(ctx,p.t,{x:m,y:m+60,w:W-2*m,h:H-2*m-(p.au?300:220)},{fam:'bold',max:H>1100?92:80,min:40,lh:1.16,color:C.cafe,accent:C.cafe,hl,align:'left',valign:'center'});
+    author(ctx,p,m,r.bottom+70,'left',C.marrom,C.caramelo);
+    smallSig(ctx,m,H-m+6,'left',C.mute);
+  }else if(st==='muro'){
+    if(IMG.muro){const im=IMG.muro;ctx.drawImage(im,0,(im.height-H)/2,W,H,0,0,W,H);}else{ctx.fillStyle='#9C5A44';ctx.fillRect(0,0,W,H);}
+    const pw=W-2*m-20,ph=H>1100?H*0.5:H*0.56,px=(W-pw)/2,py=(H-ph)/2-10;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.012);ctx.translate(-W/2,-H/2);
+    ctx.save();ctx.shadowColor='rgba(30,15,8,.45)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.fillStyle='#F3EFE7';ctx.fillRect(px,py,pw,ph);ctx.restore();
+    grain(ctx,W,H,0);
+    const r=rich(ctx,up(p.t),{x:px+56,y:py+50,w:pw-112,h:ph-100-(p.au?56:0)},{fam:'impact',max:H>1100?96:84,min:34,lh:1.04,color:'#2A1F19',accent:C.caramelo,align:'center',valign:'center'});
+    if(p.au){ctx.fillStyle='#5A473B';ctx.font='500 24px Jost, Arial, sans-serif';spaced(ctx,p.au.toUpperCase(),W/2,r.bottom+46,3,'center');}
+    if(IMG['muro-sombra']){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();ctx.globalCompositeOperation='multiply';
+      const sm=IMG['muro-sombra'];ctx.drawImage(sm,0,(sm.height-H)/2,W,H,0,0,W,H);ctx.restore();}
+    ctx.restore();
+    smallSig(ctx,m,H-m+6,'left','#F6F0E8',1);
+  }else if(st==='tweet'){
+    ctx.fillStyle=C.cafe;ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H*0.5,20,W/2,H*0.5,W*0.7);g.addColorStop(0,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const ay=m+70,ax=W/2-150;
+    ctx.save();ctx.beginPath();ctx.arc(ax,ay,52,0,Math.PI*2);ctx.clip();
+    if(IMG.eu1){const im=IMG.eu1,sz=im.width*0.66;ctx.drawImage(im,im.width*0.52-sz/2,im.height*0.35-sz/2,sz,sz,ax-52,ay-52,104,104);}else{ctx.fillStyle=C.marrom;ctx.fill();}
+    ctx.restore();
+    ctx.textBaseline='alphabetic';ctx.fillStyle=C.creme;ctx.font='500 32px Jost, Arial, sans-serif';ctx.fillText(cfg.nome,ax+76,ay-6);
+    ctx.fillStyle=C.ouro;ctx.font='400 24px Jost, Arial, sans-serif';ctx.fillText(cfg.cargo,ax+76,ay+30);
+    const r=rich(ctx,p.t,{x:m+10,y:ay+130,w:W-2*m-20,h:H-ay-130-m-(p.au?150:60)},{fam:'sansm',max:H>1100?76:66,min:38,lh:1.2,color:C.creme,accent:C.ouro,align:'center',valign:'center'});
+    author(ctx,p,W/2,r.bottom+80,'center',C.areia,C.ouro);
+    linked(ctx,W/2,H-m+6,'center',C.ouro,21);
+  }
+}
+function drawPost(ctx,p,st,W,H){
+  CUR_W=W;
+  C=Object.assign({},BASE,PALS[p.pal]||{});F=FONTS[p.fo]||FONTS.classica;
+  if(NEW_ST.includes(st))return drawNew(ctx,p,st,W,H);
+  if(p.au&&!['cafe','creme','postit'].includes(st))p=Object.assign({},p,{t:p.t+'\n*'+p.au+'*'});
+  if(FOTO_ST.includes(st))return drawFotoStyle(ctx,p,st,W,H);
+  const m=Math.round(W*0.088), rot=CATS[p.cat].rot;
+  const textBoxH=H-2*m;
+  ctx.textAlign='left';
+  if(st==='creme'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.035);
+    label(ctx,rot,m,m+20,C.caramelo);
+    ctx.fillStyle=C.caramelo;ctx.fillRect(m,m+44,64,2);
+    const rc=rich(ctx,p.t,{x:m,y:m+110,w:W-2*m,h:H-2*m-(p.au?330:260)},{fam:'serif',max:H>1100?104:92,min:52,lh:1.1,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    author(ctx,p,m,rc.bottom+60,'left',C.marrom,C.caramelo);
+    ctx.fillStyle=C.linha;ctx.fillRect(m,H-m-86,W-2*m,1.5);
+    sig(ctx,m,H-m-30,'left',C.cafe,C.mute);
+  }else if(st==='cafe'){
+    ctx.fillStyle=C.cafe;ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H*0.42,40,W/2,H*0.42,W*0.8);g.addColorStop(0,'rgba(194,154,107,.16)');g.addColorStop(1,'rgba(194,154,107,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.05);
+    label(ctx,rot,W/2,m+20,C.ouro,'center');
+    ctx.strokeStyle=C.ouro;ctx.globalAlpha=.6;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2-40,m+48);ctx.lineTo(W/2+40,m+48);ctx.stroke();ctx.globalAlpha=1;
+    const rk=rich(ctx,p.t,{x:m+20,y:m+100,w:W-2*m-40,h:H-2*m-(p.au?330:250)},{fam:'serif',max:H>1100?100:90,min:50,lh:1.12,color:C.creme,accent:C.ouro,align:'center',valign:'center'});
+    author(ctx,p,W/2,rk.bottom+64,'center',C.areia,C.ouro);
+    sig(ctx,W/2,H-m-30,'center',C.creme,C.ouro);
+  }else if(st==='arco'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const ax=m+10,aw=W-2*m-20,r=aw/2,top=m,bot=H-m-130;
+    ctx.fillStyle=C.cafe;ctx.beginPath();ctx.moveTo(ax,bot);ctx.lineTo(ax,top+r);ctx.arc(ax+r,top+r,r,Math.PI,0);ctx.lineTo(ax+aw,bot);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=C.ouro;ctx.globalAlpha=.5;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax+24,bot-24);ctx.lineTo(ax+24,top+r);ctx.arc(ax+r,top+r,r-24,Math.PI,0);ctx.lineTo(ax+aw-24,bot-24);ctx.closePath();ctx.stroke();ctx.globalAlpha=1;
+    const ty=top+r*0.62;
+    label(ctx,rot,W/2,ty,C.ouro,'center');
+    rich(ctx,p.t,{x:ax+70,y:ty+40,w:aw-140,h:bot-ty-110},{fam:'serif',max:H>1100?88:72,min:44,lh:1.12,color:C.creme,accent:C.ouro,align:'center',valign:'center'});
+    sig(ctx,W/2,H-m-34,'center',C.cafe,C.caramelo);
+  }else if(st==='faixa'){
+    ctx.fillStyle=C.branco;ctx.fillRect(0,0,W,H);
+    const bw=Math.round(W*0.15);ctx.fillStyle=C.marrom;ctx.fillRect(0,0,bw,H);
+    ctx.save();ctx.translate(bw/2+8,H/2);ctx.rotate(-Math.PI/2);label(ctx,rot,0,0,C.creme,'center');ctx.restore();
+    const x0=bw+m*0.9;
+    ctx.fillStyle=C.caramelo;ctx.font='500 34px Jost, Arial, sans-serif';ctx.fillText(String(p.n).padStart(2,'0'),x0,m+30);
+    ctx.fillStyle=C.areia;ctx.fillRect(x0+50,m+20,90,2);
+    rich(ctx,p.t,{x:x0,y:m+90,w:W-x0-m,h:H-2*m-240},{fam:'sans',max:H>1100?84:74,min:42,lh:1.18,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    sig(ctx,x0,H-m-30,'left',C.cafe,C.mute);
+  }else if(st==='aspas'){
+    ctx.fillStyle=C.branco;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=C.creme;ctx.fillRect(0,H-m-130,W,m+130);
+    ctx.fillStyle=C.areia;ctx.font='500 420px "Cormorant Garamond", Georgia, serif';ctx.textBaseline='alphabetic';ctx.fillText('“',m-18,m+300);
+    label(ctx,rot,W-m,m+20,C.caramelo,'right');
+    rich(ctx,p.t,{x:m,y:m+250,w:W-2*m,h:H-2*m-420},{fam:'sans',max:H>1100?76:66,min:40,lh:1.22,color:C.cafe,accent:C.marrom,align:'left',valign:'center'});
+    sig(ctx,m,H-m-28,'left',C.cafe,C.mute);
+  }else if(st==='card'){
+    ctx.fillStyle=C.areia;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.04);
+    label(ctx,rot,W/2,m+20,C.marrom,'center');
+    const cx=m,cw=W-2*m,cy=m+70,ch=H-2*m-140;
+    ctx.save();ctx.shadowColor='rgba(58,42,33,.18)';ctx.shadowBlur=40;ctx.shadowOffsetY=14;
+    ctx.fillStyle=C.branco;ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,34);ctx.fill();ctx.restore();
+    const pad=54;
+    if(IMG.eu1){ctx.save();ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.clip();
+      const im=IMG.eu1,sz=im.width*0.66;ctx.drawImage(im,im.width*0.52-sz/2,im.height*0.35-sz/2,sz,sz,cx+pad,cy+pad,76,76);ctx.restore();}
+    else{ctx.fillStyle=C.cafe;ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=C.creme;ctx.font='500 34px "Cormorant Garamond", Georgia, serif';ctx.textAlign='center';ctx.fillText(initials(cfg.nome),cx+pad+38,cy+pad+50);ctx.textAlign='left';}
+    ctx.fillStyle=C.cafe;ctx.font='500 30px Jost, Arial, sans-serif';ctx.fillText(cfg.nome,cx+pad+96,cy+pad+30);
+    ctx.fillStyle=C.mute;ctx.font='300 22px Jost, Arial, sans-serif';ctx.fillText(cfg.cargo+'  ·  agora',cx+pad+96,cy+pad+64);
+    const fy=cy+ch-pad-30;
+    rich(ctx,p.t,{x:cx+pad,y:cy+pad+120,w:cw-2*pad,h:fy-(cy+pad+120)-50},{fam:'sans',max:H>1100?80:66,min:36,lh:1.22,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    ctx.fillStyle=C.linha;ctx.fillRect(cx+pad,fy-36,cw-2*pad,1.5);
+    ctx.fillStyle=C.mute;ctx.font='400 22px Jost, Arial, sans-serif';
+    const acts=['Gostei','Comentar','Compartilhar'];const step=(cw-2*pad)/3;
+    acts.forEach((a,i)=>{ctx.textAlign='center';ctx.fillText(a,cx+pad+step*i+step/2,fy+6);});ctx.textAlign='left';
+    ctx.fillStyle=C.marrom;ctx.font='400 20px Jost, Arial, sans-serif';if(cfg.li)linked(ctx,W/2,H-m+6,'center',C.marrom,21);else spaced(ctx,'SE IDENTIFICOU? COMENTA',W/2,H-m+6,4,'center');
+  }
+}
+
+const COVERS=[
+ {id:'c1',nome:'Café',t:'Crescer é um *processo*, não um dia.'},
+ {id:'c2',nome:'Arcos',t:'Constância que vira *resultado*.'},
+ {id:'c3',nome:'Dividida',t:'Aprender, compartilhar, *evoluir*.'},
+ {id:'c4',nome:'Linhas',t:'Um passo de cada vez, *todo dia*.'}
+];
+function drawCover(ctx,c,W,H){
+  C=BASE;F=FONTS.classica;
+  const xr=W-110, xL=W*0.44;
+  ctx.textAlign='left';
+  const name=()=>cfg.nome, role=()=>cfg.cargo.toUpperCase();
+  if(c.id==='c1'){
+    ctx.fillStyle=C.cafe;ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W*.78,H*.4,10,W*.78,H*.4,W*.5);g.addColorStop(0,'rgba(194,154,107,.18)');g.addColorStop(1,'rgba(194,154,107,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=C.ouro;ctx.globalAlpha=.22;ctx.lineWidth=1.5;for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(250,H+40,120+i*46,Math.PI,2*Math.PI);ctx.stroke();}ctx.globalAlpha=1;
+    ctx.fillStyle=C.creme;ctx.font='500 64px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.ouro;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,192,4,'right');
+    rich(ctx,c.t,{x:xL,y:224,w:xr-xL,h:110},{fam:'serif',max:44,min:30,lh:1.15,color:C.areia,accent:C.ouro,align:'right',valign:'top'});
+  }else if(c.id==='c2'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);
+    const arch=(x,w,top,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,H);ctx.lineTo(x,top+w/2);ctx.arc(x+w/2,top+w/2,w/2,Math.PI,0);ctx.lineTo(x+w,H);ctx.closePath();ctx.fill();};
+    arch(470,120,150,C.areia);arch(610,120,90,C.caramelo);arch(750,120,40,C.cafe);
+    ctx.fillStyle=C.cafe;ctx.font='500 60px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.caramelo;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,190,4,'right');
+    rich(ctx,c.t,{x:930,y:222,w:xr-930,h:110},{fam:'serif',max:42,min:28,lh:1.15,color:C.marrom,accent:C.caramelo,align:'right',valign:'top'});
+  }else if(c.id==='c3'){
+    ctx.fillStyle=C.branco;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=C.marrom;ctx.fillRect(0,0,W*0.4,H);
+    ctx.fillStyle=C.caramelo;ctx.fillRect(W*0.4,0,10,H);
+    ctx.fillStyle=C.cafe;ctx.font='500 62px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.caramelo;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,190,4,'right');
+    rich(ctx,c.t,{x:W*0.46,y:222,w:xr-W*0.46,h:110},{fam:'sans',max:36,min:26,lh:1.2,color:C.cafe,accent:C.caramelo,align:'right',valign:'top'});
+  }else{
+    ctx.fillStyle=C.areia;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=C.branco;ctx.globalAlpha=.55;ctx.lineWidth=1;for(let x=40;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}ctx.globalAlpha=1;
+    ctx.fillStyle=C.creme;ctx.beginPath();ctx.roundRect(W*0.42,60,W*0.58-70,H-120,24);ctx.fill();
+    ctx.fillStyle=C.cafe;ctx.font='500 58px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.caramelo;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,188,4,'right');
+    rich(ctx,c.t,{x:W*0.46,y:216,w:xr-W*0.46,h:100},{fam:'serif',max:40,min:28,lh:1.15,color:C.marrom,accent:C.caramelo,align:'right',valign:'top'});
+  }
+}
+
+function makeCanvas(kind,item,opt,scale){
+  let W,H;
+  if(kind==='cover'){W=1584;H=396;}else{W=1080;H=opt.fmt==='11'?1080:1350;}
+  const cv=document.createElement('canvas');cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
+  const ctx=cv.getContext('2d');ctx.scale(scale,scale);
+  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,Object.assign({},item,{ph:opt.ph||item.ph,pal:opt.pal||item.pal,fo:opt.fo||item.fo}),opt.st||item.st,W,H);
+  return cv;
+}
+
+/* ---------- salvar ---------- */
+let dlP=null;
+function getDl(){if(!dlP){dlP=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);}return dlP;}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600);}
+const blobOf=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+async function saveCanvas(cv,filename){
+  const blob=await blobOf(cv);
+  const dl=await getDl();
+  if(dl){
+    try{await dl.save({filename,data:blob});toast('Salvo!');return true;}
+    catch(e){const c=e&&e.code;if(c==='declined')return false;if(c==='rate_limited'){toast('Aguarde um instante e tente de novo');return false;}
+      if(c==='host_unavailable'||c==='unavailable'){toast('Abra no navegador para salvar');return false;}toast('Não deu para salvar agora');return false;}
+  }
+  try{const f=new File([blob],filename,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast('Pronto! Confira nas Fotos');return true;}}catch(e){if(e&&e.name==='AbortError')return false;}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Baixando…');return true;}
+  catch(e){toast('Segure o dedo na imagem e toque em Salvar');return false;}
+}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);toast('Legenda copiada');}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'Legenda copiada':'Não deu para copiar. Segure o dedo no texto');}
+}
+const SLUG={citacoes:'citacao',atitude:'atitude',eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'leveza',crescimento:'crescimento',datas:'datas'};
+const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
+
+/* ---------- miniaturas ---------- */
+const thumbCache=new Map();
+function thumb(p,fmt,st){
+  const k=[p.id,fmt,st,phOf(p),palOf(p),foOf(p),ver].join('|');
+  if(!thumbCache.has(k))thumbCache.set(k,makeCanvas('post',p,Object.assign(optsOf(p,fmt),{st}),0.3));
+  const src=thumbCache.get(k),cv=document.createElement('canvas');cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);return cv;
+}
+const styleOf={};
+const stOf=p=>styleOf[p.id]||p.st;
+const photoOf={};
+const phOf=p=>photoOf[p.id]||p.ph;
+const palOfM={},foOfM={};
+const palOf=p=>palOfM[p.id]||p.pal;const foOf=p=>foOfM[p.id]||p.fo;
+const optsOf=(p,fmt)=>({fmt,st:stOf(p),ph:phOf(p),pal:palOf(p),fo:foOf(p)});
+
+/* ---------- Posts ---------- */
+let filtro='tudo',fmt='45';
+const filtros=[['tudo','Tudo'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro']];
+const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
+function lista(){
+  if(filtro==='tudo')return POSTS;
+  if(filtro==='claros')return POSTS.filter(p=>!isDark(p));
+  if(filtro==='escuros')return POSTS.filter(isDark);
+  return POSTS.filter(p=>p.cat===filtro);
+}
+function renderFiltros(){
+  const el=document.getElementById('filtros');el.innerHTML='';
+  filtros.forEach(([k,n])=>{
+    const prev=filtro;filtro=k;const c=lista().length;filtro=prev;
+    const b=document.createElement('button');b.type='button';b.className='pill'+(k===filtro?' on':'');
+    b.textContent=n;const s=document.createElement('span');s.className='n';s.textContent=c;b.appendChild(s);
+    b.addEventListener('click',e=>{e.preventDefault();filtro=k;renderFiltros();renderGrid();});
+    el.appendChild(b);
+  });
+}
+function renderGrid(){
+  const g=document.getElementById('grid');g.innerHTML='';const L=lista();
+  document.getElementById('cnt').textContent=L.length+(L.length===1?' banner':' banners');
+  L.forEach((p,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='th'+(fmt==='11'?' sq':'');
+    b.setAttribute('aria-label',p.t.replace(/\*/g,''));
+    b.appendChild(thumb(p,fmt,stOf(p)));
+    const t=document.createElement('span');t.className='tag';t.textContent=CATS[p.cat].nome;b.appendChild(t);
+    b.addEventListener('click',()=>openFs(L,i));g.appendChild(b);
+  });
+}
+function segBind(id,get,set){
+  const el=document.getElementById(id);
+  const paint=()=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===get()));
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.f);paint();});
+  return paint;
+}
+segBind('fmtSeg',()=>fmt,v=>{fmt=v;renderGrid();});
+document.getElementById('salvarTodos').addEventListener('click',async()=>{
+  const L=lista();
+  for(let i=0;i<L.length;i++){
+    toast(`Salvando ${i+1} de ${L.length}…`);
+    const ok=await saveCanvas(makeCanvas('post',L[i],optsOf(L[i],fmt),1),fname(L[i],fmt,stOf(L[i])));
+    if(!ok){toast(`Parou no ${i+1} de ${L.length}`);return;}
+  }
+  toast('Todos salvos!');
+});
+
+/* ---------- Agenda ---------- */
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const PLANO=[];
+(function(){
+  const start=new Date(2026,10,30),end=new Date(2027,0,31);let w=0;
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+    const wd=d.getDay();if(![1,3,5].includes(wd))continue;
+    const k=iso(d);let id;
+    if(k==='2026-12-25')id='d1';else if(k==='2027-01-01')id='d2';
+    else id=wd===1?'q'+((w%15)+1):wd===3?(w%2===0?'e'+((w/2|0)%9+1):'a'+((w/2|0)%10+1)):(w%2===0?'o'+((w/2|0)%16+1):'h'+((w/2|0)%12+1));
+    PLANO.push({date:new Date(d),key:k,id,esp:id[0]==='d'});
+    if(wd===5)w++;
+  }
+})();
+function renderAgenda(){
+  const el=document.getElementById('agenda');el.innerHTML='';
+  const hoje=iso(new Date());let lastWeek=null;
+  const all=PLANO.map(x=>byId[x.id]);
+  PLANO.forEach((x,i)=>{
+    const monday=new Date(x.date);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+    const wk=iso(monday);
+    if(wk!==lastWeek){lastWeek=wk;
+      const h=document.createElement('div');h.className='sem';
+      const a=document.createElement('span');a.className='rot';a.textContent='Semana de '+monday.getDate()+' '+MESES[monday.getMonth()];
+      h.appendChild(a);el.appendChild(h);}
+    const p=byId[x.id];
+    const b=document.createElement('button');b.type='button';b.className='dia'+(x.key===hoje?' hj':'');
+    const dt=document.createElement('div');dt.className='dt';
+    const bb=document.createElement('b');bb.textContent=x.date.getDate();const sp=document.createElement('span');sp.textContent=DIAS[x.date.getDay()];
+    dt.append(bb,sp);
+    const tx=document.createElement('div');tx.className='tx';
+    const ct=document.createElement('div');ct.className='ct';ct.textContent=(x.key===hoje?'Hoje · ':'')+CATS[p.cat].nome+' · '+ESTILOS[stOf(p)];
+    if(x.esp){const e=document.createElement('span');e.className='esp';ct.appendChild(e);}
+    const fr=document.createElement('div');fr.className='fr';fr.textContent=p.t.replace(/\*/g,'');
+    tx.append(ct,fr);
+    b.append(dt,thumb(p,'45',stOf(p)),tx);
+    b.addEventListener('click',()=>openFs(all,i));
+    el.appendChild(b);
+  });
+}
+function proximo(){const h=iso(new Date());return PLANO.find(x=>x.key>=h)||PLANO[0];}
+function renderHoje(){
+  const x=proximo(),p=byId[x.id],el=document.getElementById('hoje');el.innerHTML='';
+  const d=x.date,isHoje=x.key===iso(new Date());
+  const tx=document.createElement('div');
+  const tt=document.createElement('div');tt.className='tt';tt.textContent=(isHoje?'Hoje':DIAS[d.getDay()]+', '+d.getDate()+' '+MESES[d.getMonth()])+' · '+CATS[p.cat].nome;
+  const ds=document.createElement('div');ds.className='ds';ds.textContent=p.t.replace(/\*/g,'').replace(/\n/g,' ');
+  tx.append(tt,ds);el.append(thumb(p,'45',stOf(p)),tx);
+  el.onclick=()=>openFs(PLANO.map(y=>byId[y.id]),PLANO.indexOf(x));
+}
+
+/* ---------- Capas ---------- */
+function renderCapas(){
+  const el=document.getElementById('capas');el.innerHTML='';
+  COVERS.forEach((c,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='capa';b.setAttribute('aria-label','Capa '+c.nome);
+    b.appendChild(makeCanvas('cover',c,{},0.5));b.addEventListener('click',()=>openFs(COVERS,i,'cover'));el.appendChild(b);
+  });
+}
+
+/* ---------- Tela cheia ---------- */
+const fs={list:[],i:0,kind:'post',fmt:'45'};
+const $=id=>document.getElementById(id);
+function openFs(list,i,kind){fs.list=list;fs.i=i;fs.kind=kind||'post';fs.fmt=fmt;$('fs').hidden=false;document.body.style.overflow='hidden';drawFs();}
+function closeFs(){$('fs').hidden=true;$('lupa').hidden=true;document.body.style.overflow='';}
+function drawFs(){
+  const it=fs.list[fs.i];$('fsCnt').textContent=(fs.i+1)+' de '+fs.list.length;
+  $('fs').scrollTop=0;
+  const isCover=fs.kind==='cover';
+  const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,optsOf(it,fs.fmt),1);
+  $('fsImg').src=cv.toDataURL('image/jpeg',.9);$('fsImg').alt=isCover?'Capa '+it.nome:it.t.replace(/\*/g,'');
+  fs.cv=cv;
+  $('fsFmt').hidden=isCover;$('fsCopiar').hidden=isCover;$('fsMais').hidden=isCover;
+  $('fsCat').textContent=isCover?'Capa do perfil · '+it.nome:CATS[it.cat].nome+' · '+ESTILOS[stOf(it)];
+  const cap=$('fsCap');cap.classList.remove('open');$('fsMais').textContent='+ Ver legenda completa';
+  cap.textContent=isCover?'Tamanho 1584 × 396. No LinkedIn: perfil, ícone de lápis na capa, enviar imagem.':fullCap(it);
+  const est=$('fsEst');est.innerHTML='';est.hidden=isCover;
+  if(!isCover)Object.keys(ESTILOS).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='pill'+(stOf(it)===k?' on':'');b.textContent=ESTILOS[k];
+    b.addEventListener('click',()=>{styleOf[it.id]=k;drawFs();refreshLists();});est.appendChild(b);
+  });
+  const co=$('fsCor');co.innerHTML='';co.hidden=isCover;
+  if(!isCover)Object.keys(PALS).forEach(k=>{const P=Object.assign({},BASE,PALS[k]);
+    const b=document.createElement('button');b.type='button';b.className='sw'+(palOf(it)===k?' on':'');b.title=PALS[k].nome;b.setAttribute('aria-label','Cor '+PALS[k].nome);
+    b.style.background=`linear-gradient(135deg,${P.cafe} 0 45%,${P.caramelo} 45% 70%,${P.creme} 70%)`;
+    b.addEventListener('click',()=>{palOfM[it.id]=k;drawFs();refreshLists();});co.appendChild(b);});
+  const fn=$('fsFon');fn.innerHTML='';fn.hidden=isCover||['nota','escrito'].includes(stOf(it));
+  if(!fn.hidden)Object.keys(FONTS).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='pill'+(foOf(it)===k?' on':'');b.textContent=FONTS[k].nome;b.style.fontFamily=FONTS[k].css+',serif';
+    b.addEventListener('click',()=>{foOfM[it.id]=k;drawFs();refreshLists();});fn.appendChild(b);});
+  const fo=$('fsFoto');fo.innerHTML='';fo.hidden=isCover||!FOTO_ST.includes(stOf(it));
+  if(!fo.hidden)FOTOS.forEach(f=>{
+    const b=document.createElement('button');b.type='button';b.className='ft'+(phOf(it)===f.k?' on':'');b.setAttribute('aria-label','Foto '+f.k.slice(1));
+    const im=document.createElement('img');im.src='fotos/'+f.k+'.jpg';im.alt='';im.loading='lazy';b.appendChild(im);
+    b.addEventListener('click',()=>{photoOf[it.id]=f.k;drawFs();refreshLists();});fo.appendChild(b);
+  });
+  paintFsFmt();
+}
+function nav(d){fs.i=(fs.i+d+fs.list.length)%fs.list.length;drawFs();}
+$('fsL').addEventListener('click',()=>nav(-1));$('fsR').addEventListener('click',()=>nav(1));
+$('fsX').addEventListener('click',closeFs);
+$('fsMais').addEventListener('click',()=>{const c=$('fsCap');const o=c.classList.toggle('open');$('fsMais').textContent=o?'Ver menos':'+ Ver legenda completa';});
+$('fsCopiar').addEventListener('click',()=>copy(fullCap(fs.list[fs.i])));
+$('fsSalvar').addEventListener('click',()=>{const it=fs.list[fs.i];saveCanvas(fs.cv,fs.kind==='cover'?`linkedin-capa-${it.nome.toLowerCase()}.png`:fname(it,fs.fmt,stOf(it)));});
+const paintFsFmt=segBind('fsFmt',()=>fs.fmt,v=>{fs.fmt=v;drawFs();});
+document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Escape'){if(!$('lupa').hidden){$('lupa').hidden=true;return;}closeFs();}if(e.key==='ArrowLeft')nav(-1);if(e.key==='ArrowRight')nav(1);});
+(function(){
+  const st=$('stage');let sx=0,sy=0,multi=false,t0=0;
+  st.addEventListener('touchstart',e=>{multi=e.touches.length>1;if(multi)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
+  st.addEventListener('touchmove',e=>{if(e.touches.length>1)multi=true;},{passive:true});
+  st.addEventListener('touchend',e=>{
+    if(multi||e.changedTouches.length!==1)return;
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){nav(dx<0?1:-1);}
+  },{passive:true});
+  $('fsImg').addEventListener('click',()=>{const l=$('lupa');$('lupaImg').src=$('fsImg').src;$('lupaImg').alt=$('fsImg').alt;l.classList.remove('big');l.hidden=false;l.scrollTop=0;l.scrollLeft=0;});
+  $('lupaImg').addEventListener('click',e=>{const l=$('lupa');const big=!l.classList.contains('big');
+    const rx=e.offsetX/e.target.clientWidth,ry=e.offsetY/e.target.clientHeight;l.classList.toggle('big',big);
+    if(big){requestAnimationFrame(()=>{const im=$('lupaImg');l.scrollLeft=im.clientWidth*rx-l.clientWidth/2;l.scrollTop=im.clientHeight*ry-l.clientHeight/2;});}});
+  $('lupaX').addEventListener('click',()=>{$('lupa').hidden=true;});
+})();
+
+/* ---------- Criar ---------- */
+let fmtC='45';
+const fEst=$('fEst');Object.keys(ESTILOS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=ESTILOS[k];fEst.appendChild(o);});
+FOTOS.forEach((f,i)=>{const o=document.createElement('option');o.value=f.k;o.textContent=f.eu?'Sua foto '+f.k.slice(2):'Foto '+(i-2)+(f.tone==='escuro'?' (escura)':' (clara)');$('fFoto').appendChild(o);});
+Object.keys(PALS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=PALS[k].nome;$('fPal').appendChild(o);});
+Object.keys(FONTS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=FONTS[k].nome;$('fFo').appendChild(o);});
+$('fNome').value=cfg.nome;$('fLi').value=cfg.li;$('fCargo').value=cfg.cargo;
+function custom(){return {id:'x',cat:$('fCat').value,t:$('fFrase').value.trim()||'Escreva a sua *frase*',n:1,st:fEst.value,ph:$('fFoto').value,pal:$('fPal').value,fo:$('fFo').value};}
+function drawPrev(){
+  const p=custom(),cv=$('prev');const H=fmtC==='11'?1080:1350;cv.width=1080;cv.height=H;
+  drawPost(cv.getContext('2d'),p,p.st,1080,H);
+}
+['fFrase','fCat','fEst','fFoto','fPal','fFo'].forEach(id=>$(id).addEventListener('input',drawPrev));
+let cfgT;
+['fNome','fCargo','fLi'].forEach(id=>$(id).addEventListener('input',()=>{
+  cfg.nome=$('fNome').value.trim()||'Seu nome';cfg.cargo=$('fCargo').value.trim();cfg.li=$('fLi').value.trim();store.set('nome2',cfg.nome);store.set('cargo2',cfg.cargo);store.set('li',cfg.li);
+  drawPrev();clearTimeout(cfgT);cfgT=setTimeout(()=>{ver++;thumbCache.clear();refreshLists();renderCapas();},400);
+}));
+segBind('fmtCriar',()=>fmtC,v=>{fmtC=v;drawPrev();});
+$('salvarCriar').addEventListener('click',()=>{const p=custom();saveCanvas($('prev'),`linkedin-minha-frase-${p.st}-${fmtC==='11'?'1x1':'4x5'}.png`);});
+
+/* ---------- rotas ---------- */
+const VIEWS=['inicio','agenda','posts','capas','criar'];
+function refreshLists(){renderGrid();renderAgenda();renderHoje();}
+function route(){
+  let v=(location.hash||'').slice(1);if(!VIEWS.includes(v))v='inicio';
+  VIEWS.forEach(n=>{$('v-'+n).hidden=n!==v;});
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+async function boot(){
+  try{
+    await Promise.race([Promise.all([
+      document.fonts.load('500 40px "Cormorant Garamond"'),document.fonts.load('italic 500 40px "Cormorant Garamond"'),
+      document.fonts.load('300 40px Jost'),document.fonts.load('500 40px Caveat'),document.fonts.load('400 40px Anton'),document.fonts.load('700 40px Jost'),document.fonts.load('500 40px "Playfair Display"'),document.fonts.load('italic 500 40px "Playfair Display"'),document.fonts.load('400 40px "DM Serif Display"'),document.fonts.load('italic 400 40px "DM Serif Display"'),document.fonts.load('400 40px Fraunces'),document.fonts.load('italic 400 40px Fraunces'),document.fonts.load('500 40px "Bodoni Moda"'),document.fonts.load('italic 500 40px "Bodoni Moda"'),document.fonts.load('400 40px "Special Elite"'),loadFotos(),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]),
+      new Promise(r=>setTimeout(r,6000))]);
+  }catch(e){}
+  renderFiltros();refreshLists();renderCapas();drawPrev();route();
+}
+route();boot();
+})();
+</script>
+</body></html>

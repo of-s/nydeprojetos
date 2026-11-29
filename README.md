@@ -9,6 +9,7 @@ Um repositório para todos os trabalhos da NYDE Creative. Cada trabalho fica num
 | Nathalia Matos Lash Design · manual da marca | https://of-s.github.io/nydeprojetos/nathalia-matos/ |
 | Ensina Banco · posts de dezembro | https://of-s.github.io/nydeprojetos/ensina-banco/ |
 | Oásis Prata · app da marca | https://of-s.github.io/nydeprojetos/oasis-prata/ |
+| Stephany Guimarães · Studio LinkedIn | https://of-s.github.io/nydeprojetos/stephany-linkedin/ |
 | Penteadeiras Coutinho · manual da marca | https://of-s.github.io/nydeprojetos/penteadeiras-coutinho/ |
 
 ## Estrutura
@@ -22,6 +23,7 @@ Um repositório para todos os trabalhos da NYDE Creative. Cada trabalho fica num
 - `ensina-banco/`: posts de dezembro da Ensina Banco (PNGs em `img/`, zips em `dl/`).
 - `penteadeiras-coutinho/`: identidade da Penteadeiras Coutinho (manual com todos os arquivos em `dl/`; código que gera tudo no repositório of-s/nyde, pasta `penteadeiras-coutinho/identidade/scripts/`).
 - `oasis-prata/`: app da marca da Oásis Prata (arquivos em `dl/`; código que gera tudo em `oasis-prata/codigo/`).
+- `stephany-linkedin/`: Studio LinkedIn da Stephany (app de posts, fotos em `fotos/`; código fonte em of-s/nyde, pasta `linkedin/`).
 - `skills/`: skills do Claude (criação de logos e menu de animações). O `criacao-de-logos.zip` é o pacote para instalar no Claude (Configurações › Skills).
 
 ## Novo trabalho
