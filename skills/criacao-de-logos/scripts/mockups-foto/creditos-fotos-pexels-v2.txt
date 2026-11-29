@@ -1,0 +1,14 @@
+Mockups com foto real (v2) - fotos gratuitas do Pexels (licença Pexels: uso livre, crédito opcional)
+Baixar pelo ID: https://images.pexels.com/photos/ID/pexels-photo-ID.jpeg?w=1600  (salvar em ../stock2/px-ID.jpg)
+11075707  caneca branca                       -> caneca
+6312177   dupla de canecas (Katrin Bolovtsova) -> canecas-dupla (logo + monograma)
+4466420   cartões pretos em pé                -> cartoes-pretos (hot stamping branco, modo 'scr')
+6193318   caderno espiral (Katrin Bolovtsova)  -> caderno-espiral
+8489953   cartões sobre pedras hexagonais     -> cartoes-pedra
+8489955   cartões no fundo preto              -> cartoes-fundo-preto
+8947692   bloco e bandeja de cortiça (Kaboompics) -> bloco-cortica
+8947763   bloco com flores secas (Kaboompics)  -> bloco-flores
+8490370   sacola kraft com prendedor          -> sacola-kraft
+9869067   ecobag (o selo "b" original é apagado com inpaint) -> ecobag
+Modos: 'ink' (impressão que multiplica e mantém o brilho/textura), 'scr' (claro sobre papel escuro), cyl() (logo curvada na caneca).
+Depois: cortar em 4:5 (1080x1350), dupla de canecas em 1:1.

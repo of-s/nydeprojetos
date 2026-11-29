@@ -56,6 +56,13 @@ for f in sorted(os.listdir(A + 'mockups')):
     if f.endswith('.jpg') and 'painel' not in f:
         posts.append(dict(f=put(A + 'mockups/' + f), t='img', r='1/1', c='mockfoto', n='Mockup com foto · ' + f[12:-4].replace('-', ' '),
             cap='A marca em todo lugar ✨\nA NYDE Creative aplicada na vida real.' + CTA))
+PXN = {'bloco-cortica': 'Bloco na bandeja de cortiça', 'bloco-flores': 'Bloco com flores secas', 'caderno-espiral': 'Caderno espiral', 'caneca': 'Caneca',
+       'canecas-dupla': 'Dupla de canecas', 'cartoes-fundo-preto': 'Cartões no fundo preto', 'cartoes-pedra': 'Cartões na pedra', 'cartoes-pretos': 'Cartões pretos com hot stamping',
+       'ecobag': 'Ecobag', 'sacola-kraft': 'Sacola kraft'}
+for f in sorted(os.listdir(A + 'mockups-px')):
+    k = f[15:-4]
+    posts.append(dict(f=put(A + 'mockups-px/' + f), t='img', r='1/1' if k == 'canecas-dupla' else '4/5', c='mockpx', n='Mockup foto real · ' + PXN.get(k, k),
+        cap='Do papel para a vida real ✨\nA NYDE Creative em cada detalhe: papelaria, embalagem e presença de marca.' + CTA))
 # ---------- PROJETOS (portfólio para o feed da NYDE) ----------
 from PIL import Image
 R0 = '/home/user/nydeprojetos/'
@@ -92,7 +99,7 @@ proj('ppc', pcd, [x for x in L(pcd) if 'brandboard' in x], lambda i, f: f'Brand 
 proj('ppc', pcd, [x for x in L(pcd) if '-foto-' in x], lambda i, f: 'Mockup com foto · ' + f.split('-foto-')[1][:-4].replace('-', ' '), capP)
 proj('pstory', pcd, [x for x in L(pcd) if x.startswith('story-')], lambda i, f: 'Story Penteadeiras · ' + f[9:-4].replace('-', ' '), None)
 
-CATN_EXTRA = {'pwmi': 'Projeto · WMI Beachwear', 'pnat': 'Projeto · Nathalia Matos', 'ppc': 'Projeto · Penteadeiras Coutinho', 'pstory': 'Projeto · Stories', 'lanc': 'Lançamento', 'carlogo': 'Carrossel · Criação de logo', 'carmarca': 'Carrossel · Marca com vídeos', 'mockdes': 'Mockups · Estúdio', 'mockfoto': 'Mockups · Foto real'}
+CATN_EXTRA = {'pwmi': 'Projeto · WMI Beachwear', 'pnat': 'Projeto · Nathalia Matos', 'ppc': 'Projeto · Penteadeiras Coutinho', 'pstory': 'Projeto · Stories', 'lanc': 'Lançamento', 'carlogo': 'Carrossel · Criação de logo', 'carmarca': 'Carrossel · Marca com vídeos', 'mockdes': 'Mockups · Estúdio', 'mockfoto': 'Mockups · Foto real', 'mockpx': 'Mockups · Fotos reais (novos)'}
 
 # ---------- VÍDEOS ----------
 vids = []
@@ -154,7 +161,7 @@ cores = [['Névoa', '#F7F7F5', 'Fundo claro principal'], ['Osso', '#ECEBE8', 'Fu
 VET = [dict(g='Logo e versões', it=[dict(f=x['svg'], n=x['n'], x='SVG') for s in M for x in s['it'] if x.get('svg')])]
 
 # ---------- AGENDA (30 dias) ----------
-feedp = [p for p in posts if p['c'] in ('lanc', 'feed')]; extras = [p for p in posts if p['c'] in ('mockdes', 'mockfoto')] + [v for v in vids if v['c'] == 'feed45']
+feedp = [p for p in posts if p['c'] in ('lanc', 'feed')]; extras = [p for p in posts if p['c'] in ('mockpx', 'mockdes', 'mockfoto')] + [v for v in vids if v['c'] == 'feed45']
 reels = [v for v in vids if v['c'] in ('som', 'logo')]
 PLAN = []; d0 = datetime.date(2026, 11, 30); SPECIAL = {}
 for i in range(30):
@@ -203,7 +210,7 @@ for a, b in R:
 # categorias novas dos posts e dos vídeos
 s = s.replace("const CATN={tudo:'Tudo',posteres:'Pôsteres',", "const CATN={tudo:'Tudo',posteres:'Pôsteres'," + ','.join(f"{k}:'{v}'" for k, v in CATN_EXTRA.items()) + ",")
 s = s.replace("const cats=['tudo','feed','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']",
-              "const cats=['tudo','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']")
+              "const cats=['tudo','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockpx','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']")
 s = s.replace("const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':'4/5';", "const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':(x.r||'4/5');")
 s = re.sub(r"const G=\[\['som','Reels com som'.*?\]\];",
   "const G=[['proj','Projetos de clientes','Reels dos cases para postar no feed da NYDE.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['feed45','Vídeos para o feed · 4:5','No tamanho certo do feed, com som.'],['logo','Logo em movimento · 9:16','Para stories e reels. Sem som: escolha a música no Instagram.']];", s, count=1, flags=re.S)
