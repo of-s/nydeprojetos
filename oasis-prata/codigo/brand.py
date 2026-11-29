@@ -82,8 +82,9 @@ for nm, col in [('preto', C['preto']), ('branco', C['branco']), ('prata', C['pra
     g = g.replace(f'translate(0.0 {S*.1:.1f})', f'translate({(S - w)/2:.1f} {S*.1:.1f})')
     save(f'monograma-{nm}', svg(S, S, g), 2048, transparent=True)
 # 5. Avatar / ícones / favicon
-def mono_circle(S, bg, fg, scale=.56, shape='circle'):
+def mono_circle(S, bg, fg, scale=.56, shape='circle', reforco=0):
     h = S * scale; g, w = mono_g(fg, 0, 0, h)
+    if reforco: g = g.replace('fill-rule="evenodd"', f'fill-rule="evenodd" stroke="{fg}" stroke-width="{reforco}" stroke-linejoin="round"')
     g = g.replace('translate(0.0 0.0)', f'translate({(S - w)/2 - S*.01:.1f} {(S - h)/2:.1f})')
     sh = f'<circle cx="{S/2}" cy="{S/2}" r="{S/2}" fill="{bg}"/>' if shape == 'circle' else f'<rect width="{S}" height="{S}" rx="{S*.22}" fill="{bg}"/>'
     return svg(S, S, sh + g)
@@ -91,8 +92,8 @@ save('avatar-preto', mono_circle(1080, C['preto'], C['branco']), 1080, transpare
 save('avatar-osso', mono_circle(1080, C['osso'], C['preto']), 1080, transparent=True)
 save('icone-preto', mono_circle(1024, C['preto'], C['branco'], .6, 'sq'), 1024, transparent=True)
 save('icone-osso', mono_circle(1024, C['osso'], C['preto'], .6, 'sq'), 1024, transparent=True)
-for px in (32, 180, 512):
-    save(f'favicon-{px}', mono_circle(512, C['preto'], C['branco'], .66, 'sq'), px, transparent=True)
+for px, rf in ((32, 110), (180, 30), (512, 12)):
+    save(f'favicon-{px}', mono_circle(512, C['preto'], C['branco'], .66, 'sq', rf), px, transparent=True)
 # Selo: anel + texto circular + Á
 def selo(S, bg, fg):
     r = S * .4; body = f'<circle cx="{S/2}" cy="{S/2}" r="{S/2}" fill="{bg}"/><circle cx="{S/2}" cy="{S/2}" r="{S*.47}" fill="none" stroke="{fg}" stroke-width="{S*.004}"/>'
