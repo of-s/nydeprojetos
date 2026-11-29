@@ -24,15 +24,15 @@ CSS += r'''
 /* ---- v5: Início ---- */
 body.ini .top{display:none}
 .ini-v{position:relative;min-height:calc(100vh - 84px);padding:34px 0 26px}
-.ini-v::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/padrao-wmi.png) 0 0/150px 150px repeat;opacity:.06}
+.ini-v{position:relative}.ini-v>*{position:relative;z-index:1}.ini-v>.pat{position:absolute;inset:0;z-index:0;pointer-events:none}.pat img{position:absolute;width:34px;height:auto;opacity:.12}
 body.ini{background:radial-gradient(120% 60% at 50% -6%,#FFFDFB 0%,rgba(255,253,251,0) 60%),linear-gradient(180deg,#F8F5F2 0%,#F6F2EE 46%,#EFEAE4 100%) fixed}
 .porNyde{display:flex;flex-direction:column;align-items:center;gap:10px}
 .porNyde .rot{font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}
 .porNyde img{width:110px;height:auto}
 .fio{width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7;margin:12px auto 0}
 .ihero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:16px 0 18px}
-.lw{position:relative;padding:10px}.lw::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(closest-side,rgba(7,145,170,.22),rgba(7,145,170,0) 72%)}
-.lw img{position:relative;width:176px;max-width:52vw;border-radius:50%;filter:drop-shadow(0 10px 22px rgba(22,51,74,.22))}
+.lw{position:relative;padding:10px}.lw::before{content:"";position:absolute;inset:-64px;border-radius:50%;background:radial-gradient(closest-side,#F6F2EE 0,#F6F2EE 70%,rgba(246,242,238,0) 100%)}.lw::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:radial-gradient(closest-side,rgba(7,145,170,.18),rgba(7,145,170,0) 80%)}
+.lw img{position:relative;z-index:1;width:176px;max-width:52vw;border-radius:50%;filter:drop-shadow(0 10px 22px rgba(22,51,74,.22))}
 .bv{font:500 25px/1.2 var(--display);margin-top:20px;white-space:nowrap}.bv i{color:var(--gold)}
 .ihero .sub{max-width:270px;margin:8px auto 0;color:var(--mute);font-size:13px}
 .igr{display:grid;grid-template-columns:1fr 1fr;gap:13px;max-width:520px;margin:0 auto}
@@ -51,11 +51,14 @@ body.ini{background:radial-gradient(120% 60% at 50% -6%,#FFFDFB 0%,rgba(255,253,
 .vi .nm{font-size:12.5px;line-height:1.25;min-width:0;overflow-wrap:anywhere}.vi .bg{font:500 9.5px var(--body);letter-spacing:.08em;color:#fff;background:var(--c);border-radius:6px;padding:2px 6px;flex:none}
 .vg{margin-top:16px}.vg .gl{font:500 11px var(--body);letter-spacing:.2em;text-transform:uppercase;margin:0 0 9px;display:flex;gap:8px;align-items:center}
 .kt.hid,.th.hid,.vi.hid,.g2>div.hid{display:none}
+.chip.on{background:linear-gradient(135deg,#0791AA,#1E4B68);border-color:#0791AA;color:#fff}.chip{font:inherit;font-size:13px}
+.vm{overflow:hidden;touch-action:none}.vm img,.vm .kbg{will-change:transform;transform-origin:center center}
+.grp>.grid{margin-top:12px}[data-mgrp][hidden]{display:none}
 '''
 
 # ---------- JS ----------
 JS = rep(JS, "const CATN={conteudo:'Conteúdo',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};",
- "const CATN={feed:'Feed da marca',posteres:'Pôsteres',conteudo:'Conteúdo',humor:'Humor',datas:'Datas',estilos:'Estilos',stories:'Stories',destaques:'Destaques',mockups:'Mockups',som:'Reels',logo:'Logo em movimento',feed45:'Logo 4:5',antes:'Antes e depois'};\n"
+ "const CATN={feed:'Feed da marca',posteres:'Pôsteres','pos-colecao':'Pôsteres · coleção','pos-foto':'Pôsteres · com foto','pos-frase':'Pôsteres · frase','pos-data':'Pôsteres · data',conteudo:'Conteúdo',humor:'Humor',datas:'Datas',estilos:'Estilos',stories:'Stories',destaques:'Destaques',mockups:'Mockups',som:'Reels',logo:'Logo em movimento',feed45:'Logo 4:5',antes:'Antes e depois'};\n"
  "const LIM=8;function maisBtn(n,key){return n>LIM?`<button class=\"mais\" data-more=\"${key}\">+ ver todas (${n})</button>`:''}\n"
  "function bindMais(){app.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const k=b.dataset.more;app.querySelectorAll('[data-grp=\"'+k+'\"] .hid').forEach(e=>e.classList.remove('hid'));b.remove()})}")
 # legenda recolhida com "+"
@@ -66,10 +69,12 @@ JS = rep(JS, "if($('#vmore'))$('#vmore').onclick=e=>{$('#vtx').classList.add('op
 JS = rep(JS, "const media=it.t==='vid'?", "const media=it.t==='file'?`<div class=\"kbg\" style=\"background:#1E4B68;color:#fff;flex-direction:column;gap:8px;text-align:center\"><b style=\"font:400 26px var(--display)\">${E(it.f.split('.').pop().toUpperCase())}</b><small>${E(it.n)}</small></div>`:it.t==='vid'?")
 JS = rep(JS, "it.t==='vid'?'Salvar vídeo':'Salvar na galeria'", "it.t==='vid'||it.t==='file'?'Salvar vídeo':'Salvar na galeria'")
 # agenda: datas especiais da WMI
+JS = rep(JS, "let x0=null;const m=$('#vm');m.ontouchstart=e=>{x0=e.touches[0].clientX};m.ontouchend=e=>{if(x0===null||VL.length<2)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50){VI=(VI+(dx<0?1:-1)+VL.length)%VL.length;drawV()}x0=null}}", "zoomable($('#vm'))}")
+JS = rep(JS, "Dica: no Safari, segure o dedo na imagem e toque em Salvar na Fotos.", "Dica: use dois dedos ou dois toques para ampliar. No Safari, segure o dedo na imagem para salvar.")
 JS = rep(JS, "const SPECIAL={'24/12':1,'25/12':1,'31/12':1,'01/01':1};", "const SPECIAL={'29/11':1,'01/12':1,'18/12':1,'20/12':1,'21/12':1,'24/12':1,'28/12':1,'31/12':1,'01/01':1};")
 # posts: categorias da WMI, grupos grandes com "+ ver todas"
 JS = rep(JS, "const cats=['conteudo','natal','anonovo','estilos','carrossel','stories','feed'];", "const cats=['feed','posteres','conteudo','humor','datas','estilos','stories','destaques','mockups'];")
-JS = rep(JS, "let PF='conteudo';", "let PF='feed';")
+JS = rep(JS, "let PF='conteudo';", "let PF='tudo';")
 JS = rep(JS, "const r=PF==='stories'?'9/16':'4/5';", "const r=(PF==='stories'||PF==='destaques')?'9/16':'4/5';")
 JS = rep(JS, "${list.length} ${PF==='stories'?'stories':'artes'}${PF==='carrossel'?' · poste na ordem, juntos':''}${PF==='conteudo'?' · uma por dia, de 29/11 a 31/12':''}",
  "${list.length} ${PF==='stories'?'stories':PF==='destaques'?'capas':'artes'}${PF==='posteres'?' · a ordem está na Agenda':''}${PF==='datas'?' · poste no dia marcado':''}")
@@ -86,6 +91,9 @@ JS = rep(JS, "<p class=\"cap1\">${E(x.n)}</p></div>`).join('')}</div></div>`}).j
 # marca
 JS = rep(JS, '<img src="dl/nathalia-matos-logo-principal-premium.svg" alt="Nathalia Matos Lash Design">', '<img src="dl/wmibeachwear-logo-profundo.svg" alt="WMI Beachwear">')
 JS = rep(JS, "['cores','Cores'],['fontes','Fontes'],['papelaria','Papelaria'],['regras','Regras']", "['cores','Cores'],['fontes','Fontes'],['papelaria','Papelaria'],['vetores','Vetores'],['regras','Regras']")
+JS = rep(JS, '<div class="jump">${[...M.map', '<div class="jump chips" id="mchips">${[[\'tudo\',\'Tudo\'],...M.map')
+JS = rep(JS, '`<a class="chip" href="#marca" data-j="${id}">${n}</a>`', '`<button type="button" class="chip" data-j="${id}">${n}</button>`')
+JS = rep(JS, "app.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById('m-'+a.dataset.j);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-70,behavior:'smooth'})});", "app.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();MF=a.dataset.j;marcaF()});marcaF();")
 JS = rep(JS, "`<div class=\"grp\" id=\"m-${s.id}\"><h2>${s.n}</h2><p>${E(s.d)}</p><div class=\"kg\">${s.it.map((x,i)=>`<button class=\"kt\" data-s",
  "`<div class=\"grp\" id=\"m-${s.id}\" data-grp=\"m${si}\"><div class=\"gh\"><h2>${s.n}</h2><span class=\"gc\">${s.it.length}</span></div><p>${E(s.d)}</p><div class=\"kg\">${s.it.map((x,i)=>`<button class=\"kt${i>=9?' hid':''}\" data-s")
 JS = rep(JS, "<span>${E(x.n)}</span></button>`).join('')}</div></div>`).join('')}", "<span>${E(x.n)}</span></button>`).join('')}</div>${s.it.length>9?`<button class=\"mais\" data-more=\"m${si}\">+ ver todas (${s.it.length})</button>`:''}</div>`).join('')}")
@@ -107,12 +115,13 @@ JS = rep(JS, "app.querySelectorAll('[data-pdf]').forEach(b=>b.onclick=()=>saveOn
  " app.innerHTML=`<section class=\"view wrap ini-v\"><div class=\"porNyde\"><span class=\"rot\">identidade criada por</span><img src=\"dl/nyde-logo-preto.svg\" alt=\"NYDE Creative\"></div><div class=\"fio\"></div>\n"
  " <div class=\"ihero\"><div class=\"lw\"><img src=\"dl/wmibeachwear-logo-redonda.png\" alt=\"WMI Beachwear\"></div><div class=\"bv\">Bem-vinda à <i>sua marca</i></div><p class=\"sub\">Tudo o que criamos para a WMI, num lugar só. Toque para explorar.</p></div>\n"
  " <div class=\"igr\">${B.map(([v,t,d])=>`<a class=\"ib\" href=\"#${v}\"><span class=\"ch\"><svg viewBox=\"0 0 24 24\">${IC[v]}</svg></span><span class=\"tt\">${t}</span><span class=\"ds\">${d}</span></a>`).join('')}</div>\n"
- " <div class=\"inum\"><span><b>${DATA.PLAN.length}</b>dias</span><span><b>${DATA.posts.length}</b>artes</span><span><b>${DATA.vids.length}</b>vídeos</span></div></section>`}")
+ " <div class=\"inum\"><span><b>${DATA.PLAN.length}</b>dias</span><span><b>${DATA.posts.length}</b>artes</span><span><b>${DATA.vids.length}</b>vídeos</span></div></section>`;requestAnimationFrame(padraoInicio)}")
 # rotas: abre no Início
 JS = rep(JS, "const V={agenda,posts,videos,marca};", "const V={inicio,agenda,posts,videos,marca};")
 JS = rep(JS, "function route(){const v=(location.hash||'#agenda').slice(1);const f=V[v]||agenda;document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===(V[v]?v:'agenda')));",
  "function route(){const v=(location.hash||'#inicio').slice(1);const f=V[v]||inicio;document.body.classList.toggle('ini',f===inicio);document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===(V[v]?v:'inicio')));")
 JS = JS.replace("nathalia-matos-identidade.zip", "wmibeachwear-identidade.zip")
+JS = rep(JS, '/* ---------- rotas ---------- */', open(HERE + '/app_v5.js').read() + '/* ---------- rotas ---------- */')
 assert 'nathalia' not in JS.lower(), [l for l in JS.split('\n') if 'nathalia' in l.lower()]
 
 TAB = lambda v, n, svg: f'<a href="#{v}" data-v="{v}"><svg viewBox="0 0 24 24">{svg}</svg><span>{n}</span></a>'

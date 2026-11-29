@@ -10,7 +10,8 @@ H = '#wmibeachwear #modapraia #biquini #verao2026'
 FILES = []
 def put(src, name=None):
     name = name or os.path.basename(src); dst = DL + name
-    if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src): shutil.copy(src, dst)
+    import filecmp
+    if not os.path.exists(dst) or not filecmp.cmp(src, dst, shallow=False): shutil.copy(src, dst)
     if name not in FILES: FILES.append(name)
     return name
 def poster(mp4name, at=2.0):
@@ -35,11 +36,14 @@ posts = []
 FEEDN = ['Padrão', 'Símbolo', 'Logo', 'Cartões', 'Copos', 'Fachada', 'Tag', 'Foto e frase', 'Totem', 'Paleta', 'Tipografia', 'Papelaria']
 for i, n in enumerate(['01-padrao', '02-simbolo', '03-logo', '04-cartoes', '05-copos', '06-fachada', '07-tag', '08-foto-frase', '09-totem', '10-paleta', '11-tipografia', '12-papelaria']):
     posts.append(dict(f=k('post-' + n), t='img', r='4/5', c='feed', n='Arte ' + str(i + 1) + ' · ' + FEEDN[i],
-                      cap='A nova fase da WMI Beachwear ☀️\nUma marca com cara de verão em cada detalhe.\n\n🛍️ Toque no link da bio e conheça a coleção.\n\n' + H + ' #novamarca'))
+                      cap='A WMI Beachwear tá de cara nova ☀️\nUma marca com cara de verão em cada detalhe.\n\n🛍️ Toca no link da bio e vem conhecer a coleção.\n\n' + H + ' #novamarca'))
 LEG = {x['n']: x for x in json.load(open(W + 'legendas.json'))}
+# Pôsteres divididos por tema (nunca um balde de 60): data, frase, com foto (lifestyle: amigas, praia, coco) e coleção (peças e cores)
+POS_DATA = {6, 12, 14, 33}; POS_FRASE = {11, 29, 40, 50, 53, 56, 58, 60}; POS_FOTO = {9, 32, 35, 37, 41, 51, 52, 54, 55, 57, 59}
+def PCAT(n): return 'pos-data' if n in POS_DATA else 'pos-frase' if n in POS_FRASE else 'pos-foto' if n in POS_FOTO else 'pos-colecao'
 for n in range(1, 61):
     f = put(W + f'posters/wmi-poster-{n:02d}.jpg', f'wmibeachwear-poster-{n:02d}.jpg')
-    posts.append(dict(f=f, t='img', r='4/5', c='posteres', n=f'{n:02d} · ' + LEG[n]['titulo'], cap=FIX(LEG[n]['legenda'])))
+    posts.append(dict(f=f, t='img', r='4/5', c=PCAT(n), n=f'{n:02d} · ' + LEG[n]['titulo'], cap=FIX(LEG[n]['legenda'])))
 for x in NOV:
     if x['c'] in ('conteudo', 'humor', 'datas', 'estilos', 'stories'):
         posts.append(dict(f=novo(x['id']), t='img', r='9/16' if x['k'] == 's' else '4/5', c=x['c'], n=x['n'], cap=x.get('cap'), tip=x.get('tip'), d=x.get('d')))
@@ -52,17 +56,23 @@ for tom in ['areia', 'turquesa']:
 MOCK = [('r-tag.jpg', 'Tag no linho'), ('r-tote.jpg', 'Ecobag'), ('r-cards.jpg', 'Cartões de visita'), ('r-paper.jpg', 'Cartão "obrigada" nas pedras'), ('r-poster.jpg', 'Pôster na parede')]
 for f, n in MOCK:
     posts.append(dict(f=put(BB + f, 'wmibeachwear-mockup-' + f[2:]), t='img', r='4/5', c='mockups', n='Mockup · ' + n,
-                      cap='A marca na vida real ☀️\n' + n + ' com a nova identidade da WMI.\n\n🛍️ Toque no link da bio e conheça a coleção.\n\n' + H + ' #identidadevisual'))
+                      cap='A marca na vida real ☀️\n' + n + ' com a identidade nova da WMI.\n\n🛍️ Toca no link da bio e vem conhecer a coleção.\n\n' + H + ' #identidadevisual'))
 posts.append(dict(f=put(NOVO + 'wmibeachwear-antes-depois-logo.jpg'), t='img', r='4/5', c='feed', n='Antes e depois da logo',
-                  cap='Nova fase, mesma essência 💙\nA WMI Beachwear ganhou uma identidade nova, mais leve e com cara de verão.\n\nConta pra gente: o que achou?\n\n' + H + ' #novamarca'))
+                  cap='Nova fase, mesma essência 💙\nA WMI Beachwear ganhou uma identidade nova, mais leve e com a cara do verão.\n\nConta pra gente: o que você achou?\n\n' + H + ' #novamarca'))
 
 # ---------- VÍDEOS ----------
 vids = []
+RB = '\n\n🛍️ Toca no link da bio pra garantir o seu. A gente envia pra todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #reels'
+ARR = 'Arrasta pro lado e escolhe o seu ☀️👉\nMinimal Black, Argola Off White, Balconet Turquesa, Tomara que Caia Royal… qual tem a sua cara?\n\nComenta aqui qual você levaria 👇'
+RC = {'roleta': 'Qual biquíni tem a sua cara? ☀️\nA roleta parou no Tomara que Caia Argola Royal… mas escolher um só é difícil, né? 😅\n\nComenta aqui onde a roleta devia parar 👇', 'vitrine': ARR, 'arraste-mao': ARR, 'arraste': ARR,
+      'celular': 'Seu próximo biquíni tá a um toque ☀️📱\nEscolhe o modelo, a cor e o tamanho e pronto: vai direto pra sacola.', 'teclado': 'Disca o seu verão ☎️☀️\nDo Minimal Black ao Pink Neon: qual número é o seu?\n\nComenta aqui o número do seu favorito 👇',
+      'grade': 'Um verão inteiro em 17 segundos ☀️🌊\nCada peça pensada pra valorizar o seu corpo nos dias de sol.\n\nQual é a sua favorita? Comenta aqui 👇', 'acelera-fotos': 'Uma marca, muitas meninas e um verão só ☀️\nVem conhecer a coleção completa da WMI Beachwear.', 'suave': 'Devagar, no ritmo da maré 🌊\nA Summer Collection da WMI pra curtir cada dia de sol.'}
+def RCAP(f): return RC[f.replace('wmibeachwear-reel-', '').replace('.mp4', '')] + RB
 RL = [x for x in json.load(open(W + 'legendas-reels.json'))]
 GI = json.loads(re.search(r'^const I=(\[.*\]);$', open(W + 'galeria.html' if os.path.exists(W + 'galeria.html') else W + 'index.html').read(), re.M).group(1))
 for x in [g for g in GI if g['g'] == 'reels']:
     fn = x['src'].split('/')[-1].split('?')[0]; f = put(W + 'reels/' + fn, fn.replace('wmi-', 'wmibeachwear-'))
-    vids.append(dict(f=f, t='vid', poster=poster(f, 1.2 if 'grade' not in f else 1.5), r='9/16', c='som', n=x['nome'].replace('Reel ', ''), cap=FIX(x['cap']), tip='Com som próprio, sem direitos autorais.'))
+    vids.append(dict(f=f, t='vid', poster=poster(f, 1.2 if 'grade' not in f else 1.5), r='9/16', c='som', n=x['nome'].replace('Reel ', ''), cap=RCAP(f), tip='Com som próprio, sem direitos autorais.'))
 AN = [('mar', 'Mar ilustrado'), ('modelo', 'Milena no mar'), ('onda', 'Onda'), ('sol', 'Sol nascendo'), ('brilho', 'Brilho'), ('cascata', 'Cascata'), ('traco', 'Traço'), ('mono', 'Monograma')]
 for a, n in AN:
     f = k(f'logo-animado-{a}-story', 'mp4'); vids.append(dict(f=f, t='vid', poster=poster(f, 3), r='9/16', c='logo', n=n + ' · 9:16', tip='Sem som: escolha a música no Instagram.'))
@@ -76,7 +86,7 @@ for a, n in AN:
         f = k(f'logo-animado-{a}-transparente-{c}', 'webm')
         vids.append(dict(f=f, t='file', r='1/1', c='transp', n=f'{n} · {c}', tip='Vídeo com fundo transparente (webm) para colocar por cima no CapCut ou no editor.'))
 f = put(NOVO + 'wmibeachwear-antes-depois-logo.mp4'); vids.append(dict(f=f, t='vid', poster=poster(f, 1.5), r='9/16', c='antes', n='Logo antes e depois', tip='Reposicionamento: a logo antiga vira a nova. Com som.',
-    cap='Nova fase, mesma essência 💙\nArrasta o olho: antes e depois da nossa marca.\n\n' + H + ' #novamarca'))
+    cap='Nova fase, mesma essência 💙\nOlha só o antes e depois da nossa marca 👀\n\nConta pra gente: o que você achou?\n\n' + H + ' #novamarca'))
 
 # ---------- MARCA (organizada em grupos, do mais usado para o menos) ----------
 def it(b, n, bg='#fff', full=0, src=None):
@@ -166,7 +176,7 @@ put(W + 'marca/wmi-logo-redonda-512.png', 'wmibeachwear-logo-redonda.png')
 put('/home/user/nydeprojetos/nyde/acervo/a/kit/nyde-logo-preto.svg', 'nyde-logo-preto.svg')
 put(KIT + 'wmibeachwear-logo-profundo.svg'); put(KIT + 'wmibeachwear-monograma-traco-profundo.svg')
 # padrão de fundo da tela de Início (GERAR-PADRAO.py da skill, com o monograma da WMI)
-subprocess.run(['python3', '-I', SK + 'GERAR-PADRAO.py', KIT + 'wmibeachwear-monograma-traco-profundo.png', IMG + 'padrao-wmi.png'], check=True)
+pass  # tile do Início feito à parte: monograma pequeno e inteiro no centro do tile (nunca cortado)
 ALL = [f for f in FILES]
 DATA = dict(posts=posts, vids=vids, M=M, papel=papel, cores=cores, PLAN=PLAN, ALL=ALL, VET=vet)
 json.dump(DATA, open(os.path.dirname(os.path.abspath(__file__)) + '/data.json', 'w'), ensure_ascii=False)
