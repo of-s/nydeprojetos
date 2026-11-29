@@ -62,28 +62,13 @@ function wheelPair(cx,cy){ // rodas duplas vistas por trás
   x.strokeStyle='rgba(255,255,255,.08)';x.lineWidth=2;for(let k=0;k<6;k++){x.beginPath();x.moveTo(cx+dx-20,cy-52+k*10);x.lineTo(cx+dx+20,cy-52+k*10);x.stroke()}}
  x.fillStyle='#55565a';x.beginPath();x.ellipse(cx,cy-26,9,18,0,0,7);x.fill()}
 function truck(bx,by,s,ang,box,ink,label,isNyde){x.save();x.translate(bx,by);x.scale(s,s);
- const w=300,h=330;
- // sombra no chão (não gira)
- x.save();x.filter='blur(12px)';x.fillStyle='rgba(0,0,0,.42)';x.beginPath();x.ellipse(0,6,w*.62,16,0,0,7);x.fill();x.restore();
+ const w=300,k=w/867,ih=1026*k,iw=924*k;
+ x.save();x.filter='blur(14px)';x.fillStyle='rgba(0,0,0,.5)';x.beginPath();x.ellipse(0,4,w*.58,16,0,0,7);x.fill();x.restore();
  x.translate(w/2,0);x.rotate(ang);x.translate(-w/2,0);
- wheelPair(-w/2+50,0);wheelPair(w/2-50,0);
- // chassi, para-lamas e para-choque
- x.fillStyle='#2e2e30';x.fillRect(-w/2+10,-74,w-20,22);
- x.fillStyle='#161617';x.beginPath();x.roundRect(-w/2+14,-56,44,52,3);x.fill();x.beginPath();x.roundRect(w/2-58,-56,44,52,3);x.fill();
- x.fillStyle='#3b3b3e';x.fillRect(-w/2-8,-62,w+16,16);x.fillStyle='#d8d8d4';for(let i=0;i<10;i++)x.fillRect(-w/2+i*w/9.4-2,-58,14,6);
- x.fillStyle='#ece9e2';x.fillRect(-36,-46,72,26);x.strokeStyle='#888';x.lineWidth=2;x.strokeRect(-36,-46,72,26);
- // lanternas
- [[-w/2+4,-96],[w/2-40,-96]].forEach(([lx,ly])=>{x.fillStyle='#4a1f1f';x.fillRect(lx,ly,36,16);x.fillStyle='rgba(200,70,60,.55)';x.fillRect(lx+3,ly+3,14,10);x.fillStyle='#bdbcb8';x.fillRect(lx+20,ly+3,13,10)});
- // baú com portas
- const gg=x.createLinearGradient(-w/2,0,w/2,0);gg.addColorStop(0,box[0]);gg.addColorStop(.5,box[1]);gg.addColorStop(1,box[0]);
- x.fillStyle=gg;x.beginPath();x.roundRect(-w/2,-74-h,w,h,5);x.fill();
- const vg=x.createLinearGradient(0,-74-h,0,-74);vg.addColorStop(0,'rgba(255,255,255,.10)');vg.addColorStop(1,'rgba(0,0,0,.18)');x.fillStyle=vg;x.fillRect(-w/2,-74-h,w,h);
- x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=3;x.strokeRect(-w/2+8,-74-h+8,w-16,h-16);x.beginPath();x.moveTo(0,-74-h+8);x.lineTo(0,-82);x.stroke();
- x.strokeStyle=isNyde?'rgba(255,255,255,.18)':'rgba(0,0,0,.28)';x.lineWidth=5;[-w/2+46,-14,14,w/2-46].forEach(rx=>{x.beginPath();x.moveTo(rx,-74-h+20);x.lineTo(rx,-90);x.stroke()});
- x.fillStyle=isNyde?'#77767a':'#6d6c68';[-w/2+46,-14,14,w/2-46].forEach(rx=>x.fillRect(rx-6,-74-h/2+60,12,24));
- x.fillStyle=isNyde?'#5d5c60':'#8e8c86';for(const hy of[-74-h+40,-74-h/2,-110])for(const hx of[-w/2+2,w/2-12])x.fillRect(hx,hy,10,22);
- if(isNyde){drawLogo(0,-74-h/2-20,200,ink);x.font='500 14px Jost';x.fillStyle=ink;x.textAlign='center';x.letterSpacing='4px';x.globalAlpha=.7;x.fillText('NYDE.CREATIVE',0,-74-h/2+60);x.globalAlpha=1}
- else{x.font='700 46px Jost';x.fillStyle=ink;x.textAlign='center';x.letterSpacing='2px';x.fillText('SEU',0,-74-h/2-18);x.fillText('NEGÓCIO',0,-74-h/2+36)}
+ x.drawImage(isNyde?IMGS.tkD:IMGS.tkW,-iw/2,-ih,iw,ih);
+ const cy=-(1026-357)*k;
+ if(isNyde){drawLogo(-iw/2+ (924/2)*k - 0, cy-6, 190, ink);x.font='500 13px Jost';x.fillStyle=ink;x.textAlign='center';x.letterSpacing='4px';x.globalAlpha=.75;x.fillText('NYDE.CREATIVE',0,cy+62);x.globalAlpha=1}
+ else{x.font='700 44px Jost';x.fillStyle='#1C1C1D';x.textAlign='center';x.letterSpacing='2px';x.fillText('SEU',0,cy-14);x.fillText('NEGÓCIO',0,cy+38)}
  x.restore()}
 function film(t){x.globalAlpha=.10;x.globalCompositeOperation='overlay';x.drawImage(OFF.grain,(t*97)%40-40,(t*61)%40-40,W+80,H+80);x.globalCompositeOperation='source-over';x.globalAlpha=1;
  const v=x.createRadialGradient(540,640,300,540,640,900);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=v;x.fillRect(0,0,W,H)}
@@ -109,5 +94,5 @@ function frame(t){
   x.save();x.translate(-36,-56);x.scale(.34,.34);x.strokeStyle=C.P;x.lineWidth=50;x.stroke(ARCH);x.fillStyle=C.P;x.fillRect(0,300,212,11);x.restore();x.restore();
   txt('@NYDE.CREATIVE',540,775,28,C.P,500,.18,u)}
 }
-window.frame=frame;window.IMGS={};window.init=async()=>{await Promise.all([['sky','real-531767.jpg'],['campo','campo.jpg'],['road','road-1563356.jpg']].map(([k,f])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMGS[k]=i;r()};i.src=f})));prep();await document.fonts.load('700 50px Jost');await document.fonts.load('400 20px Jost');return [TOT,EV]};
+window.frame=frame;window.IMGS={};window.init=async()=>{await Promise.all([['sky','real-531767.jpg'],['campo','campo.jpg'],['road','road-1563356.jpg'],['tkW','tk4_white.png'],['tkD','tk4_dark.png']].map(([k,f])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMGS[k]=i;r()};i.src=f})));prep();await document.fonts.load('700 50px Jost');await document.fonts.load('400 20px Jost');return [TOT,EV]};
 </script></body></html>
