@@ -12,23 +12,23 @@ function txt(s,cx,y,size,col,w=600,ls=.1,a=1){x.save();x.globalAlpha=a;x.font=`$
 // texturas geradas uma vez
 const OFF={};function noiseCanvas(w,h,base,amp,seed){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');const d=g.createImageData(w,h);let s=seed;const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
  for(let i=0;i<w*h;i++){const v=base+(r()-.5)*amp;d.data[i*4]=d.data[i*4+1]=d.data[i*4+2]=v;d.data[i*4+3]=255}g.putImageData(d,0,0);return c}
-function prep(){OFF.asf=noiseCanvas(540,400,118,46,7);OFF.grain=noiseCanvas(540,675,128,70,3)}
-function sky(t){const g=x.createLinearGradient(0,0,0,VY);g.addColorStop(0,'#8fa9bf');g.addColorStop(.55,'#c3d3df');g.addColorStop(1,'#e6ecef');x.fillStyle=g;x.fillRect(0,0,W,VY+4);
- x.save();x.filter='blur(12px)';[[140,140,200,50,.9],[430,90,270,58,.95],[790,160,240,46,.85],[990,80,170,38,.8],[300,250,180,28,.7],[660,275,210,24,.65]].forEach(([cx,cy,rw,rh,o],i)=>{const dx=(t*5+i*30)%40;x.fillStyle=`rgba(255,255,255,${o})`;x.beginPath();x.ellipse(cx-dx,cy,rw,rh,0,0,7);x.fill();x.fillStyle=`rgba(150,165,180,${o*.35})`;x.beginPath();x.ellipse(cx-dx+24,cy+rh*.55,rw*.8,rh*.4,0,0,7);x.fill()});x.restore();
+function prep(){OFF.skyImg=IMGS.sky;OFF.campo=IMGS.campo;OFF.asf=noiseCanvas(540,400,118,46,7);OFF.grain=noiseCanvas(540,675,128,70,3)}
+function sky(t){const im=OFF.skyImg;const sc=Math.max(W*1.6/im.width,(VY+40)/im.height);const iw=im.width*sc,ih=im.height*sc;const off=(t*14)%iw;
+ for(let k=-1;k<2;k++)x.drawImage(im,-off+k*iw,-(ih-(VY+40))*.35,iw,ih);
  const B=[[30,455,40,105],[74,415,34,145],[112,470,56,90],[175,440,30,120],[210,485,70,75],[620,455,36,105],[660,390,34,170],[700,465,60,95],[766,425,42,135],[814,478,74,82],[892,440,38,120],[936,488,110,72]];
- B.forEach(([bx,by,bw,bh],i)=>{x.fillStyle=['#9aa6b0','#8d99a3','#a4aeb6'][i%3];x.fillRect(bx,by,bw,bh);x.fillStyle='rgba(225,233,238,.45)';for(let wy=by+8;wy<by+bh-6;wy+=12)for(let wx=bx+5;wx<bx+bw-5;wx+=9)x.fillRect(wx,wy,4,6)});
- x.fillStyle='#8d99a3';x.beginPath();x.moveTo(662,390);x.lineTo(677,295);x.lineTo(692,390);x.fill();x.fillRect(676,265,2,40);
- const hz=x.createLinearGradient(0,400,0,VY);hz.addColorStop(0,'rgba(225,232,236,0)');hz.addColorStop(1,'rgba(225,232,236,.7)');x.fillStyle=hz;x.fillRect(0,400,W,VY-400);
- // linha de árvores no horizonte
- for(let i=0;i<70;i++){const px=i*16-10,r=9+((i*37)%7);if(px>VX-120&&px<VX+120)continue;x.fillStyle=i%2?'#5d7458':'#6b8263';x.beginPath();x.arc(px,VY-6-((i*13)%6),r,0,7);x.fill()}
+ x.globalAlpha=.85;B.forEach(([bx,by,bw,bh],i)=>{x.fillStyle=['#8e9aa6','#7f8c98','#9aa5af'][i%3];x.fillRect(bx,by,bw,bh);x.fillStyle='rgba(225,233,238,.4)';for(let wy=by+8;wy<by+bh-6;wy+=12)for(let wx=bx+5;wx<bx+bw-5;wx+=9)x.fillRect(wx,wy,4,6)});
+ x.fillStyle='#7f8c98';x.beginPath();x.moveTo(662,390);x.lineTo(677,295);x.lineTo(692,390);x.fill();x.globalAlpha=1;
+ const hz=x.createLinearGradient(0,420,0,VY);hz.addColorStop(0,'rgba(220,230,238,0)');hz.addColorStop(1,'rgba(220,230,238,.65)');x.fillStyle=hz;x.fillRect(0,420,W,VY-420);
+ for(let i=0;i<70;i++){const px=i*16-10,r=9+((i*37)%7);if(px>VX-120&&px<VX+120)continue;x.fillStyle=i%2?'#4f6a4a':'#5f7a55';x.beginPath();x.arc(px,VY-6-((i*13)%6),r,0,7);x.fill()}
 }
+function field(t){ // campo de flores real em perspectiva (faixas)
+ const T=OFF.campo,tw=T.width,th=T.height;
+ for(let y=VY;y<H;y+=3){const z=(y-VY)/(H-VY)+.02;const dist=1/z;const v=((dist*22-t*260)%th+th)%th;const span=W/(z*0.9);const sx=tw/2-span/2;
+   x.drawImage(T,sx,v,span,2,0,y,W,3)}
+ const hz=x.createLinearGradient(0,VY,0,VY+90);hz.addColorStop(0,'rgba(220,230,238,.55)');hz.addColorStop(1,'rgba(220,230,238,0)');x.fillStyle=hz;x.fillRect(0,VY,W,90)}
 const Pw=v=>Math.pow(v,2.1);
 function road(t){
- // grama
- const gg=x.createLinearGradient(0,VY,0,H);gg.addColorStop(0,'#7f9a6c');gg.addColorStop(1,'#4f6b3f');x.fillStyle=gg;x.fillRect(0,VY,W,H-VY);
- x.globalAlpha=.35;x.globalCompositeOperation='multiply';x.drawImage(OFF.grain,0,VY,W,H-VY);x.globalCompositeOperation='source-over';x.globalAlpha=1;
- // listras de grama em perspectiva (movimento)
- for(let k=0;k<18;k++){const d=((k/18)+t*.6)%1;const y=lerp(VY,H,Pw(d));x.fillStyle=k%2?'rgba(255,255,255,.04)':'rgba(0,0,0,.05)';x.fillRect(0,y,W,4+24*Pw(d))}
+ field(t);
  // acostamento de terra
  x.fillStyle='#a49a86';x.beginPath();x.moveTo(-640,H);x.lineTo(VX-82,VY);x.lineTo(VX+82,VY);x.lineTo(W+640,H);x.fill();
  // asfalto
@@ -115,5 +115,5 @@ function frame(t){
   x.save();x.translate(-36,-56);x.scale(.34,.34);x.strokeStyle=C.P;x.lineWidth=50;x.stroke(ARCH);x.fillStyle=C.P;x.fillRect(0,300,212,11);x.restore();x.restore();
   txt('@NYDE.CREATIVE',540,775,28,C.P,500,.18,u)}
 }
-window.frame=frame;window.init=async()=>{prep();await document.fonts.load('700 50px Jost');await document.fonts.load('400 20px Jost');return [TOT,EV]};
+window.frame=frame;window.IMGS={};window.init=async()=>{await Promise.all([['sky','real-531767.jpg'],['campo','campo.jpg']].map(([k,f])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMGS[k]=i;r()};i.src=f})));prep();await document.fonts.load('700 50px Jost');await document.fonts.load('400 20px Jost');return [TOT,EV]};
 </script></body></html>
