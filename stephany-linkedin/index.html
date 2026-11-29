@@ -74,6 +74,7 @@ h2{font-size:30px}
 .dia .okd{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--cafe);color:var(--creme);font-size:12px;display:flex;align-items:center;justify-content:center}
 .ghost.post.on{background:var(--cafe);color:var(--creme);border-color:var(--cafe)}
 .prog{font-size:12.5px;color:var(--mute);margin:-6px 0 16px;text-align:center}
+.th .car{position:absolute;right:6px;bottom:6px;background:rgba(58,42,33,.85);color:#F6F0E8;font-size:10px;padding:3px 6px;border-radius:5px}
 .th .tag{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.92);color:var(--cafe);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;border-radius:5px}
 
 /* agenda */
@@ -121,6 +122,8 @@ h2{font-size:30px}
 .fs .top{position:sticky;top:0;z-index:4;background:#17110D;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:13px}
 .fs .x{border:0;background:rgba(255,255,255,.1);color:#F6F0E8;border-radius:999px;width:36px;height:36px;font-size:18px}
 .fs .stage{position:relative;display:flex;justify-content:center;padding:4px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.fs .stageCol{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;align-items:center}
+.slideHint{text-align:center;color:rgba(246,240,232,.75);font-size:12.5px;margin:0 0 6px}
 .fs .stage img{display:block;width:100%;max-width:520px;height:auto;border-radius:8px;cursor:zoom-in;user-select:none;-webkit-user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .desce{display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(246,240,232,.6);font-size:11.5px;letter-spacing:.08em;padding:2px 0 14px}
 .desce span{font-size:16px;line-height:1}
@@ -189,7 +192,7 @@ h2{font-size:30px}
 <section class="view" id="v-agenda" hidden>
   <div class="head"><span class="rot">Plano de postagem</span><h2>O que postar <i>cada dia</i></h2>
   <p class="lead">Três posts por semana, alternando claro e escuro para o perfil ficar harmônico.</p></div>
-  <div class="dica"><b>Dezembro:</b> dia 1º, retrospectiva, gratidão, véspera de Natal, Natal, último dia do ano, Ano Novo e planos para 2027 já estão nas datas certas (ponto dourado). <b>Sábado:</b> foto de natureza com uma frase curta (opcional). <b>Terça e quinta:</b> posts escritos à mão, a caneta ou a lápis. <b>Ritmo:</b> segunda é citação com o nome do autor, quarta alterna entre um post com a sua foto e uma frase de atitude, e sexta alterna entre um post com foto e um de leveza no trabalho. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
+  <div class="dica"><b>Dezembro:</b> dia 1º, retrospectiva, gratidão, véspera de Natal, Natal, último dia do ano, Ano Novo e planos para 2027 já estão nas datas certas (ponto dourado). <b>Sábado:</b> foto de natureza com uma frase curta (opcional). <b>Terça:</b> série Produtividade na prática (carrossel em PDF). <b>Quinta:</b> post escrito à mão. <b>Ritmo:</b> segunda é citação com o nome do autor, quarta alterna entre um post com a sua foto e uma frase de atitude, e sexta alterna entre um post com foto e um de leveza no trabalho. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
   <div id="agenda"></div>
 </section>
 
@@ -254,15 +257,17 @@ sempre *aprendendo*.</textarea></label>
 
 <div class="fs" id="fs" hidden>
   <div class="top"><span id="fsCnt"></span><button class="x" type="button" id="fsX" aria-label="Fechar">×</button></div>
-  <div class="stage" id="stage"><img id="fsImg" alt="" title="Toque para ampliar">
+  <div class="stage" id="stage"><div class="stageCol" id="stageCol"><img id="fsImg" alt="" title="Toque para ampliar"></div>
     <button class="nav l" type="button" id="fsL" aria-label="Anterior">‹</button>
     <button class="nav r" type="button" id="fsR" aria-label="Próximo">›</button></div>
+  <p class="slideHint" id="slideHint" hidden></p>
   <div class="desce" aria-hidden="true">toque na arte para ampliar · role para ver a legenda<span>⌄</span></div>
   <div class="panel">
     <span class="ct" id="fsCat"></span>
     <div class="acts" style="justify-content:flex-start;margin-top:0">
       <button class="solid" type="button" id="fsSalvar">Salvar imagem</button>
       <button class="ghost post" type="button" id="fsPost" aria-pressed="false">Marcar como postado</button>
+      <button class="solid" type="button" id="fsPdf" hidden>Baixar PDF do carrossel</button>
       <button class="ghost" type="button" id="fsCopiar">Copiar legenda</button>
       <div class="seg" id="fsFmt"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
     </div>
@@ -307,6 +312,7 @@ let HWF=HWFONTS.pen[0];
 
 
 const CATS={
+  serie:{nome:'Série: Produtividade',rot:'',tags:'#Produtividade #GestaoDeTempo #DicasPraticas #Carreira #LinkedInBrasil'},
   natureza:{nome:'Natureza',rot:'',tags:'#Carreira #Crescimento #Reflexao #DesenvolvimentoPessoal #LinkedInBrasil'},
   caderno:{nome:'Escrito à mão',rot:'',tags:'#Aprendizado #DesenvolvimentoProfissional #Carreira #Reflexao #LinkedInBrasil'},
   citacoes:{nome:'Citações',rot:'CITAÇÃO',tags:'#Aprendizado #DesenvolvimentoProfissional #Carreira #Inspiracao #LinkedInBrasil'},
@@ -319,7 +325,7 @@ const CATS={
   datas:{nome:'Datas',rot:'DATA ESPECIAL',tags:'#FimDeAno #Gratidao #Carreira #NovoCiclo #LinkedInBrasil'}
 };
 
-const ESTILOS={natureza:'Natureza',caderno:'Caderno',impacto:'Impacto',marcador:'Marca-texto',muro:'Muro',postit:'Post-it',tweet:'Tweet',foto:'Foto',lado:'Lado a lado',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
+const ESTILOS={serie:'Carrossel',natureza:'Natureza',caderno:'Caderno',impacto:'Impacto',marcador:'Marca-texto',muro:'Muro',postit:'Post-it',tweet:'Tweet',foto:'Foto',lado:'Lado a lado',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
 const FOTO_ST=['foto','lado','nota','escrito','revista','postit','caderno','natureza'];
 const NEW_ST=['impacto','marcador','muro','tweet'];
 const FOTOS=[
@@ -343,6 +349,22 @@ function loadFotos(){return Promise.all(FOTOS.concat([{k:'muro'},{k:'muro-sombra
 
 
 const RAW={
+serie:[
+["Se tudo é prioridade,\n*nada é prioridade*.", "Como definir prioridades no trabalho quando tudo parece urgente?\n\nUsando uma regra simples: separar o que é urgente do que é importante. A matriz de Eisenhower me ajuda a decidir o que faço agora, o que agendo, o que delego e o que elimino.\n\nNesse primeiro episódio da série Produtividade na prática, mostro como aplico isso no meu dia, em 4 passos. Arrasta pro lado!\n\nVocê costuma começar o dia pela tarefa mais importante ou pela mais urgente?", "serie", "p5", "", "", [{"k": "capa", "t": "Se tudo é prioridade,\n*nada é prioridade*.", "b": "Como eu organizo o meu dia quando tudo parece urgente."}, {"k": "texto", "t": "O que acontece quando *tudo* é urgente?", "b": "A gente pula de tarefa em tarefa, termina o dia cansada e com a sensação de que não fez nada realmente importante."}, {"k": "lista", "t": "A matriz que me *ajuda*", "it": ["Urgente e importante: faço agora", "Importante, mas não urgente: agendo", "Urgente, mas não importante: delego ou resolvo rápido", "Nem urgente, nem importante: elimino"]}, {"k": "passos", "t": "Como eu aplico *todo dia*", "it": ["Listo tudo o que preciso fazer", "Separo as tarefas nas 4 caixas", "Escolho as 3 mais importantes do dia", "Começo pela mais difícil"]}, {"k": "frase", "t": "Organizar o dia é escolher\n*o que não fazer*."}, {"k": "fim"}]],
+["Os 3 P's que *travam*\na sua produtividade", "O que mais atrapalha a produtividade no dia a dia?\n\nNa minha experiência, são os 3 P's: procrastinação, perfeccionismo e paralisia. E o pior é que um puxa o outro.\n\nNo episódio 2 da série Produtividade na prática, conto como eles aparecem na rotina e o que eu faço pra sair desse ciclo.\n\nQual dos 3 P's mais aparece na sua rotina?", "serie", "p5", "", "", [{"k": "capa", "t": "Os 3 P's que *travam*\na sua produtividade", "b": "Procrastinação, perfeccionismo e paralisia."}, {"k": "lista", "t": "Os *3 P's*", "it": ["Procrastinação: deixar pra depois o que dá pra fazer agora", "Perfeccionismo: esperar ficar perfeito pra entregar", "Paralisia: analisar tanto que não sai do lugar"]}, {"k": "texto", "t": "Um puxa o *outro*", "b": "Quero mandar a mensagem perfeita. Como não fica perfeita, deixo pra depois. No fim, não envio. Já aconteceu com você?"}, {"k": "passos", "t": "Como eu saio *desse ciclo*", "it": ["Lembro que feito é melhor que perfeito", "Defino um tempo limite pra cada tarefa", "Começo com só 5 minutos", "Reviso depois de começar, não antes"]}, {"k": "frase", "t": "Ação gera\n*clareza*."}, {"k": "fim"}]],
+["Técnica Pomodoro:\n*foco em blocos de 25 minutos*", "Como manter o foco no trabalho com tantas interrupções?\n\nUma técnica que uso muito é a Pomodoro, criada por Francesco Cirillo: blocos de 25 minutos de foco total, com 5 minutos de pausa.\n\nNo episódio 3 da série, mostro o passo a passo e as tarefas em que ela mais me ajuda.\n\nVocê já testou a técnica Pomodoro?", "serie", "p5", "", "", [{"k": "capa", "t": "Técnica Pomodoro:\n*foco em blocos de 25 minutos*", "b": "Simples, gratuita e funciona."}, {"k": "texto", "t": "O que *é*?", "b": "Criada por Francesco Cirillo, a técnica divide o trabalho em blocos de 25 minutos de foco total, com 5 minutos de pausa entre eles."}, {"k": "passos", "t": "Como *aplicar*", "it": ["Escolha uma tarefa", "Ative um timer de 25 minutos", "Trabalhe sem interrupções", "Faça uma pausa de 5 minutos", "A cada 4 blocos, uma pausa maior"]}, {"k": "lista", "t": "Onde eu mais *uso*", "it": ["Retornar contatos", "Organizar pendências", "Estudar um assunto novo", "Responder e-mails"]}, {"k": "frase", "t": "25 minutos de foco valem mais\nque *2 horas de distração*."}, {"k": "fim"}]],
+["Proteja as suas\n*horas de ouro*", "Qual o melhor horário para fazer as tarefas mais importantes?\n\nAs suas horas de ouro: o período do dia em que a sua energia e o seu foco estão no auge. Pra muita gente, são as primeiras horas da manhã.\n\nNo episódio 4 da série, conto como eu descubro e protejo esse horário.\n\nEm que horário do dia você rende mais?", "serie", "p5", "", "", [{"k": "capa", "t": "Proteja as suas\n*horas de ouro*", "b": "O horário em que você rende mais merece as tarefas mais importantes."}, {"k": "texto", "t": "O que são as *horas de ouro*?", "b": "São as horas do dia em que a sua energia e o seu foco estão no auge. Pra muita gente, são as primeiras horas da manhã."}, {"k": "passos", "t": "Como eu *protejo* as minhas", "it": ["Descubro em que horário rendo mais", "Coloco ali as tarefas que exigem atenção", "Deixo as notificações em silêncio", "Guardo o operacional pro fim do dia"]}, {"k": "frase", "t": "Energia boa é pra\ntarefa *importante*."}, {"k": "fim"}]],
+["A regra dos\n*30 minutos*", "Como gerar novas oportunidades sem depender da sorte?\n\nCom constância. A regra dos 30 minutos é simples: reservar pelo menos meia hora por dia para atividades que criam novas oportunidades, como retomar conversas e falar com novos contatos.\n\nNo episódio 5 da série, mostro como encaixo isso na rotina.\n\nVocê reserva um tempo fixo pra isso no seu dia?", "serie", "p5", "", "", [{"k": "capa", "t": "A regra dos\n*30 minutos*", "b": "Um hábito simples pra nunca deixar de criar novas oportunidades."}, {"k": "texto", "t": "Como *funciona*", "b": "Reserve pelo menos 30 minutos por dia para atividades que geram novas oportunidades: falar com novos contatos, retomar conversas e apresentar soluções."}, {"k": "passos", "t": "Como eu *aplico*", "it": ["Bloqueio 30 minutos na agenda", "Separo a lista de contatos antes", "Faço os contatos sem interrupção", "Anoto o próximo passo de cada conversa"]}, {"k": "frase", "t": "30 minutos por dia\n*mudam o ano inteiro*."}, {"k": "fim"}]],
+["O que você faz hoje\naparece em *30 a 90 dias*", "Por que a constância é tão importante na carreira?\n\nPorque os resultados de hoje são fruto do que foi feito semanas atrás. É a regra dos 30 dias: o que você faz hoje aparece daqui a 30 a 90 dias.\n\nNo episódio 6 da série, explico por que eu não paro o ciclo nem quando está tudo bem.\n\nO que você está plantando hoje pro seu futuro?", "serie", "p5", "", "", [{"k": "capa", "t": "O que você faz hoje\naparece em *30 a 90 dias*", "b": "A regra dos 30 dias."}, {"k": "texto", "t": "A *lógica*", "b": "Os resultados de hoje são fruto do que foi plantado semanas atrás. E o que você planta hoje vai aparecer lá na frente."}, {"k": "lista", "t": "Por *isso*", "it": ["Não pare o ciclo quando estiver tudo bem", "Cuide do presente e prepare o futuro", "Constância vale mais que intensidade"]}, {"k": "frase", "t": "Quem planta todo dia\n*colhe todo mês*."}, {"k": "fim"}]],
+["WhatsApp organizado:\n*etiquetas*", "Como organizar as conversas no WhatsApp do trabalho?\n\nCom etiquetas. No WhatsApp Business, dá pra classificar cada conversa por status ou categoria, com cores, e encontrar tudo em segundos.\n\nNo episódio 7 da série, mostro exemplos de etiquetas e as vantagens. Lembrando: siga sempre as regras da sua empresa sobre o uso do WhatsApp.\n\nVocê já usa etiquetas?", "serie", "p5", "", "", [{"k": "capa", "t": "WhatsApp organizado:\n*etiquetas*", "b": "Encontre qualquer conversa em segundos."}, {"k": "texto", "t": "O que *são*?", "b": "No WhatsApp Business, as etiquetas classificam as conversas por status ou categoria, cada uma com uma cor."}, {"k": "lista", "t": "Exemplos de *etiquetas*", "it": ["Novo contato", "Em andamento", "Aguardando retorno", "Concluído", "Retomar em 30 dias"]}, {"k": "lista", "t": "As *vantagens*", "it": ["Organização: tudo classificado", "Agilidade: acha a conversa rapidinho", "Nenhum retorno esquecido", "Acompanhamento no tempo certo"]}, {"k": "texto", "t": "*Importante*", "b": "Em algumas empresas, o WhatsApp não é uma ferramenta oficial. Siga sempre as orientações da sua instituição."}, {"k": "fim"}]],
+["Digite 3 letras,\nenvie *uma mensagem inteira*", "Como responder mensagens mais rápido sem perder a qualidade?\n\nCom atalhos. No WhatsApp Business existem as respostas rápidas, e no próprio teclado do celular dá pra criar abreviações que viram mensagens completas.\n\nNo episódio 8 da série, deixo o passo a passo pro iPhone e pro Android.\n\nQuantas vezes por dia você digita a mesma mensagem?", "serie", "p5", "", "", [{"k": "capa", "t": "Digite 3 letras,\nenvie *uma mensagem inteira*", "b": "Atalhos que economizam horas."}, {"k": "texto", "t": "Respostas *rápidas*", "b": "No WhatsApp Business, crie respostas rápidas e use digitando “/” na conversa. Ótimo pra boas-vindas, endereço e passo a passo."}, {"k": "passos", "t": "No *iPhone*", "it": ["Ajustes > Geral > Teclado", "Substituição de Texto > +", "Em Frase: a mensagem completa", "Em Atalho: uma abreviação (ex.: bv1)", "Toque em Salvar"]}, {"k": "passos", "t": "No *Android* (Gboard)", "it": ["Configurações > Sistema > Idiomas e entrada", "Teclado virtual > Gboard > Dicionário", "Dicionário pessoal > idioma > +", "Digite a mensagem e o atalho", "Salve"]}, {"k": "frase", "t": "Padronizar o básico libera tempo\npro *atendimento personalizado*."}, {"k": "fim"}]],
+["Monte o seu\n*banco de mensagens*", "Como ganhar tempo escrevendo mensagens no trabalho?\n\nMontando um banco de mensagens: um bloco de notas com textos prontos, organizados por pastas, pra nunca começar do zero.\n\nNo episódio 9 da série, mostro as pastas que eu sugiro e a minha dica de ouro.\n\nVocê já tem as suas mensagens organizadas?", "serie", "p5", "", "", [{"k": "capa", "t": "Monte o seu\n*banco de mensagens*", "b": "Nunca mais comece uma mensagem do zero."}, {"k": "texto", "t": "Como *funciona*", "b": "Um bloco de notas, como o Notas, o Google Keep ou o Notion, com mensagens prontas e organizadas por pastas."}, {"k": "lista", "t": "Pastas que eu *sugiro*", "it": ["Boas-vindas", "Apresentação", "Acompanhamento", "Datas especiais", "Agradecimento"]}, {"k": "lista", "t": "Dica de *ouro*", "it": ["Revise as mensagens todo mês", "Personalize o nome e o contexto antes de enviar", "Escreva do jeito que você fala"]}, {"k": "fim"}]],
+["Mensagem genérica\né *ignorada*", "Como fazer o cliente responder a sua mensagem?\n\nPersonalizando. Quando a pessoa percebe que a mensagem foi pensada pra ela, a chance de resposta aumenta muito.\n\nNo episódio 10 da série, mostro os 5 passos que eu uso pra personalizar a abordagem.\n\nQual é o seu jeito de começar uma conversa com um cliente novo?", "serie", "p5", "", "", [{"k": "capa", "t": "Mensagem genérica\né *ignorada*", "b": "Como personalizar a sua abordagem."}, {"k": "texto", "t": "Por que *personalizar*?", "b": "Quando a pessoa percebe que a mensagem foi pensada pra ela, as chances de resposta aumentam muito."}, {"k": "passos", "t": "Como eu *personalizo*", "it": ["Chamo pelo nome", "Me apresento com clareza", "Cito algo do contexto da pessoa", "Explico o motivo do contato", "Termino com uma pergunta simples"]}, {"k": "frase", "t": "Atendimento bom começa\nna *primeira mensagem*."}, {"k": "fim"}]],
+["Menos opções,\n*mais decisão*", "Oferecer muitas opções ajuda ou atrapalha o cliente?\n\nPode atrapalhar. Num estudo famoso de 2000, os pesquisadores Sheena Iyengar e Mark Lepper mostraram que, com 24 sabores de geleia, cerca de 3% das pessoas compraram. Com 6 sabores, cerca de 30%.\n\nNo episódio 11 da série, conto como uso isso no atendimento.\n\nVocê já travou na hora de escolher por ter opções demais?", "serie", "p5", "", "", [{"k": "capa", "t": "Menos opções,\n*mais decisão*", "b": "O que um estudo com geleias ensina sobre atendimento."}, {"k": "texto", "t": "O *estudo*", "b": "Em 2000, Sheena Iyengar e Mark Lepper montaram uma degustação com 24 sabores de geleia e outra com 6. Com 24, cerca de 3% compraram. Com 6, cerca de 30%."}, {"k": "texto", "t": "O que isso *ensina*", "b": "Opção demais gera indecisão. Quando a gente ajuda a pessoa a escolher, a decisão fica mais leve."}, {"k": "passos", "t": "Como eu *aplico*", "it": ["Entendo a necessidade primeiro", "Apresento 2 ou 3 opções", "Explico a diferença de forma simples", "Recomendo a que faz mais sentido"]}, {"k": "fim"}]],
+["Use as datas do ano\npra se *aproximar*", "Como manter um relacionamento próximo com o cliente?\n\nUsando a sazonalidade a seu favor. Datas especiais são ótimas oportunidades pra lembrar da pessoa com uma mensagem de carinho, sem empurrar nada.\n\nNo episódio 12 da série, mostro as datas que eu uso ao longo do ano.\n\nQual data você usa pra se aproximar dos seus clientes?", "serie", "p5", "", "", [{"k": "capa", "t": "Use as datas do ano\npra se *aproximar*", "b": "Sazonalidade no relacionamento com o cliente."}, {"k": "texto", "t": "O que é *sazonalidade*?", "b": "É a variação de interesse e de necessidade das pessoas em certas épocas do ano: datas comemorativas, início de ano, férias, 13º salário."}, {"k": "lista", "t": "Datas que eu *uso*", "it": ["Janeiro: planejamento do ano", "Maio: Dia das Mães", "15 de setembro: Dia do Cliente", "Fim de ano: 13º, Natal e Ano Novo", "Aniversário de cada cliente"]}, {"k": "texto", "t": "Como *usar*", "b": "Uma mensagem de carinho numa data especial fortalece o relacionamento. Sem empurrar nada, só lembrando da pessoa."}, {"k": "fim"}]],
+["Palavras abrem portas\n*ou fecham*", "O que faz uma boa comunicação no atendimento?\n\nNão é só o que a gente fala, é como fala: tom de voz, ritmo, escuta e linguagem simples. No telefone, o tom de voz faz ainda mais diferença.\n\nNo episódio 13 da série, conto o que eu cuido em cada conversa.\n\nQual atitude faz você confiar em quem te atende?", "serie", "p5", "", "", [{"k": "capa", "t": "Palavras abrem portas\n*ou fecham*", "b": "Comunicação no atendimento."}, {"k": "texto", "t": "Não é só o que você *fala*", "b": "É também como você fala: tom de voz, ritmo, expressão e escuta. No telefone, o tom de voz faz ainda mais diferença."}, {"k": "lista", "t": "O que eu *cuido*", "it": ["Tom de voz calmo e acolhedor", "Ritmo sem atropelar", "Escuto antes de responder", "Linguagem simples, sem jargão"]}, {"k": "frase", "t": "Cliente decide melhor\nquando *entende*."}, {"k": "fim"}]],
+["Use a IA como\n*assistente*", "Como a inteligência artificial pode ajudar no dia a dia de trabalho?\n\nComo assistente: organizando ideias, revisando textos, montando comparações e resumindo informações. Mas com um cuidado essencial: nunca colocar dados pessoais ou sigilosos de clientes.\n\nNo episódio 14 da série, mostro onde a IA me ajuda e o cuidado que não pode faltar.\n\nVocê já usa IA na sua rotina?", "serie", "p5", "", "", [{"k": "capa", "t": "Use a IA como\n*assistente*", "b": "Ganhe tempo nas tarefas repetitivas."}, {"k": "lista", "t": "Onde a IA *ajuda*", "it": ["Organizar ideias e textos", "Revisar mensagens", "Montar comparações", "Resumir informações"]}, {"k": "texto", "t": "Cuidado *importante*", "b": "Nunca coloque dados pessoais ou sigilosos de clientes em ferramentas de IA. Siga sempre a política de segurança da sua empresa."}, {"k": "frase", "t": "A IA agiliza.\n*O cuidado é seu*."}, {"k": "fim"}]]
+],
 natureza:[
 ["Cresça no seu tempo.\nA luz *sempre chega*.", "Como lidar com o tempo do próprio crescimento?\n\nRespeitando o seu ritmo. Cada carreira tem estações diferentes, e comparar a sua com a dos outros só tira a paz.\n\nEu aprendi que, quem segue firme, uma hora vê a luz chegar.\n\nEm que estação da carreira você tá agora?", "natureza", "n1"],
 ["Nem todo dia é claro.\nMas raiz firme *fica de pé*.", "Como manter a firmeza nos dias difíceis?\n\nCuidando da raiz: valores, propósito e as pessoas que caminham com a gente. É isso que sustenta quando o dia está nublado.\n\nDia cinza passa. O que é firme, fica.\n\nO que te mantém de pé nos dias mais difíceis?", "natureza", "n2"],
@@ -495,16 +517,16 @@ datas:[
 ["Bem-vindo,\n*dezembro*.","Como aproveitar o último mês do ano?\n\nDezembro é um convite pra desacelerar, olhar pra trás com gratidão e pra frente com esperança. É o mês de fechar ciclos, celebrar o que deu certo e entender o que ficou de aprendizado.\n\nNão precisa dar conta de tudo. Precisa terminar o ano em paz com o caminho que percorreu.\n\nO que você quer levar de 2026 pro próximo ano?","foto","p19",null,"O último mês do ano é um convite pra olhar pra trás com gratidão e pra frente com esperança."]
 ]};
 
-const STY={natureza:['natureza'],caderno:['caderno'],citacoes:['impacto'],atitude:['marcador'],eu:['foto'],organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
+const STY={serie:['serie'],natureza:['natureza'],caderno:['caderno'],citacoes:['impacto'],atitude:['marcador'],eu:['foto'],organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
 const POSTS=[];
-const PREF={natureza:'n',caderno:'w',citacoes:'q',atitude:'a',eu:'e',organico:'o',motivacao:'m',humor:'h',crescimento:'c',datas:'d'};
-const DEF_PAL={natureza:['marrom'],caderno:['marrom'],citacoes:['marrom','terracota','marrom','oceano','marrom','salvia','marrom'],atitude:['marrom','rose','marrom','grafite','terracota'],eu:['marrom','terracota','marrom','salvia'],organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
+const PREF={serie:'s',natureza:'n',caderno:'w',citacoes:'q',atitude:'a',eu:'e',organico:'o',motivacao:'m',humor:'h',crescimento:'c',datas:'d'};
+const DEF_PAL={serie:['marrom'],natureza:['marrom'],caderno:['marrom'],citacoes:['marrom','terracota','marrom','oceano','marrom','salvia','marrom'],atitude:['marrom','rose','marrom','grafite','terracota'],eu:['marrom','terracota','marrom','salvia'],organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
   crescimento:['oceano','marrom','salvia','terracota','grafite','marrom'],datas:['marrom','terracota','marrom','terracota','marrom','salvia','marrom','rose','marrom','oceano']};
-const DEF_FO={natureza:['classica'],caderno:['classica'],citacoes:['classica'],atitude:['classica'],eu:['classica','editorial','moderna','classica','elegante'],organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
+const DEF_FO={serie:['classica'],natureza:['classica'],caderno:['classica'],citacoes:['classica'],atitude:['classica'],eu:['classica','editorial','moderna','classica','elegante'],organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
   humor:['limpa','moderna','forte'],crescimento:['editorial','limpa','elegante','forte','classica'],datas:['elegante','classica']};
 Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
   const k=POSTS.length;
-  POSTS.push({au:r[4]||'',sub:r[5]||'',id:PREF[cat]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(k*7)%FOTOS.length].k,n:i+1,
+  POSTS.push({slides:r[6]||null,au:r[4]||'',sub:r[5]||'',id:PREF[cat]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(k*7)%FOTOS.length].k,n:i+1,
     pal:DEF_PAL[cat][i%DEF_PAL[cat].length],fo:DEF_FO[cat][i%DEF_FO[cat].length]});
 }));
 const byId=Object.fromEntries(POSTS.map(p=>[p.id,p]));
@@ -801,9 +823,61 @@ function drawNew(ctx,p,st,W,H){
     linked(ctx,W/2,H-m+6,'center',C.ouro,21);
   }
 }
+function drawSlide(ctx,p,i,W,H){
+  const sl=p.slides[Math.min(i,p.slides.length-1)],n=p.slides.length,m=Math.round(W*0.088);
+  const dark=sl.k==='capa'||sl.k==='fim',fg=dark?C.creme:C.cafe,mute=dark?C.areia:C.mute,acc=dark?C.ouro:C.caramelo;
+  ctx.fillStyle=dark?C.cafe:C.creme;ctx.fillRect(0,0,W,H);
+  if(dark){const g=ctx.createRadialGradient(W*0.8,H*0.15,20,W*0.8,H*0.15,W*0.9);g.addColorStop(0,'rgba(194,154,107,.16)');g.addColorStop(1,'rgba(194,154,107,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+  grain(ctx,W,H,dark?.05:.035);
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  ctx.fillStyle=acc;ctx.font='400 20px Jost, Arial, sans-serif';spaced(ctx,'PRODUTIVIDADE NA PRÁTICA · EP '+String(p.n).padStart(2,'0'),m,m+14,5,'left');
+  ctx.fillStyle=mute;ctx.font='400 22px Jost, Arial, sans-serif';const pg=(i+1)+' / '+n;ctx.fillText(pg,W-m-ctx.measureText(pg).width,m+14);
+  ctx.fillStyle=acc;ctx.fillRect(m,m+36,64,2);
+  const cw=W-2*m,top=m+(H>1100?(sl.k==='capa'?240:200):120),bottom=H-m-80;
+  if(sl.k==='capa'){
+    ctx.fillStyle=acc;ctx.font=`italic 500 ${H>1100?230:190}px "Cormorant Garamond", Georgia, serif`;ctx.fillText(String(p.n).padStart(2,'0'),m-8,top+(H>1100?200:165));
+    const r=rich(ctx,sl.t,{x:m,y:top+(H>1100?260:215),w:cw,h:H>1100?380:300},{fam:'serif',max:H>1100?96:84,min:48,lh:1.08,color:fg,accent:C.ouro,align:'left',valign:'top'});
+    if(sl.b)subText(ctx,sl.b,m,r.bottom+34,cw*0.92,'left',C.areia,H>1100?44:38);
+  }else if(sl.k==='texto'){
+    const r=rich(ctx,sl.t,{x:m,y:top,w:cw,h:320},{fam:'serif',max:H>1100?92:78,min:44,lh:1.1,color:fg,accent:acc,align:'left',valign:'top'});
+    let sz=H>1100?54:46;while(sz>28&&subText(ctx,sl.b,0,0,cw,'left','',sz,false)>bottom-r.bottom-50)sz-=2;
+    subText(ctx,sl.b,m,r.bottom+40,cw,'left',C.cafe,sz);
+  }else if(sl.k==='lista'||sl.k==='passos'){
+    const r=rich(ctx,sl.t,{x:m,y:top,w:cw,h:240},{fam:'serif',max:H>1100?88:74,min:44,lh:1.1,color:fg,accent:acc,align:'left',valign:'top'});
+    const ind=sl.k==='passos'?90:52,tw=cw-ind;let sz=H>1100?50:44;
+    const tot=z=>sl.it.reduce((a,t)=>a+subText(ctx,t,0,0,tw,'left','',z,false)+z*0.9,0);
+    while(sz>24&&tot(sz)>bottom-r.bottom-50)sz-=2;
+    let y=r.bottom+50;
+    sl.it.forEach((t,k)=>{
+      const h=subText(ctx,t,0,0,tw,'left','',sz,false);
+      if(sl.k==='passos'){ctx.fillStyle=C.cafe;ctx.beginPath();const rc=Math.round(sz*0.62);ctx.arc(m+rc,y+sz*0.66,rc,0,Math.PI*2);ctx.fill();ctx.fillStyle=C.creme;ctx.font=`500 ${Math.round(sz*0.62)}px Jost, Arial, sans-serif`;const nt=String(k+1),nw=ctx.measureText(nt).width;ctx.fillText(nt,m+rc-nw/2,y+sz*0.66+sz*0.22);}
+      else{ctx.fillStyle=C.caramelo;ctx.beginPath();ctx.arc(m+12,y+sz*0.7,10,0,Math.PI*2);ctx.fill();}
+      subText(ctx,t,m+ind,y,tw,'left',C.cafe,sz);y+=h+sz*0.9;
+      if(k<sl.it.length-1){ctx.fillStyle=C.linha;ctx.fillRect(m+ind,y-sz*0.5,tw,1.5);}
+    });
+  }else if(sl.k==='frase'){
+    ctx.fillStyle=C.areia;ctx.font='500 300px "Cormorant Garamond", Georgia, serif';ctx.fillText('“',m-14,top+220);
+    rich(ctx,sl.t,{x:m,y:top+140,w:cw,h:bottom-top-200},{fam:'serif',max:H>1100?96:84,min:48,lh:1.1,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+  }else if(sl.k==='fim'){
+    const cy=H*0.3,rr=H>1100?110:90;
+    ctx.save();ctx.beginPath();ctx.arc(W/2,cy,rr,0,Math.PI*2);ctx.clip();
+    if(IMG.eu1){const im=IMG.eu1,sz=im.width*0.66;ctx.drawImage(im,im.width*0.52-sz/2,im.height*0.35-sz/2,sz,sz,W/2-rr,cy-rr,rr*2,rr*2);}else{ctx.fillStyle=C.marrom;ctx.fill();}
+    ctx.restore();ctx.strokeStyle=C.ouro;ctx.lineWidth=3;ctx.beginPath();ctx.arc(W/2,cy,rr+8,0,Math.PI*2);ctx.stroke();
+    const r=rich(ctx,'Gostou da *dica*?',{x:m,y:cy+rr+50,w:cw,h:120},{fam:'serif',max:84,min:50,lh:1.1,color:C.creme,accent:C.ouro,align:'center',valign:'top'});
+    const b='Salva esse post pra consultar depois e me segue pra acompanhar a série Produtividade na prática.';
+    const bh=subText(ctx,b,m+20,r.bottom+20,cw-40,'center',C.areia,40);
+    ctx.fillStyle=C.creme;ctx.font='500 34px Jost, Arial, sans-serif';const nw=ctx.measureText(cfg.nome).width;ctx.fillText(cfg.nome,W/2-nw/2,r.bottom+bh+100);
+    ctx.fillStyle=C.ouro;ctx.font='400 20px Jost, Arial, sans-serif';spaced(ctx,cfg.cargo.toUpperCase(),W/2,r.bottom+bh+140,3,'center');
+    linked(ctx,W/2,r.bottom+bh+190,'center',C.ouro,24);
+    return;
+  }
+  smallSig(ctx,m,H-m+6,'left',dark?'#F6F0E8':C.mute);
+  if(i<n-1){ctx.fillStyle=acc;ctx.font='400 22px Jost, Arial, sans-serif';const t='arrasta pro lado  →';ctx.fillText(t,W-m-ctx.measureText(t).width,H-m+6);}
+}
 function drawPost(ctx,p,st,W,H){
   CUR_W=W;
   C=Object.assign({},BASE,PALS[p.pal]||{});F=FONTS[p.fo]||FONTS.classica;
+  if(st==='serie'&&p.slides)return drawSlide(ctx,p,p.slide||0,W,H);
   if(NEW_ST.includes(st))return drawNew(ctx,p,st,W,H);
   if(p.sub&&!SUB_ST.includes(st))p=Object.assign({},p,{t:p.t+'\n'+p.sub,sub:''});
   if(p.au&&!['cafe','creme','postit'].includes(st))p=Object.assign({},p,{t:p.t+'\n*'+p.au+'*'});
@@ -923,7 +997,7 @@ function makeCanvas(kind,item,opt,scale){
   if(kind==='cover'){W=1584;H=396;}else{W=1080;H=opt.fmt==='11'?1080:1350;}
   const cv=document.createElement('canvas');cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
   const ctx=cv.getContext('2d');ctx.scale(scale,scale);
-  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,Object.assign({},item,{ph:opt.ph||item.ph,pal:opt.pal||item.pal,fo:opt.fo||item.fo}),opt.st||item.st,W,H);
+  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,Object.assign({},item,{ph:opt.ph||item.ph,pal:opt.pal||item.pal,fo:opt.fo||item.fo,slide:opt.slide||0}),opt.st||item.st,W,H);
   return cv;
 }
 
@@ -932,15 +1006,15 @@ let dlP=null;
 function getDl(){if(!dlP){dlP=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);}return dlP;}
 function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600);}
 const blobOf=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
-async function saveCanvas(cv,filename){
-  const blob=await blobOf(cv);
+async function saveCanvas(cv,filename){return saveBlob(await blobOf(cv),filename);}
+async function saveBlob(blob,filename){
   const dl=await getDl();
   if(dl){
     try{await dl.save({filename,data:blob});toast('Salvo!');return true;}
     catch(e){const c=e&&e.code;if(c==='declined')return false;if(c==='rate_limited'){toast('Aguarde um instante e tente de novo');return false;}
       if(c==='host_unavailable'||c==='unavailable'){toast('Abra no navegador para salvar');return false;}toast('Não deu para salvar agora');return false;}
   }
-  try{const f=new File([blob],filename,{type:'image/png'});
+  try{const f=new File([blob],filename,{type:blob.type||'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast('Pronto! Confira nas Fotos');return true;}}catch(e){if(e&&e.name==='AbortError')return false;}
   try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Baixando…');return true;}
   catch(e){toast('Segure o dedo na imagem e toque em Salvar');return false;}
@@ -950,7 +1024,7 @@ async function copy(text){
   catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
     let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'Legenda copiada':'Não deu para copiar. Segure o dedo no texto');}
 }
-const SLUG={natureza:'natureza',caderno:'escrito-a-mao',citacoes:'citacao',atitude:'atitude',eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'leveza',crescimento:'crescimento',datas:'datas'};
+const SLUG={serie:'serie-produtividade',natureza:'natureza',caderno:'escrito-a-mao',citacoes:'citacao',atitude:'atitude',eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'leveza',crescimento:'crescimento',datas:'datas'};
 const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
 
 /* ---------- miniaturas ---------- */
@@ -1001,7 +1075,7 @@ function refreshAll(){if(!booted)return;renderFiltros();refreshLists();if(!$('fs
 
 /* ---------- Posts ---------- */
 let filtro='tudo',fmt='45';
-const filtros=[['tudo','Tudo'],['natureza','Natureza'],['caderno','Escrito à mão'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro'],['naopost','Ainda não postei'],['postados','Já postei']];
+const filtros=[['tudo','Tudo'],['serie','Série: Produtividade'],['natureza','Natureza'],['caderno','Escrito à mão'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro'],['naopost','Ainda não postei'],['postados','Já postei']];
 const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
 function lista(){
   if(filtro==='tudo')return POSTS;
@@ -1029,6 +1103,7 @@ function renderGrid(){
     b.setAttribute('aria-label',p.t.replace(/\*/g,''));
     b.appendChild(thumb(p,fmt,stOf(p)));
     const t=document.createElement('span');t.className='tag';t.textContent=CATS[p.cat].nome;b.appendChild(t);
+    if(p.slides&&stOf(p)==='serie'){const c=document.createElement('span');c.className='car';c.textContent='▤ '+p.slides.length;b.appendChild(c);}
     if(POSTADOS.has(p.id)){b.classList.add('feito');const k=document.createElement('span');k.className='ok';k.textContent='✓ Postado';b.appendChild(k);}
     b.addEventListener('click',()=>openFs(L,i));g.appendChild(b);
   });
@@ -1057,12 +1132,13 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const PLANO=[];
 const ESPECIAIS={'2026-12-01':'d11','2026-12-02':'d3','2026-12-07':'d4','2026-12-14':'d5','2026-12-18':'d6','2026-12-24':'d8','2026-12-25':'d1','2026-12-28':'d7','2026-12-31':'d9','2027-01-01':'d2','2027-01-04':'d10'};
 (function(){
-  const start=new Date(2026,10,30),end=new Date(2027,0,31);let w=0,tq=0,ts=0;
+  const start=new Date(2026,10,30),end=new Date(2027,0,31);let w=0,tq=0,ts=0,tsr=0;
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
     const wd=d.getDay(),k=iso(d);if(![1,2,3,4,5,6].includes(wd)&&!ESPECIAIS[k])continue;
     let id;
     if(ESPECIAIS[k])id=ESPECIAIS[k];
-    else if(wd===2||wd===4){id='w'+(tq%20+1);tq++;}
+    else if(wd===2){id='s'+(tsr%14+1);tsr++;}
+    else if(wd===4){id='w'+(tq%20+1);tq++;}
     else if(wd===6){id='n'+(ts%14+1);ts++;}
     else id=wd===1?'q'+((w%15)+1):wd===3?(w%2===0?'e'+((w/2|0)%9+1):'a'+((w/2|0)%10+1)):(w%2===0?'o'+((w/2|0)%16+1):'h'+((w/2|0)%12+1));
     PLANO.push({date:new Date(d),key:k,id,esp:id[0]==='d'});
@@ -1119,6 +1195,26 @@ function renderCapas(){
 
 /* ---------- Tela cheia ---------- */
 const fs={list:[],i:0,kind:'post',fmt:'45'};
+async function pdfDeCanvases(cvs){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length;};
+  const jpgs=await Promise.all(cvs.map(c=>new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint8Array(a))),'image/jpeg',.92))));
+  const n=cvs.length,W=cvs[0].width*0.75,H=cvs[0].height*0.75;
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const obj=(id,body)=>{offs[id]=len;push(id+' 0 obj\n');if(Array.isArray(body))body.forEach(push);else push(body);push('\nendobj\n');};
+  const kids=[];for(let i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`);
+  for(let i=0;i<n;i++){const pid=3+i*3,iid=pid+1,cid=pid+2,c=cvs[i];
+    obj(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${iid} 0 R >> >> /Contents ${cid} 0 R >>`);
+    obj(iid,[`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgs[i].length} >>\nstream\n`,jpgs[i],'\nendstream']);
+    const cs=`q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;obj(cid,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);}
+  const total=3+n*3,xref=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;
+  for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  push(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+function openLupa(src){const l=$('lupa');$('lupaImg').src=src;l.classList.remove('big');l.hidden=false;l.scrollTop=0;l.scrollLeft=0;}
 const $=id=>document.getElementById(id);
 function openFs(list,i,kind){fs.list=list;fs.i=i;fs.kind=kind||'post';fs.fmt=fmt;$('fs').hidden=false;document.body.style.overflow='hidden';drawFs();}
 function closeFs(){$('fs').hidden=true;$('lupa').hidden=true;document.body.style.overflow='';}
@@ -1128,7 +1224,13 @@ function drawFs(){
   const isCover=fs.kind==='cover';
   const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,optsOf(it,fs.fmt),1);
   $('fsImg').src=cv.toDataURL('image/jpeg',.9);$('fsImg').alt=isCover?'Capa '+it.nome:it.t.replace(/\*/g,'');
-  fs.cv=cv;
+  fs.cv=cv;fs.slides=null;
+  document.querySelectorAll('#stage .extra').forEach(e=>e.remove());
+  const isSerie=!isCover&&it.slides&&stOf(it)==='serie';
+  $('fsPdf').hidden=!isSerie;$('slideHint').hidden=!isSerie;
+  if(isSerie){fs.slides=[cv];for(let k=1;k<it.slides.length;k++){const c2=makeCanvas('post',it,Object.assign(optsOf(it,fs.fmt),{slide:k}),1);fs.slides.push(c2);
+    const im=document.createElement('img');im.className='extra';im.src=c2.toDataURL('image/jpeg',.9);im.alt='Slide '+(k+1);im.addEventListener('click',()=>openLupa(im.src));$('stageCol').appendChild(im);}
+    $('slideHint').textContent=`Carrossel com ${it.slides.length} slides · role pra ver todos`;}
   $('fsFmt').hidden=isCover;$('fsCopiar').hidden=isCover;$('fsMais').hidden=isCover;
   $('fsCat').textContent=isCover?'Capa do perfil · '+it.nome:CATS[it.cat].nome+' · '+ESTILOS[stOf(it)];
   const cap=$('fsCap');cap.classList.remove('open');$('fsMais').textContent='+ Ver legenda completa';
@@ -1160,7 +1262,15 @@ $('fsL').addEventListener('click',()=>nav(-1));$('fsR').addEventListener('click'
 $('fsX').addEventListener('click',closeFs);
 $('fsMais').addEventListener('click',()=>{const c=$('fsCap');const o=c.classList.toggle('open');$('fsMais').textContent=o?'Ver menos':'+ Ver legenda completa';});
 $('fsCopiar').addEventListener('click',()=>copy(fullCap(fs.list[fs.i])));
-$('fsSalvar').addEventListener('click',()=>{const it=fs.list[fs.i];saveCanvas(fs.cv,fs.kind==='cover'?`linkedin-capa-${it.nome.toLowerCase()}.png`:fname(it,fs.fmt,stOf(it)));});
+$('fsPdf').addEventListener('click',async()=>{
+  const it=fs.list[fs.i];if(!fs.slides)return;
+  toast('Gerando o PDF…');
+  const blob=await pdfDeCanvases(fs.slides);
+  saveBlob(blob,`linkedin-serie-produtividade-ep${String(it.n).padStart(2,'0')}.pdf`);
+});
+$('fsSalvar').addEventListener('click',async()=>{const it=fs.list[fs.i];
+  if(fs.slides){for(let k=0;k<fs.slides.length;k++){toast(`Salvando slide ${k+1} de ${fs.slides.length}…`);const ok=await saveCanvas(fs.slides[k],`linkedin-serie-ep${String(it.n).padStart(2,'0')}-slide${k+1}.png`);if(!ok)return;}toast('Slides salvos!');return;}
+  saveCanvas(fs.cv,fs.kind==='cover'?`linkedin-capa-${it.nome.toLowerCase()}.png`:fname(it,fs.fmt,stOf(it)));});
 function paintPostado(){const it=fs.list[fs.i],b=$('fsPost');if(fs.kind==='cover'||!it||!it.id){b.hidden=true;return;}
   b.hidden=false;const on=POSTADOS.has(it.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Já postei':'Marcar como postado';}
 $('fsPost').addEventListener('click',()=>{const it=fs.list[fs.i];if(!it||!it.id)return;togglePostado(it.id);toast(POSTADOS.has(it.id)?'Marcado como postado':'Desmarcado');});
@@ -1175,7 +1285,7 @@ document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Esc
     const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
     if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){nav(dx<0?1:-1);}
   },{passive:true});
-  $('fsImg').addEventListener('click',()=>{const l=$('lupa');$('lupaImg').src=$('fsImg').src;$('lupaImg').alt=$('fsImg').alt;l.classList.remove('big');l.hidden=false;l.scrollTop=0;l.scrollLeft=0;});
+  $('fsImg').addEventListener('click',()=>openLupa($('fsImg').src));
   $('lupaImg').addEventListener('click',e=>{const l=$('lupa');const big=!l.classList.contains('big');
     const rx=e.offsetX/e.target.clientWidth,ry=e.offsetY/e.target.clientHeight;l.classList.toggle('big',big);
     if(big){requestAnimationFrame(()=>{const im=$('lupaImg');l.scrollLeft=im.clientWidth*rx-l.clientWidth/2;l.scrollTop=im.clientHeight*ry-l.clientHeight/2;});}});
