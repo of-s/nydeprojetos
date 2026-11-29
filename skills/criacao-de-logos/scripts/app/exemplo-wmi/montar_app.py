@@ -75,6 +75,9 @@ for x in [g for g in GI if g['g'] == 'reels']:
     vids.append(dict(f=f, t='vid', poster=poster(f, 1.2 if 'grade' not in f else 1.5), r='9/16', c='som', n=x['nome'].replace('Reel ', ''), cap=RCAP(f), tip='Com som próprio, sem direitos autorais.'))
 NOVOS = [('ei-ei-ei', 'Ei, ei, ei: olha isso', 'Ei, ei, ei… para tudo e olha isso ☀️\nBiquíni novo pro verão que tá chegando, cada um com a sua cara.\n\nQual você levaria? Comenta aqui 👇'),
  ('quebra-cabeca', 'Quebra-cabeça na areia', 'Peça por peça, o verão vai se montando 🧩☀️\nQuatro looks, um verão só.\n\nQual tem a sua cara? Comenta aqui 👇'),
+ ('ei-ei-ei-3', 'Ei, ei, ei · versão 3', 'Ei, ei, ei… para tudo que chegou cor nova ☀️\nNude, turquesa, neon, amarelo e oliva: tem pra todo gosto.\n\nQual é a sua? Comenta aqui 👇'),
+ ('quebra-cabeca-3', 'Quebra-cabeça · versão 3', 'Peça por peça, look por look 🧩☀️\nDo azul ao preto básico, cada uma com o seu estilo.\n\nQual você montaria? Comenta aqui 👇'),
+ ('caca-palavras-3', 'Caça-palavras · versão 3', 'Achou as três? 👀☀️\nBronze, sol e areia: a receita do verão perfeito.\n\nMarca quem vai com você pra praia 👇'),
  ('ei-ei-ei-2', 'Ei, ei, ei · versão 2', 'Ei, ei, ei… olha isso aqui ☀️\nCinco looks, cinco praias e um verão inteiro pela frente.\n\nQual você levaria? Comenta aqui 👇'),
  ('quebra-cabeca-2', 'Quebra-cabeça · versão 2', 'Monta aí o seu verão 🧩🌊\nDo rosa ao turquesa, peça por peça.\n\nQual tem a sua cara? Comenta aqui 👇'),
  ('caca-palavras-2', 'Caça-palavras · versão 2', 'Achou as três? 👀\nBiquíni, verão e praia: o resumo perfeito do fim de ano.\n\nMarca quem já tá na contagem pro verão 👇'),

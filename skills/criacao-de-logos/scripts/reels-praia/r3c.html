@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap">
+<style>*{margin:0;box-sizing:border-box}html,body{background:transparent;width:1080px;height:1920px;overflow:hidden}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden}
+.l{position:absolute;width:80px;margin-left:-40px;text-align:center;font:400 50px/1 Jost;color:#fff;text-shadow:0 2px 12px rgba(5,25,35,.75),0 0 2px rgba(5,25,35,.5)}
+#tag{position:absolute;right:70px;top:250px;display:flex;align-items:center;gap:12px;font:400 24px Jost;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+#ov{position:absolute;inset:0;width:1080px;height:1920px}
+path.d{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+</style></head><body><div id="s"><div id="grid"></div>
+<svg id="ov" viewBox="0 0 1080 1920"></svg>
+<div id="tag"><div style="width:34px;height:34px" id="tagig"></div>@wmibeachwear_</div>
+<div id="FIM"></div></div>
+<script src="comum.js"></script><script>
+document.getElementById('FIM').outerHTML=FIM;document.getElementById('tagig').innerHTML=IG;
+const NC=10,NR=12,X0=80,Y0=340,SX=(1080-160)/(NC-1),SY=90;
+let rs=29;const rnd=()=>{rs=(rs*16807)%2147483647;return rs/2147483647};
+const AB='ABCDEFGHJKLMNPRSTUVXZ';const G=[];for(let r=0;r<NR;r++){G.push([]);for(let c=0;c<NC;c++)G[r].push(AB[Math.floor(rnd()*AB.length)])}
+const W=[{w:'BRONZE',r:2,c:2,dir:'h'},{w:'SOL',r:5,c:1,dir:'v'},{w:'AREIA',r:10,c:3,dir:'h'}];
+W.forEach(o=>[...o.w].forEach((ch,i)=>{const r=o.dir==='h'?o.r:o.r+i,c=o.dir==='h'?o.c+i:o.c;G[r][c]=ch}));
+const g=document.getElementById('grid');const L=[];
+for(let r=0;r<NR;r++)for(let c=0;c<NC;c++){const e=document.createElement('div');e.className='l';e.textContent=G[r][c];e.style.left=(X0+c*SX)+'px';e.style.top=(Y0+r*SY-25)+'px';g.appendChild(e);L.push({e,r,c})}
+const px=c=>X0+c*SX,py=r=>Y0+r*SY;
+// contorno feito à mão: duas voltas um pouco tortas
+function loop(cx,cy,rx,ry,seed){let d='';rs=seed;const n=90;for(let i=0;i<=n*1.15;i++){const a=-Math.PI*0.9+i/n*2*Math.PI,j=1+(rnd()-.5)*.02+(i/n)*.035;const x=cx+Math.cos(a)*rx*j,y=cy+Math.sin(a)*ry*j*(1+.08*Math.sin(a*2));d+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1)}return d}
+const ov=document.getElementById('ov');
+const P=[
+ {d:loop((px(2)+px(7))/2,py(2),(px(7)-px(2))/2+60,54,3),a:1.1,dur:1.0},
+ {d:loop(px(1),(py(5)+py(7))/2,54,(py(7)-py(5))/2+46,5),a:2.6,dur:.95},
+ {d:loop((px(3)+px(7))/2,py(10),(px(7)-px(3))/2+60,54,9),a:4.0,dur:.95},
+ // linha que sai do PRAIA e desce fazendo uma volta até o mar
+ {d:`M${px(7)+48},${py(10)+44} C ${px(7)+51},${py(11)-20} ${px(7)+51},${py(11)+30} ${px(7)+60},${py(11)+90} C ${px(8)+20},${py(11)+190} ${px(7)},${py(11)+240} ${px(6)},${py(11)+215} C ${px(5)},${py(11)+190} ${px(5)+30},${py(11)+110} ${px(6)+30},${py(11)+130} C ${px(7)+40},${py(11)+150} ${px(6)},${py(11)+250} ${px(4)},${py(11)+275}`,a:5.4,dur:1.5}];
+P.forEach(p=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('class','d');e.setAttribute('d',p.d);ov.appendChild(e);p.e=e;p.len=e.getTotalLength();e.style.strokeDasharray=p.len});
+const inW=(r,c,k)=>{const o=W[k];return o.dir==='h'?(r===o.r&&c>=o.c&&c<o.c+o.w.length):(c===o.c&&r>=o.r&&r<o.r+o.w.length)};
+window.setT=function(t){
+ L.forEach(({e,r,c})=>{const k=1;let op=.92,fw=400;W.forEach((o,i)=>{if(inW(r,c,i)&&t>P[i].a+.3){op=1;fw=500}});
+  e.style.opacity=op;e.style.fontWeight=fw;e.style.transform=`translateY(${(1-ease(k))*16}px)`});
+ P.forEach(p=>{const k=eio(prog(t,p.a,p.dur));p.e.style.strokeDashoffset=p.len*(1-k);p.e.style.opacity=k>0?1:0});
+ document.getElementById('tag').style.opacity=t<9.6?1:0;
+ fim(t,9.6)};
+window.READY=1;
+</script></body></html>
