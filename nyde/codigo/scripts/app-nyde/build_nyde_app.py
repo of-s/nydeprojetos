@@ -98,6 +98,10 @@ proj('ppc', pcd, cp, lambda i, f: f'Case Penteadeiras · {i+1:02d} de {len(cp)}'
 proj('ppc', pcd, [x for x in L(pcd) if 'brandboard' in x], lambda i, f: f'Brand board Penteadeiras · {i+1:02d}', capP)
 proj('ppc', pcd, [x for x in L(pcd) if '-foto-' in x], lambda i, f: 'Mockup com foto · ' + f.split('-foto-')[1][:-4].replace('-', ' '), capP)
 proj('pstory', pcd, [x for x in L(pcd) if x.startswith('story-')], lambda i, f: 'Story Penteadeiras · ' + f[9:-4].replace('-', ' '), None)
+CAPV = open(R0 + 'nyde/promo-inauguracao/legenda-vagas.txt').read()
+for fn, rr, nn in [('nyde-vagas-story.jpg', '9/16', 'Vagas · story'), ('nyde-vagas-post.jpg', '4/5', 'Vagas · post')]:
+    nm = '../../promo-inauguracao/' + fn; FILES.append(nm)
+    posts.insert(0, dict(f=nm, t='img', r=rr, c='promo', n=nn, cap=CAPV, tip='Atualize as bolinhas a cada marca fechada.'))
 CAPC = open(R0 + 'nyde/promo-inauguracao/legenda-carrossel.txt').read()
 for i in range(10, 0, -1):
     nm = '../../promo-inauguracao/nyde-carrossel-inauguracao-%02d.jpg' % i; FILES.append(nm)
@@ -189,6 +193,7 @@ for i in range(30):
         dict(t=f2['t'], f=f2['f'], poster=f2.get('poster'), cap=f2.get('cap'), tip='Reels ou stories. ' + (f2.get('tip') or ''), lab='Reels', sec='stories'),
         dict(t=f3['t'], f=f3['f'], poster=f3.get('poster'), cap=f3.get('cap'), tip=None, lab='Extra', sec='extra')]))
 for k in ['24/12', '25/12', '31/12', '01/01']: SPECIAL[k] = 1
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import patch_criar; patch_criar.enrich(posts)
 DATA = dict(posts=posts, vids=vids, M=M, papel=papel, cores=cores, PLAN=PLAN, ALL=FILES, VET=VET)
 
 # ---------- HTML a partir do motor da WMI ----------
@@ -247,6 +252,7 @@ if 'http-equiv="Cache-Control"' not in s:
 s = s.replace("GAL=n=>/\\.(jpg|jpeg|png|mp4)$/i.test(n);", "GAL=n=>/\\.(jpg|jpeg|png|mp4)$/i.test(n.split('?')[0]);")
 s = s.replace("MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg'",
               "MT=m=>{const n=m.split('?')[0];return n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg'}")
+s = patch_criar.patch_html(s)
 open(OUT + 'index.html', 'w').write(s)
 shutil.copy(SCR + '/hub2/a/kit/nyde-avatar-circulo-grafite.png', OUT + 'thumb.jpg') if False else None
 print('posts', len(posts), 'vids', len(vids), 'arquivos', len(FILES))
