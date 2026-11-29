@@ -153,6 +153,7 @@ if __name__ == '__main__':
     acelera(1080, 1920, 'reels-acelera-fotos', tall)
     acelera(1080, 1350, 'feed-acelera-4x5', tall)
     import sys
+    acelera(1080, 1920, 'reels-acelera-dona', ['f52', 'f44', 'f48', 'f47', 'f34', 'f50', 'f45', 'f51', 'f46', 'f33', 'f49'])
     if 'so-acelera' in sys.argv: raise SystemExit
     reveal(1080, 1920, 'logo-revelando-claro')
     reveal(1080, 1920, 'logo-revelando-escuro', PRETO, True)

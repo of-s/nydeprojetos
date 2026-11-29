@@ -20,12 +20,14 @@ shutil.copy('/root/.claude/skills/synced/869aadc7-ac78-4843-9a9e-cff775da3181_09
 shutil.copy('/home/user/nydeprojetos/nyde/app/dl/nyde-logo-preto.svg', f'{OUT}/img/nyde-logo-preto.svg')
 shutil.copy('out/kit/oasis-prata-padrao-claro.jpg', f'{OUT}/img/padrao.jpg')
 
-CATN = {'feed': 'Feed da marca', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
+CATN = {'feed': 'Feed da marca', 'dona': 'Quem faz a Oásis', 'colecoes': 'Coleções', 'pecas': 'Peças', 'conteudo': 'Conteúdo', 'datas': 'Natal e Ano Novo', 'stories': 'Stories', 'destaques': 'Capas de destaque'}
 posts = []
 for p in pieces:
     r = '9/16' if p['h'] == 1920 else '4/5'
     posts.append(dict(f=f"{P}{p['id']}.jpg", t='img', r=r, c=p['cat'], n=p['n'], cap=p.get('cap', ''), tip=p.get('tip', '')))
-VC = {'reels-acelera-fotos': ('som', 'Acelera com as fotos do ensaio', '9/16', 'A logo fica fixa e as fotos trocam cada vez mais rápido. Som próprio, sem direitos autorais.',
+VC = {'reels-acelera-dona': ('som', 'Acelera com a dona da marca', '9/16', 'Só a @_millenamarins: a logo fixa e as fotos dela trocando cada vez mais rápido. Som próprio.',
+        'Quem faz a Oásis 🤍 @_millenamarins\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
+      'reels-acelera-fotos': ('som', 'Acelera com as fotos do ensaio', '9/16', 'A logo fica fixa e as fotos trocam cada vez mais rápido. Som próprio, sem direitos autorais.',
         'Prata, verde e muito brilho 🌿✨\n\nTudo o que você viu tá no site.\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
       'feed-acelera-4x5': ('som', 'Acelera para o feed (4:5)', '4/5', 'Mesmo vídeo no formato do feed, para aparecer inteiro no perfil.',
         'Seu oásis de prata 🤍\n\n👇 Peças no link da bio\n\n#oasisprata #joiasdeprata #prata #acessoriosfemininos #joiasfemininas'),
