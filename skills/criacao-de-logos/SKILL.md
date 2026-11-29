@@ -1,13 +1,23 @@
 ---
 name: criacao-de-logos
-description: Skill de criação de design de logos da Stephany (padrão NYDE Creative) - vetoriza o logo (também sobre foto ou textura), gera o kit completo (variações, reforçadas, horizontal, assinatura, monograma, selo, pranchetas, marca d'água, vetores PDF/EPS/SVG, favicon), papelaria, mockups desenhados e com foto real, feed, carrossel, agenda de posts, logo em movimento (9:16, 4:5 e transparente), reels com som (Acelera, manifesto, revelação, grade, teclado, vitrine no celular), vídeos de feed 4:5 (holofote, traço que escreve, caminhões na estrada real), peças de portfólio para a NYDE e entrega tudo num APP da marca com abas. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
+description: Compilado de TUDO o que a Stephany (NYDE Creative) já entregou nos projetos NYDE, Nathalia Matos, Penteadeiras Coutinho, WMI Beachwear e Ensina Banco - pesquisa o nicho, cria a logo do zero em todos os estilos já usados (ou vetoriza a existente), kit completo, papelaria, mockups desenhados e com foto real, posts e carrosséis nos padrões aprovados, agenda, legendas, todos os vídeos (logo em movimento, reels com som, manifesto, revelação, feed 4:5, antes e depois) e entrega tudo num App da marca com abas. Use SOMENTE quando ela pedir explicitamente esta skill, com frases como "skill para criação de design de logos", "skill de criação de logos", "traz a skill de logos" ou "/criacao-de-logos". NÃO use automaticamente só porque ela mencionou logo, marca ou identidade visual; nesses casos responda normalmente sem carregar esta skill.
 ---
 
-# Criação de design de logos (padrão NYDE)
+# Criação de design de logos (padrão NYDE) · COMPILADO
 
-Reproduz tudo o que já foi entregue para a NYDE e para as clientes **Nathalia Matos (lash)**, **Penteadeiras Coutinho** e **WMI Beachwear**. O inventário completo, com o que cada projeto tinha e o que faltava, está em `referencias/inventario-3-projetos.md`: a regra agora é **entregar a soma dos três** em toda marca nova, adaptando ao nicho. Exemplos do resultado em `exemplo/`.
+**Esta skill é o compilado de tudo o que foi feito** na NYDE Creative e nas clientes **Nathalia Matos (lash)**, **Penteadeiras Coutinho**, **WMI Beachwear** e **Ensina Banco**. Quando ela chamar a skill, entenda que o pedido é **o pacote inteiro para o profissional/negócio**, não só a logo. Inventário em `referencias/inventario-3-projetos.md`; receitas de vídeo em `referencias/receitas-videos.md`; exemplos em `exemplo/` e no GitHub `of-s/nydeprojetos` (uma pasta por cliente).
 
-**Forma de entrega padrão: o App da marca (etapa 10).** A cliente recebe um link que abre como aplicativo no celular e vai tocando para ver tudo o que foi feito.
+## Fluxo do compilado (siga nesta ordem)
+1. **Entrevista curta** (etapa 0): só o que não der para descobrir.
+2. **Pesquisa do nicho** (etapa 0b): público, dores, termos, datas, concorrentes, tendências de conteúdo.
+3. **Logo** (etapa 0c): criar do zero em vários estilos para ela escolher, **ou** vetorizar a logo que já existe (etapa 1).
+4. **Kit da marca + papelaria + mockups** (etapas 2 a 4b, 13): todas as versões, cores, vetores, prévia de link.
+5. **Posts** (etapas 5, 7, 10b): feed 12, carrossel, conteúdo do nicho, pôsteres, humor, datas, estilos, stories, capas de destaque, agenda de 30 a 60 dias, legendas.
+6. **Vídeos** (etapas 6, 8, 12, 16): logo em movimento (9:16, 4:5, transparente), Acelera com som, manifesto, revelação, grade, teclado, vitrine, feed 4:5 (holofote, traço, caminhões), antes e depois.
+7. **Entrega**: App da marca (etapa 10) + GitHub Pages `nydeprojetos/nome-do-cliente/` + cartão no Acervo NYDE. Depois, **peças de portfólio da NYDE** (etapa 14).
+8. Confira o **Pacote completo** (etapa 11) antes de entregar. Mostre o progresso por etapas e entregue prévias no caminho (não suma por muito tempo).
+
+**Regras fixas dela (valem para tudo):** visual minimalista chique, Jost light, paleta da marca (nada de fundos coloridos aleatórios, recortes ou molduras); posts de um mesmo perfil formam um **feed que conversa** e sempre vem com **ordem/plano de postagem**; legendas com **no máximo 5 hashtags** e chamada para o **link da bio**; não mostrar preço sem confirmação; em peças da NYDE sobre clientes, mostrar a marca e **só a cliente**; reel favorito = **Acelera** com som; fundos **reais e em movimento** sempre que possível (fotos do Pexels por ID); PDFs no estilo do site, nunca "pdf corporativo"; nada de copiar vídeo de outro criador.
 
 ## 0. Mini-entrevista (AskUserQuestion, uma vez)
 - **Marca**: nome, arquivo do logo (PNG/JPG/SVG) e, se tiver, foto para a versão "sobre foto".
@@ -18,7 +28,29 @@ Reproduz tudo o que já foi entregue para a NYDE e para as clientes **Nathalia M
 - **Fotos**: da cliente (protagonista) e de produtos. Em peças da NYDE, mostre a marca e **só a cliente**; outras modelos só dentro de prints do site ou em grade.
 - **Entregas**: por padrão o **Pacote completo** (etapa 11) dentro do **App da marca** (etapa 10). Pergunte só o que tirar.
 
-## 1. Vetorizar o logo
+## 0b. Pesquisa do nicho (antes de escrever qualquer post)
+Use WebSearch (modo standard; extended se o nicho for muito específico) e, se ela mandar, prints de perfis de referência. Levante e anote num resumo curto para ela aprovar:
+- **Público**: quem compra, faixa etária, onde está, o que valoriza, objeções mais comuns.
+- **Dores e desejos** em frases reais (como a cliente falaria) para usar em posts de conteúdo, humor e stories.
+- **Serviços/produtos** e termos técnicos certos do nicho (ex.: lash: volume brasileiro, fio a fio, manutenção; beachwear: modelagem, proteção UV, coleção).
+- **Datas do nicho** além de Natal e Ano Novo (dia da profissão, estações, coleções, Black Friday, Dia das Mães/Namorados) para a agenda.
+- **Concorrentes e referências**: 3 a 5 perfis; o que fazem bem e o espaço que a marca pode ocupar.
+- **Pilares de conteúdo** (4 ou 5) que viram os filtros dos posts: educativo, bastidores, prova/resultado, humor/identificação, oferta.
+Depois gere os posts **nos padrões já aprovados** (etapa 10b): mesmas famílias de estilo (checklist, menu, citação, conversa, lembretes, ligação, três celulares, revista, pôster foto + painel), na paleta da marca, alternando claro/escuro para o feed conversar, com legenda pronta.
+
+## 0c. Criar a logo do zero (todos os estilos já usados)
+Se a cliente não tem logo (ou pediu nova), apresente **6 a 8 opções** numa prancheta (fundo claro e escuro, aplicada num mockup) e deixe ela escolher; refine a escolhida. Estilos que já fizemos e devem estar entre as opções:
+1. **Logotipo geométrico minúsculo** (tipo NYDE): nome em sans redonda/geométrica, peso médio, com um detalhe (traço sob a primeira letra, "CREATIVE" espaçado embaixo).
+2. **Serifa elegante + assinatura cursiva** (tipo Nathalia Matos): nome em serifa (Cormorant/Didone), sobrenome ou complemento em script, monograma das iniciais entrelaçadas.
+3. **Monograma entrelaçado / símbolo contínuo** (tipo Penteadeiras Coutinho: "PC" com laço infinito), com o nome em caixa alta espaçada ao lado ou embaixo.
+4. **Símbolo ilustrado + script** (tipo WMI: sol/onda com o nome em letra cursiva e "beachwear" fino), versão horizontal e empilhada.
+5. **Selo/carimbo redondo** com texto em círculo e símbolo no centro.
+6. **Monograma em arco/forma** (tipo o "n" da NYDE): uma letra virando símbolo simples, ótimo para ícone e favicon.
+7. **Wordmark com recorte/ligadura** (letra que se liga à seguinte ou tem um corte) para marcas modernas.
+8. **Emblema com moldura fina** (retângulo ou arco) para marcas mais clássicas.
+Regras: desenhe em SVG vetorial (fontes do Google convertidas em caminho quando possível), teste em 32 px (favicon) e em uma linha só; cada opção já sai com monograma e versão horizontal; mostre na paleta proposta. Depois da escolha, siga a etapa 2 (kit) com a logo final.
+
+## 1. Vetorizar o logo (quando a cliente já tem logo)
 `pip install potracer pillow numpy` e depois `python3 scripts/vectorize.py logo.png logo.svg`.
 - Amplia 3x e traça com potrace; usa uma margem e descarta o contorno do fundo (que encosta nas bordas).
 - Sempre confira renderizando o SVG num `<img>` dentro de uma página aberta com `file://` (setContent em about:blank não carrega arquivos locais). Veja se nenhuma letra sumiu.
@@ -67,14 +99,14 @@ Sempre que a marca tiver site, entregue junto:
 - **Cache do WhatsApp**: troque a imagem com `?v=2` no fim do endereço e oriente a testar com `site/?v=3`. Explique que links já enviados podem mostrar a prévia antiga por algumas horas.
 - **Kit do site**: logo do menu (encolhe ao rolar), logo branca para rodapé escuro, ícones e prévia ligados na página.
 
-## 5. Feed de apresentação (opcional, scripts/posts.py + render_posts.js)
+## 5. Feed de apresentação (scripts/posts.py + render_posts.js)
 12 artes 1080 × 1350: padrão com o símbolo repetido em rotações aleatórias, símbolo, logo, cartões de visita, copos, fachada (placa redonda), caderno com caneta, frase, totem em cubo 3D, paleta, tipografia, papelaria. Mockups desenhados em HTML/CSS/SVG com granulado (feTurbulence) e sombras suaves; sem fotos.
 - Troque nome, contatos, frase e paleta no topo das funções.
 - Monte uma folha de conferência 3 colunas e revise: textos cobertos por outros elementos, sombras descoladas do objeto, peças escondidas.
 - Publique uma prévia tipo perfil do Instagram (grade 3 colunas, toque abre a arte, "Salvar arte" e "Baixar todas" via JSZip).
 - Dica para ela: no perfil, a última arte postada aparece primeiro; para o perfil ficar igual à prévia, poste de trás para frente (da 12 até a 1).
 
-## 6. Logo em movimento (opcional, scripts/logo_motion.html + record_motion.js)
+## 6. Logo em movimento (scripts/logo_motion.html + record_motion.js)
 6 vídeos verticais 1080 × 1920, 30 fps, sem som, de 4 a 6 s: **desenho** (o arco do monograma se desenha e vira a logo), **máscara** (letras sobem uma a uma), **padrão** (arcos giram, se alinham e dão zoom até a logo), **cores** (passa pelas versões de cor e termina na principal), **selo** (anel se desenha, texto circular gira, monograma entra), **cortina** (painel sobe revelando a logo).
 - Troque `PATH` (logo vetorizado), `ARCH` (monograma) e a paleta `C`. Separe o logo em `PARTS` (n, y, d, e, bar, cr) **pelos contornos do próprio path**: divida o `d` em subcaminhos (cada `M...Z`) e atribua cada um pela posição do centro do contorno (furos vão junto com a letra). Nunca recorte letras com retângulos: a borda do recorte aparece como uma linha fina no vídeo. A janela fixa `WIN` (um retângulo por parte, sem cortar a letra em repouso) cria o efeito de máscara.
 - Para carrossel 4:5 use `logo_motion_4x5.html` + `record_motion_4x5.js jobs.json pasta_saida` (cada job: animação, nome do arquivo, número do slide, cor e rótulo).
@@ -178,3 +210,7 @@ Formato padrão do feed (1080 × 1350), sempre com som criado em numpy (sem dire
 - Ela pediu **fundo real e em movimento**: prefira foto/vídeo real (Pexels por ID) ao cenário desenhado; mãos e objetos realistas desenhados ficam feios, use foto ou peça a foto.
 - Não copie vídeo de outro criador trocando a logo: refaça a ideia do zero e explique o motivo.
 - Comprima para caber no Acervo (máx. 16 MB por arquivo): `-crf 24 -preset slow`.
+
+## 17. Outros formatos já entregues (também fazem parte do compilado)
+- **Ensina Banco** (`ensina-banco/`): central de conteúdo e feed planejado com reels (ex.: script com foto da gerente ao telefone). Use como modelo para negócios de serviço/educação: posts educativos em série, capa padronizada, reels de "dica rápida".
+- **NYDE (marca própria)**: capa de revista com a foto da pessoa, sequência de lançamento (9 posts sem contador), carrossel "por que o nome", mockups em alta (mosaico claro/escuro + 8 aplicações), reel do símbolo, "a marca em todo lugar", Acervo central. Para profissionais liberais, ofereça essas peças de apresentação pessoal também.
