@@ -21,10 +21,10 @@ def put(src, name=None):
     if name not in FILES: FILES.append(name)
     return name
 def poster(mp4, at=None):
-    out = IMG + 'p-' + mp4.rsplit('.', 1)[0] + '.jpg'
+    out = IMG + 'p-' + os.path.basename(mp4).rsplit('.', 1)[0] + '.jpg'
     if not os.path.exists(out):
-        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', DL + mp4], capture_output=True, text=True).stdout or 4)
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(at if at else d * .7), '-i', DL + mp4, '-frames:v', '1', '-vf', 'scale=540:-2', out])
+        d = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', os.path.normpath(DL + mp4)], capture_output=True, text=True).stdout or 4)
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', str(at if at else d * .7), '-i', os.path.normpath(DL + mp4), '-frames:v', '1', '-vf', 'scale=540:-2', out])
     return 'img/' + os.path.basename(out)
 H5 = '#nydecreative #identidadevisual #branding #designcomintencao #logodesign'
 CTA = '\n\nMe chama pelo link da bio 🖤\n\n' + H5
@@ -56,7 +56,43 @@ for f in sorted(os.listdir(A + 'mockups')):
     if f.endswith('.jpg') and 'painel' not in f:
         posts.append(dict(f=put(A + 'mockups/' + f), t='img', r='1/1', c='mockfoto', n='Mockup com foto · ' + f[12:-4].replace('-', ' '),
             cap='A marca em todo lugar ✨\nA NYDE Creative aplicada na vida real.' + CTA))
-CATN_EXTRA = {'lanc': 'Lançamento', 'carlogo': 'Carrossel · Criação de logo', 'carmarca': 'Carrossel · Marca com vídeos', 'mockdes': 'Mockups · Estúdio', 'mockfoto': 'Mockups · Foto real'}
+# ---------- PROJETOS (portfólio para o feed da NYDE) ----------
+from PIL import Image
+R0 = '/home/user/nydeprojetos/'
+def leg(path):
+    try: return tags5(open(R0 + path).read().strip())
+    except Exception: return None
+def ratio(src):
+    if src.endswith('.mp4'):
+        o = subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',src],capture_output=True,text=True).stdout.strip().split(',')
+        w, h = int(o[0]), int(o[1])
+    else: w, h = Image.open(src).size
+    r = w / h
+    return '9/16' if r < .62 else ('4/5' if r < .9 else ('1/1' if r < 1.2 else '16/9'))
+def proj(c, folder, files, n0, cap):
+    for i, f in enumerate(files):
+        src = R0 + folder + '/' + f; nm = '../../' + ('' if folder.startswith('nyde/') else '../') + folder.replace('nyde/', '', 1) + '/' + f if folder.startswith('nyde/') else '../../../' + folder + '/' + f
+        FILES.append(nm)
+        it = dict(f=nm, t='vid' if f.endswith('.mp4') else 'img', r=ratio(src), c=c, n=n0(i, f), cap=cap, tip='Peça de portfólio para o feed da NYDE.')
+        if it['t'] == 'vid': it['poster'] = poster(nm)
+        posts.append(it)
+L = lambda d: sorted(x for x in os.listdir(R0 + d) if x.endswith(('.jpg', '.mp4')))
+cw = [x for x in L('nyde/carrossel-case-wmi') if x.startswith('nyde-case-wmi')]
+proj('pwmi', 'nyde/carrossel-case-wmi', cw, lambda i, f: f'Case WMI · {i+1:02d} de {len(cw)}', leg('nyde/carrossel-case-wmi/legenda.txt'))
+bw = L('nyde/carrossel-brand-board-wmi')
+proj('pwmi', 'nyde/carrossel-brand-board-wmi', bw, lambda i, f: f'Brand board WMI · {i+1:02d}', leg('nyde/carrossel-brand-board-wmi/legenda.txt'))
+cn = [x for x in L('nyde/case-nathalia-matos') if x.startswith('nyde-case-')]
+proj('pnat', 'nyde/case-nathalia-matos', cn, lambda i, f: f'Case Nathalia · {i+1:02d} de {len(cn)}', leg('nyde/case-nathalia-matos/legenda.txt'))
+bn = [x for x in L('nyde/case-nathalia-matos') if x.startswith('nyde-brand-board')]
+proj('pnat', 'nyde/case-nathalia-matos', bn, lambda i, f: f'Brand board Nathalia · {i+1:02d}', leg('nyde/case-nathalia-matos/legenda-brand-board.txt'))
+pcd = 'penteadeiras-coutinho/carrossel-nyde'; capP = leg(pcd + '/legenda.txt')
+cp = [x for x in L(pcd) if x.startswith('nyde-penteadeiras')]
+proj('ppc', pcd, cp, lambda i, f: f'Case Penteadeiras · {i+1:02d} de {len(cp)}', capP)
+proj('ppc', pcd, [x for x in L(pcd) if 'brandboard' in x], lambda i, f: f'Brand board Penteadeiras · {i+1:02d}', capP)
+proj('ppc', pcd, [x for x in L(pcd) if '-foto-' in x], lambda i, f: 'Mockup com foto · ' + f.split('-foto-')[1][:-4].replace('-', ' '), capP)
+proj('pstory', pcd, [x for x in L(pcd) if x.startswith('story-')], lambda i, f: 'Story Penteadeiras · ' + f[9:-4].replace('-', ' '), None)
+
+CATN_EXTRA = {'pwmi': 'Projeto · WMI Beachwear', 'pnat': 'Projeto · Nathalia Matos', 'ppc': 'Projeto · Penteadeiras Coutinho', 'pstory': 'Projeto · Stories', 'lanc': 'Lançamento', 'carlogo': 'Carrossel · Criação de logo', 'carmarca': 'Carrossel · Marca com vídeos', 'mockdes': 'Mockups · Estúdio', 'mockfoto': 'Mockups · Foto real'}
 
 # ---------- VÍDEOS ----------
 vids = []
@@ -75,6 +111,12 @@ rs = PID['reel-simbolo']
 addv('nyde-reel-simbolo-v2.mp4', 'som', 'Símbolo iluminado', '9/16', rs['caption'], SOM)
 addv('nyde-reel-simbolo.mp4', 'som', 'Símbolo', '9/16', rs['caption'], SOM)
 addv('nyde-reel-mockups.mp4', 'som', 'A marca em todo lugar', '9/16', PID['reel-mockups']['caption'], SOM)
+def addp(folder, f, n, cap):
+    src = R0 + folder + '/' + f; nm = '../../' + folder.replace('nyde/', '', 1) + '/' + f; FILES.append(nm); vids.append(dict(f=nm, t='vid', poster=poster(nm), r=ratio(src), c='proj', n=n, cap=cap, tip='Reel de portfólio para o feed da NYDE.'))
+addp('nyde/carrossel-case-wmi', 'nyde-reel-case-wmi.mp4', 'Case WMI · 9:16', leg('nyde/carrossel-case-wmi/legenda-reel.txt'))
+addp('nyde/carrossel-case-wmi', 'nyde-reel-case-wmi-4x5.mp4', 'Case WMI · 4:5', leg('nyde/carrossel-case-wmi/legenda-reel.txt'))
+addp('nyde/case-nathalia-matos', 'nyde-reel-nathalia-matos.mp4', 'Case Nathalia · 9:16', leg('nyde/case-nathalia-matos/legenda-reel.txt'))
+addp('nyde/case-nathalia-matos', 'nyde-feed-nathalia-matos-4x5.mp4', 'Case Nathalia · 4:5', leg('nyde/case-nathalia-matos/legenda-video-feed.txt'))
 for f, n in [('nyde-feed-caminhao.mp4', 'A gente segura o seu negócio'), ('nyde-feed-traco.mp4', 'O traço que escreve'), ('nyde-feed-holofote.mp4', 'Logo no holofote')]:
     pid = {'nyde-feed-caminhao.mp4': 'feed-caminhao', 'nyde-feed-traco.mp4': 'feed-traco', 'nyde-feed-holofote.mp4': 'feed-holofote'}[f]
     addv(f, 'feed45', n, '4/5', PID[pid]['caption'], 'Formato do feed (4:5). ' + SOM)
@@ -161,10 +203,12 @@ for a, b in R:
 # categorias novas dos posts e dos vídeos
 s = s.replace("const CATN={tudo:'Tudo',posteres:'Pôsteres',", "const CATN={tudo:'Tudo',posteres:'Pôsteres'," + ','.join(f"{k}:'{v}'" for k, v in CATN_EXTRA.items()) + ",")
 s = s.replace("const cats=['tudo','feed','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']",
-              "const cats=['tudo','feed','lanc','carlogo','carmarca','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']")
+              "const cats=['tudo','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']")
 s = s.replace("const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':'4/5';", "const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':(x.r||'4/5');")
 s = re.sub(r"const G=\[\['som','Reels com som'.*?\]\];",
-  "const G=[['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['feed45','Vídeos para o feed · 4:5','No tamanho certo do feed, com som.'],['logo','Logo em movimento · 9:16','Para stories e reels. Sem som: escolha a música no Instagram.']];", s, count=1, flags=re.S)
+  "const G=[['proj','Projetos de clientes','Reels dos cases para postar no feed da NYDE.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['feed45','Vídeos para o feed · 4:5','No tamanho certo do feed, com som.'],['logo','Logo em movimento · 9:16','Para stories e reels. Sem som: escolha a música no Instagram.']];", s, count=1, flags=re.S)
+s = s.replace('new File([b],n,', "new File([b],n.split('/').pop(),").replace('a.download=n;', "a.download=n.split('/').pop();")
+s = re.sub(r'filename:n([,}])', lambda mm: "filename:n.split('/').pop()" + mm.group(1), s)
 s = re.sub(r"const SPECIAL=\{[^}]*\};", "const SPECIAL=" + json.dumps(SPECIAL) + ";", s, count=1)
 open(OUT + 'index.html', 'w').write(s)
 shutil.copy(SCR + '/hub2/a/kit/nyde-avatar-circulo-grafite.png', OUT + 'thumb.jpg') if False else None
