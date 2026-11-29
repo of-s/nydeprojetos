@@ -238,6 +238,9 @@ s = re.sub(r'"f":"(\.\./\.\./(?:promo-inauguracao|destaques)/[^"?]+)"', _ver, s)
 s = s.replace("split('/').pop()", "split('/').pop().split('?')[0]")
 if 'http-equiv="Cache-Control"' not in s:
     s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">', 1)
+s = s.replace("GAL=n=>/\\.(jpg|jpeg|png|mp4)$/i.test(n);", "GAL=n=>/\\.(jpg|jpeg|png|mp4)$/i.test(n.split('?')[0]);")
+s = s.replace("MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg'",
+              "MT=m=>{const n=m.split('?')[0];return n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg'}")
 open(OUT + 'index.html', 'w').write(s)
 shutil.copy(SCR + '/hub2/a/kit/nyde-avatar-circulo-grafite.png', OUT + 'thumb.jpg') if False else None
 print('posts', len(posts), 'vids', len(vids), 'arquivos', len(FILES))

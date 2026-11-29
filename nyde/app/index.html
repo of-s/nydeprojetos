@@ -163,9 +163,9 @@ const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto
 function toast(t,ms){const e=$('#tst');e.textContent=t;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',ms||3000)}
 /* ---------- salvar ---------- */
 let dlP=null;const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
-const FC={},MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg';
+const FC={},MT=m=>{const n=m.split('?')[0];return n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg'};
 async function getFile(n){if(FC[n])return FC[n];const r=await fetch('dl/'+n);if(!r.ok)throw 0;const b=await r.blob();return FC[n]=new File([b],n.split('/').pop().split('?')[0],{type:b.type||MT(n)})}
-const GAL=n=>/\.(jpg|jpeg|png|mp4)$/i.test(n);
+const GAL=n=>/\.(jpg|jpeg|png|mp4)$/i.test(n.split('?')[0]);
 function canShare(fs){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
 function shareNow(fs){if(!canShare(fs))return false;navigator.share({files:fs}).then(()=>toast('Salvo! Confira nas Fotos.')).catch(e=>{if(e&&e.name!=='AbortError')toast('Toque de novo para abrir o menu de salvar.')});return true}
 function aDown(n,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n.split('/').pop().split('?')[0];document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
