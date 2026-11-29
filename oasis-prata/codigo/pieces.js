@@ -81,4 +81,24 @@ const D = [['sobre', 'Sobre'], ['colecoes', 'Coleções'], ['alura', 'Alura'], [
 D.forEach(([ic, nm]) => ['osso', 'preto'].forEach(bg => add({ id: `destaque-${ic}-${bg}`, cat: 'destaques', k: 'destaque', ic, nm, bg, w: 1080, h: 1920, n: `${nm} · fundo ${bg === 'osso' ? 'claro' : 'escuro'}`, tip: `Nome do destaque: ${nm}` })));
 add({ id: 'destaques-previa', cat: 'destaques', k: 'previaDestaques', bg: 'osso', w: 1080, h: 1350, n: 'Prévia dos destaques no perfil', tip: 'Assim fica a fila de destaques no seu perfil.' });
 
+
+// ---------- PEÇAS E COLEÇÕES (fotos novas, sem preço) ----------
+add({ id: 'pecas-01', cat: 'pecas', k: 'fotoLogo', foto: 'f20', pos: '50% 22%', ey: 'Coleção Alura', t: 'Peças que não gritam, mas marcam.', n: 'Coleção Alura',
+  cap: '✨ Alura nasceu pra quem entende que menos é mais.\n\nPeças delicadas, que acompanham você todo dia e fazem diferença no detalhe.' + BIO + '\n\n' + H });
+add({ id: 'pecas-02', cat: 'pecas', k: 'posterFoto', foto: 'f19', pos: '100% 30%', bg: 'musgo', t: 'Um brilho pra levar <i>no peito.</i>', n: 'Colar Alura',
+  cap: 'Aquele colar que você coloca de manhã e esquece de tirar 🤍\n\nDa coleção Alura.' + BIO + '\n\n' + H });
+add({ id: 'pecas-03', cat: 'pecas', k: 'fotoLogo', foto: 'f23', pos: '50% 50%', ey: 'Bracelete duo', t: 'Prata e dourado no mesmo pulso.', n: 'Bracelete duo',
+  cap: 'O bracelete é um curinga no visual: prata e dourado juntos, sem medo de misturar ✨\n\nConhece o Bracelete duo?' + BIO + '\n\n' + H });
+add({ id: 'pecas-04', cat: 'pecas', k: 'mosaico', fotos: ['f21', 'f24', 'f25', 'f26'], bg: 'osso', t: 'Bracelete <i>duo</i>', sub: 'com o anel que vira assunto', n: 'Bracelete duo em mosaico',
+  cap: 'Quatro jeitos de ver o mesmo brilho 💫\n\nBracelete duo + anel: a dupla que combina com branco, com preto, com tudo.' + BIO + '\n\n' + H });
+add({ id: 'pecas-05', cat: 'pecas', k: 'fotoLogo', foto: 'f15', pos: '50% 22%', ey: 'Statement', t: 'Brinco grande, atitude maior.', n: 'Brinco statement',
+  cap: 'Tem dia que pede brinco grande 💥\n\nColar, pulseira e anel pra acompanhar. Prata do jeito que você gosta.' + BIO + '\n\n' + H });
+add({ id: 'pecas-06', cat: 'pecas', k: 'fotoLogo', foto: 'f27', pos: '50% 20%', ey: 'Dourados', t: 'Sim, a Oásis também tem dourado.', n: 'Coleção de dourados',
+  cap: 'Quem diria, Oásis com uma coleção de dourados? ✨\n\nNem a gente esperava, mas ficou lindo demais. Já viu no site?' + BIO + '\n\n' + H });
+add({ id: 'pecas-07', cat: 'pecas', k: 'fotoLogo', foto: 'f28', pos: '50% 40%', ey: 'Anéis finos', t: 'Pra empilhar sem medo.', n: 'Anéis finos',
+  cap: 'Um, dois, três anéis... quem disse que tem limite? 💍\n\nAnéis finos foram feitos pra empilhar.' + BIO + '\n\n' + H });
+add({ id: 'pecas-08', cat: 'pecas', k: 'fotoLogo', foto: 'f18', pos: '50% 20%', ey: 'Alura', t: 'Sorriso e prata: combinação que não falha.', n: 'Alura com sorriso',
+  cap: 'Peça delicada, sorriso aberto 🤍\n\nColar e ear cuff da coleção Alura.' + BIO + '\n\n' + H });
+S({ id: 'story-09', k: 'sLink', up: 1, foto: 'f24', pos: '40% 50%', ey: 'Novidade', t: 'Bracelete <i>duo</i>', n: 'Bracelete duo (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
+
 if (typeof module !== 'undefined') module.exports = { L, H, D }; else window.PIECES = L, window.DEST = D;

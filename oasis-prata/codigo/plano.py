@@ -3,9 +3,11 @@ import datetime as dt, json
 P = 'oasis-prata-'
 def plan():
     feed = [f'feed-{i:02d}' for i in range(1, 13)]; cont = [f'cont-{i:02d}' for i in range(1, 10)]
+    pecas = [f'pecas-{i:02d}' for i in range(1, 9)]
     seq = []
     for i in range(12):
         seq.append(feed[i])
+        if i < len(pecas): seq.append(pecas[i])
         if i < len(cont): seq.append(cont[i])
     pin = {'01/12': 'natal-01', '10/12': 'natal-02', '18/12': 'natal-01', '24/12': 'natal-03', '25/12': 'natal-03', '28/12': 'ano-01', '30/12': 'ano-01', '31/12': 'ano-02', '01/01': 'ano-02'}
     vids = ['reels-acelera-fotos', 'logo-revelando-claro', 'feed-acelera-4x5', 'logo-revelando-escuro', 'logo-revelando-4x5']
@@ -18,7 +20,7 @@ def plan():
         elif k in ('31/12', '01/01'): s = 'story-07'
         elif wd == 1: s = 'story-08'
         elif d.month == 12 and d.day <= 23 and i % 3 == 0: s = 'story-05'
-        else: s = ['story-01', 'story-02', 'story-03', 'story-04'][i % 4]
+        else: s = ['story-01', 'story-02', 'story-09', 'story-04', 'story-03'][i % 5]
         if wd in (3, 6) or i == 0:
             x = ('vid', vids[vi % len(vids)]); vi += 1
         else:
