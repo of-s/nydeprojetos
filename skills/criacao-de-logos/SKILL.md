@@ -18,7 +18,7 @@ description: Compilado de TUDO o que a Stephany (NYDE Creative) já entregou nos
 8. Para vender o pacote: mensagem, perguntas, catálogo AIDAS e banner de vagas (etapa 19); conteúdo extra do feed (etapa 20).
 9. Confira o **Pacote completo** (etapa 11) antes de entregar. Mostre o progresso por etapas e entregue prévias no caminho (não suma por muito tempo).
 
-**Regras fixas dela (valem para tudo):** visual minimalista chique, Jost light, paleta da marca (nada de fundos coloridos aleatórios, recortes ou molduras); posts de um mesmo perfil formam um **feed que conversa** e sempre vem com **ordem/plano de postagem**; legendas com **no máximo 5 hashtags** e chamada para o **link da bio** (nos posts da própria NYDE, **"Me chama no direct"**); decorações sempre **nas cores da logo** e minimalistas; texto de conteúdo em **linguagem simples**, para leigo entender; não mostrar preço sem confirmação; em peças da NYDE sobre clientes, mostrar a marca e **só a cliente**; reel favorito = **Acelera** com som; fundos **reais e em movimento** sempre que possível (fotos do Pexels por ID); PDFs no estilo do site, nunca "pdf corporativo"; nada de copiar vídeo de outro criador.
+**Regras fixas dela (valem para tudo):** visual minimalista chique, Jost light, paleta da marca (nada de fundos coloridos aleatórios, recortes ou molduras); posts de um mesmo perfil formam um **feed que conversa** e sempre vem com **ordem/plano de postagem**; legendas com **no máximo 5 hashtags** e chamada para o **link da bio** (nos posts da própria NYDE, **"Me chama no direct"**); decorações sempre **nas cores da logo** e minimalistas; texto de conteúdo em **linguagem simples**, para leigo entender; não mostrar preço sem confirmação; em peças da NYDE sobre clientes, mostrar a marca e **só a cliente**; reel favorito = **Acelera** com som; fundos **reais e em movimento** sempre que possível (fotos do Pexels por ID); PDFs no estilo do site, nunca "pdf corporativo"; nada de copiar vídeo de outro criador; nenhum rosto cortado; padrões só com marcas inteiras; sem preço das peças sem ela pedir; variar modelos e fundos; logos em vetor e em 2x (etapa 25).
 
 ## 0. Mini-entrevista (AskUserQuestion, uma vez)
 - **Marca**: nome, arquivo do logo (PNG/JPG/SVG) e, se tiver, foto para a versão "sobre foto".
@@ -266,3 +266,30 @@ Uma panorâmica cortada em slides 4:5 para dar a sensação de continuar ao arra
 
 ## 24. Mockups novos com foto real (scripts/mockups-foto/mockups_pexels_v2.py)
 10 cenas do Pexels por ID (caneca, dupla de canecas, cartões pretos em pé com hot stamping, caderno espiral, cartões na pedra, cartões no fundo preto, bloco na cortiça, bloco com flores secas, sacola kraft, ecobag). Modos: `ink` (impressão que mantém brilho e textura), `scr` (claro sobre papel escuro) e `cyl` (logo curvada na caneca). Entregue em 4:5 (dupla de canecas em 1:1) e **não apague os mockups antigos**; créditos em `creditos-fotos-pexels-v2.txt`.
+
+## 25. Ajustes aprovados nos últimos projetos (valem para qualquer marca)
+Somados da NYDE, WMI, Nathalia Matos, Penteadeiras Coutinho e Oásis Prata. Aplique em toda marca nova, adaptando ao nicho.
+
+**App da marca**
+- **Editor completo** na aba Criar: além de editar o texto, a pessoa **move o texto e a logo** na arte (arrastar) e **troca o estilo e a cor da logo** (versões da própria marca).
+- **Tela da imagem**: ao tocar na miniatura, abre um **painel que rola** (arte, legenda, botões); tocar na arte abre a **tela cheia** com zoom.
+- **Marcar post como programado**: cada arte tem um botão para marcar "programado/postado", que fica salvo no celular (localStorage) e aparece como selo na miniatura, para a cliente saber o que já foi.
+- **Chamada (CTA) opcional e editável**: a arte pode ter ou não a chamada final, e a palavra da chamada é editável ("Me chama", "Garanta", "Peça já"...).
+- App sem cache (arquivos com versão) e "Salvar na galeria" funcionando com essa versão no nome (etapa 21).
+
+**Artes e posts**
+- **Nenhum rosto cortado**: em post, story, carrossel e reel, o rosto fica inteiro (ajuste o enquadramento ou troque a foto). Confira na folha de conferência.
+- **Padrões sem a letra ou o símbolo cortado** na borda: o padrão é montado só com marcas inteiras.
+- **Sem preço das peças** por padrão; só mostre preço quando ela pedir (a promoção da própria NYDE é exceção).
+- Se a cliente vende pelo **WhatsApp**, o número de pedidos entra nas legendas, na bio sugerida, nos stories e no app (botão).
+- Página/post **"Quem faz a marca"**, com a dona (foto e história curta), e posts por **coleção** quando a marca tiver linhas de produto.
+- Quando uma letra da logo for usada sozinha em frases ou padrões, **redesenhe fiel ao original** (mesma espessura, contraste e terminações), nunca uma fonte parecida.
+
+**Fotos e modelos**
+- **Variar modelos, looks e fundos** em cada peça: faça a folha de contato de todo o banco de fotos, anote o que já foi usado e escolha pessoas diferentes (não só looks diferentes da mesma pessoa) e cenários diferentes.
+- Logos sempre em **vetor (SVG) do repositório da cliente** e renderização em 2x.
+
+**Vídeos**
+- **Reels com fundo real** (praia, rua, ambiente do nicho, por ID do Pexels) em três formatos aprovados: **"Ei ei ei"** (palavras saltando e cortes com "Isso"), **Quebra-cabeça** (peças montando a foto) e **Caça-palavras** (grade de letras sobre o fundo, palavras do nicho circuladas uma a uma e terminando circulando o **nome da marca**, sem linha solta no fim). Faça versões 2 e 3 com outras pessoas, outros looks e outros fundos.
+- Produtos parados (joias, cosméticos, objetos) ganham **fundo vivo**, que mexe devagar, em vez de fundo estático.
+- Pack de vídeos padrão: roleta, suave, acelera com as peças, grade, holofote, padrão e logo transparente.
