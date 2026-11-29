@@ -193,6 +193,7 @@ for i in range(30):
         dict(t=f2['t'], f=f2['f'], poster=f2.get('poster'), cap=f2.get('cap'), tip='Reels ou stories. ' + (f2.get('tip') or ''), lab='Reels', sec='stories'),
         dict(t=f3['t'], f=f3['f'], poster=f3.get('poster'), cap=f3.get('cap'), tip=None, lab='Extra', sec='extra')]))
 for k in ['24/12', '25/12', '31/12', '01/01']: SPECIAL[k] = 1
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import patch_criar; patch_criar.enrich(posts)
 DATA = dict(posts=posts, vids=vids, M=M, papel=papel, cores=cores, PLAN=PLAN, ALL=FILES, VET=VET)
 
 # ---------- HTML a partir do motor da WMI ----------
@@ -251,6 +252,7 @@ if 'http-equiv="Cache-Control"' not in s:
 s = s.replace("GAL=n=>/\\.(jpg|jpeg|png|mp4)$/i.test(n);", "GAL=n=>/\\.(jpg|jpeg|png|mp4)$/i.test(n.split('?')[0]);")
 s = s.replace("MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg'",
               "MT=m=>{const n=m.split('?')[0];return n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':n.endsWith('.pdf')?'application/pdf':'image/jpeg'}")
+s = patch_criar.patch_html(s)
 open(OUT + 'index.html', 'w').write(s)
 shutil.copy(SCR + '/hub2/a/kit/nyde-avatar-circulo-grafite.png', OUT + 'thumb.jpg') if False else None
 print('posts', len(posts), 'vids', len(vids), 'arquivos', len(FILES))
