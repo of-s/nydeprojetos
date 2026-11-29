@@ -1,0 +1,52 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promoção de Inauguração · NYDE</title><link rel="icon" href="../../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--osso:#F7F7F5;--nevoa:#ECEBE8;--claro:#D6D5D1;--cinza:#9A9994;--grafite:#57565A;--preto:#1C1C1D;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--osso);color:var(--preto);font-family:Jost,sans-serif;font-weight:300}
+.w{max-width:980px;margin:0 auto;padding:40px 16px 80px}
+.cap{font-size:12px;letter-spacing:.3em;text-transform:uppercase;font-weight:500;color:var(--grafite)}
+h1{font-size:clamp(38px,7vw,64px);font-weight:300;line-height:1.05;margin:14px 0 12px}h1 b{font-weight:500}
+p.l{font-size:17px;color:var(--grafite);max-width:620px;line-height:1.5}
+.lotes{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 34px}.lotes span{border:1px solid var(--claro);border-radius:30px;padding:8px 16px;font-size:15px}.lotes span:first-child{background:var(--preto);color:var(--osso);border-color:var(--preto)}
+h2{font-size:28px;font-weight:300;margin:44px 0 6px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:520px}.g img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.it{display:grid;grid-template-columns:200px 1fr;gap:22px;padding:26px 0;border-top:1px solid var(--claro)}
+.it img{width:100%;border-radius:10px;display:block}
+.d{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}.t{font-size:22px;font-weight:400;margin:6px 0 10px}
+pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.5;color:var(--grafite);background:#fff;border:1px solid var(--nevoa);border-radius:10px;padding:14px;max-height:220px;overflow:auto}
+.b{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}button,a.bt{font:inherit;font-size:14px;font-weight:500;border:1px solid var(--preto);background:none;color:var(--preto);border-radius:30px;padding:9px 16px;cursor:pointer;text-decoration:none}
+button.k{background:var(--preto);color:var(--osso)}
+@media(max-width:620px){.it{grid-template-columns:1fr}.it img{max-width:300px}}
+</style></head><body><div class="w">
+<div class="cap">NYDE Creative · Natal e Ano Novo</div>
+<h1>Promoção de <b>inauguração</b></h1>
+<p class="l">10 pôsteres para o feed, com legenda pronta e data sugerida. Poste na ordem de 01 a 10: no perfil o último aparece primeiro, então o feed fica como a prévia abaixo.</p>
+<div class="lotes"><span>Lote 01 · 10 marcas · R$ 99</span><span>Lote 02 · 5 marcas · R$ 149</span><span>Lote 03 · 5 marcas · R$ 199</span></div>
+<button class="k" id="all">Salvar todos</button>
+<h2>Como o perfil fica</h2><p class="l" style="margin-bottom:14px">Depois do pôster 10 postado.</p>
+<div class="g" id="g"></div>
+<h2>Plano de postagem</h2>
+<div id="l"></div>
+</div>
+<script src="jszip.min.js"></script>
+<script>
+const L=[{"f": "nyde-promo-01-capa.jpg", "d": "01/12 (ter)", "t": "Capa · Sua marca nova para 2027", "c": "Inauguração NYDE Creative ✨\n\nPra fechar 2026 do jeito certo, abri 20 vagas para criar marcas novas, em 3 lotes:\n\nLote 01 · 10 marcas por R$ 99\nLote 02 · 5 marcas por R$ 149\nLote 03 · 5 marcas por R$ 199\n\nQuando um lote acaba, o próximo abre com o preço novo.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-02-lotes.jpg", "d": "02/12 (qua)", "t": "Os lotes da inauguração", "c": "Como funciona a promoção de inauguração 👇\n\n🤍 Lote 01: 10 marcas por R$ 99 (aberto agora)\n🤍 Lote 02: 5 marcas por R$ 149\n🤍 Lote 03: 5 marcas por R$ 199\n\nSão só 20 vagas no total. Acabou o lote, o preço sobe.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-03-preco.jpg", "d": "04/12 (sex)", "t": "Quanto custa criar uma logo?", "c": "Faça as contas comigo 🧮\n\nUma logo no mercado custa em média R$ 1.500.\nNa NYDE, o preço normal é R$ 790.\nNa inauguração, no lote 01: R$ 99.\n\nVocê economiza R$ 1.401 e começa 2027 com uma marca profissional.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-04-entrega.jpg", "d": "06/12 (dom)", "t": "Tudo o que você recebe", "c": "O que vem no pacote de R$ 99? Tudo isso 👇\n\n✔ Logo exclusiva, criada do zero\n✔ Versões para fundo claro e escuro\n✔ Símbolo ou monograma\n✔ Paleta de cores e fontes\n✔ Foto de perfil para o Instagram\n✔ Arquivos PNG e SVG em alta\n✔ Mockups para apresentar a marca\n✔ Pronta em até 7 dias úteis\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-05-penteadeiras.jpg", "d": "08/12 (ter)", "t": "Portfólio · Penteadeiras Coutinho", "c": "Penteadeiras Coutinho ganhou uma marca com cara de casa bonita: elegante, quente e fácil de reconhecer, do copo à fachada.\n\nA próxima pode ser a sua, por R$ 99 no lote 01 da inauguração.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-06-nathalia.jpg", "d": "10/12 (qui)", "t": "Portfólio · Nathalia Matos", "c": "A Nathalia tinha três versões de logo. Juntamos o melhor de cada uma e criamos uma marca só, à altura do olhar que ela entrega 👁️✨\n\nQuer uma marca assim? Lote 01 da inauguração por R$ 99.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-07-wmi.jpg", "d": "12/12 (sáb)", "t": "Portfólio · WMI Beachwear", "c": "WMI Beachwear: reposicionamento de marca da praia para o feed, com a mesma assinatura em tudo, da etiqueta ao cartão 🌊\n\nSua marca pode ser a próxima. Lote 01 por R$ 99.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-08-portfolio.jpg", "d": "15/12 (ter)", "t": "Marcas que já saíram daqui", "c": "Penteadeiras Coutinho, Nathalia Matos, WMI Beachwear e a própria NYDE 🖤\n\nCada marca pensada do zero, com a história de quem está por trás.\n\nAgora é a vez da sua: as vagas do lote 01 estão acabando.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-09-como-funciona.jpg", "d": "18/12 (sex)", "t": "Como garantir a sua marca", "c": "Feliz Natal! 🎄 Meu presente pra você é simples:\n\n01 Reserve sua vaga pelo link da bio\n02 Me conte a sua história\n03 Criação sob medida em até 7 dias úteis\n04 Ajustes até aprovar e arquivos prontos para usar\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}, {"f": "nyde-promo-10-2027.jpg", "d": "27/12 (dom)", "t": "Comece 2027 com marca nova", "c": "2027 está chegando ✨\n\nComece o ano com a marca que você merece: logo exclusiva, versões, paleta, arquivos e mockups.\n\nLote 01 por R$ 99, enquanto durarem as vagas.\n\nToque no link da bio e garanta a sua vaga no lote 01 🖤\n\n#nydecreative #identidadevisual #criacaodelogo #logodesign #marcanova"}];
+const g=document.getElementById('g'),l=document.getElementById('l');
+[...L].reverse().forEach(x=>{const i=document.createElement('img');i.src=x.f;i.alt=x.t;i.loading='lazy';g.appendChild(i)});
+L.forEach((x,n)=>{const d=document.createElement('div');d.className='it';
+ const im=document.createElement('img');im.src=x.f;im.alt=x.t;im.loading='lazy';
+ const r=document.createElement('div');
+ const a=document.createElement('div');a.className='d';a.textContent='Post '+String(n+1).padStart(2,'0')+' · '+x.d;
+ const t=document.createElement('div');t.className='t';t.textContent=x.t;
+ const p=document.createElement('pre');p.textContent=x.c;
+ const b=document.createElement('div');b.className='b';
+ const c=document.createElement('button');c.textContent='Copiar legenda';c.onclick=async()=>{try{await navigator.clipboard.writeText(x.c);c.textContent='Copiada ✓'}catch(e){const s=getSelection(),rg=document.createRange();rg.selectNodeContents(p);s.removeAllRanges();s.addRange(rg);c.textContent='Selecionada, copie'}setTimeout(()=>c.textContent='Copiar legenda',1800)};
+ const s=document.createElement('a');s.className='bt';s.textContent='Salvar arte';s.href=x.f;s.download=x.f;
+ b.append(c,s);r.append(a,t,p,b);d.append(im,r);l.appendChild(d)});
+document.getElementById('all').onclick=async e=>{const bt=e.target;bt.textContent='Preparando…';
+ try{const fs=await Promise.all(L.map(async x=>new File([await (await fetch(x.f)).blob()],x.f,{type:'image/jpeg'})));
+  if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});}
+  else{const z=new JSZip();fs.forEach(f=>z.file(f.name,f));const bl=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='nyde-promo-inauguracao.zip';a.click();}
+ }catch(err){}bt.textContent='Salvar todos'};
+</script></body></html>
