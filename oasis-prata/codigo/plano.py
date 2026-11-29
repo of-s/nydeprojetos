@@ -9,15 +9,16 @@ def plan():
         if i < len(feed): seq.append(feed[i])
         if i < len(pecas): seq.append(pecas[i])
         if i < len(cont): seq.append(cont[i])
-    pin = {'01/12': 'natal-01', '10/12': 'natal-02', '18/12': 'natal-01', '24/12': 'natal-03', '25/12': 'natal-03', '28/12': 'ano-01', '30/12': 'ano-01', '31/12': 'ano-02', '01/01': 'ano-02'}
+    pin = {'01/12': 'natal-01', '05/12': 'festa-04', '10/12': 'natal-02', '13/12': 'festa-02', '16/12': 'festa-09', '18/12': 'festa-03', '20/12': 'festa-01', '24/12': 'festa-05', '25/12': 'festa-01', '27/12': 'festa-07', '28/12': 'ano-01', '30/12': 'festa-08', '31/12': 'festa-06', '01/01': 'ano-02'}
     vids = ['reels-acelera-dona', 'reels-acelera-fotos', 'logo-revelando-claro', 'feed-acelera-4x5', 'logo-revelando-escuro', 'logo-revelando-4x5']
     out = []; d0 = dt.date(2026, 11, 29); si = 0; vi = 0; xi = 0
     for i in range(38):
         d = d0 + dt.timedelta(i); k = d.strftime('%d/%m'); wd = (d.weekday() + 1) % 7
         if k in pin: f = pin[k]
         else: f = seq[si % len(seq)]; si += 1
-        if k in ('24/12', '25/12'): s = 'story-06'
-        elif k in ('31/12', '01/01'): s = 'story-07'
+        if k in ('24/12', '25/12'): s = 'story-15'
+        elif k in ('31/12', '01/01'): s = 'story-16'
+        elif d.month == 12 and 18 <= d.day <= 23: s = 'story-18' if d.day % 2 else 'story-17'
         elif wd == 1: s = 'story-08'
         elif wd == 5: s = 'story-12'
         elif d.month == 12 and d.day <= 23 and i % 3 == 0: s = 'story-05'

@@ -159,4 +159,32 @@ FA({ id: 'frase-08', bg: 'preto', ey: 'Novidade', t: '{A}cabou de <i>chegar.</i>
 S({ id: 'story-13', k: 'sFrase', bg: 'osso', t: '{A}cabou de <i>chegar</i>', n: 'Acabou de chegar (story)', tip: 'Poste quando entrar peça nova e cole a figurinha de link embaixo.' });
 S({ id: 'story-14', k: 'sFrase', bg: 'preto', t: 'Seu <i>o{Á}sis</i> de prata', n: 'Seu oásis de prata (story)', tip: 'Bom para abrir a semana ou fechar os stories do dia.' });
 
+
+// ---------- PACK DE FIM DE ANO (fotos reais do Pexels: bolinhas, estrela, globos, champanhe) ----------
+const HN = '\n\n#oasisprata #joiasdeprata #natal #presentedenatal #acessoriosfemininos', HA = '\n\n#oasisprata #joiasdeprata #reveillon #anonovo #acessoriosfemininos';
+const FX = (o) => add(Object.assign({ cat: 'festas' }, o));
+FX({ id: 'festa-01', k: 'fotoCartao', foto: 'x01', pos: '50% 50%', ey: 'Natal', t: 'Feliz <i>Natal</i>', sub: 'Que a sua noite brilhe como prata.', n: 'Feliz Natal (bolinhas)',
+  cap: 'Feliz Natal! 🤍🎄\n\nQue a sua noite seja leve, cheia de gente querida e de brilho. Obrigada por estar com a Oásis esse ano.' + BIO + HN });
+FX({ id: 'festa-02', k: 'fotoCartao', foto: 'x03', pos: '45% 50%', ey: 'Presente de Natal', t: 'Presente que <i>brilha</i> o ano todo.', fs: 70, n: 'Presente que brilha',
+  cap: 'Presente bom é aquele que ela usa todo dia, não só no Natal ✨\n\nChama a gente no WhatsApp que a gente te ajuda a escolher.' + BIO + HN });
+FX({ id: 'festa-03', k: 'posterFoto', foto: 'x05', pos: '42% 50%', bg: 'preto', t: 'A estrela da noite <i>é você.</i>', n: 'A estrela da noite',
+  cap: 'Na noite de Natal, a estrela é você ⭐🤍\n\nCapricha no look e deixa a prata fazer o resto.' + BIO + HN });
+FX({ id: 'festa-04', k: 'fotoCartao', foto: 'x02', pos: '50% 50%', ey: 'Natal', t: 'Guia de <i>presentes</i>', sub: 'Pra mãe, pra amiga, pra irmã… e pra você.', fs: 76, n: 'Guia de presentes (foto)',
+  cap: 'Não sabe o que dar de presente? A gente ajuda 🎁\n\nPra mãe, um colar delicado. Pra amiga, um brinco que chama atenção. Pra irmã, uma pulseira. E pra você… o que quiser 😌' + BIO + HN });
+FX({ id: 'festa-05', k: 'fotoTopo', foto: 'x06', pos: '50% 60%', ey: 'Natal', t: 'Feliz <i>Natal</i>', sub: 'com carinho, Oásis Prata', n: 'Feliz Natal (árvore)',
+  cap: 'Feliz Natal! 🎄🤍\n\nQue a sua noite seja cheia de luz.' + BIO + HN });
+FX({ id: 'festa-06', k: 'fotoCartao', foto: 'x09', pos: '50% 40%', dark: 1, ey: 'Réveillon', t: 'Feliz <i>2027</i>', sub: 'Que o novo ano brilhe como prata.', n: 'Feliz 2027 (globos)',
+  cap: 'Feliz 2027! 🥂✨\n\nQue esse ano venha leve, cheio de brilho e de coisa boa pra você.' + BIO + HA });
+FX({ id: 'festa-07', k: 'fotoTopo', foto: 'x11', pos: '50% 60%', ey: 'Réveillon', t: 'Brilho pra <i>virada</i>', sub: 'Look branco, prata nos detalhes.', n: 'Brilho pra virada',
+  cap: 'O look da virada já tá decidido: branco com prata 🥂\n\nEscolhe a sua peça e chega em 2027 brilhando.' + BIO + HA });
+FX({ id: 'festa-08', k: 'posterFoto', foto: 'x10', pos: '58% 50%', bg: 'preto', t: 'Feliz <i>Ano Novo</i>', n: 'Feliz Ano Novo (mesa)',
+  cap: 'Feliz Ano Novo! ✨\n\nObrigada por cada pedido, cada foto e cada carinho em 2026. Que venha 2027!' + BIO + HA });
+FX({ id: 'festa-09', k: 'perguntaFoto', foto: 'x04', pos: '50% 50%', t: 'Últimos dias para o <i>presente</i>', items: ['Escolha a peça no catálogo', 'Chame no WhatsApp', 'A gente confirma o envio pra você'], foot: 'Prata é presente que não sai de moda.', n: 'Últimos dias para o presente',
+  cap: 'Ainda dá tempo de garantir o presente de Natal 🎁\n\nChama no WhatsApp que a gente confirma o prazo de envio pra sua cidade.' + BIO + HN });
+// stories
+S({ id: 'story-15', cat: 'festas', k: 'fotoCartao', dark: 1, foto: 'x07', pos: '50% 50%', ey: 'Natal', t: 'Feliz <i>Natal</i>', sub: 'que a sua noite brilhe como prata', n: 'Feliz Natal (story)', tip: 'Poste no dia 24 e no dia 25/12.' });
+S({ id: 'story-16', cat: 'festas', k: 'fotoCartao', dark: 1, foto: 'x09', pos: '50% 50%', ey: 'Réveillon', t: 'Feliz <i>2027</i>', sub: 'obrigada por esse ano com a gente', n: 'Feliz 2027 (story)', tip: 'Poste no dia 31/12 e no dia 01/01.' });
+S({ id: 'story-17', cat: 'festas', k: 'fotoCartao', foto: 'x08', pos: '50% 50%', ey: 'Natal', t: 'Garanta o <i>presente</i>', sub: 'chama no WhatsApp (21) 99182-0325', lab: 'figurinha de link aqui', n: 'Garanta o presente (story)', tip: 'Cole a figurinha de link do WhatsApp ou do catálogo no espaço marcado.' });
+S({ id: 'story-18', cat: 'festas', k: 'fotoCartao', foto: 'x13', pos: '50% 50%', ey: 'Contagem', t: 'Falta <i>pouco</i> pro Natal', sub: 'cole a figurinha de contagem regressiva abaixo', n: 'Contagem pro Natal (story)', tip: 'Cole a figurinha de contagem regressiva do Instagram.' });
+
 if (typeof module !== 'undefined') module.exports = { L, H, D }; else window.PIECES = L, window.DEST = D;
