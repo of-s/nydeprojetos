@@ -1,0 +1,115 @@
+const $=s=>document.querySelector(s),app=$('#app');
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],SEM=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const P=DATA.P;
+function toast(t,ms){const e=$('#tst');e.textContent=t;e.className='on';clearTimeout(e._t);e._t=setTimeout(()=>e.className='',ms||3000)}
+/* ---------- salvar ---------- */
+let dlP=null;const getDl=()=>dlP||(dlP=(window.claude&&claude.use)?claude.use('downloads').catch(()=>null):Promise.resolve(null));
+const FC={},MT=n=>n.endsWith('.mp4')?'video/mp4':n.endsWith('.png')?'image/png':n.endsWith('.svg')?'image/svg+xml':'image/jpeg';
+async function getFile(n){if(FC[n])return FC[n];const r=await fetch('dl/'+n);if(!r.ok)throw 0;const b=await r.blob();return FC[n]=new File([b],n,{type:b.type||MT(n)})}
+const GAL=n=>/\.(jpg|jpeg|png|mp4)$/i.test(n);
+function canShare(fs){try{return !!(navigator.canShare&&navigator.share&&navigator.canShare({files:fs}))}catch(e){return false}}
+function shareNow(fs){if(!canShare(fs))return false;navigator.share({files:fs}).then(()=>toast('Salvo! Confira nas Fotos.')).catch(e=>{if(e&&e.name!=='AbortError')toast('Toque de novo para abrir o menu de salvar.')});return true}
+function aDown(n,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}
+async function saveOne(n,btn){const dl=await getDl();
+ if(dl){btn&&btn.setAttribute('disabled','');try{const f=await getFile(n);await dl.save({filename:n,data:f});toast('Pronto: '+n)}catch(e){const c=e&&e.code;if(c&&c!=='declined')toast(c==='rate_limited'?'Aguarde um instante e tente de novo.':'Abra este link no Safari para salvar.')}finally{btn&&btn.removeAttribute('disabled')}return}
+ if(GAL(n)){if(FC[n]){if(!shareNow([FC[n]]))aDown(n,FC[n]);return}
+  const l=btn&&btn.textContent;if(btn)btn.textContent='Preparando…';try{await getFile(n)}catch(e){if(btn)btn.textContent=l;toast('Não deu para baixar. Verifique a internet.');return}
+  if(!canShare([FC[n]])){if(btn)btn.textContent=l;aDown(n,FC[n]);return}
+  if(btn){btn.textContent='Toque para salvar';setTimeout(()=>{if(btn.textContent==='Toque para salvar')btn.textContent=l},8000)}toast('Pronto! Toque de novo para salvar na galeria.');return}
+ try{aDown(n,await getFile(n))}catch(e){toast('Não deu para baixar agora.')}}
+async function saveMany(names,btn){const dl=await getDl();names=names.filter(Boolean);
+ if(dl){let i=0;for(const n of names){btn.textContent='Salvando '+(++i)+' de '+names.length;try{await dl.save({filename:n,data:await getFile(n)})}catch(e){if(e&&e.code==='declined'){btn.textContent='Continuar';return}}}btn.textContent='Salvo ✓';return}
+ const g=names.filter(GAL);if(g.every(n=>FC[n])){if(!shareNow(g.map(n=>FC[n])))for(const n of g)aDown(n,FC[n]);return}
+ let i=0;for(const n of g){btn.textContent='Preparando '+(++i)+' de '+g.length;try{await getFile(n)}catch(e){}}
+ if(!canShare(g.map(n=>FC[n]).filter(Boolean))){for(const n of g)if(FC[n])aDown(n,FC[n]);btn.textContent='Baixado ✓';return}
+ btn.textContent='Toque para salvar '+g.length;toast('Tudo pronto! Toque de novo para salvar.')}
+const io='IntersectionObserver' in window&&!window.claude?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const n=en.target.dataset.pf;if(n&&/\.(jpg|png)$/.test(n))getFile(n).catch(()=>{});io.unobserve(en.target)}}),{rootMargin:'300px'}):null;
+function watch(){if(io)document.querySelectorAll('[data-pf]').forEach(e=>{if(e.dataset.pf&&!e._w){e._w=1;io.observe(e)}})}
+/* ---------- visualizador (carrossel contínuo, toque amplia) ---------- */
+let VL=[],VI=0;const vw=$('#vw');
+function openV(list,i){VL=list;VI=i;drawV();vw.hidden=false;document.body.style.overflow='hidden'}
+function closeV(){vw.hidden=true;vw.innerHTML='';document.body.style.overflow=''}
+const step=d=>{VI=(VI+d+VL.length)%VL.length;drawV()};
+function drawV(){const it=VL[VI];if(!window.claude&&GAL(it.f))getFile(it.f).catch(()=>{});
+ const media=it.t==='vid'?`<video src="dl/${E(it.f)}" ${it.poster?`poster="${E(it.poster)}"`:''} controls autoplay playsinline></video>`:it.kit?`<div class="kbg" style="background:${E(it.bg||'#F4F2ED')};${it.full?'padding:0':''}"><img src="dl/${E(it.pv||it.f)}" alt=""></div>`:`<img src="dl/${E(it.f)}" alt="${E(it.n)}">`;
+ const txt=it.cap||it.tip||'';
+ vw.innerHTML=`<div class="vt"><button id="vx" aria-label="Fechar">✕</button><span class="cn">${VL.length>1?(VI+1)+' de '+VL.length:''}</span><span class="nv">${VL.length>1?'<button id="vp" aria-label="Anterior">‹</button><button id="vn" aria-label="Próxima">›</button>':''}</span></div>
+ <div class="vm" id="vm">${media}</div>
+ <div class="vb">${it.meta?`<span class="meta">${E(it.meta)}</span>`:''}<h3>${E(it.n||'')}</h3>${txt?`<div class="tx" id="vtx">${E(txt)}</div><button class="lmore" id="vmore" hidden>+ Ver legenda completa</button>`:''}
+ <div class="acts"><button class="btn" id="vs">${it.t==='vid'?'Salvar vídeo':'Salvar na galeria'}</button>${it.cap?'<button class="btn ghost" id="vc">Copiar legenda</button>':''}${it.svg?'<button class="btn ghost" id="vsvg">Baixar SVG</button>':''}</div>
+ ${it.t==='img'&&!it.kit?'<p class="hint">Toque na imagem para ampliar. No Safari, segure o dedo nela e toque em Salvar na Fotos.</p>':''}</div>`;
+ $('#vx').onclick=closeV;if($('#vp')){$('#vp').onclick=()=>step(-1);$('#vn').onclick=()=>step(1)}
+ $('#vs').onclick=e=>saveOne(it.f,e.currentTarget);if($('#vc'))$('#vc').onclick=()=>copy(it.cap);if($('#vsvg'))$('#vsvg').onclick=e=>saveOne(it.svg,e.currentTarget);
+ const tx=$('#vtx'),mb=$('#vmore');if(tx&&mb){requestAnimationFrame(()=>{if(tx.scrollHeight>tx.clientHeight+2)mb.hidden=false});mb.onclick=()=>{const o=tx.classList.toggle('open');mb.textContent=o?'Ver menos':'+ Ver legenda completa'}}
+ const m=$('#vm'),im=m.querySelector('img');let x0=null,y0=null,moved=false,multi=false;
+ m.ontouchstart=e=>{multi=e.touches.length>1;x0=e.touches[0].clientX;y0=e.touches[0].clientY;moved=false};
+ m.ontouchmove=e=>{if(e.touches.length>1)multi=true;if(Math.abs(e.touches[0].clientX-x0)>8)moved=true};
+ m.ontouchend=e=>{if(x0===null||multi||(im&&im.classList.contains('z')))return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)&&VL.length>1){step(dx<0?1:-1)}x0=null};
+ if(im&&!it.kit)im.onclick=()=>{if(!moved)im.classList.toggle('z')}}
+document.addEventListener('keydown',e=>{if(vw.hidden)return;if(e.key==='Escape')closeV();if(VL.length>1&&e.key==='ArrowRight')step(1);if(VL.length>1&&e.key==='ArrowLeft')step(-1)});
+function copy(t){if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Copiado ✓'),()=>toast('Não deu para copiar. Segure o dedo no texto.'));else toast('Segure o dedo no texto para copiar.')}
+const thumbSrc=it=>it.t==='vid'?(it.poster||''):'dl/'+it.f;
+const ic={agenda:'<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/>',posts:'<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',videos:'<rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M10 9l5 3-5 3z"/>',marca:'<path d="M12 3l2.2 6.3L21 12l-6.8 2.7L12 21l-2.2-6.3L3 12l6.8-2.7z"/>'};
+/* ---------- INÍCIO ---------- */
+function inicio(){const B=[['agenda','Agenda','O que postar a cada dia, já com a legenda'],['posts','Posts','Feed, conteúdo, datas, stories e destaques'],['videos','Vídeos','Reels com som e a logo em movimento'],['marca','Marca','Logo, cores, padrões e arquivos']];
+ app.innerHTML=`<section class="wrap home"><div class="porNyde"><span class="rot">identidade criada por</span><img src="img/nyde-logo-preto.svg" alt="NYDE Creative"></div><div class="fio"></div>
+ <div class="hero"><div class="halo"><img src="dl/${P}redonda-branca.png" alt="Oásis Prata"></div><div class="bemvinda">Bem-vinda à <i>sua marca</i></div><p class="sub">Tudo o que criamos para a Oásis, num lugar só. Toque para explorar.</p></div>
+ <div class="grade">${B.map(([h,t,d])=>`<a class="gbtn" href="#${h}"><span class="ic"><svg viewBox="0 0 24 24">${ic[h]}</svg></span><b>${t}</b><small>${d}</small></a>`).join('')}</div></section>`}
+/* ---------- AGENDA ---------- */
+const PL=DATA.PLAN;const now=new Date();const tk=String(now.getDate()).padStart(2,'0')+'/'+String(now.getMonth()+1).padStart(2,'0');
+let SEL=(PL.find(p=>p.k===tk&&p.y===now.getFullYear())||PL[0]).k,MI=null;
+const SPECIAL={'01/12':1,'24/12':1,'25/12':1,'31/12':1,'01/01':1};
+function dayItems(p){return p.items.map(it=>({...it,meta:it.lab+' · '+p.k}))}
+function agenda(){const p=PL.find(x=>x.k===SEL);const dt=new Date(p.y,p.m,p.d);const items=dayItems(p);if(MI===null)MI=p.y*12+p.m;
+ const months=[...new Set(PL.map(x=>x.y*12+x.m))];const ym=MI,y=Math.floor(ym/12),m=ym%12,first=new Date(y,m,1);let cells='';for(const w of ['D','S','T','Q','Q','S','S'])cells+=`<span class="wd">${w}</span>`;
+ for(let i=0;i<first.getDay();i++)cells+='<span></span>';const last=new Date(y,m+1,0).getDate();
+ for(let d=1;d<=last;d++){const k=String(d).padStart(2,'0')+'/'+String(m+1).padStart(2,'0');const q=PL.find(x=>x.k===k&&x.y===y);cells+=q?`<button class="mc${k===SEL?' on':''}" data-k="${k}"><img src="${E(thumbSrc(q.items[0]))}" alt="" loading="lazy"><b>${d}</b></button>`:`<span class="mc off"><b>${d}</b></span>`}
+ app.innerHTML=`<section class="view wrap"><p class="eyb">Agenda de postagens</p><h1 class="h1">O que postar <i>hoje</i></h1>
+ <div class="strip" id="strip">${PL.map(q=>{const d=new Date(q.y,q.m,q.d);return `<button class="chipd${q.k===SEL?' on':''}${q.k===tk?' today':''}" data-k="${q.k}">${SPECIAL[q.k]?'<i class="sp"></i>':''}<small>${SEM[d.getDay()].slice(0,3)}</small><b>${q.d}</b></button>`}).join('')}</div>
+ <div class="dayh"><div><p class="eyb">${p.k===tk?'Hoje · ':''}${MES[p.m]} ${p.y}</p><h2>${SEM[dt.getDay()]}, ${p.d}</h2></div><button class="btn sm" id="s3">Salvar os 3</button></div>
+ <div class="cards">${items.map((it,i)=>`<article class="pc"><button class="med" data-i="${i}" data-pf="${E(it.t==='img'?it.f:'')}" style="aspect-ratio:4/5"><img src="${E(thumbSrc(it))}" alt="" loading="lazy" style="${it.r==='9/16'?'object-position:50% 35%':''}"><span class="tag ${i===0?'dk':''}">${E(it.lab)}</span>${it.t==='vid'?'<span class="play"></span>':''}</button>
+  <div class="pcb"><h3>${E(it.n)}</h3><p>${E((it.cap||it.tip||'').split('\n').filter(Boolean)[0]||'')}</p><div class="row"><button class="btn ghost sm" data-i="${i}">Ver e legenda</button><button class="btn sm" data-s="${i}">Salvar</button></div></div></article>`).join('')}</div>
+ <div class="month"><div class="mh"><h3>${MES[m].replace(/^./,c=>c.toUpperCase())} ${y}</h3><div class="nav"><button id="mp" ${ym===months[0]?'disabled':''} aria-label="Mês anterior">‹</button><button id="mn" ${ym===months[months.length-1]?'disabled':''} aria-label="Próximo mês">›</button></div></div><div class="mg">${cells}</div></div></section>`;
+ app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{SEL=b.dataset.k;const q=PL.find(x=>x.k===SEL);MI=q.y*12+q.m;agenda();scrollTo({top:0,behavior:'smooth'})});
+ app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openV(items,+b.dataset.i));app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>saveOne(items[+b.dataset.s].f,b));
+ $('#s3').onclick=e=>saveMany(items.map(x=>x.f),e.currentTarget);
+ $('#mp').onclick=()=>{MI--;agenda()};$('#mn').onclick=()=>{MI++;agenda()};
+ const on=$('#strip .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});watch()}
+/* ---------- POSTS ---------- */
+let PF='tudo';
+function posts(){const cats=['tudo',...Object.keys(DATA.CATN)];const nm=c=>c==='tudo'?'Tudo':DATA.CATN[c];
+ const list=DATA.posts.filter(x=>PF==='tudo'||x.c===PF).map(x=>({...x,meta:DATA.CATN[x.c]}));
+ app.innerHTML=`<section class="view wrap"><p class="eyb">Biblioteca</p><h1 class="h1">Posts <i>prontos</i></h1><p class="sub">Toque numa arte para ver grande, copiar a legenda e salvar.</p>
+ <div class="chips" id="chips">${cats.map(c=>`<button class="chip${c===PF?' on':''}" data-c="${c}">${nm(c)}<small>${c==='tudo'?DATA.posts.length:DATA.posts.filter(x=>x.c===c).length}</small></button>`).join('')}</div>
+ <div class="bar"><p>${list.length} artes${PF==='destaques'?' · suba como capa de cada destaque':''}</p><button class="btn ghost sm" id="sall">Salvar todos</button></div>
+ <div class="grid">${list.map((x,i)=>`<button class="th" style="aspect-ratio:${PF==='stories'||PF==='destaques'?'9/16':'4/5'}" data-i="${i}" data-pf="${E(x.f)}"><img src="dl/${E(x.f)}" alt="${E(x.n)}" loading="lazy"></button>`).join('')}</div></section>`;
+ app.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{e.preventDefault();PF=b.dataset.c;const sx=$('#chips').scrollLeft;posts();$('#chips').scrollLeft=sx});
+ app.querySelectorAll('.th').forEach(b=>b.onclick=()=>openV(list,+b.dataset.i));
+ $('#sall').onclick=e=>saveMany(list.map(x=>x.f),e.currentTarget);watch()}
+/* ---------- VÍDEOS ---------- */
+function videos(){const G=[['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['logo','Logo em movimento','A logo revelando, com som. Use sozinha ou no começo e no fim dos seus Reels.']];
+ app.innerHTML=`<section class="view wrap"><p class="eyb">Vídeos</p><h1 class="h1">Reels e <i>animações</i></h1>${G.map(([c,n,d])=>{const l=DATA.vids.filter(x=>x.c===c);return `<div class="grp"><div class="gh"><h2>${n}</h2><span>${l.length}</span></div><p>${d}</p><div class="g2">${l.map((x,i)=>`<div><button class="th" style="aspect-ratio:${x.r}" data-g="${c}" data-i="${i}"><img src="${E(x.poster)}" alt="" loading="lazy"><span class="play"></span></button><p class="cap1">${E(x.n)}</p></div>`).join('')}</div></div>`}).join('')}</section>`;
+ app.querySelectorAll('.th').forEach(b=>b.onclick=()=>{const c=b.dataset.g;const g=G.find(x=>x[0]===c);openV(DATA.vids.filter(x=>x.c===c).map(x=>({...x,meta:g[1]})),+b.dataset.i)})}
+/* ---------- MARCA ---------- */
+const OPEN={};
+function marca(){const M=DATA.M;
+ app.innerHTML=`<section class="view wrap"><p class="eyb">Marca</p><h1 class="h1">Sua <i>identidade</i></h1>
+ <div class="mhero"><img src="dl/${P}logo-preto.svg" alt="Oásis"><p class="sub" style="margin:0">A logo continua a mesma que você ama, agora em vetor e com um sistema completo em volta.</p></div>
+ <div class="chips">${[...M.map(s=>[s.id,s.n]),['cores','Cores'],['fontes','Fontes'],['bio','Bio do Instagram'],['regras','Regras']].map(([id,n])=>`<a class="chip" href="#marca" data-j="${id}">${n}</a>`).join('')}</div>
+ ${M.map((s,si)=>{const lim=OPEN[s.id]?s.it.length:6;return `<div class="grp" id="m-${s.id}"><div class="gh"><h2>${s.n}</h2><span>${s.it.length}</span></div><p>${E(s.d)}</p><div class="kg">${s.it.slice(0,lim).map((x,i)=>`<button class="kt" data-s="${si}" data-i="${i}"><div class="pv ${x.full?'full':''}" style="${x.bg?'background:'+E(x.bg):''}"><img src="dl/${E(x.pv)}" alt="" loading="lazy"></div><span class="nm">${E(x.n)}<span class="fmt">${x.f.endsWith(".jpg")?"JPG":"PNG"} · SVG</span></span></button>`).join('')}</div>${s.it.length>6&&!OPEN[s.id]?`<button class="more" data-o="${s.id}">+ ver todas (${s.it.length})</button>`:''}</div>`}).join('')}
+ <div class="grp" id="m-cores"><div class="gh"><h2>Cores</h2><span>${DATA.cores.length}</span></div><p>Preto e prata são a base; o verde da mata e a areia vêm do ensaio. Toque para copiar o código.</p><div class="sw">${DATA.cores.map(([n,h,u])=>`<button class="swc" data-hex="${h}"><i style="background:${n==='Prata'?'var(--sil)':h}"></i><span><b>${n}</b> <code>${h}</code><br>${u}</span></button>`).join('')}</div></div>
+ <div class="grp" id="m-fontes"><div class="gh"><h2>Fontes</h2><span>2</span></div><p>As duas são gratuitas no Google Fonts e no Canva.</p>
+ <div class="ty"><div style="font:400 46px/1 var(--display)">Brilho que <i>não pede licença</i></div><small>Cormorant Garamond · títulos e frases (uma palavra em itálico)</small></div>
+ <div class="ty"><div style="font:300 18px/1.5 var(--body)">Brincos, colares, anéis e pulseiras em prata.</div><div style="font:500 11px var(--body);letter-spacing:.3em;text-transform:uppercase;margin-top:8px">Prata e acessórios</div><small>Jost Light · textos; Jost Medium em caixa alta espaçada · rótulos</small></div></div>
+ <div class="grp" id="m-bio"><div class="gh"><h2>Bio do Instagram</h2><span>${DATA.bios.length}</span></div><p>Três opções prontas. Toque em copiar e cole no Instagram.</p>${DATA.bios.map((b,i)=>`<div class="bio"><div class="av"><img src="dl/${P}redonda-branca.png" alt=""></div><pre><b>OÁSIS PRATA</b>${E(b)}\n<span style="color:#00376b">oasis-prata.kyte.site</span></pre><button class="btn ghost sm" data-b="${i}">Copiar</button></div>`).join('')}</div>
+ <div class="grp" id="m-regras"><div class="gh"><h2>Regras de uso</h2></div><ul class="rules"><li><b>Respiro:</b> deixe em volta da logo um espaço livre da altura do acento do Á.</li><li><b>Tamanho mínimo:</b> 2,5 cm no impresso e 120 px na tela. Menor que isso, use o monograma Á.</li><li><b>Não faça:</b> esticar, girar, mudar o desenho do A, colocar sombra ou usar a logo preta em fundo escuro.</li><li><b>Sobre foto:</b> logo branca, sempre longe do rosto (embaixo ou em cima).</li><li><b>Favicon e ícones:</b> só o Á, nunca o nome inteiro.</li></ul></div></section>`;
+ app.querySelectorAll('.kt').forEach(b=>b.onclick=()=>{const s=M[+b.dataset.s];openV(s.it.map(x=>({...x,kit:1,meta:s.n})),+b.dataset.i)});
+ app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{OPEN[b.dataset.o]=1;const y=scrollY;marca();scrollTo(0,y)});
+ app.querySelectorAll('[data-j]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById('m-'+a.dataset.j);if(t)scrollTo({top:t.getBoundingClientRect().top+scrollY-16,behavior:'smooth'})});
+ app.querySelectorAll('.swc').forEach(b=>b.onclick=()=>copy(b.dataset.hex));
+ app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>copy(DATA.bios[+b.dataset.b]))}
+/* ---------- rotas ---------- */
+const V={inicio,agenda,posts,videos,marca};
+function route(){const v=(location.hash||'#inicio').slice(1);const k=V[v]?v:'inicio';document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===k));closeV();V[k]();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
