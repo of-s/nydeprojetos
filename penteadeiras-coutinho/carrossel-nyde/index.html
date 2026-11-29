@@ -16,6 +16,16 @@ figure span{position:absolute;left:6px;top:6px;background:rgba(255,255,255,.9);b
 .cap{background:#fff;border-radius:14px;padding:16px;white-space:pre-wrap;margin-top:20px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .tip{font-size:13px;color:#5C5B5F;margin-top:14px}
 #t{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1E1E20;color:#F4F3F0;padding:11px 18px;border-radius:99px;opacity:0;transition:.25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}#t.on{opacity:1}
+figure{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:#121110;display:none;flex-direction:column;align-items:center;justify-content:center;touch-action:pan-y}
+#lb.on{display:flex}#lb .st{flex:1;width:100%;display:flex;align-items:center;justify-content:center;padding:calc(60px + env(safe-area-inset-top)) 12px 10px;min-height:0}
+#lb img,#lb video{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;-webkit-touch-callout:default;user-select:none}
+#lb .tp{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 0;color:#F4F3F0;font:500 14px Jost;letter-spacing:.08em}
+#lb button{border:0;background:rgba(255,255,255,.12);color:#F4F3F0;border-radius:99px;font:500 14px Jost;cursor:pointer}
+#lb .x{width:44px;height:44px;font-size:22px}#lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;font-size:22px}#lb .pv{left:10px}#lb .nx{right:10px}
+#lb .bt{display:flex;gap:10px;padding:12px 16px calc(18px + env(safe-area-inset-bottom))}#lb .bt button{padding:12px 20px}#lb .bt .sv{background:#F4F3F0;color:#1E1E20}
+#lb .hint{color:#9A9994;font-size:12px;padding-bottom:4px}
+@media(hover:none){#lb .nv{display:none}}
 </style></head><body><div class="w">
 <p class="eyb">Para o Instagram da NYDE</p><h1>Carrossel <i>Penteadeiras Coutinho</i></h1>
 <p class="sub">20 slides clean, no estilo portfólio: uma imagem por slide, muito respiro e texto só no último. O 2 é vídeo.</p>
@@ -58,4 +68,29 @@ document.getElementById('all').onclick=async e=>{const b=e.currentTarget;try{con
 }catch(x){if(!x||x.name!=='AbortError')toast('Toque de novo para salvar.')}};
 document.getElementById('cp').onclick=()=>{navigator.clipboard?navigator.clipboard.writeText(C).then(()=>toast('Legenda copiada ✓'),()=>toast('Segure o dedo no texto para copiar.')):toast('Segure o dedo no texto para copiar.')};
 const BB=["penteadeiras-coutinho-brandboard-01.jpg", "penteadeiras-coutinho-brandboard-02.jpg", "penteadeiras-coutinho-brandboard-03.jpg", "penteadeiras-coutinho-brandboard-04.jpg"];document.getElementById("allbb").onclick=async e=>{try{const fs=await Promise.all(BB.map(async f=>{const b=await (await fetch(f+"?v=1795910657")).blob();return new File([b],f,{type:"image/jpeg"})}));if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});toast("Salvo! Confira nas Fotos.")}else{for(const f of fs){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}}}catch(x){if(!x||x.name!=="AbortError")toast("Toque de novo para salvar.")}};
-</script><script>const FM=["penteadeiras-coutinho-foto-bloco.jpg", "penteadeiras-coutinho-foto-caneca.jpg", "penteadeiras-coutinho-foto-cartao-mao-creme.jpg", "penteadeiras-coutinho-foto-cartao-mao.jpg", "penteadeiras-coutinho-foto-cartoes-pedra.jpg", "penteadeiras-coutinho-foto-ecobag.jpg", "penteadeiras-coutinho-foto-faixa-tijolo.jpg", "penteadeiras-coutinho-foto-madeira-dourado.jpg", "penteadeiras-coutinho-foto-papel-natal.jpg", "penteadeiras-coutinho-foto-placa-luz-janela.jpg", "penteadeiras-coutinho-foto-placa-sombra-planta.jpg", "penteadeiras-coutinho-foto-pote.jpg", "penteadeiras-coutinho-foto-sacola-porta.jpg"];document.getElementById("allfm").onclick=async e=>{try{const fs=await Promise.all(FM.map(async f=>{const b=await (await fetch(f+"?v=1795910657")).blob();return new File([b],f,{type:"image/jpeg"})}));if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs})}else{for(const f of fs){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}}}catch(x){}};</script></body></html>
+</script><script>const FM=["penteadeiras-coutinho-foto-bloco.jpg", "penteadeiras-coutinho-foto-caneca.jpg", "penteadeiras-coutinho-foto-cartao-mao-creme.jpg", "penteadeiras-coutinho-foto-cartao-mao.jpg", "penteadeiras-coutinho-foto-cartoes-pedra.jpg", "penteadeiras-coutinho-foto-ecobag.jpg", "penteadeiras-coutinho-foto-faixa-tijolo.jpg", "penteadeiras-coutinho-foto-madeira-dourado.jpg", "penteadeiras-coutinho-foto-papel-natal.jpg", "penteadeiras-coutinho-foto-placa-luz-janela.jpg", "penteadeiras-coutinho-foto-placa-sombra-planta.jpg", "penteadeiras-coutinho-foto-pote.jpg", "penteadeiras-coutinho-foto-sacola-porta.jpg"];document.getElementById("allfm").onclick=async e=>{try{const fs=await Promise.all(FM.map(async f=>{const b=await (await fetch(f+"?v=1795910657")).blob();return new File([b],f,{type:"image/jpeg"})}));if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs})}else{for(const f of fs){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()}}}catch(x){}};</script><div id="lb" role="dialog" aria-modal="true"><div class="tp"><span id="lbn"></span><button class="x" id="lbx" aria-label="Fechar">✕</button></div>
+<div class="st" id="lbs"></div><button class="nv pv" id="lbp" aria-label="Anterior">‹</button><button class="nv nx" id="lbnx" aria-label="Próxima">›</button>
+<div class="hint">Arraste para o lado para ver a próxima</div><div class="bt"><button class="sv" id="lbsv">Salvar esta</button><button id="lbc">Fechar</button></div></div>
+<script>
+(()=>{const lb=document.getElementById('lb'),st=document.getElementById('lbs'),n=document.getElementById('lbn');let list=[],i=0;
+function src(el){return (el.currentSrc||el.src)}
+function show(){const el=list[i],s=src(el);st.innerHTML='';const m=document.createElement(el.tagName==='VIDEO'?'video':'img');m.src=s;
+ if(m.tagName==='VIDEO'){m.autoplay=m.loop=m.muted=m.playsInline=true;m.controls=true}st.appendChild(m);n.textContent=(i+1)+' / '+list.length}
+function open(el){const g=el.closest('.grid');list=[...g.querySelectorAll('figure img,figure video')];i=list.indexOf(el);show();lb.classList.add('on');document.body.style.overflow='hidden'}
+function close(){lb.classList.remove('on');st.innerHTML='';document.body.style.overflow=''}
+function go(d){i=(i+d+list.length)%list.length;show()}
+document.querySelectorAll('.grid figure').forEach(f=>f.addEventListener('click',()=>open(f.querySelector('img,video'))));
+document.getElementById('lbx').onclick=close;document.getElementById('lbc').onclick=close;
+document.getElementById('lbp').onclick=()=>go(-1);document.getElementById('lbnx').onclick=()=>go(1);
+st.addEventListener('click',e=>{if(e.target===st)close()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let x0=null,y0=0;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?1:-1);else if(dy>110&&Math.abs(dy)>Math.abs(dx))close()},{passive:true});
+document.getElementById('lbsv').onclick=async()=>{const s=src(list[i]),name=s.split('/').pop().split('?')[0];try{const b=await (await fetch(s)).blob();
+ const f=new File([b],name,{type:b.type||(name.endsWith('.mp4')?'video/mp4':'image/jpeg')});
+ if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f]});else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click()}}
+ catch(x){if(!x||x.name!=='AbortError')toast('Segure o dedo na imagem para salvar.')}};
+})();
+</script>
+</body></html>
