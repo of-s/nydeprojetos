@@ -102,7 +102,7 @@ CAPC = open(R0 + 'nyde/promo-inauguracao/legenda-carrossel.txt').read()
 for i in range(10, 0, -1):
     nm = '../../promo-inauguracao/nyde-carrossel-inauguracao-%02d.jpg' % i; FILES.append(nm)
     posts.insert(0, dict(f=nm, t='img', r='4/5', c='promo', n='Carrossel contínuo · %02d de 10' % i, cap=CAPC, tip='Poste os 10 juntos, em ordem, num só carrossel.'))
-CMAP = {'marca': 'cmarca', 'loja': 'cloja', 'como': 'ccomo', 'motiv': 'cmotiv', 'humor': 'chumor'}
+CMAP = {'marca': 'cmarca', 'loja': 'cloja', 'foto': 'cfoto', 'como': 'ccomo', 'motiv': 'cmotiv', 'humor': 'chumor'}
 for it in json.load(open(R0 + 'nyde/conteudo/posts.json')):
     nm = '../../conteudo/' + it['f']; FILES.append(nm)
     posts.append(dict(f=nm, t='img', r='4/5', c=CMAP[it['c']], n=it['n'], cap=it['cap'], tip='Conteúdo para variar o feed. Veja o plano em nyde/conteudo.'))
@@ -112,7 +112,7 @@ for v in ('claro', 'escuro', 'grafite'):
         nm = '../../destaques/nyde-destaque-%s-%s.jpg' % (v, k); FILES.append(nm)
         posts.append(dict(f=nm, t='img', r='9/16', c='destaques', n='Destaque ' + v + ' · ' + nmk, cap=None, tip='Capa de destaque: no Instagram, Destaques > Editar destaque > Editar capa. Nome curto: ' + nmk + '.'))
 
-CATN_EXTRA = {'promo': 'Promoção · Inauguração', 'cmarca': 'Conteúdo · Dicas de marca', 'cloja': 'Conteúdo · Dicas para loja', 'ccomo': 'Conteúdo · Como começar', 'cmotiv': 'Conteúdo · Para lembrar', 'chumor': 'Conteúdo · Humor', 'pwmi': 'Projeto · WMI Beachwear', 'pnat': 'Projeto · Nathalia Matos', 'ppc': 'Projeto · Penteadeiras Coutinho', 'pstory': 'Projeto · Stories', 'lanc': 'Lançamento', 'carlogo': 'Carrossel · Criação de logo', 'carmarca': 'Carrossel · Marca com vídeos', 'mockdes': 'Mockups · Estúdio', 'mockfoto': 'Mockups · Foto real', 'mockpx': 'Mockups · Fotos reais (novos)'}
+CATN_EXTRA = {'promo': 'Promoção · Inauguração', 'cmarca': 'Conteúdo · Dicas de marca', 'cloja': 'Conteúdo · Dicas para loja', 'cfoto': 'Conteúdo · Com foto', 'ccomo': 'Conteúdo · Como começar', 'cmotiv': 'Conteúdo · Para lembrar', 'chumor': 'Conteúdo · Humor', 'pwmi': 'Projeto · WMI Beachwear', 'pnat': 'Projeto · Nathalia Matos', 'ppc': 'Projeto · Penteadeiras Coutinho', 'pstory': 'Projeto · Stories', 'lanc': 'Lançamento', 'carlogo': 'Carrossel · Criação de logo', 'carmarca': 'Carrossel · Marca com vídeos', 'mockdes': 'Mockups · Estúdio', 'mockfoto': 'Mockups · Foto real', 'mockpx': 'Mockups · Fotos reais (novos)'}
 
 # ---------- VÍDEOS ----------
 vids = []
@@ -227,7 +227,7 @@ for a, b in R:
 # categorias novas dos posts e dos vídeos
 s = s.replace("const CATN={tudo:'Tudo',posteres:'Pôsteres',", "const CATN={tudo:'Tudo',posteres:'Pôsteres'," + ','.join(f"{k}:'{v}'" for k, v in CATN_EXTRA.items()) + ",")
 s = s.replace("const cats=['tudo','feed','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','destaques','mockups']",
-              "const cats=['tudo','promo','cmarca','cloja','ccomo','cmotiv','chumor','destaques','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockpx','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','mockups']")
+              "const cats=['tudo','promo','cmarca','cloja','cfoto','ccomo','cmotiv','chumor','destaques','pwmi','pnat','ppc','pstory','feed','lanc','carlogo','carmarca','mockpx','mockdes','mockfoto','pcol','pcor','pfra','conteudo','humor','datas','estilos','stories','mockups']")
 s = s.replace("const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':'4/5';", "const ar=x=>(x.c==='stories'||x.c==='destaques')?'9/16':(x.r||'4/5');")
 s = re.sub(r"const G=\[\['som','Reels com som'.*?\]\];",
   "const G=[['promo','Promoção · Inauguração','Reel da promoção com som próprio.'],['proj','Projetos de clientes','Reels dos cases para postar no feed da NYDE.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['feed45','Vídeos para o feed · 4:5','No tamanho certo do feed, com som.'],['logo','Logo em movimento · 9:16','Para stories e reels. Sem som: escolha a música no Instagram.']];", s, count=1, flags=re.S)
