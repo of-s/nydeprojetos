@@ -1,14 +1,15 @@
-Fotos do Pexels (licença gratuita Pexels):
-x01: https://www.pexels.com/photo/19507868/
-x02: https://www.pexels.com/photo/19507871/
-x03: https://www.pexels.com/photo/730708/
-x04: https://www.pexels.com/photo/6102031/
-x05: https://www.pexels.com/photo/1625154/
-x06: https://www.pexels.com/photo/1734431/
-x07: https://www.pexels.com/photo/6102523/
-x08: https://www.pexels.com/photo/177555/
-x09: https://www.pexels.com/photo/6194937/
-x10: https://www.pexels.com/photo/5717647/
-x11: https://www.pexels.com/photo/14822892/
-x12: https://www.pexels.com/photo/5716526/
-x13: https://www.pexels.com/photo/255380/
+Fotos do Pexels (licença gratuita Pexels), com tratamento de cor da marca (prata e verde mata):
+y01: https://www.pexels.com/photo/5485110/
+y02: https://www.pexels.com/photo/3224164/
+y03: https://www.pexels.com/photo/1734431/
+y04: https://www.pexels.com/photo/1723679/
+y05: https://www.pexels.com/photo/1625154/
+y06: https://www.pexels.com/photo/19507868/
+y07: https://www.pexels.com/photo/6102031/
+y08: https://www.pexels.com/photo/5485985/
+y09: https://www.pexels.com/photo/255380/
+y10: https://www.pexels.com/photo/6194937/
+y11: https://www.pexels.com/photo/10958923/
+y12: https://www.pexels.com/photo/5797937/
+y13: https://www.pexels.com/photo/730708/
+y14: https://www.pexels.com/photo/6253893/
