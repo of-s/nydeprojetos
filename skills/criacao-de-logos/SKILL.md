@@ -5,7 +5,7 @@ description: Compilado de TUDO o que a Stephany (NYDE Creative) já entregou nos
 
 # Criação de design de logos (padrão NYDE) · COMPILADO
 
-**Esta skill é o compilado de tudo o que foi feito** na NYDE Creative e nas clientes **Nathalia Matos (lash)**, **Penteadeiras Coutinho**, **WMI Beachwear** e **Ensina Banco**. Quando ela chamar a skill, entenda que o pedido é **o pacote inteiro para o profissional/negócio**, não só a logo. Inventário em `referencias/inventario-3-projetos.md`; receitas de vídeo em `referencias/receitas-videos.md`; exemplos em `exemplo/` e no GitHub `of-s/nydeprojetos` (uma pasta por cliente).
+**Esta skill é o compilado de tudo o que foi feito** na NYDE Creative e nas clientes **Nathalia Matos (lash)**, **Penteadeiras Coutinho**, **WMI Beachwear** e **Ensina Banco**. Quando ela chamar a skill, entenda que o pedido é **o pacote inteiro para o profissional/negócio**, não só a logo. **Antes de cada entrega, siga `referencias/guia-detalhado.md`** (medidas, textos, som e conferência de cada pesquisa, imagem e vídeo). Inventário em `referencias/inventario-3-projetos.md`; receitas de vídeo em `referencias/receitas-videos.md`; exemplos em `exemplo/` e no GitHub `of-s/nydeprojetos` (uma pasta por cliente).
 
 ## Fluxo do compilado (siga nesta ordem)
 1. **Entrevista curta** (etapa 0): só o que não der para descobrir.
