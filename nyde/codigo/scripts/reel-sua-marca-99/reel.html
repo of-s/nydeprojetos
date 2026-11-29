@@ -12,7 +12,7 @@ const back=t=>{t=Math.min(Math.max(t,0),1);const c=1.9;return 1+(c+1)*Math.pow(t
 const G=document.createElement('canvas');G.width=540;G.height=960;{const g=G.getContext('2d'),d=g.createImageData(540,960);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=18}g.putImageData(d,0,0)}
 function bg(){X.fillStyle=PRETO;X.fillRect(0,0,W,H);const gr=X.createRadialGradient(W/2,H*.42,100,W/2,H*.5,1200);gr.addColorStop(0,'rgba(255,255,255,.05)');gr.addColorStop(1,'rgba(0,0,0,.25)');X.fillStyle=gr;X.fillRect(0,0,W,H)}
 function grain(t){X.save();X.globalCompositeOperation='overlay';const o=(Math.floor(t*24)%4)*37;X.drawImage(G,-o,-o,W+160,H+160);X.restore()}
-function word(txt,x,y,size,t0,t,opt={}){const k=back((t-t0)/0.16);if(t<t0)return;X.save();X.translate(x,y);X.scale(k,k);X.font=`${opt.w||500} ${opt.it?'italic ':''}${size}px Jost`;X.fillStyle=opt.c||OSSO;X.textAlign=opt.a||'left';X.textBaseline='alphabetic';X.fillText(txt,0,0);X.restore()}
+function word(txt,x,y,size,t0,t,opt={}){const k=back((t-t0)/0.16);if(t<t0)return;X.save();X.translate(x,y);X.scale(k,k);X.font=`${opt.w||500} ${opt.it?'italic ':''}${size}px Jost`;X.fillStyle=opt.c||OSSO;X.textAlign=opt.a||'left';if(opt.sh){X.shadowColor='rgba(0,0,0,.45)';X.shadowBlur=40;X.shadowOffsetY=6}X.textBaseline='alphabetic';X.fillText(txt,0,0);X.restore()}
 function emoji(e,x,y,size,t0,t,rot=0){if(t<t0)return;const k=back((t-t0)/0.18);X.save();X.translate(x,y);X.rotate(rot);X.scale(k,k);X.filter='grayscale(1) contrast(1.05)';X.font=`${size}px "Noto Color Emoji"`;X.textAlign='center';X.textBaseline='middle';X.fillText(e,0,0);X.restore()}
 function photo(im,t0,t1,t,z0=1.12,z1=1.0){const p=(t-t0)/(t1-t0);const z=z0+(z1-z0)*ease(p);const s=Math.max(W/im.width,H/im.height)*z;const w=im.width*s,h=im.height*s;X.drawImage(im,(W-w)/2,(H-h)/2,w,h)}
 function handle(t,a){X.save();X.globalAlpha=a;X.font='500 28px Jost';X.fillStyle=CINZA;X.textAlign='right';X.fillText('@NYDE.CREATIVE',W-70,110);X.restore()}
@@ -31,18 +31,18 @@ window.frame=function(t){
   else{word('Olha',130,700,230,1.97,t);const lk=Math.sin((t-2.1)*9)*28;X.save();X.translate(lk,0);emoji('👀',W/2,930,300,2.08,t);X.restore();word('isso........',130,1240,200,2.22,t,{w:400})}
   handle(t,1);grain(t);return}
  if(t<6.70){const i=Math.min(7,Math.floor((t-2.70)/0.5)),t0=2.70+i*0.5;bg();box(imgs['p'+(i+1)],t0,t0+0.5,t);
-  if(i%2==0)word('Isso',80,240,170,t0+0.04,t);else word('Isso',W-80,1830,170,t0+0.04,t,{a:'right'});handle(t,1);grain(t);return}
+  const PS=[[1,1580,1],[1,1420,0],[0,560,0],[0,560,1],[1,560,1],[0,1500,1],[1,600,0],[1,1460,1]];const q=PS[i];word('Isso',q[0]?W-90:90,q[1],210,t0+0.04,t,{a:q[0]?'right':'left',sh:!q[2],c:q[2]?PRETO:OSSO});handle(t,1);grain(t);return}
  if(t<7.90){bg();const p=(t-6.70)/1.2;X.save();X.font='600 760px Jost';X.fillStyle=OSSO;X.textBaseline='middle';const txt='R$ 99';const w=X.measureText(txt).width;const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;X.fillText(txt,W*.06-e*(w-W*.88),H*.5);X.restore();
-  X.save();X.font='500 46px Jost';X.fillStyle=CINZA;X.textAlign='center';X.fillText('S U A   M A R C A   P O R',W/2,H*.47-470);X.restore();handle(t,1);grain(t);return}
+  X.save();X.font='500 46px Jost';X.fillStyle=CINZA;X.textAlign='center';X.fillText('S U A   M A R C A   P O R',W/2,H*.47-470);X.font='500 40px Jost';X.fillStyle=CLARO;X.fillText('Valor promocional para os primeiros',W/2,H*.5+520);X.restore();handle(t,1);grain(t);return}
  // final
- if(t<9.2){bg();box(imgs.p8,7.90,9.2,t,1.12,1.0);word('Isso',80,240,170,7.94,t);handle(t,1);grain(t);return}
+ if(t<9.2){bg();box(imgs.p8,7.90,9.2,t,1.12,1.0);word('Isso',90,560,210,7.94,t,{c:PRETO});handle(t,1);grain(t);return}
  bg();const d=ease((t-9.2)/0.35);
  X.save();X.globalAlpha=d;X.drawImage(imgs.logo,W/2-190,H*.25,380,380*imgs.logo.height/imgs.logo.width);X.restore();
  const dr=ease((t-9.35)/0.9);const pul=1+Math.sin(Math.max(0,t-10.4)*5)*.03*(t>10.4);igIcon(W/2,H*.47,150*pul,t>10.4?(Math.floor((t-10.4)*3)%2?OSSO:CLARO):OSSO,dr);
  word('@nyde.creative',W/2,H*.47+190,58,9.7,t,{a:'center',w:500});
  word('Sua marca por R$ 99',W/2,H*.47+330,70,10.1,t,{a:'center',w:300});
  if(t>10.5){X.save();const k=back((t-10.5)/.2);X.translate(W/2,H*.47+460);X.scale(k,k);X.fillStyle=OSSO;X.beginPath();X.roundRect(-250,-50,500,100,50);X.fill();X.fillStyle=PRETO;X.font='500 40px Jost';X.textAlign='center';X.textBaseline='middle';X.fillText('Chama no direct',0,2);X.restore()}
- word('Lote 01 · 10 vagas',W/2,H*.47+610,34,10.8,t,{a:'center',w:500,c:CINZA});
+ word('Valor promocional para os primeiros',W/2,H*.47+610,38,10.8,t,{a:'center',w:400,c:CLARO});word('Lote 01 · só 10 vagas',W/2,H*.47+670,32,11.0,t,{a:'center',w:500,c:CINZA});
  grain(t)};
 window.ready=(async()=>{for(let i=1;i<=8;i++)imgs['p'+i]=await load('img/p'+i+'.jpg');imgs.logo=await load('img/logo.png');await document.fonts.load('500 100px Jost');await document.fonts.load('300 100px Jost');await document.fonts.load('600 100px Jost');await document.fonts.load('100px "Noto Color Emoji"');return 1})();
 </script></body></html>
