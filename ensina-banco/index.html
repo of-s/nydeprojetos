@@ -567,6 +567,30 @@ html{scroll-behavior:smooth}
 .sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
 .sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
 .sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
 .capnote{margin:4px 0 10px;font-size:13px;color:var(--g2)}.capbtn{margin-left:6px}
 .captoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:#0B1A14;color:#fff;border:1px solid rgba(53,224,143,.4);border-radius:16px;padding:12px 16px;font:600 13px/1.4 Poppins,system-ui,sans-serif;width:min(92vw,420px);white-space:pre-wrap;max-height:40vh;overflow:auto}
 </style>
@@ -940,7 +964,7 @@ Link na bio, ou comenta CENTRAL que a gente te manda.
  <header class="phead"><div class="date"><b>4</b><span>posts</span></div><div class="pinfo"><h2>Abordagem pronta: conversa no WhatsApp</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Post único · crédito, consórcio, capitalização e seguro</span></div></div><div class="pact"><a class="btn" href="dl/reserva-abordagens.zip" download>Baixar os 4 (.zip)</a></div></header>
  <p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>
  <div class="strip"><figure class="slide"><img src="img/reserva-abordagens/ab-capitalizacao.png" alt="Abordagem pronta: conversa no WhatsApp" loading="lazy" width="1080" height="1350"><figcaption><span>1/4</span><button type="button" class="btn ghost capbtn" data-capt="Capitalização explicada do jeito certo: guardar de forma programada e concorrer a prêmios. 🎟️
-Sem prometer rendimento, com clareza desde a primeira mensagem.
+Sem prometer rendimento, com clareza desde a primeira mensagem (o valor é um exemplo: use o da sua simulação).
 
 Manda pro colega que vai oferecer capitalização essa semana.
 
@@ -1184,13 +1208,13 @@ document.addEventListener('click', async (e) => {
   function draw() {
     const d = +r.value; const list = P.filter(p => p.d <= d && (rc.checked || p.k !== 'reel')).reverse();
     g.innerHTML = '';
-    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
+    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
       const im = document.createElement('img'); im.src = p.src; im.alt = p.t; im.loading = 'lazy'; f.appendChild(im);
       if (p.k !== 'img') { const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = p.k === 'reel' ? '▶' : '▣'; f.appendChild(ic); }
       const dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = p.d + '/12'; f.appendChild(dt);
       f.title = p.d + '/12 · ' + p.t; g.appendChild(f); });
     const wd = new Date(2026, 11, d).getDay(); dy.innerHTML = d + ' de dezembro <small>' + ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][wd] + '</small>';
-    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
+    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
   }
   r.addEventListener('input', draw); rc.addEventListener('change', draw);
   document.getElementById('mz-end').onclick = () => { r.value = 31; draw(); };
@@ -2173,6 +2197,99 @@ document.addEventListener('click', async (e) => {
 
 
 
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
 
 <script>
 (() => {
