@@ -80,4 +80,26 @@ def patch_html(s):
                   "if($('#vsvg'))$('#vsvg').onclick=e=>saveOne(it.svg,e.currentTarget);if($('#ved'))$('#ved').onclick=()=>{closeV();window.criarCom(Object.assign({sz:it.sqOn?'11':'45'},it.ed))};", 1)
     for need in ['data-v="criar"', 'criar.js', 'id="szs"', 'id="ved"', 'sqOn']:
         assert need in s, need
+    return patch_postados(s)
+
+
+POST_CSS = """.th.posted img{opacity:.45}.th.posted::after{content:'✓ postado';position:absolute;left:6px;bottom:6px;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.08em;border-radius:99px;padding:3px 8px}
+.btn.done{background:#E9E7E3;color:var(--ink)}"""
+
+
+def patch_postados(s):
+    """Marcar os posts que já foram postados (fica salvo no celular)."""
+    s = s.replace('</style>', POST_CSS + '</style>', 1)
+    js = ("const PKEY='nyde-postados';const PNAME=f=>String(f||'').split('?')[0].split('/').pop();"
+          "let POSTED=new Set();try{POSTED=new Set(JSON.parse(localStorage.getItem(PKEY)||'[]'))}catch(e){}"
+          "const isP=f=>POSTED.has(PNAME(f));const togP=f=>{const n=PNAME(f);POSTED.has(n)?POSTED.delete(n):POSTED.add(n);try{localStorage.setItem(PKEY,JSON.stringify([...POSTED]))}catch(e){}};")
+    s = s.replace("let SQ=false;function posts(){", js + "let SQ=false;function posts(){", 1)
+    s = s.replace('<button type="button" class="th${i>=12?\' hid\':\'\'}"', '<button type="button" class="th${i>=12?\' hid\':\'\'}${isP(x.f)?\' posted\':\'\'}"', 1)
+    s = s.replace("<div class=\"bar\"><p>${list.length} ", "<div class=\"bar\"><p>${list.filter(x=>isP(x.f)).length?list.filter(x=>isP(x.f)).length+' postados · ':''}${list.length} ", 1)
+    s = s.replace("${it.ed?'<button class=\"btn ghost\" id=\"ved\">Editar texto</button>':''}</div>",
+                  "${it.ed?'<button class=\"btn ghost\" id=\"ved\">Editar texto</button>':''}${it.t==='img'?`<button class=\"btn ghost${isP(it.f)?' done':''}\" id=\"vpo\">${isP(it.f)?'✓ Postado (desmarcar)':'Marcar como postado'}</button>`:''}</div>", 1)
+    s = s.replace("if($('#ved'))$('#ved').onclick=",
+                  "if($('#vpo'))$('#vpo').onclick=()=>{togP(it.f);drawV();if(location.hash==='#posts'){const y=scrollY;posts();scrollTo(0,y)}};if($('#ved'))$('#ved').onclick=", 1)
+    for need in ['nyde-postados', "id=\"vpo\"", "' posted'", 'postados · ']:
+        assert need in s, need
     return s

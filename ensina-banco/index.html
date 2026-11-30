@@ -351,6 +351,248 @@ html{scroll-behavior:smooth}
 .sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
 .sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
 .sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+.capnote{margin:4px 0 10px;font-size:13px;color:var(--g2)}.capbtn{margin-left:6px}
+.captoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:#0B1A14;color:#fff;border:1px solid rgba(53,224,143,.4);border-radius:16px;padding:12px 16px;font:600 13px/1.4 Poppins,system-ui,sans-serif;width:min(92vw,420px);white-space:pre-wrap;max-height:40vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -393,8 +635,8 @@ Manda pro colega que capricha no atendimento.
 <section class="post feedpost" id="post-01-tw-tiraram" data-slug="01-tw-tiraram" data-prog-id="01-tw-tiraram">
  <header class="phead"><div class="date"><b>1/12</b><span>Ter · programado 12:30</span></div><div class="pinfo"><h2>Tweet: o banco tirou dinheiro</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Tweet</span><span class="tag">intenso</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="01-tw-tiraram" aria-pressed="false">Marcar como programado</button><a class="btn" href="img/feed/01-tw-tiraram/slide-01.png" download="01-tw-tiraram.png">Baixar post (PNG)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/01-tw-tiraram/slide-01.png" alt="Tweet: o banco tirou dinheiro, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="img/feed/01-tw-tiraram/slide-01.png" download="01-tw-tiraram-01.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-1">Quem trabalha em banco ou cooperativa já viveu isso. 😂
-Comenta &quot;eu&quot; se já passou por essa e marca o colega.
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-1">O banco não tirou. O extrato só mostra pra onde foi. 🧾
+Quem já viveu esse atendimento comenta &quot;eu&quot;.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Humor #Atendimento</pre><button type="button" class="btn ghost copy" data-copy="cap-1">Copiar legenda</button></details>
 </section>
@@ -406,9 +648,8 @@ Comenta &quot;eu&quot; se já passou por essa e marca o colega.
 <section class="post feedpost" id="post-03-vs-retro" data-slug="03-vs-retro" data-prog-id="03-vs-retro">
  <header class="phead"><div class="date"><b>3/12</b><span>Qui · programado 12:30</span></div><div class="pinfo"><h2>Vs: retrospectiva</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Estático</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="03-vs-retro" aria-pressed="false">Marcar como programado</button><a class="btn" href="img/feed/03-vs-retro/slide-01.png" download="03-vs-retro.png">Baixar post (PNG)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/03-vs-retro/slide-01.png" alt="Vs: retrospectiva, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="img/feed/03-vs-retro/slide-01.png" download="03-vs-retro-01.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-3">Lá fora é uma coisa. Aqui dentro é outra. 😅
-Qual dos dois dezembros você está vivendo? Conta aqui.
-Marca o colega que vive isso.
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-3">Retrospectiva de quem atende em banco ou cooperativa: menos foto de viagem, mais print de meta. 📸
+Qual foi o momento mais marcante do seu 2026 na agência?
 
 #EnsinaBanco #Bancarios #Cooperativismo #Humor #Retrospectiva2026</pre><button type="button" class="btn ghost copy" data-copy="cap-3">Copiar legenda</button></details>
 </section>
@@ -427,10 +668,10 @@ Marca o colega que vive isso.
 <section class="post feedpost" id="post-04-tw-empresta" data-slug="04-tw-empresta" data-prog-id="04-tw-empresta">
  <header class="phead"><div class="date"><b>4/12</b><span>Sex · 17h</span></div><div class="pinfo"><h2>Tweet: a senha de sempre</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Tweet</span><span class="tag">profundo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="04-tw-empresta" aria-pressed="false">Marcar como programado</button><a class="btn" href="img/feed/04-tw-empresta/slide-01.png" download="04-tw-empresta.png">Baixar post (PNG)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/04-tw-empresta/slide-01.png" alt="Tweet: a senha de sempre, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="img/feed/04-tw-empresta/slide-01.png" download="04-tw-empresta-01.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-5">Quem trabalha em banco ou cooperativa já viveu isso. 😂
-Comenta &quot;eu&quot; se já passou por essa e marca o colega.
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-5">&quot;A de sempre.&quot; Pena que o sistema não sabe qual é. 🔐
+Comenta &quot;eu&quot; se você já ouviu essa.
 
-#EnsinaBanco #Bancarios #Cooperativismo #Humor #Dezembro</pre><button type="button" class="btn ghost copy" data-copy="cap-5">Copiar legenda</button></details>
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #VidaNaAgencia</pre><button type="button" class="btn ghost copy" data-copy="cap-5">Copiar legenda</button></details>
 </section>
 <section class="post feedpost" id="post-05-seguros" data-slug="05-seguros" data-prog-id="05-seguros">
  <header class="phead"><div class="date"><b>5/12</b><span>Sáb · 17h</span></div><div class="pinfo"><h2>Seguros para 2027</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 5 slides</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="05-seguros" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/05-seguros.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
@@ -472,8 +713,8 @@ Salva esse post e manda pro colega que vai atender muita renegociação em dezem
 <section class="post feedpost" id="post-09-tw-presente" data-slug="09-tw-presente" data-prog-id="09-tw-presente">
  <header class="phead"><div class="date"><b>9/12</b><span>Qua · 17h</span></div><div class="pinfo"><h2>Tweet: pedido de Natal (consórcio)</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Tweet</span><span class="tag">petroleo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="09-tw-presente" aria-pressed="false">Marcar como programado</button><a class="btn" href="img/feed/09-tw-presente/slide-01.png" download="09-tw-presente.png">Baixar post (PNG)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/09-tw-presente/slide-01.png" alt="Tweet: pedido de Natal (consórcio), slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="img/feed/09-tw-presente/slide-01.png" download="09-tw-presente-01.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-9">Quem trabalha em banco ou cooperativa já viveu isso. 😂
-Comenta &quot;eu&quot; se já passou por essa e marca o colega.
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-9">Querido Papai Noel: menos fila e mais consórcio fechado. 🎅
+E você, o que pediria pro Papai Noel esse ano? Conta aqui.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Humor #Natal</pre><button type="button" class="btn ghost copy" data-copy="cap-9">Copiar legenda</button></details>
 </section>
@@ -528,9 +769,8 @@ Manda pro colega que está nessa fase.
 <section class="post feedpost" id="post-15-vs-contagem" data-slug="15-vs-contagem" data-prog-id="15-vs-contagem">
  <header class="phead"><div class="date"><b>15/12</b><span>Ter · programado 18:00</span></div><div class="pinfo"><h2>Vs: faltam 10 dias</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Estático</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="15-vs-contagem" aria-pressed="false">Marcar como programado</button><a class="btn" href="img/feed/15-vs-contagem/slide-01.png" download="15-vs-contagem.png">Baixar post (PNG)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/feed/15-vs-contagem/slide-01.png" alt="Vs: faltam 10 dias, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="img/feed/15-vs-contagem/slide-01.png" download="15-vs-contagem-01.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-14">Lá fora é uma coisa. Aqui dentro é outra. 😅
-Qual dos dois dezembros você está vivendo? Conta aqui.
-Marca o colega que vive isso.
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-14">Faltam 10 dias. Pra uns é Natal, pra gente é fechamento. ⏳
+Comenta quanto falta pra sua meta (sem pressão 😅).
 
 #EnsinaBanco #Bancarios #Cooperativismo #Humor #FechamentoDeMeta</pre><button type="button" class="btn ghost copy" data-copy="cap-14">Copiar legenda</button></details>
 </section>
@@ -720,6 +960,32 @@ Link na bio, ou comenta CENTRAL que a gente te manda.
 #EnsinaBanco #Bancarios #Cooperativismo #CentralDoGerente #Abordagem</pre><button type="button" class="btn ghost copy" data-copy="cap-central-abordagens">Copiar legenda</button></details>
 </section>
 <h3 class="wk" id="reserva">⭐ Banco de reserva <small>para stories ou trocar algum post</small></h3>
+<section class="post" id="post-reserva-abordagens" data-slug="reserva-abordagens">
+ <header class="phead"><div class="date"><b>4</b><span>posts</span></div><div class="pinfo"><h2>Abordagem pronta: conversa no WhatsApp</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Post único · crédito, consórcio, capitalização e seguro</span></div></div><div class="pact"><a class="btn" href="dl/reserva-abordagens.zip" download>Baixar os 4 (.zip)</a></div></header>
+ <p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>
+ <div class="strip"><figure class="slide"><img src="img/reserva-abordagens/ab-capitalizacao.png" alt="Abordagem pronta: conversa no WhatsApp" loading="lazy" width="1080" height="1350"><figcaption><span>1/4</span><button type="button" class="btn ghost capbtn" data-capt="Capitalização explicada do jeito certo: guardar de forma programada e concorrer a prêmios. 🎟️
+Sem prometer rendimento, com clareza desde a primeira mensagem (o valor é um exemplo: use o da sua simulação).
+
+Manda pro colega que vai oferecer capitalização essa semana.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Capitalizacao #CentralDoGerente">Legenda</button><a class="btn ghost" href="img/reserva-abordagens/ab-capitalizacao.png" download="ab-capitalizacao.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-abordagens/ab-consorcio.png" alt="Abordagem pronta: conversa no WhatsApp" loading="lazy" width="1080" height="1350"><figcaption><span>2/4</span><button type="button" class="btn ghost capbtn" data-capt="Uma pergunta simples abre a conversa sobre consórcio sem parecer venda. 🚗
+O cliente fala do plano dele, e você mostra o caminho.
+
+Tem essa e muitas outras abordagens prontas na Central do Gerente. Link na bio.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Consorcio #CentralDoGerente">Legenda</button><a class="btn ghost" href="img/reserva-abordagens/ab-consorcio.png" download="ab-consorcio.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-abordagens/ab-credito.png" alt="Abordagem pronta: conversa no WhatsApp" loading="lazy" width="1080" height="1350"><figcaption><span>3/4</span><button type="button" class="btn ghost capbtn" data-capt="Cliente com as contas bagunçadas no fim do ano? Comece pelo objetivo dele, não pelo produto. 💸
+Essa abordagem de crédito está pronta na Central do Gerente: é só trocar o XX pela taxa do seu banco ou cooperativa.
+
+Salva pra usar no próximo atendimento.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Credito #CentralDoGerente">Legenda</button><a class="btn ghost" href="img/reserva-abordagens/ab-credito.png" download="ab-credito.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-abordagens/ab-seguro.png" alt="Abordagem pronta: conversa no WhatsApp" loading="lazy" width="1080" height="1350"><figcaption><span>4/4</span><button type="button" class="btn ghost capbtn" data-capt="Seguro não se vende com medo. Se vende com uma boa pergunta. 💭
+Quando o cliente imagina o cenário, ele mesmo sente a necessidade.
+
+Copiou, colou, vendeu. ✅ Mais abordagens na Central do Gerente, link na bio.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Seguros #CentralDoGerente">Legenda</button><a class="btn ghost" href="img/reserva-abordagens/ab-seguro.png" download="ab-seguro.png">Baixar</a></figcaption></figure></div>
+ 
+</section>
 <section class="post" id="post-reserva-nomes" data-slug="reserva-nomes">
  <header class="phead"><div class="date"><b>20</b><span>slides</span></div><div class="pinfo"><h2>Carrossel: Procure o seu nome</h2><div class="tags"><span class="tag cat">Motivacional</span><span class="tag">Carrossel · 20 slides · frase de pessoa famosa</span></div></div><div class="pact"><a class="btn" href="dl/reserva-nomes.zip" download>Baixar os 20 (.zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="img/reserva-nomes/slide-01.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>1/20</span><a class="btn ghost" href="img/reserva-nomes/slide-01.png" download="slide-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-02.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>2/20</span><a class="btn ghost" href="img/reserva-nomes/slide-02.png" download="slide-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-03.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>3/20</span><a class="btn ghost" href="img/reserva-nomes/slide-03.png" download="slide-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-04.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>4/20</span><a class="btn ghost" href="img/reserva-nomes/slide-04.png" download="slide-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-05.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>5/20</span><a class="btn ghost" href="img/reserva-nomes/slide-05.png" download="slide-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-06.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>6/20</span><a class="btn ghost" href="img/reserva-nomes/slide-06.png" download="slide-06.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-07.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>7/20</span><a class="btn ghost" href="img/reserva-nomes/slide-07.png" download="slide-07.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-08.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>8/20</span><a class="btn ghost" href="img/reserva-nomes/slide-08.png" download="slide-08.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-09.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>9/20</span><a class="btn ghost" href="img/reserva-nomes/slide-09.png" download="slide-09.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-10.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>10/20</span><a class="btn ghost" href="img/reserva-nomes/slide-10.png" download="slide-10.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-11.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>11/20</span><a class="btn ghost" href="img/reserva-nomes/slide-11.png" download="slide-11.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-12.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>12/20</span><a class="btn ghost" href="img/reserva-nomes/slide-12.png" download="slide-12.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-13.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>13/20</span><a class="btn ghost" href="img/reserva-nomes/slide-13.png" download="slide-13.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-14.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>14/20</span><a class="btn ghost" href="img/reserva-nomes/slide-14.png" download="slide-14.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-15.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>15/20</span><a class="btn ghost" href="img/reserva-nomes/slide-15.png" download="slide-15.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-16.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>16/20</span><a class="btn ghost" href="img/reserva-nomes/slide-16.png" download="slide-16.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-17.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>17/20</span><a class="btn ghost" href="img/reserva-nomes/slide-17.png" download="slide-17.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-18.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>18/20</span><a class="btn ghost" href="img/reserva-nomes/slide-18.png" download="slide-18.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-19.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>19/20</span><a class="btn ghost" href="img/reserva-nomes/slide-19.png" download="slide-19.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-nomes/slide-20.png" alt="Carrossel: Procure o seu nome" loading="lazy" width="1080" height="1350"><figcaption><span>20/20</span><a class="btn ghost" href="img/reserva-nomes/slide-20.png" download="slide-20.png">Baixar</a></figcaption></figure></div>
@@ -732,40 +998,146 @@ Achou? Manda pra essa pessoa. Não achou? Comenta o seu nome aqui. 💚
 </section>
 <section class="post" id="post-reserva-dezembro" data-slug="reserva-dezembro">
  <header class="phead"><div class="date"><b>2</b><span>opções</span></div><div class="pinfo"><h2>Dezembro de…</h2><div class="tags"><span class="tag cat">Motivacional</span><span class="tag">Estático · 2 opções</span></div></div><div class="pact"><a class="btn" href="dl/reserva-dezembro.zip" download>Baixar os 2 (.zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="img/reserva-dezembro/dezembro-calendario.png" alt="Dezembro de…" loading="lazy" width="1080" height="1350"><figcaption><span>1/2</span><a class="btn ghost" href="img/reserva-dezembro/dezembro-calendario.png" download="dezembro-calendario.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-dezembro/dezembro-repeticao.png" alt="Dezembro de…" loading="lazy" width="1080" height="1350"><figcaption><span>2/2</span><a class="btn ghost" href="img/reserva-dezembro/dezembro-repeticao.png" download="dezembro-repeticao.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-reserva-dezembro">Dezembro chegou. O último mês de 2026 é de meta, de colheita e de fechar o ano do jeito que você quer começar 2027.
+ <p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>
+ <div class="strip"><figure class="slide"><img src="img/reserva-dezembro/dezembro-calendario.png" alt="Dezembro de…" loading="lazy" width="1080" height="1350"><figcaption><span>1/2</span><button type="button" class="btn ghost capbtn" data-capt="31 dias. Dá tempo de terminar 2026 do jeito que você quer começar 2027. 🗓️
+Salva e risca um dia de cada vez.
 
-Bancos e cooperativas, bora fazer esse mês valer. 💚
+#EnsinaBanco #Bancarios #Cooperativismo #Dezembro #Planejamento2027">Legenda</button><a class="btn ghost" href="img/reserva-dezembro/dezembro-calendario.png" download="dezembro-calendario.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-dezembro/dezembro-repeticao.png" alt="Dezembro de…" loading="lazy" width="1080" height="1350"><figcaption><span>2/2</span><button type="button" class="btn ghost capbtn" data-capt="Dezembro de meta, de colheita, de gratidão e de fechar o ano do jeito que você quer começar 2027. 💚
+Manda pro colega que vai fazer esse mês valer com você.
 
-#EnsinaBanco #Bancarios #Cooperativismo #Dezembro #Motivacao</pre><button type="button" class="btn ghost copy" data-copy="cap-reserva-dezembro">Copiar legenda</button></details>
+#EnsinaBanco #Bancarios #Cooperativismo #Dezembro #Motivacao">Legenda</button><a class="btn ghost" href="img/reserva-dezembro/dezembro-repeticao.png" download="dezembro-repeticao.png">Baixar</a></figcaption></figure></div>
+ 
 </section>
 <section class="post" id="post-reserva-motivacionais" data-slug="reserva-motivacionais">
  <header class="phead"><div class="date"><b>12</b><span>opções</span></div><div class="pinfo"><h2>Motivacionais: vida e carreira</h2><div class="tags"><span class="tag cat">Motivacional</span><span class="tag">Tweet · cores variadas</span></div></div><div class="pact"><a class="btn" href="dl/reserva-motivacionais.zip" download>Baixar os 12 (.zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="img/reserva-motivacionais/mot-01-ninguem-nasce-sabendo.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>1/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-01-ninguem-nasce-sabendo.png" download="mot-01-ninguem-nasce-sabendo.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-02-nao-parar-de-aprender.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>2/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-02-nao-parar-de-aprender.png" download="mot-02-nao-parar-de-aprender.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-03-cargo-daqui-2-anos.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>3/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-03-cargo-daqui-2-anos.png" download="mot-03-cargo-daqui-2-anos.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-04-capitulo-3.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>4/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-04-capitulo-3.png" download="mot-04-capitulo-3.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-05-dia-ruim.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>5/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-05-dia-ruim.png" download="mot-05-dia-ruim.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-06-quem-pergunta.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>6/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-06-quem-pergunta.png" download="mot-06-quem-pergunta.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-07-meta-grande.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>7/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-07-meta-grande.png" download="mot-07-meta-grande.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-08-curriculo-atitude.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>8/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-08-curriculo-atitude.png" download="mot-08-curriculo-atitude.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-09-promocao.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>9/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-09-promocao.png" download="mot-09-promocao.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-10-bateria.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>10/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-10-bateria.png" download="mot-10-bateria.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-11-daqui-um-ano.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>11/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-11-daqui-um-ano.png" download="mot-11-daqui-um-ano.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-12-nao-e-sorte.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>12/12</span><a class="btn ghost" href="img/reserva-motivacionais/mot-12-nao-e-sorte.png" download="mot-12-nao-e-sorte.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-reserva-motivacionais">Salva pra ler naquele dia difícil. 💚
-Manda pro colega que precisa ouvir isso hoje.
-#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Carreira</pre><button type="button" class="btn ghost copy" data-copy="cap-reserva-motivacionais">Copiar legenda</button></details>
+ <p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>
+ <div class="strip"><figure class="slide"><img src="img/reserva-motivacionais/mot-01-ninguem-nasce-sabendo.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>1/12</span><button type="button" class="btn ghost capbtn" data-capt="Toda referência já travou na primeira ligação. O que muda é continuar. 💚
+Manda pro colega que está começando agora.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Vendas">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-01-ninguem-nasce-sabendo.png" download="mot-01-ninguem-nasce-sabendo.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-02-nao-parar-de-aprender.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>2/12</span><button type="button" class="btn ghost capbtn" data-capt="Carreira em banco ou cooperativa muda rápido. Quem continua aprendendo, continua crescendo. 📚
+Salva pra lembrar.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Aprendizado">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-02-nao-parar-de-aprender.png" download="mot-02-nao-parar-de-aprender.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-03-cargo-daqui-2-anos.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>3/12</span><button type="button" class="btn ghost capbtn" data-capt="O cargo dos seus sonhos se constrói hoje, um hábito de cada vez. 🌱
+Qual hábito você vai começar essa semana?
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Carreira">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-03-cargo-daqui-2-anos.png" download="mot-03-cargo-daqui-2-anos.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-04-capitulo-3.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>4/12</span><button type="button" class="btn ghost capbtn" data-capt="Você está no seu capítulo. Não compara com o final do livro de ninguém. 📖
+Manda pra quem precisa ouvir isso.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Comparacao">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-04-capitulo-3.png" download="mot-04-capitulo-3.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-05-dia-ruim.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>5/12</span><button type="button" class="btn ghost capbtn" data-capt="Um dia difícil não define a sua carreira. Amanhã é outro atendimento. 💚
+Marca quem teve um dia puxado hoje.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #SaudeMental">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-05-dia-ruim.png" download="mot-05-dia-ruim.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-06-quem-pergunta.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>6/12</span><button type="button" class="btn ghost capbtn" data-capt="Perguntar é o jeito mais rápido de aprender. Ninguém cresce sozinho. 🙋
+Salva e pergunta sem medo no próximo treinamento.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Treinamento">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-06-quem-pergunta.png" download="mot-06-quem-pergunta.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-07-meta-grande.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>7/12</span><button type="button" class="btn ghost capbtn" data-capt="Meta grande vira meta possível quando você divide. 🎯
+Qual é o primeiro pedaço de hoje? Conta aqui.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Metas">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-07-meta-grande.png" download="mot-07-meta-grande.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-08-curriculo-atitude.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>8/12</span><button type="button" class="btn ghost capbtn" data-capt="Experiência abre a porta. Atitude é o que faz você ficar e crescer. 🚀
+Manda pro colega que tem atitude de sobra.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Atitude">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-08-curriculo-atitude.png" download="mot-08-curriculo-atitude.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-09-promocao.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>9/12</span><button type="button" class="btn ghost capbtn" data-capt="Quem quer o próximo cargo começa a agir como ele agora. 📈
+Salva pra reler antes da próxima avaliação.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Promocao">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-09-promocao.png" download="mot-09-promocao.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-10-bateria.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>10/12</span><button type="button" class="btn ghost capbtn" data-capt="Descansar também é estratégia. Recarrega pra voltar mais forte. 🔋
+Manda pro colega que precisa de uma pausa.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Descanso">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-10-bateria.png" download="mot-10-bateria.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-11-daqui-um-ano.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>11/12</span><button type="button" class="btn ghost capbtn" data-capt="Começar dá medo. Não começar dá arrependimento. 💚
+Comenta o que você vai começar ainda em dezembro.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Comece">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-11-daqui-um-ano.png" download="mot-11-daqui-um-ano.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-motivacionais/mot-12-nao-e-sorte.png" alt="Motivacionais: vida e carreira" loading="lazy" width="1080" height="1350"><figcaption><span>12/12</span><button type="button" class="btn ghost capbtn" data-capt="Por trás de todo resultado tem muito dia difícil que ninguém viu. Orgulho de quem continua. 💪
+Marca quem merece ler isso.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Motivacao #Resultados">Legenda</button><a class="btn ghost" href="img/reserva-motivacionais/mot-12-nao-e-sorte.png" download="mot-12-nao-e-sorte.png">Baixar</a></figcaption></figure></div>
+ 
 </section>
 <section class="post" id="post-reserva-humor" data-slug="reserva-humor">
  <header class="phead"><div class="date"><b>16</b><span>opções</span></div><div class="pinfo"><h2>Humor: novos tweets</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Tweet · cores variadas</span></div></div><div class="pact"><a class="btn" href="dl/reserva-humor.zip" download>Baixar os 16 (.zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="img/reserva-humor/hum-01-duvida-rapidinha.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>1/16</span><a class="btn ghost" href="img/reserva-humor/hum-01-duvida-rapidinha.png" download="hum-01-duvida-rapidinha.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-02-senha-de-sempre.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>2/16</span><a class="btn ghost" href="img/reserva-humor/hum-02-senha-de-sempre.png" download="hum-02-senha-de-sempre.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-03-almoco-de-domingo.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>3/16</span><a class="btn ghost" href="img/reserva-humor/hum-03-almoco-de-domingo.png" download="hum-03-almoco-de-domingo.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-04-limite-nao-e-dinheiro.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>4/16</span><a class="btn ghost" href="img/reserva-humor/hum-04-limite-nao-e-dinheiro.png" download="hum-04-limite-nao-e-dinheiro.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-05-calma-com-cliente.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>5/16</span><a class="btn ghost" href="img/reserva-humor/hum-05-calma-com-cliente.png" download="hum-05-calma-com-cliente.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-06-so-vim-sacar.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>6/16</span><a class="btn ghost" href="img/reserva-humor/hum-06-so-vim-sacar.png" download="hum-06-so-vim-sacar.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-07-contrato.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>7/16</span><a class="btn ghost" href="img/reserva-humor/hum-07-contrato.png" download="hum-07-contrato.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-08-salario-sumiu.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>8/16</span><a class="btn ghost" href="img/reserva-humor/hum-08-salario-sumiu.png" download="hum-08-salario-sumiu.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-09-pix-errado.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>9/16</span><a class="btn ghost" href="img/reserva-humor/hum-09-pix-errado.png" download="hum-09-pix-errado.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-10-15h59.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>10/16</span><a class="btn ghost" href="img/reserva-humor/hum-10-15h59.png" download="hum-10-15h59.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-11-familia-acha.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>11/16</span><a class="btn ghost" href="img/reserva-humor/hum-11-familia-acha.png" download="hum-11-familia-acha.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-12-quero-render-muito.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>12/16</span><a class="btn ghost" href="img/reserva-humor/hum-12-quero-render-muito.png" download="hum-12-quero-render-muito.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-13-so-vim-fechar-seguro.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>13/16</span><a class="btn ghost" href="img/reserva-humor/hum-13-so-vim-fechar-seguro.png" download="hum-13-so-vim-fechar-seguro.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-14-consorcio-decidido.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>14/16</span><a class="btn ghost" href="img/reserva-humor/hum-14-consorcio-decidido.png" download="hum-14-consorcio-decidido.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-15-cliente-perfeito.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>15/16</span><a class="btn ghost" href="img/reserva-humor/hum-15-cliente-perfeito.png" download="hum-15-cliente-perfeito.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-16-fim-de-mes.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>16/16</span><a class="btn ghost" href="img/reserva-humor/hum-16-fim-de-mes.png" download="hum-16-fim-de-mes.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-reserva-humor">Quem trabalha em banco ou cooperativa já viveu isso. 😂
-Comenta &quot;eu&quot; se já passou por essa e marca o colega.
-#EnsinaBanco #Bancarios #Cooperativismo #Humor #Atendimento</pre><button type="button" class="btn ghost copy" data-copy="cap-reserva-humor">Copiar legenda</button></details>
+ <p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>
+ <div class="strip"><figure class="slide"><img src="img/reserva-humor/hum-01-duvida-rapidinha.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>1/16</span><button type="button" class="btn ghost capbtn" data-capt="A dúvida rapidinha mais longa do mundo. ⏱️
+Marca o colega que já atendeu esse cliente hoje.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Atendimento">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-01-duvida-rapidinha.png" download="hum-01-duvida-rapidinha.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-02-senha-de-sempre.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>2/16</span><button type="button" class="btn ghost capbtn" data-capt="&quot;A de sempre.&quot; Pena que o sistema não sabe qual é. 🔐
+Comenta &quot;eu&quot; se você já ouviu essa.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #VidaNaAgencia">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-02-senha-de-sempre.png" download="hum-02-senha-de-sempre.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-03-almoco-de-domingo.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>3/16</span><button type="button" class="btn ghost capbtn" data-capt="Todo almoço de domingo tem um tio consultor financeiro. 🍗
+&quot;Depende do seu objetivo&quot; é a resposta certa, a gente jura.
+Manda pro colega que passa por isso em toda reunião de família.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Investimentos">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-03-almoco-de-domingo.png" download="hum-03-almoco-de-domingo.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-04-limite-nao-e-dinheiro.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>4/16</span><button type="button" class="btn ghost capbtn" data-capt="Limite do cartão é crédito, não dinheiro guardado. A gente explica quantas vezes for preciso. 💳
+Salva pra mandar pro próximo cliente (com carinho).
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Cartao">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-04-limite-nao-e-dinheiro.png" download="hum-04-limite-nao-e-dinheiro.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-05-calma-com-cliente.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>5/16</span><button type="button" class="btn ghost capbtn" data-capt="Paciência infinita no atendimento, zero paciência na fila do mercado. 🛒
+Alguém mais? Conta aqui.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #VidaNaAgencia">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-05-calma-com-cliente.png" download="hum-05-calma-com-cliente.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-06-so-vim-sacar.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>6/16</span><button type="button" class="btn ghost capbtn" data-capt="Entrou pra sacar o salário e saiu com a vida financeira organizada. 😄
+Isso é atendimento consultivo. Marca quem faz isso todo dia.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #VendaConsultiva">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-06-so-vim-sacar.png" download="hum-06-so-vim-sacar.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-07-contrato.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>7/16</span><button type="button" class="btn ghost capbtn" data-capt="Estava escrito, a gente jura. 📄
+Comenta &quot;eu&quot; se você já mostrou a cláusula pro cliente hoje.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Contrato">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-07-contrato.png" download="hum-07-contrato.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-08-salario-sumiu.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>8/16</span><button type="button" class="btn ghost capbtn" data-capt="Dia 5 o salário cai, dia 10 ele &quot;some&quot;. O extrato sempre tem a resposta. 📊
+Marca quem precisa de um planejamento pra 2027.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #EducacaoFinanceira">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-08-salario-sumiu.png" download="hum-08-salario-sumiu.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-09-pix-errado.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>9/16</span><button type="button" class="btn ghost capbtn" data-capt="A gente ajuda em muita coisa. Ler pensamento ainda não está no pacote. 🔮
+Dica: confere o nome antes de confirmar o Pix.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Pix">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-09-pix-errado.png" download="hum-09-pix-errado.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-10-15h59.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>10/16</span><button type="button" class="btn ghost capbtn" data-capt="15h59 é o horário oficial do &quot;é rapidinho&quot;. 🏃
+Quem trabalha em agência entende. Marca o colega.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #FimDeExpediente">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-10-15h59.png" download="hum-10-15h59.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-11-familia-acha.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>11/16</span><button type="button" class="btn ghost capbtn" data-capt="Não é só contar dinheiro: é explicar, orientar, simular, negociar e ainda bater meta. 💼
+Manda pra família entender o que você faz.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Carreira">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-11-familia-acha.png" download="hum-11-familia-acha.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-12-quero-render-muito.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>12/16</span><button type="button" class="btn ghost capbtn" data-capt="Rende muito, sem risco e com saque na hora: o investimento dos sonhos. Ainda não inventaram. 😅
+Salva pra explicar risco e retorno pro próximo cliente.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #RiscoERetorno">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-12-quero-render-muito.png" download="hum-12-quero-render-muito.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-13-so-vim-fechar-seguro.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>13/16</span><button type="button" class="btn ghost capbtn" data-capt="Por fora, profissional. Por dentro, festa. 🎉
+Quem já viveu esse dia comenta &quot;eu&quot;.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Seguros">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-13-so-vim-fechar-seguro.png" download="hum-13-so-vim-fechar-seguro.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-14-consorcio-decidido.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>14/16</span><button type="button" class="btn ghost capbtn" data-capt="Cliente decidido, pesquisado e com tudo anotado: existe e é lindo. 🥳
+Marca quem merece um cliente assim em dezembro.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Consorcio">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-14-consorcio-decidido.png" download="hum-14-consorcio-decidido.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-15-cliente-perfeito.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>15/16</span><button type="button" class="btn ghost capbtn" data-capt="Ele existe. Raro, mas existe. 💚
+Comenta se você já atendeu um cliente assim.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #ClienteFeliz">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-15-cliente-perfeito.png" download="hum-15-cliente-perfeito.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-16-fim-de-mes.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>16/16</span><button type="button" class="btn ghost capbtn" data-capt="Último dia do mês e o seguro que faltava entrando pela porta. 🙌
+Marca o colega que vive esperando esse milagre.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #FechamentoDeMeta">Legenda</button><a class="btn ghost" href="img/reserva-humor/hum-16-fim-de-mes.png" download="hum-16-fim-de-mes.png">Baixar</a></figcaption></figure></div>
+ 
 </section>
 <section class="post" id="post-reserva-versus" data-slug="reserva-versus">
  <header class="phead"><div class="date"><b>5</b><span>opções</span></div>
  <div class="pinfo"><h2>Mais versões “Dezembro pra todo mundo vs no banco”</h2><div class="tags"><span class="tag cat">Versus</span><span class="tag">Estático · escolha as datas</span></div></div>
  <div class="pact"><a class="btn" href="dl/reserva-versus.zip" download>Baixar as 5 (.zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="img/reserva-versus/vs-amigo-secreto.png" alt="Amigo secreto" loading="lazy" width="1080" height="1350"><figcaption><span>Amigo secreto</span><a class="btn ghost" href="img/reserva-versus/vs-amigo-secreto.png" download="vs-amigo-secreto.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-ceia.png" alt="Ceia" loading="lazy" width="1080" height="1350"><figcaption><span>Ceia</span><a class="btn ghost" href="img/reserva-versus/vs-ceia.png" download="vs-ceia.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-contagem-regressiva.png" alt="Faltam 10 dias" loading="lazy" width="1080" height="1350"><figcaption><span>Faltam 10 dias</span><a class="btn ghost" href="img/reserva-versus/vs-contagem-regressiva.png" download="vs-contagem-regressiva.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-lista-de-desejos.png" alt="Lista de desejos" loading="lazy" width="1080" height="1350"><figcaption><span>Lista de desejos</span><a class="btn ghost" href="img/reserva-versus/vs-lista-de-desejos.png" download="vs-lista-de-desejos.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-retrospectiva.png" alt="Retrospectiva" loading="lazy" width="1080" height="1350"><figcaption><span>Retrospectiva</span><a class="btn ghost" href="img/reserva-versus/vs-retrospectiva.png" download="vs-retrospectiva.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-reserva-versus">Lá fora é uma coisa. Aqui dentro é outra. 😅
-Qual dos dois dezembros você está vivendo? Conta aqui.
-Marca o colega que vive isso.
-#EnsinaBanco #Bancarios #Cooperativismo #FechamentoDeMeta #Humor</pre><button type="button" class="btn ghost copy" data-copy="cap-reserva-versus">Copiar legenda</button></details>
+ <p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>
+ <div class="strip"><figure class="slide"><img src="img/reserva-versus/vs-amigo-secreto.png" alt="Amigo secreto" loading="lazy" width="1080" height="1350"><figcaption><span>Amigo secreto</span><button type="button" class="btn ghost capbtn" data-capt="Amigo secreto revela quem tirou quem. A meta secreta revela quanto falta no dia 30. 😅
+Qual revelação te dá mais frio na barriga? Conta aqui.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #AmigoSecreto">Legenda</button><a class="btn ghost" href="img/reserva-versus/vs-amigo-secreto.png" download="vs-amigo-secreto.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-ceia.png" alt="Ceia" loading="lazy" width="1080" height="1350"><figcaption><span>Ceia</span><button type="button" class="btn ghost capbtn" data-capt="Enquanto a família discute a farofa, tem gente fechando planilha às 19h. 🎄
+Marca o colega que vai jantar mais tarde esse mês.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Natal">Legenda</button><a class="btn ghost" href="img/reserva-versus/vs-ceia.png" download="vs-ceia.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-contagem-regressiva.png" alt="Faltam 10 dias" loading="lazy" width="1080" height="1350"><figcaption><span>Faltam 10 dias</span><button type="button" class="btn ghost capbtn" data-capt="Faltam 10 dias. Pra uns é Natal, pra gente é fechamento. ⏳
+Comenta quanto falta pra sua meta (sem pressão 😅).
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #FechamentoDeMeta">Legenda</button><a class="btn ghost" href="img/reserva-versus/vs-contagem-regressiva.png" download="vs-contagem-regressiva.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-lista-de-desejos.png" alt="Lista de desejos" loading="lazy" width="1080" height="1350"><figcaption><span>Lista de desejos</span><button type="button" class="btn ghost capbtn" data-capt="A nossa lista de desejos é simples: sistema estável, fila curta e cliente que lê o contrato. 🙏
+O que mais você colocaria nessa lista?
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #ListaDeDesejos">Legenda</button><a class="btn ghost" href="img/reserva-versus/vs-lista-de-desejos.png" download="vs-lista-de-desejos.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-versus/vs-retrospectiva.png" alt="Retrospectiva" loading="lazy" width="1080" height="1350"><figcaption><span>Retrospectiva</span><button type="button" class="btn ghost capbtn" data-capt="Retrospectiva de quem atende em banco ou cooperativa: menos foto de viagem, mais print de meta. 📸
+Qual foi o momento mais marcante do seu 2026 na agência?
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Retrospectiva2026">Legenda</button><a class="btn ghost" href="img/reserva-versus/vs-retrospectiva.png" download="vs-retrospectiva.png">Baixar</a></figcaption></figure></div>
+ 
 </section>
 <section class="post" id="post-reserva-tweets" data-slug="reserva-tweets">
  <header class="phead"><div class="date"><b>2</b><span>tweets</span></div><div class="pinfo"><h2>Tweets de reserva</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">para stories</span></div></div></header>
- <div class="strip"><figure class="slide"><img src="img/reserva-humor/hum-01-duvida-rapidinha.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>1/16</span><a class="btn ghost" href="img/reserva-humor/hum-01-duvida-rapidinha.png" download="hum-01-duvida-rapidinha.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-02-senha-de-sempre.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>2/16</span><a class="btn ghost" href="img/reserva-humor/hum-02-senha-de-sempre.png" download="hum-02-senha-de-sempre.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-03-almoco-de-domingo.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>3/16</span><a class="btn ghost" href="img/reserva-humor/hum-03-almoco-de-domingo.png" download="hum-03-almoco-de-domingo.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-04-limite-nao-e-dinheiro.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>4/16</span><a class="btn ghost" href="img/reserva-humor/hum-04-limite-nao-e-dinheiro.png" download="hum-04-limite-nao-e-dinheiro.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-05-calma-com-cliente.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>5/16</span><a class="btn ghost" href="img/reserva-humor/hum-05-calma-com-cliente.png" download="hum-05-calma-com-cliente.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-06-so-vim-sacar.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>6/16</span><a class="btn ghost" href="img/reserva-humor/hum-06-so-vim-sacar.png" download="hum-06-so-vim-sacar.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-07-contrato.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>7/16</span><a class="btn ghost" href="img/reserva-humor/hum-07-contrato.png" download="hum-07-contrato.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-08-salario-sumiu.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>8/16</span><a class="btn ghost" href="img/reserva-humor/hum-08-salario-sumiu.png" download="hum-08-salario-sumiu.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-09-pix-errado.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>9/16</span><a class="btn ghost" href="img/reserva-humor/hum-09-pix-errado.png" download="hum-09-pix-errado.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-10-15h59.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>10/16</span><a class="btn ghost" href="img/reserva-humor/hum-10-15h59.png" download="hum-10-15h59.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-11-familia-acha.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>11/16</span><a class="btn ghost" href="img/reserva-humor/hum-11-familia-acha.png" download="hum-11-familia-acha.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-12-quero-render-muito.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>12/16</span><a class="btn ghost" href="img/reserva-humor/hum-12-quero-render-muito.png" download="hum-12-quero-render-muito.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-13-so-vim-fechar-seguro.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>13/16</span><a class="btn ghost" href="img/reserva-humor/hum-13-so-vim-fechar-seguro.png" download="hum-13-so-vim-fechar-seguro.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-14-consorcio-decidido.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>14/16</span><a class="btn ghost" href="img/reserva-humor/hum-14-consorcio-decidido.png" download="hum-14-consorcio-decidido.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-15-cliente-perfeito.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>15/16</span><a class="btn ghost" href="img/reserva-humor/hum-15-cliente-perfeito.png" download="hum-15-cliente-perfeito.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-humor/hum-16-fim-de-mes.png" alt="Humor: novos tweets" loading="lazy" width="1080" height="1350"><figcaption><span>16/16</span><a class="btn ghost" href="img/reserva-humor/hum-16-fim-de-mes.png" download="hum-16-fim-de-mes.png">Baixar</a></figcaption></figure></div>
+ <p class="capnote">Cada imagem tem a sua legenda: toque em <b>Legenda</b> embaixo dela para copiar.</p>
+ <div class="strip"><figure class="slide"><img src="img/reserva-tweets/tw-horoscopo.png" alt="Horóscopo" loading="lazy" width="1080" height="1350"><figcaption><span>Horóscopo</span><button type="button" class="btn ghost capbtn" data-capt="Previsão de dezembro: fila, meta e muita conversa. Mas o mês termina bem. ✨
+Comenta o seu signo e conta se a previsão bateu.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #Dezembro">Legenda</button><a class="btn ghost" href="img/reserva-tweets/tw-horoscopo.png" download="tw-horoscopo.png">Baixar</a></figcaption></figure><figure class="slide"><img src="img/reserva-tweets/tw-13-de-paciencia.png" alt="13º de paciência" loading="lazy" width="1080" height="1350"><figcaption><span>13º de paciência</span><button type="button" class="btn ghost capbtn" data-capt="Dezembro pede 13º na conta e 13º de paciência no atendimento. 😮‍💨
+Salva pra lembrar no dia mais corrido.
+
+#EnsinaBanco #Bancarios #Cooperativismo #Humor #DecimoTerceiro">Legenda</button><a class="btn ghost" href="img/reserva-tweets/tw-13-de-paciencia.png" download="tw-13-de-paciencia.png">Baixar</a></figcaption></figure></div>
 </section>
 </div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
@@ -836,13 +1208,13 @@ document.addEventListener('click', async (e) => {
   function draw() {
     const d = +r.value; const list = P.filter(p => p.d <= d && (rc.checked || p.k !== 'reel')).reverse();
     g.innerHTML = '';
-    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
+    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
       const im = document.createElement('img'); im.src = p.src; im.alt = p.t; im.loading = 'lazy'; f.appendChild(im);
       if (p.k !== 'img') { const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = p.k === 'reel' ? '▶' : '▣'; f.appendChild(ic); }
       const dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = p.d + '/12'; f.appendChild(dt);
       f.title = p.d + '/12 · ' + p.t; g.appendChild(f); });
     const wd = new Date(2026, 11, d).getDay(); dy.innerHTML = d + ' de dezembro <small>' + ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][wd] + '</small>';
-    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
+    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
   }
   r.addEventListener('input', draw); rc.addEventListener('change', draw);
   document.getElementById('mz-end').onclick = () => { r.value = 31; draw(); };
@@ -1718,6 +2090,98 @@ document.addEventListener('click', async (e) => {
   document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
 })();
 </script>
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
 
 
 
@@ -1733,5 +2197,938 @@ document.addEventListener('click', async (e) => {
 
 
 
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
+<script>
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.capbtn'); if (!b) return; e.preventDefault();
+  const t = b.dataset.capt; let ok = false;
+  try { await navigator.clipboard.writeText(t); ok = true; } catch (err) {
+    const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (x) {} ta.remove(); }
+  let d = document.querySelector('.captoast'); if (!d) { d = document.createElement('div'); d.className = 'captoast'; document.body.appendChild(d); }
+  d.textContent = (ok ? '✓ Legenda copiada\n\n' : 'Copie a legenda:\n\n') + t; d.hidden = false; clearTimeout(d._t); d._t = setTimeout(() => { d.hidden = true; }, ok ? 3500 : 12000);
+}, true);
+</script>
+<script>
+/* Celular: "Baixar" salva direto na galeria.
+   iPhone/iPad: abre a folha de compartilhar com as imagens (opção "Salvar imagem" / "Salvar N imagens").
+   Android: baixa cada imagem separada (sem .zip), que aparece na galeria em Downloads.
+   Computador: continua igual (PNG ou .zip). */
+(() => {
+  const touch = matchMedia('(pointer:coarse)').matches;
+  if (!touch) return;
+  const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const canFiles = !!(navigator.canShare && navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] }));
+  const useShare = iOS && canFiles;
+  const useMulti = !iOS && !(typeof claude !== 'undefined' && claude.use);
+  if (!useShare && !useMulti) return;
+
+  const css = document.createElement('style');
+  css.textContent = `.gal-t{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;
+    background:#0B1A14;color:#fff;border:1px solid rgba(53,224,143,.4);border-radius:18px;padding:14px 16px;display:flex;gap:12px;align-items:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.45);font:600 14px/1.35 Poppins,system-ui,sans-serif;width:min(92vw,420px)}
+    .gal-t[hidden]{display:none}.gal-t span{flex:1}.gal-t button{flex:none;border:0;border-radius:999px;padding:11px 16px;font:800 14px Poppins,system-ui,sans-serif;
+    background:linear-gradient(90deg,#2FC6D6,#35E08F);color:#06170F;cursor:pointer}.gal-t .x{background:transparent;color:#9BB;padding:8px}`;
+  document.head.appendChild(css);
+  const toast = document.createElement('div'); toast.className = 'gal-t'; toast.hidden = true;
+  toast.innerHTML = '<span></span><button type="button" class="go">Salvar na galeria</button><button type="button" class="x" aria-label="Fechar">✕</button>';
+  document.body.appendChild(toast);
+  const tMsg = toast.querySelector('span'), tGo = toast.querySelector('.go');
+  toast.querySelector('.x').onclick = () => { toast.hidden = true; };
+  const say = (m, btn) => { tMsg.textContent = m; tGo.hidden = !btn; toast.hidden = false; if (!btn) setTimeout(() => { toast.hidden = true; }, 3500); };
+
+  const abs = s => new URL(s, location.href).href;
+  function imgsOf(el) {
+    const wk = el.closest('.wk') || (el.classList.contains('wkdl') ? el.closest('h3') || el.parentElement : null);
+    if (wk && el.classList.contains('wkdl')) {
+      const out = []; let n = wk.nextElementSibling;
+      while (n && !(n.matches && n.matches('h3.wk'))) { n.querySelectorAll && n.querySelectorAll('.strip img').forEach(i => out.push(i)); n = n.nextElementSibling; }
+      return out;
+    }
+    const box = el.closest('section.post, .sh-in');
+    return box ? [...box.querySelectorAll('.strip img')] : [];
+  }
+  function sources(el) {
+    const one = el.dataset.file || (el.tagName === 'A' && !/\.zip$/i.test(el.getAttribute('href') || '') ? el.getAttribute('href') : null);
+    if (one) {
+      // se o slide está mostrando a versão com CTA, salva a que está na tela
+      const fig = el.closest('figure'); const im = fig && fig.querySelector('img');
+      const src = im && im.src.startsWith('data:') ? im.src : abs(one);
+      return [{ src, name: el.dataset.name || el.getAttribute('download') || one.split('/').pop() }];
+    }
+    const base = (el.dataset.name || el.getAttribute('download') || (el.getAttribute('href') || 'post').split('/').pop()).replace(/\.zip$/i, '');
+    return imgsOf(el).map((im, k) => ({ src: im.src, name: base + '-' + String(k + 1).padStart(2, '0') + '.png' }));
+  }
+  async function toFiles(list) {
+    return Promise.all(list.map(async x => {
+      const b = await (await fetch(x.src)).blob();
+      return new File([b], x.name, { type: b.type || (x.name.endsWith('.mp4') ? 'video/mp4' : 'image/png') });
+    }));
+  }
+  let pending = null;
+  async function share(files) {
+    try { await navigator.share({ files }); toast.hidden = true; pending = null; return true; }
+    catch (e) { if (e && e.name === 'AbortError') { toast.hidden = true; return true; } return false; }
+  }
+  tGo.onclick = async () => { if (pending && !(await share(pending))) say('Não deu para abrir o compartilhar. Segure o dedo na imagem e toque em "Salvar na Fotos".'); };
+
+  document.addEventListener('click', async e => {
+    const el = e.target.closest('[data-file],[data-zip],a[download],a.wkdl');
+    if (!el || el.closest('.ctabox')) return;
+    const list = sources(el);
+    if (!list.length) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (useMulti) {
+      for (const x of list) { const a = document.createElement('a'); a.href = x.src; a.download = x.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 450)); }
+      say(list.length > 1 ? list.length + ' imagens baixadas. Elas aparecem na galeria, no álbum Downloads.' : 'Imagem baixada. Ela aparece na galeria, no álbum Downloads.');
+      return;
+    }
+    say('Preparando ' + (list.length > 1 ? list.length + ' imagens…' : 'a imagem…'));
+    let files;
+    try { files = await toFiles(list); } catch (err) { say('Não consegui preparar o arquivo. Tente de novo.'); return; }
+    pending = files;
+    if (await share(files)) return;
+    // o iPhone pede um toque novo depois de preparar: mostra o botão
+    const vid = files.some(f => f.type.startsWith('video'));
+    say(files.length > 1 ? files.length + ' imagens prontas. Toque e escolha "Salvar ' + files.length + ' imagens".' : (vid ? 'Vídeo pronto. Toque e escolha "Salvar vídeo".' : 'Imagem pronta. Toque e escolha "Salvar imagem".'), true);
+  }, true);
+})();
+</script>
 </body>
 </html>
