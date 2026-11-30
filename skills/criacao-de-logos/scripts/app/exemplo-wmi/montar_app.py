@@ -57,6 +57,9 @@ MOCK = [('r-tag.jpg', 'Tag no linho'), ('r-tote.jpg', 'Ecobag'), ('r-cards.jpg',
 for f, n in MOCK:
     posts.append(dict(f=put(BB + f, 'wmibeachwear-mockup-' + f[2:]), t='img', r='4/5', c='mockups', n='Mockup · ' + n,
                       cap='A marca na vida real ☀️\n' + n + ' com a identidade nova da WMI.\n\n🛍️ Toca no link da bio e vem conhecer a coleção.\n\n' + H + ' #identidadevisual'))
+CARN = ['Logo 3D na parede', 'Prancha da marca', 'Padrão e sacola', 'Monograma na parede', 'Frase sobre a praia', 'A marca em palavras', 'Look e logo', 'Gostou desse verão?']
+for i, nm in enumerate(CARN):
+    posts.append(dict(f=put(W + f'carrossel-marca/wmibeachwear-carrossel-marca-{i+1:02d}.jpg'), t='img', r='4/5', c='carrossel', n=f'{i+1:02d} · ' + nm, cap='Uma marca com cara de verão ☀️🌊\nDo sol nascendo sobre o mar até a sacola na mão: a WMI tá de cara nova, cheia de detalhe pensado pra você.\n\nArrasta pro lado e vê tudo 👉\n\n🛍️ Toca no link da bio pra garantir o seu. A gente envia pra todo o Brasil.\n\n#wmibeachwear #modapraia #biquini #verao2026 #identidadevisual' if i == 0 else None, tip=None if i == 0 else 'Slide %d de 8: poste todos juntos, na ordem, como carrossel.' % (i+1)))
 posts.append(dict(f=put(NOVO + 'wmibeachwear-antes-depois-logo.jpg'), t='img', r='4/5', c='feed', n='Antes e depois da logo',
                   cap='Nova fase, mesma essência 💙\nA WMI Beachwear ganhou uma identidade nova, mais leve e com a cara do verão.\n\nConta pra gente: o que você achou?\n\n' + H + ' #novamarca'))
 

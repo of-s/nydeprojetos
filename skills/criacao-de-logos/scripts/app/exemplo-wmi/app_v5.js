@@ -15,7 +15,7 @@ function zoomable(m){if(!m)return;const el=m.querySelector('img,.kbg');let s=1,t
  m.addEventListener('pointerup',up);m.addEventListener('pointercancel',up);
  m.addEventListener('wheel',e=>{if(!el||!e.ctrlKey)return;e.preventDefault();s=Math.min(5,Math.max(1,s*(e.deltaY<0?1.12:.9)));if(s===1){tx=0;ty=0}ap()},{passive:false})}
 /* POSTS */
-const PCATS=[['tudo','Tudo'],['feed','Feed da marca'],['pos-colecao','Pôsteres · coleção'],['pos-foto','Pôsteres · com foto'],['pos-frase','Pôsteres · frase'],['pos-data','Pôsteres · data'],['conteudo','Conteúdo'],['humor','Humor'],['datas','Datas'],['estilos','Estilos'],['stories','Stories'],['destaques','Destaques'],['mockups','Mockups']];
+const PCATS=[['tudo','Tudo'],['carrossel','Carrossel'],['feed','Feed da marca'],['pos-colecao','Pôsteres · coleção'],['pos-foto','Pôsteres · com foto'],['pos-frase','Pôsteres · frase'],['pos-data','Pôsteres · data'],['conteudo','Conteúdo'],['humor','Humor'],['datas','Datas'],['estilos','Estilos'],['stories','Stories'],['destaques','Destaques'],['mockups','Mockups']];
 
 const RAT=c=>(c==='stories'||c==='destaques')?'9/16':'4/5';
 function thumbs(list,key,lim){return `<div class="grid" data-grp="${key}">${list.map((x,i)=>`<button type="button" class="th${i>=lim?' hid':''}" style="aspect-ratio:${RAT(x.c)}" data-k2="${key}" data-i="${i}" data-pf="${E(x.t==='img'?x.f:'')}"><img src="${E(thumbSrc(x))}" alt="${E(x.n)}" loading="lazy">${x.d?`<span class="dt">${x.d}</span>`:''}${x.t==='vid'?'<span class="play"></span>':''}</button>`).join('')}</div>${list.length>lim?`<button type="button" class="mais" data-more="${key}">+ ver todas (${list.length})</button>`:''}`}
