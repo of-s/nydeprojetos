@@ -18,6 +18,16 @@ def eds():
     for i, (q, k) in enumerate(ns['HUMOR']):
         if k is None: E[f'humor-{i+1:02d}'] = dict(m='humor', cap='Vida de quem empreende', t=q, x='')
     for i, (k, L, cap, t, c) in enumerate(F): E[f'foto-{i+1:02d}'] = dict(m='foto', cap=cap, t=t, x='', ph='../conteudo/fotos/' + k + '.jpg')
+    # segunda leva (data2.py e fotos2.json)
+    d2 = R0 + 'nyde/codigo/scripts/conteudo/data2.py'
+    if os.path.exists(d2):
+        ns2 = {}; exec(open(d2).read(), ns2)
+        for i, (t, x) in enumerate(ns2['MARCA']): E[f'marca-{i+9:02d}'] = dict(m='dica', cap='Dica de marca', t=t, x=x)
+        for i, (t, x) in enumerate(ns2['LOJA']): E[f'loja-{i+9:02d}'] = dict(m='loja', cap='Dica para sua loja', t=t, x=x)
+        for i, q in enumerate(ns2['MOTIV']): E[f'motiv-{i+9:02d}'] = dict(m='frase', cap='Para lembrar', t=q, x='')
+        for i, (q, k) in enumerate(ns2['HUMOR']): E[f'humor-{i+9:02d}'] = dict(m='humor', cap='Vida de quem empreende', t=q, x='')
+        F2 = json.load(open(R0 + 'nyde/codigo/scripts/conteudo/fotos2.json'))
+        for i, (k, L, cap, t, c) in enumerate(F2): E[f'foto-{i+13:02d}'] = dict(m='foto', cap=cap, t=t, x='', ph='../conteudo/fotos/' + k + '.jpg')
     return E
 
 
