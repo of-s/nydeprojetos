@@ -293,3 +293,7 @@ Somados da NYDE, WMI, Nathalia Matos, Penteadeiras Coutinho e Oásis Prata. Apli
 - **Reels com fundo real** (praia, rua, ambiente do nicho, por ID do Pexels) em três formatos aprovados: **"Ei ei ei"** (palavras saltando e cortes com "Isso"), **Quebra-cabeça** (peças montando a foto) e **Caça-palavras** (grade de letras sobre o fundo, palavras do nicho circuladas uma a uma e terminando circulando o **nome da marca**, sem linha solta no fim). Faça versões 2 e 3 com outras pessoas, outros looks e outros fundos.
 - Produtos parados (joias, cosméticos, objetos) ganham **fundo vivo**, que mexe devagar, em vez de fundo estático.
 - Pack de vídeos padrão: roleta, suave, acelera com as peças, grade, holofote, padrão e logo transparente.
+
+**Variações de cor e "postado" (pedido de 30/11/2026)**
+- Não deixe o feed **todo preto**: alterne os tons da paleta da marca (osso, névoa, cinza claro, cinza médio e grafite), com texto escuro nos tons claros e claro no grafite (`scripts/conteudo/gen3.py`). Preto só como destaque.
+- No app e na página de conteúdo, cada arte tem **"Marcar como postado"**: a miniatura fica clarinha com o selo "✓ postado", o topo mostra quantos já foram, e o plano marca o dia. Fica salvo no celular (mesma chave `nyde-postados` no app e na página).
