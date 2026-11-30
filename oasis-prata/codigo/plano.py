@@ -3,7 +3,7 @@ import datetime as dt, json
 P = 'oasis-prata-'
 def plan():
     feed = [f'feed-{i:02d}' for i in range(1, 13)]; cont = [f'cont-{i:02d}' for i in range(1, 10)]
-    pecas = ['dona-02', 'frase-01', 'dona-01', 'frase-03', 'glow-01', 'frase-02', 'frase-05', 'frase-04', 'frase-06', 'frase-07', 'frase-08'] + [f'pecas-{i:02d}' for i in range(1, 16)] + ['dona-04', 'glow-02', 'dona-03', 'dona-05']
+    pecas = ['dona-02', 'decote-00', 'frase-01', 'decote-01', 'dona-01', 'frase-03', 'decote-02', 'glow-01', 'decote-04', 'frase-02', 'frase-05', 'decote-06', 'frase-04', 'decote-08', 'frase-06', 'frase-07', 'decote-03', 'frase-08', 'decote-05', 'decote-07'] + [f'pecas-{i:02d}' for i in range(1, 16)] + ['dona-04', 'glow-02', 'dona-03', 'dona-05']
     seq = []
     for i in range(22):
         if i < len(feed): seq.append(feed[i])
