@@ -44,6 +44,15 @@ Natureza n12 (fotos/n12.jpg): https://www.pexels.com/photo/401213/
 Natureza n13 (fotos/n13.jpg): https://www.pexels.com/photo/19305030/
 Natureza n14 (fotos/n14.jpg): https://www.pexels.com/photo/4088333/
 
+Dica k1 (fotos/k1.jpg): https://www.pexels.com/photo/14426300/
+Dica k2 (fotos/k2.jpg): https://www.pexels.com/photo/1178684/
+Dica k3 (fotos/k3.jpg): https://www.pexels.com/photo/8670381/
+Dica k4 (fotos/k4.jpg): https://www.pexels.com/photo/5053765/
+Dica k5 (fotos/k5.jpg): https://www.pexels.com/photo/3850209/
+Dica k6 (fotos/k6.jpg): https://www.pexels.com/photo/9051404/
+Dica k7 (fotos/k7.jpg): https://www.pexels.com/photo/3874031/
+Dica k8 (fotos/k8.jpg): https://www.pexels.com/photo/733758/
+
 Muro de tijolos (fotos/muro.jpg e fotos/muro-sombra.jpg): https://www.pexels.com/photo/31161453/
 
 Fotos eu1, eu2 e eu3: fotos pessoais da Stephany (na eu2 a placa do banco foi apagada).
