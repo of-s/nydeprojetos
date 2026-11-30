@@ -112,7 +112,7 @@ perguntaFoto:p=>`<div class="abs" style="left:0;top:0;width:1080px;height:640px;
  ${p.items.map((t,i)=>`<p style="font:300 32px/1.3 Jost;margin-top:${i?16:34}px"><span style="font:500 24px Jost;letter-spacing:.2em;color:var(--musgo);margin-right:18px">0${i+1}</span>${t}</p>`).join('')}
  <p style="font:400 italic 40px Corm;margin-top:36px;color:var(--grafite)">${p.foot}</p></div>
  <div class="abs lg" style="right:100px;bottom:70px">${logo('#141414',150)}</div>`,
-menu:p=>{const it=[['Entrada','Brinco leque','pra abrir o apetite'],['Prato principal','Colar em V','combina com qualquer decote'],['Acompanhamento','Anel solitário','brilho na medida'],['Sobremesa','Pulseira de laço','o docinho do look']];return `
+menu:p=>{const it=[['Entrada','Brinco leque','pra abrir o apetite'],['Prato principal','Chocker aro V','combina com qualquer decote'],['Acompanhamento','Anel solitário','brilho na medida'],['Sobremesa','Hand chain bolinhas','o docinho do look']];return `
  <div class="abs" style="left:90px;right:90px;top:80px;bottom:80px;border:1.5px solid #141414;border-radius:6px"></div>
  <div class="abs" style="left:110px;right:110px;top:100px;bottom:100px;border:1px solid rgba(20,20,20,.35);border-radius:3px"></div>
  <div class="abs cen" style="top:200px"><p class="ey" style="margin-top:0;color:var(--mute)">Cardápio do dia</p><p class="ttl" style="font-size:92px;margin-top:10px">Menu <i>Oásis</i></p></div>
@@ -134,6 +134,16 @@ decote:p=>`<div class="abs" style="left:100px;right:100px;top:110px"><p class="e
  <div class="abs" style="left:80px;top:420px">${decSVG(p.dec,440,587)}</div>
  <div class="abs" style="left:560px;right:90px;top:440px">${p.items.map(([n,a,b],i)=>`<div style="padding:28px 0;border-top:1px solid #DDD9D0"><p style="font:500 22px Jost;letter-spacing:.2em;color:var(--musgo)">${n}</p><p class="ttl" style="font-size:46px;margin-top:6px">${a}</p><p style="font:300 27px/1.35 Jost;color:var(--grafite)">${b}</p></div>`).join('')}</div>
  <div class="abs cen lg" style="bottom:90px">${logo('#141414',170)}</div>`,
+produto:p=>`<div class="abs" style="left:90px;top:110px;right:90px"><p class="ey" style="color:var(--mute)">${p.ey||'Do catálogo'}</p><p class="ttl" style="font-size:84px;margin-top:14px">${p.t}</p></div>
+ <div class="abs" style="left:90px;top:360px;width:440px;height:620px;border-radius:8px;overflow:hidden;box-shadow:0 20px 50px rgba(20,20,20,.12)">${foto(p.foto,p.pos||'50% 50%')}</div>
+ <div class="abs" style="left:580px;right:90px;top:380px"><p style="font:500 21px Jost;letter-spacing:.2em;color:var(--musgo);text-transform:uppercase">Peça</p><p class="ttl" style="font-size:52px;margin-top:8px">${p.nome}</p>
+  <div class="rule" style="width:60px;margin:30px 0;opacity:.5"></div><p style="font:300 29px/1.45 Jost;color:var(--grafite)">${p.desc}</p>
+  <p style="margin-top:40px;display:inline-block;border:1.5px solid #141414;border-radius:99px;padding:14px 26px;font:400 22px Jost;letter-spacing:.06em">Peça pelo WhatsApp</p></div>
+ <div class="abs cen lg" style="bottom:90px">${logo('#141414',170)}</div>`,
+vitrine:p=>{const st=p.h===1920;return `<div class="abs cen" style="top:${st?250:100}px"><p class="ey" style="color:var(--mute)">${p.ey||'Vitrine'}</p><p class="ttl" style="font-size:${st?96:84}px;margin:14px 80px 0">${p.t}</p></div>
+ <div class="abs" style="left:90px;right:90px;top:${st?540:300}px;display:grid;grid-template-columns:1fr 1fr;gap:${st?26:20}px">${p.itens.map(([f,n])=>`<div><div style="position:relative;height:${st?380:350}px;border-radius:8px;overflow:hidden">${foto(f,'50% 50%')}</div><p style="font:400 italic 32px Corm;margin-top:10px;text-align:center">${n}</p></div>`).join('')}</div>
+ ${p.lab?`<div class="abs" style="left:240px;right:240px;top:1450px;height:100px;border:2px dashed #BDB8AD;border-radius:60px;display:flex;align-items:center;justify-content:center"><p class="ey" style="font-size:18px;color:#A6A196">${p.lab}</p></div>`:''}
+ <div class="abs cen lg" style="bottom:${st?300:60}px">${logo('#141414',150)}</div>`},
 decoteFoto:p=>`<div class="abs" style="left:90px;right:90px;top:100px"><p class="ey" style="color:var(--mute)">Colar × decote</p><p class="ttl" style="font-size:86px;margin-top:14px">${p.t}</p></div>
  <div class="abs" style="left:80px;top:330px;width:440px;height:860px;border-radius:8px;overflow:hidden">${foto(p.foto,p.pos)}</div>
  <div class="abs" style="left:570px;right:80px;top:350px">${p.items.map(([n,a,b])=>`<div style="padding:24px 0;border-top:1px solid #DDD9D0"><p style="font:500 21px Jost;letter-spacing:.2em;color:var(--musgo)">${n}</p><p class="ttl" style="font-size:42px;margin-top:6px">${a}</p><p style="font:300 26px/1.35 Jost;color:var(--grafite)">${b}</p></div>`).join('')}</div>
@@ -149,7 +159,7 @@ camadas:p=>{const lv=[['01','Fino e curto','rente ao pescoço',190],['02','Médi
 humor:p=>`<div class="abs" style="left:100px;right:100px;top:150px"><p class="ey" style="color:var(--mute)">Eu:</p><p class="ttl" style="font-size:78px;margin-top:16px">"Só vou dar uma <i>olhadinha</i> no site."</p></div>
  <div class="rule abs" style="left:100px;right:100px;top:560px;width:auto"></div>
  <div class="abs" style="left:100px;right:100px;top:620px"><p class="ey" style="color:var(--mute)">Também eu, 10 minutos depois:</p>
- <div class="card" style="margin-top:36px;padding:34px 40px"><p style="font:500 30px Jost;display:flex;justify-content:space-between"><span>🛍️ Sacola</span><span style="color:var(--musgo)">6 itens</span></p>${['Brinco leque','Colar em V','Anel solitário','Pulseira de laço','+ 2 que eu nem ia levar'].map(t=>`<p style="font:300 30px Jost;padding:12px 0;border-top:1px solid #EEE">${t}</p>`).join('')}</div></div>
+ <div class="card" style="margin-top:36px;padding:34px 40px"><p style="font:500 30px Jost;display:flex;justify-content:space-between"><span>🛍️ Sacola</span><span style="color:var(--musgo)">6 itens</span></p>${['Brinco leque','Chocker aro V','Anel solitário','Hand chain bolinhas','+ 2 que eu nem ia levar'].map(t=>`<p style="font:300 30px Jost;padding:12px 0;border-top:1px solid #EEE">${t}</p>`).join('')}</div></div>
  <div class="abs cen lg" style="bottom:70px">${logo('#141414',150)}</div>`,
 revista:p=>`${foto(p.foto,p.pos)}<div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(0,0,0,.55))"></div>
  <div class="abs cen lg" style="top:70px">${logo('#fff',820)}</div>

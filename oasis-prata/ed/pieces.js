@@ -98,15 +98,15 @@ add({ id: 'pecas-06', cat: 'colecoes', k: 'fotoLogo', foto: 'f27', pos: '50% 20%
 add({ id: 'pecas-07', cat: 'pecas', k: 'fotoLogo', foto: 'f28', pos: '50% 40%', ey: 'Anéis finos', t: 'Pra empilhar sem medo.', n: 'Anéis finos',
   cap: 'Um, dois, três anéis... quem disse que tem limite? 💍\n\nAnéis finos foram feitos pra empilhar.' + BIO + '\n\n' + H });
 add({ id: 'pecas-08', cat: 'colecoes', k: 'fotoLogo', foto: 'f18', pos: '50% 20%', ey: 'Alura', t: 'Sorriso e prata: combinação que não falha.', n: 'Alura com sorriso',
-  cap: 'Peça delicada, sorriso aberto 🤍\n\nColar e ear cuff da coleção Alura.' + BIO + '\n\n' + H });
+  cap: 'Peça delicada, sorriso aberto 🤍\n\nColar e piercing fake da coleção Alura.' + BIO + '\n\n' + H });
 S({ id: 'story-09', k: 'sLink', up: 1, foto: 'f24', pos: '40% 50%', ey: 'Novidade', t: 'Bracelete <i>duo</i>', n: 'Bracelete duo (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
 
 
 add({ id: 'pecas-09', cat: 'colecoes', k: 'fotoLogo', foto: 'f32', pos: '50% 25%', ey: 'Coleção Aura', t: 'Peças pra você chamar de sua.', n: 'Coleção Aura',
   cap: 'A coleção Aura tá no ar 🚨\n\nPeças imperdíveis pra você chamar de sua. Choker, pulseira e anel pra montar o look do verão.' + BIO + '\n\n' + H });
-add({ id: 'pecas-10', cat: 'pecas', k: 'fotoLogo', foto: 'f37', pos: '50% 30%', ey: 'Choker ondulada', t: 'Uma onda de prata no pescoço.', n: 'Choker ondulada',
-  cap: 'A choker ondulada é aquele detalhe que muda o look inteiro 🌊\n\nUsa sozinha ou com um colar mais longo por baixo.' + BIO + '\n\n' + H });
-add({ id: 'pecas-11', cat: 'pecas', k: 'mosaico', fotos: ['f35', 'f36', 'f40', 'f32'], bg: 'osso', t: 'Choker <i>ondulada</i>', sub: 'do jeito que você quiser usar', n: 'Choker ondulada em mosaico',
+add({ id: 'pecas-10', cat: 'pecas', k: 'fotoLogo', foto: 'f37', pos: '50% 30%', ey: 'Chocker ondulada', t: 'Uma onda de prata no pescoço.', n: 'Chocker ondulada',
+  cap: 'A Chocker ondulada é aquele detalhe que muda o look inteiro 🌊\n\nUsa sozinha ou com um colar mais longo por baixo.' + BIO + '\n\n' + H });
+add({ id: 'pecas-11', cat: 'pecas', k: 'mosaico', fotos: ['f35', 'f36', 'f40', 'f32'], bg: 'osso', t: 'Chocker <i>ondulada</i>', sub: 'do jeito que você quiser usar', n: 'Chocker ondulada em mosaico',
   cap: 'Quatro looks, uma choker 💫\n\nCom regata, com óculos branco, com muito sol. Qual é o seu?' + BIO + '\n\n' + H });
 add({ id: 'pecas-12', cat: 'pecas', k: 'fotoLogo', foto: 'f43', pos: '50% 30%', ey: 'Colar veneziano bolinhas', t: 'Fininho e cheio de brilho.', n: 'Colar veneziano bolinhas',
   cap: 'O colar veneziano de bolinhas tem 60 cm e cai lindo em qualquer decote ✨\n\nCombina com tudo, do biquíni ao look da noite.' + BIO + '\n\n' + H });
@@ -116,7 +116,7 @@ add({ id: 'pecas-14', cat: 'conteudo', k: 'posterFoto', foto: 'f31', pos: '62% 4
   cap: 'Já parou pra pensar no que você reflete? 🪞\n\nAs pessoas te olham e veem o que você mostra. Mostra o seu brilho.' + BIO + '\n\n' + H });
 add({ id: 'pecas-15', cat: 'dona', k: 'fotoLogo', foto: 'f34', pos: '50% 30%', ey: 'Presença', t: 'Presença, prazer & poder.', n: 'Presença, prazer e poder',
   cap: 'Presença, prazer & poder: é isso que a Oásis quer que você sinta 🐚\n\nQuem tá na foto é a dona da marca, a Milena Marins (@_millenamarins), com brinco, colar de concha e anel.' + BIO + '\n\n' + H });
-S({ id: 'story-10', k: 'sLink', foto: 'f35', pos: '50% 30%', ey: 'Coleção Aura', t: 'Choker <i>ondulada</i>', n: 'Choker ondulada (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
+S({ id: 'story-10', k: 'sLink', foto: 'f35', pos: '50% 30%', ey: 'Coleção Aura', t: 'Chocker <i>ondulada</i>', n: 'Chocker ondulada (story)', tip: 'Cole a figurinha de link do produto no espaço marcado. Sem preço por enquanto.' });
 
 
 // ---------- QUEM FAZ A OÁSIS (a dona, @_millenamarins) e GLOW ----------
@@ -127,9 +127,9 @@ add({ id: 'dona-02', cat: 'dona', k: 'fotoLogo', foto: 'f50', pos: '50% 30%', ey
 add({ id: 'dona-03', cat: 'dona', k: 'fotoLogo', foto: 'f44', pos: '50% 30%', ey: 'Oásis', t: 'Você é o seu próprio oásis.', n: 'Seu próprio oásis',
   cap: 'Você é uma pequena região fértil em pleno deserto! ✨\n\nCuida de você, se enfeita pra você.' + BIO + '\n\n' + H });
 add({ id: 'dona-04', cat: 'colecoes', k: 'fotoLogo', foto: 'f48', pos: '50% 30%', ey: 'Coleção Oásis', t: 'Brilho até no sorriso de lado.', n: 'Coleção Oásis',
-  cap: 'Coleção Oásis tá lançada! ✨\n\nArgolinhas, ear cuff e colar fininho pra usar todo dia.' + BIO + '\n\n' + H });
-add({ id: 'dona-05', cat: 'pecas', k: 'fotoLogo', foto: 'f47', pos: '50% 55%', ey: 'Ear cuff', t: 'Brilho na orelha, sem furo novo.', n: 'Ear cuff',
-  cap: 'Quer mais brilho na orelha sem fazer furo novo? Ear cuff resolve 💫\n\nCombina com as argolinhas e fica lindo com cabelo preso.' + BIO + '\n\n' + H });
+  cap: 'Coleção Oásis tá lançada! ✨\n\nArgolinhas, piercing fake e colar fininho pra usar todo dia.' + BIO + '\n\n' + H });
+add({ id: 'dona-05', cat: 'pecas', k: 'fotoLogo', foto: 'f47', pos: '50% 55%', ey: 'Brinco gota', t: 'O brinco que emoldura o rosto.', n: 'Brinco gota',
+  cap: 'Brinco gota: aquele que emoldura o rosto e combina com tudo 💫\n\nCom cabelo solto ou preso, ele aparece do mesmo jeito.' + BIO + '\n\n' + H });
 add({ id: 'glow-01', cat: 'colecoes', k: 'fotoLogo', foto: 'f52', pos: '50% 25%', ey: 'Coleção Glow', t: 'Veio com tudo.', n: 'Coleção Glow',
   cap: 'Coleção Glow veio com tudo ✨\n\nBrinco gota, colar e pulseira pra brilhar do começo ao fim do look.' + BIO + '\n\n' + H });
 add({ id: 'glow-02', cat: 'colecoes', k: 'mosaico', fotos: ['f50', 'f51', 'f47', 'f52'], bg: 'osso', t: 'Coleção <i>Glow</i>', sub: 'brilho do começo ao fim do look', n: 'Coleção Glow em mosaico',
@@ -195,19 +195,36 @@ add({ id: 'decote-00', cat: 'decotes', k: 'decoteCapa', bg: 'osso', t: 'Qual col
   cap: 'Salva esse guia pra não errar mais na combinação 📌\n\nCada decote pede um colar diferente. Nos próximos posts a gente mostra um por um.' + BIO + '\n\n' + H });
 DX({ id: 'decote-01', k: 'decoteFoto', foto: 'f20', pos: '45% 30%', dec: 'v', t: 'Decote <i>em V</i>', items: [['Só um colar', 'Em V ou com pingente', 'acima da ponta do decote'], ['Mix de colares', 'Fio curto + pingente', 'o pingente acompanha o V'], ['Brinco', 'Argola ou gota', 'alonga junto com o decote']], n: 'Decote em V',
   cap: 'Decote em V: 3 jeitos de usar 🤍\n\n1 colar: em V ou com pingente, acima da ponta do decote.\nMix: fio curto + pingente acompanhando o V.\nBrinco: argola ou gota, pra alongar junto.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
-DX({ id: 'decote-02', k: 'decoteFoto', foto: 'f33', pos: '20% 50%', dec: 'redondo', t: 'Decote <i>redondo</i>', items: [['Só um colar', 'Choker ou fio curto', 'rente ao pescoço, acima da gola'], ['Mix de colares', 'Choker + colar longo', 'o longo por cima da blusa'], ['Brinco', 'Argolinha ou ear cuff', 'delicado, pra equilibrar']], n: 'Decote redondo',
-  cap: 'Gola redonda (a básica do dia a dia): 3 jeitos 💫\n\n1 colar: choker ou fio curto, acima da gola.\nMix: choker + colar longo por cima da blusa.\nBrinco: argolinha ou ear cuff, bem delicado.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
+DX({ id: 'decote-02', k: 'decoteFoto', foto: 'f33', pos: '20% 50%', dec: 'redondo', t: 'Decote <i>redondo</i>', items: [['Só um colar', 'Choker ou fio curto', 'rente ao pescoço, acima da gola'], ['Mix de colares', 'Choker + colar longo', 'o longo por cima da blusa'], ['Brinco', 'Argolinha ou piercing fake', 'delicado, pra equilibrar']], n: 'Decote redondo',
+  cap: 'Gola redonda (a básica do dia a dia): 3 jeitos 💫\n\n1 colar: choker ou fio curto, acima da gola.\nMix: choker + colar longo por cima da blusa.\nBrinco: argolinha ou piercing fake, bem delicado.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
 DX({ id: 'decote-03', k: 'decoteFoto', foto: 'd03', pos: '45% 30%', dec: 'cavado', t: 'Decote <i>cavado</i>', items: [['Só um colar', 'Médio com pingente', 'caindo no meio do colo'], ['Mix de colares', 'Fio curto + pingente', 'dois níveis dentro do decote'], ['Brinco', 'Brinco leque', 'ou gota média']], n: 'Decote cavado',
   cap: 'Decote cavado: 3 jeitos de usar 🤍\n\n1 colar: médio com pingente, no meio do colo.\nMix: fio curto + pingente, dois níveis dentro do decote.\nBrinco: leque ou gota média.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
-DX({ id: 'decote-04', k: 'decoteFoto', foto: 'f52', pos: '50% 30%', dec: 'tomara', t: 'Tomara que <i>caia</i>', items: [['Só um colar', 'Choker ondulada', 'brilho rente ao pescoço'], ['Mix de colares', 'Choker + médio + longo', 'o colo livre pede camadas'], ['Brinco', 'Gota ou statement', 'combina com o colo à mostra']], n: 'Tomara que caia',
-  cap: 'Tomara que caia: o colo é todo seu ✨\n\n1 colar: choker ondulada.\nMix: choker + médio + longo.\nBrinco: gota ou statement.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
+DX({ id: 'decote-04', k: 'decoteFoto', foto: 'f52', pos: '50% 30%', dec: 'tomara', t: 'Tomara que <i>caia</i>', items: [['Só um colar', 'Chocker ondulada', 'brilho rente ao pescoço'], ['Mix de colares', 'Choker + médio + longo', 'o colo livre pede camadas'], ['Brinco', 'Gota ou statement', 'combina com o colo à mostra']], n: 'Tomara que caia',
+  cap: 'Tomara que caia: o colo é todo seu ✨\n\n1 colar: Chocker ondulada.\nMix: choker + médio + longo.\nBrinco: gota ou statement.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
 DX({ id: 'decote-05', k: 'decoteFoto', foto: 'd02', pos: '70% 20%', dec: 'canoa', t: 'Ombro a <i>ombro</i>', items: [['Só um colar', 'Choker ou fio curto', 'o colo fica de moldura'], ['Mix de colares', 'Choker + fio médio', 'dois níveis, sem exagero'], ['Brinco', 'Brinco grande', 'os ombros de fora pedem destaque']], n: 'Ombro a ombro',
   cap: 'Ombro a ombro: 3 jeitos de usar 🤍\n\n1 colar: choker ou fio curto, de moldura pro colo.\nMix: choker + fio médio, sem exagero.\nBrinco: grande, os ombros de fora pedem destaque.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
 DX({ id: 'decote-06', k: 'decoteFoto', foto: 'd01', pos: '55% 75%', dec: 'gola', t: 'Gola <i>alta</i>', items: [['Só um colar', 'Longo por cima', 'veneziano bolinhas, 60 cm'], ['Mix de colares', 'Dois longos', 'alturas diferentes, por cima'], ['Brinco', 'Argola ou gota', 'com cabelo preso fica lindo']], n: 'Gola alta',
   cap: 'Gola alta: 3 jeitos de usar ✨\n\n1 colar: longo por cima (o veneziano bolinhas, 60 cm).\nMix: dois longos em alturas diferentes.\nBrinco: argola ou gota, lindo com cabelo preso.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
 DX({ id: 'decote-07', k: 'decoteFoto', foto: 'f02', pos: '35% 20%', dec: 'halter', t: 'Frente <i>única</i>', items: [['Só um colar', 'Nenhum', 'a blusa já desenha o pescoço'], ['Mix de colares', 'Não precisa', 'deixa a blusa aparecer'], ['Brinco', 'O protagonista', 'gota, leque ou statement']], n: 'Frente única',
   cap: 'Frente única: hora do brinco brilhar 💫\n\nColar: não precisa, a blusa já desenha o pescoço.\nBrinco: ele é o protagonista. Gota, leque ou statement.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
-DX({ id: 'decote-08', k: 'decoteFoto', foto: 'f45', pos: '35% 40%', dec: 'camisa', t: 'Camisa <i>aberta</i>', items: [['Só um colar', 'Fio com pingente', 'aparecendo no meio da gola'], ['Mix de colares', 'Curto + médio + letra', 'camadas finas'], ['Brinco', 'Argolinha + ear cuff', 'combinação moderna']], n: 'Camisa aberta',
-  cap: 'Camisa aberta: 3 jeitos de usar 🤍\n\n1 colar: fio com pingente aparecendo no meio da gola.\nMix: curto + médio + pingente de letra.\nBrinco: argolinha + ear cuff.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
+DX({ id: 'decote-08', k: 'decoteFoto', foto: 'f45', pos: '35% 40%', dec: 'camisa', t: 'Camisa <i>aberta</i>', items: [['Só um colar', 'Fio com pingente', 'aparecendo no meio da gola'], ['Mix de colares', 'Curto + médio + letra', 'camadas finas'], ['Brinco', 'Argolinha + piercing fake', 'combinação moderna']], n: 'Camisa aberta',
+  cap: 'Camisa aberta: 3 jeitos de usar 🤍\n\n1 colar: fio com pingente aparecendo no meio da gola.\nMix: curto + médio + pingente de letra.\nBrinco: argolinha + piercing fake.\n\nQual é o seu jeito?' + BIO + '\n\n' + H });
+
+
+// ---------- VITRINE DO CATÁLOGO (fotos e nomes oficiais do catálogo Kyte, sem preço) ----------
+const VX = (o) => add(Object.assign({ cat: 'catalogo', bg: 'osso' }, o));
+VX({ id: 'vit-01', k: 'vitrine', ey: 'Vitrine', t: 'Nossos <i>anéis</i>', itens: [['c05', 'Anel Jane'], ['c06', 'Anel quadrado'], ['c07', 'Anel solitário'], ['c08', 'Anel zircônia oval']], n: 'Vitrine de anéis',
+  cap: 'Qual desses é a sua cara? 💍\n\nAnel Jane, quadrado, solitário ou zircônia oval. Cada um com o número na descrição do catálogo.' + BIO + '\n\n' + H });
+VX({ id: 'vit-02', k: 'produto', foto: 'c04', t: 'O V que valoriza <i>o colo</i>', nome: 'Chocker aro V', desc: 'Fininho, rente ao pescoço e com o V na medida certa. Combina com decote, regata e camisa aberta.', n: 'Chocker aro V',
+  cap: 'A Chocker aro V é aquele colar que você coloca e não tira mais 🤍\n\nFininho, com o V na medida, valoriza qualquer decote.' + BIO + '\n\n' + H });
+VX({ id: 'vit-03', k: 'produto', foto: 'c02', t: 'Brilho até <i>na mão</i>', nome: 'Hand chain bolinhas', desc: 'Pulseira que sobe até o dedo, com bolinhas delicadas. Diferente, leve e cheia de charme.', n: 'Hand chain bolinhas',
+  cap: 'Já conhece a hand chain? 💫\n\nUma pulseira que sobe até o dedo, com bolinhas delicadas. É detalhe que todo mundo repara.' + BIO + '\n\n' + H });
+VX({ id: 'vit-04', k: 'produto', foto: 'c03', t: 'Brilho <i>sem furar</i>', nome: 'Piercing fake sereia', desc: 'Encaixa na orelha, sem furo novo. Cara de vários piercings com zero dor.', n: 'Piercing fake sereia',
+  cap: 'Quer cara de piercing sem furar nada? 🧜‍♀️\n\nO Piercing fake sereia encaixa na orelha e dá aquele brilho a mais.' + BIO + '\n\n' + H });
+VX({ id: 'vit-05', k: 'produto', foto: 'c01', ey: 'Natal', t: 'Presente <i>pra ele</i>', nome: 'Cordão cartie masculino', desc: 'Corrente de elos alongados, no comprimento certo pra usar por cima da camiseta.', n: 'Presente pra ele',
+  cap: 'Natal chegando e o presente dele ainda não tá resolvido? 🎁\n\nO Cordão cartie masculino é aquele presente que ele vai usar todo dia.' + BIO + '\n\n' + H });
+VX({ id: 'vit-06', k: 'checklist', t: 'Descubra o número <i>do seu anel</i>', items: ['Pegue um anel que sirva no dedo que você quer usar', 'Meça a parte de dentro com uma régua, em milímetros', 'Ou enrole uma tira de papel no dedo e meça a volta', 'Manda a medida no WhatsApp', 'A gente te diz o número certo'], n: 'Descubra o número do seu anel',
+  cap: 'Na dúvida do tamanho do anel? Salva esse post 📏\n\nMede em casa e manda pra gente no WhatsApp que a gente te ajuda a escolher o número certo.' + BIO + '\n\n' + H });
+S({ id: 'story-19', cat: 'catalogo', k: 'vitrine', bg: 'osso', ey: 'Catálogo', t: 'Já viu o <i>catálogo?</i>', itens: [['c04', 'Chocker aro V'], ['c05', 'Anel Jane'], ['c02', 'Hand chain'], ['c03', 'Piercing fake']], lab: 'figurinha de link aqui', n: 'Catálogo (story)', tip: 'Cole a figurinha de link do catálogo no espaço marcado.' });
 
 if (typeof module !== 'undefined') module.exports = { L, H, D }; else window.PIECES = L, window.DEST = D;
