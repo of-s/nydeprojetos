@@ -64,6 +64,7 @@ const DEC={
  redondo:{roupa:'M40 560 L40 230 Q40 205 70 198 L140 180 Q210 262 280 180 L350 198 Q380 205 380 230 L380 560',col:['M168 140 Q210 178 252 140']},
  quadrado:{roupa:'M40 560 L40 230 Q40 205 70 198 L120 192 L120 300 L300 300 L300 192 L350 198 Q380 205 380 230 L380 560',col:['M168 140 Q210 172 252 140','M162 150 Q210 214 258 150']},
  tomara:{roupa:'M40 560 L40 340 L380 340 L380 560',col:['M168 140 Q189 162 210 160 Q231 162 252 140','M160 152 Q210 232 260 152']},
+ cavado:{roupa:'M40 560 L40 230 Q40 205 70 198 L130 186 Q130 330 210 336 Q290 330 290 186 L350 198 Q380 205 380 230 L380 560',col:['M162 150 Q210 270 258 150'],pend:[210,214]},
  canoa:{roupa:'M40 560 L40 225 Q40 205 60 202 Q210 250 360 202 Q380 205 380 225 L380 560',col:['M166 146 Q210 196 254 146']},
  gola:{roupa:'M40 560 L40 230 Q40 205 70 198 L160 160 L160 70 L260 70 L260 160 L350 198 Q380 205 380 230 L380 560',extra:'M160 95 L260 95 M160 120 L260 120 M160 145 L260 145',col:['M150 172 Q210 480 270 172'],pend:[210,338]},
  halter:{roupa:'M40 560 L40 330 L110 330 L182 120 L238 120 L310 330 L380 330 L380 560',col:[],brinco:1},
@@ -133,7 +134,11 @@ decote:p=>`<div class="abs" style="left:100px;right:100px;top:110px"><p class="e
  <div class="abs" style="left:80px;top:420px">${decSVG(p.dec,440,587)}</div>
  <div class="abs" style="left:560px;right:90px;top:440px">${p.items.map(([n,a,b],i)=>`<div style="padding:28px 0;border-top:1px solid #DDD9D0"><p style="font:500 22px Jost;letter-spacing:.2em;color:var(--musgo)">${n}</p><p class="ttl" style="font-size:46px;margin-top:6px">${a}</p><p style="font:300 27px/1.35 Jost;color:var(--grafite)">${b}</p></div>`).join('')}</div>
  <div class="abs cen lg" style="bottom:90px">${logo('#141414',170)}</div>`,
-decoteCapa:p=>{const ks=['v','redondo','quadrado','tomara','canoa','gola','halter','camisa'];return `<div class="abs cen" style="top:100px"><p class="ey" style="color:var(--mute)">Guia rápido</p><p class="ttl" style="font-size:84px;margin:14px 90px 0">${p.t}</p></div>
+decoteFoto:p=>`<div class="abs" style="left:90px;right:90px;top:100px"><p class="ey" style="color:var(--mute)">Colar × decote</p><p class="ttl" style="font-size:86px;margin-top:14px">${p.t}</p></div>
+ <div class="abs" style="left:80px;top:330px;width:440px;height:860px;border-radius:8px;overflow:hidden">${foto(p.foto,p.pos)}</div>
+ <div class="abs" style="left:570px;right:80px;top:360px">${p.items.map(([n,a,b])=>`<div style="padding:26px 0;border-top:1px solid #DDD9D0"><p style="font:500 21px Jost;letter-spacing:.2em;color:var(--musgo)">${n}</p><p class="ttl" style="font-size:44px;margin-top:6px">${a}</p><p style="font:300 26px/1.35 Jost;color:var(--grafite)">${b}</p></div>`).join('')}</div>
+ <div class="abs lg" style="right:80px;bottom:150px">${logo('#141414',170)}</div>`,
+decoteCapa:p=>{const ks=['v','redondo','cavado','tomara','canoa','gola','halter','camisa'];return `<div class="abs cen" style="top:100px"><p class="ey" style="color:var(--mute)">Guia rápido</p><p class="ttl" style="font-size:84px;margin:14px 90px 0">${p.t}</p></div>
  <div class="abs" style="left:90px;right:90px;top:400px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:30px">${ks.map((k,i)=>`<div style="text-align:center">${decSVG(k,200,250,1)}<p style="font:300 22px Jost;margin-top:6px">${p.nomes[i]}</p></div>`).join('')}</div>
  <div class="abs cen lg" style="bottom:90px">${logo('#141414',170)}</div>`},
 camadas:p=>{const lv=[['01','Fino e curto','rente ao pescoço',190],['02','Médio','com pingente',300],['03','Longo','pra fechar o mix',410]];return `

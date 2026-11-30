@@ -16,6 +16,7 @@ def slots(p):  # (foto, pos, box x,y,w,h, zonas proibidas em coords da arte)
     elif k == 'posterFoto': out.append((p['foto'], p['pos'], (0, 0, 620, H), []))
     elif k == 'perguntaFoto': out.append((p['foto'], p['pos'], (0, 0, W, 640), []))
     elif k == 'revista': out.append((p['foto'], p['pos'], (0, 0, W, H), [(0, 0, W, 380), (0, H-260, W, H), (60, 410, 380, 560), (720, 590, W, 740)]))
+    elif k == 'decoteFoto': out.append((p['foto'], p['pos'], (80, 330, 440, 860), []))
     elif k == 'mosaico':
         for i, f in enumerate(p['fotos']): out.append((f, '50% 45%', (80+(i % 2)*468, 330+(i//2)*426, 452, 410), []))
     elif k == 'sEnquete':
