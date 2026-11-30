@@ -8,10 +8,10 @@ CSS='''@font-face{font-family:Jost;src:url(jost.woff2) format('woff2');font-weig
 def dot(i,size):
     if i<len(occ):
         o=occ[i]
-        if o.get('img'): inner=f'<img src="{o["img"]}" style="width:100%;height:100%;border-radius:50%;object-fit:cover">';st='background:#F7F7F5'
+        if o.get('img'): inner=f'<img src="{o["img"]}" style="width:100%;height:100%;border-radius:50%;object-fit:cover;display:block">';st='background:#1C1C1D;box-shadow:0 0 0 2px #F7F7F5;padding:5px'
         elif o.get('txt'): inner=f'<span style="font-family:Georgia,serif;font-style:italic;font-size:{size*.27}px;color:#1C1C1D">{o["txt"]}</span>';st='background:#ECEBE8'
-        else: inner=f'<span style="font-size:{size*.15}px;letter-spacing:.1em;text-transform:uppercase;color:#D6D5D1;text-align:center;line-height:1.3">em<br>criação</span>';st='border:2px solid #D6D5D1;background:repeating-linear-gradient(45deg,#262628 0 10px,#1C1C1D 10px 20px)'
-        return f'<div style="width:{size}px"><div class="dot" style="width:{size}px;height:{size}px;{st}">{inner}</div><div class="lab" style="color:#F7F7F5">{o["nome"]}</div></div>'
+        else: inner=f'<span style="font-size:{size*.15}px;letter-spacing:.1em;text-transform:uppercase;color:#D6D5D1;text-align:center;line-height:1.3">em<br>criação</span>';st='box-shadow:0 0 0 2px #F7F7F5;background:repeating-linear-gradient(45deg,#262628 0 10px,#1C1C1D 10px 20px)'
+        return f'<div style="width:{size}px"><div class="dot" style="width:{size}px;height:{size}px;{st}">{inner}</div><div class="lab" style="color:#F7F7F5">{o["nome"]}</div><div style="font-size:{max(13,int(size*.14))}px;font-weight:300;color:#9A9994;text-align:center;margin-top:4px;white-space:nowrap">{o.get("seg","")}</div></div>'
     return f'<div style="width:{size}px"><div class="dot free" style="width:{size}px;height:{size}px"><span style="font-size:{size*.14}px;letter-spacing:.14em;text-transform:uppercase;color:#57565A">livre</span></div></div>'
 def lotes(size,gap,cols,mt):
     h='';k=0

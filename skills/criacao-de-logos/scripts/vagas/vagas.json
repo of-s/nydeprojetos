@@ -1,0 +1,46 @@
+{
+ "lotes": [
+  {
+   "n": "Lote 01",
+   "preco": "R$ 99",
+   "total": 10
+  },
+  {
+   "n": "Lote 02",
+   "preco": "R$ 149",
+   "total": 5
+  },
+  {
+   "n": "Lote 03",
+   "preco": "R$ 199",
+   "total": 5
+  }
+ ],
+ "ocupadas": [
+  {
+   "nome": "WMI",
+   "img": "img/wmi.svg",
+   "seg": "Loja de biquínis"
+  },
+  {
+   "nome": "Lash",
+   "img": "img/nm.svg",
+   "seg": "Extensão de cílios"
+  },
+  {
+   "nome": "Penteadeiras",
+   "img": "img/pc.svg",
+   "seg": "Loja de penteadeiras"
+  },
+  {
+   "nome": "Oasis",
+   "img": "img/oasis.svg",
+   "seg": "Loja de pratas"
+  },
+  {
+   "nome": "Em criação",
+   "criacao": true,
+   "seg": "Nova marca"
+  }
+ ]
+}
