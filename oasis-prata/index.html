@@ -187,6 +187,8 @@ async function saveMany(names,btn){const dl=await getDl();names=names.filter(Boo
  btn.textContent='Toque para salvar '+g.length;toast('Tudo pronto! Toque de novo para salvar.')}
 const io='IntersectionObserver' in window&&!window.claude?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const n=en.target.dataset.pf;if(n&&/\.(jpg|png)$/.test(n))getFile(n).catch(()=>{});io.unobserve(en.target)}}),{rootMargin:'300px'}):null;
 function watch(){if(io)document.querySelectorAll('[data-pf]').forEach(e=>{if(e.dataset.pf&&!e._w){e._w=1;io.observe(e)}})}
+function readyBtn(names,btn,lab){if(window.claude||!btn)return;const g=names.filter(GAL).filter(n=>!/\.mp4$/.test(n));if(!g.length||g.length>40)return;btn.textContent='Preparando…';
+ Promise.all(g.map(n=>getFile(n).catch(()=>null))).then(()=>{if(btn.isConnected)btn.textContent=lab})}
 /* ---------- visualizador (carrossel contínuo, toque amplia) ---------- */
 let VL=[],VI=0;const vw=$('#vw');
 function openV(list,i){VL=list;VI=i;drawV();vw.hidden=false;document.body.style.overflow='hidden'}
@@ -281,7 +283,7 @@ function agenda(){const p=PL.find(x=>x.k===SEL);const dt=new Date(p.y,p.m,p.d);c
  <div class="month"><div class="mh"><h3>${MES[m].replace(/^./,c=>c.toUpperCase())} ${y}</h3><div class="nav"><button id="mp" ${ym===months[0]?'disabled':''} aria-label="Mês anterior">‹</button><button id="mn" ${ym===months[months.length-1]?'disabled':''} aria-label="Próximo mês">›</button></div></div><div class="mg">${cells}</div></div></section>`;
  app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{SEL=b.dataset.k;const q=PL.find(x=>x.k===SEL);MI=q.y*12+q.m;agenda();scrollTo({top:0,behavior:'smooth'})});
  app.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openV(items,+b.dataset.i));app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>saveOne(items[+b.dataset.s].f,b));
- $('#s3').onclick=e=>saveMany(items.map(x=>x.f),e.currentTarget);
+ $('#s3').onclick=e=>saveMany(items.map(x=>x.f),e.currentTarget);readyBtn(items.filter(x=>x.t==='img').map(x=>x.f),$('#s3'),$('#s3').textContent);
  $('#mp').onclick=()=>{MI--;agenda()};$('#mn').onclick=()=>{MI++;agenda()};
  const on=$('#strip .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});watch()}
 /* ---------- POSTS ---------- */
@@ -294,7 +296,7 @@ function posts(){const cats=['tudo',...Object.keys(DATA.CATN)];const nm=c=>c==='
  <div class="grid">${list.map((x,i)=>`<button class="th" style="aspect-ratio:${PF==='stories'||PF==='destaques'?'9/16':'4/5'}" data-i="${i}" data-pf="${E(x.f)}"><img src="dl/${E(x.f)}" alt="${E(x.n)}" loading="lazy"></button>`).join('')}</div></section>`;
  app.querySelectorAll('[data-c]').forEach(b=>b.onclick=e=>{e.preventDefault();PF=b.dataset.c;const sx=$('#chips').scrollLeft;posts();$('#chips').scrollLeft=sx});
  app.querySelectorAll('.th').forEach(b=>b.onclick=()=>openV(list,+b.dataset.i));
- $('#sall').onclick=e=>saveMany(list.map(x=>x.f),e.currentTarget);watch()}
+ $('#sall').onclick=e=>saveMany(list.map(x=>x.f),e.currentTarget);readyBtn(list.map(x=>x.f),$('#sall'),'Salvar todos ('+list.length+')');watch()}
 /* ---------- VÍDEOS ---------- */
 function videos(){const G=[['vivo','Suaves','Fotos passando devagar, com transição lenta e som calmo.'],['som','Reels com som','Som próprio, sem direitos autorais. Prontos para postar.'],['logo','Logo em movimento','Seis animações da logo, com som. Use sozinhas ou no começo e no fim dos Reels.'],['logo4','Logo em movimento · feed 4:5','As mesmas animações no formato do feed e do carrossel.'],['final','Para editar','Encerramento com @ e a logo animada transparente para o CapCut.']];
  app.innerHTML=`<section class="view wrap"><p class="eyb">Vídeos</p><h1 class="h1">Reels e <i>animações</i></h1>${G.map(([c,n,d])=>{const l=DATA.vids.filter(x=>x.c===c);if(!l.length)return '';return `<div class="grp"><div class="gh"><h2>${n}</h2><span>${l.length}</span></div><p>${d}</p><div class="g2">${l.map((x,i)=>x.t==='file'?`<div><button class="th dlf" style="aspect-ratio:${x.r};display:flex;align-items:center;justify-content:center;background:#141414;color:#EDEDEA;font:500 12px var(--body);letter-spacing:.14em" data-f="${E(x.f)}">WEBM ↓</button><p class="cap1">${E(x.n)}</p></div>`:`<div><button class="th" style="aspect-ratio:${x.r}" data-g="${c}" data-i="${i}"><img src="${E(x.poster)}" alt="" loading="lazy"><span class="play"></span></button><p class="cap1">${E(x.n)}</p></div>`).join('')}</div></div>`}).join('')}</section>`;
