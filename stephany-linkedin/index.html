@@ -1,0 +1,1382 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head><body><title>Studio LinkedIn</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=Caveat:wght@500&family=DM+Serif+Display:ital@0;1&family=Fraunces:ital,wght@0,400;1,400&family=Playfair+Display:ital,wght@0,500;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Anton&family=Homemade+Apple&family=Nothing+You+Could+Do&family=Reenie+Beanie&family=Jost:wght@300;400;500;600;700&family=Special+Elite&display=swap">
+<style>
+/* Layout: app de celular com 5 abas fixas embaixo; banners desenhados em canvas na paleta café, caramelo, areia, creme e branco */
+:root{
+  --cafe:#3A2A21; --marrom:#6E4B37; --caramelo:#B07D5B; --ouro:#C29A6B;
+  --areia:#E6D6C6; --creme:#F6F0E8; --branco:#FFFFFF; --linha:#E8DED3; --mute:#8C7B6E;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--creme);color:var(--cafe);font-family:var(--sans);font-weight:300;-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--caramelo);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-block:22px 110px}
+.view[hidden]{display:none!important}
+.rot{font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);font-weight:400}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;line-height:1.1}
+h1 i,h2 i{color:var(--caramelo)}
+h2{font-size:30px}
+.lead{font-size:14px;line-height:1.55;color:var(--mute);margin:6px 0 0;max-width:46ch}
+.head{display:flex;flex-direction:column;gap:6px;margin:6px 0 18px}
+
+/* Início */
+.credit{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+.credit svg{width:22px;height:22px}
+.fio{width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--ouro),transparent);margin:14px auto 0}
+.hero{text-align:center;padding:22px 0 18px}
+.hero h1{font-size:40px}
+.hero .lead{margin:10px auto 0}
+.hoje{display:flex;gap:14px;align-items:center;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:12px;margin:8px 0 16px;box-shadow:0 8px 22px rgba(58,42,33,.06);width:100%;text-align:left}
+.hoje canvas,.hoje img{width:76px;height:95px;border-radius:8px;flex:none;object-fit:cover;background:var(--areia)}
+.hoje .tt{font-family:var(--serif);font-size:20px;font-weight:600}
+.hoje .ds{font-size:12.5px;color:var(--mute);line-height:1.4;margin-top:3px}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{position:relative;border:1px solid var(--linha);border-radius:18px;padding:17px 15px 16px;display:flex;flex-direction:column;gap:11px;text-decoration:none;color:var(--cafe);overflow:hidden;
+  background:linear-gradient(158deg,#FFFFFF 0%,#FCF9F5 60%,#F7F1EA 100%);box-shadow:0 8px 22px rgba(58,42,33,.06);text-align:left}
+.btn::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--cafe),var(--ouro))}
+.chip{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#5A4033,#3A2A21 60%,#2A1E17);box-shadow:0 5px 12px rgba(58,42,33,.25)}
+.chip svg{width:22px;height:22px;color:#F6F0E8}
+.btn .tt{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1}
+.btn .ds{font-size:11.5px;line-height:1.35;color:var(--mute)}
+
+/* filtros */
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:none;border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:8px 15px;font-size:13px;white-space:nowrap}
+.pill.on{background:var(--cafe);border-color:var(--cafe);color:var(--creme)}
+.pill .n{opacity:.6;margin-left:4px;font-size:11.5px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 12px;flex-wrap:wrap}
+.cnt{font-size:12.5px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:999px;background:var(--branco);padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font-size:12px}
+.seg button.on{background:var(--areia);font-weight:400}
+.solid{border:0;background:var(--cafe);color:var(--creme);border-radius:999px;padding:10px 18px;font-size:13px;font-weight:400}
+.ghost{border:1px solid var(--linha);background:var(--branco);border-radius:999px;padding:9px 16px;font-size:13px}
+
+/* grade de posts */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.th{position:relative;border:0;padding:0;background:var(--areia);border-radius:6px;overflow:hidden;aspect-ratio:4/5;max-width:100%}
+.th.sq{aspect-ratio:1/1}
+.th canvas{width:100%;height:100%;display:block}
+.th.feito canvas{opacity:.45}
+.th .ok{position:absolute;right:6px;top:6px;background:var(--cafe);color:var(--creme);font-size:10px;font-weight:400;padding:3px 7px;border-radius:999px}
+.dia.feito{opacity:.6}
+.dia{position:relative}
+.dia .okd{position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--cafe);color:var(--creme);font-size:12px;display:flex;align-items:center;justify-content:center}
+.ghost.post.on{background:var(--cafe);color:var(--creme);border-color:var(--cafe)}
+.regra3{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:13px;line-height:1.5}
+.regra3 summary{cursor:pointer}
+.regra3 ul{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
+.prog{font-size:12.5px;color:var(--mute);margin:-6px 0 16px;text-align:center}
+.th .car{position:absolute;right:6px;bottom:6px;background:rgba(58,42,33,.85);color:#F6F0E8;font-size:10px;padding:3px 6px;border-radius:5px}
+.th .tag{position:absolute;left:6px;bottom:6px;background:rgba(255,255,255,.92);color:var(--cafe);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;border-radius:5px}
+
+/* agenda */
+.dica{background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
+.dica b{font-weight:500}
+.sem{margin:20px 0 8px;display:flex;align-items:baseline;justify-content:space-between}
+.dia{display:flex;gap:12px;align-items:center;background:var(--branco);border:1px solid var(--linha);border-radius:14px;padding:10px;margin-bottom:8px;width:100%;text-align:left}
+.dia.hj{border-color:var(--caramelo);box-shadow:0 0 0 2px rgba(176,125,91,.18)}
+.dia .dt{width:46px;flex:none;text-align:center}
+.dia .dt b{display:block;font-family:var(--sans);font-size:22px;font-weight:400;line-height:1}
+.dia .dt span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.dia canvas{width:52px;height:65px;border-radius:6px;flex:none;background:var(--areia)}
+.dia .tx{min-width:0;flex:1}
+.dia .ct{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--caramelo);font-weight:400}
+.dia .fr{font-family:var(--serif);font-size:16.5px;line-height:1.25;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dia .esp{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ouro);margin-left:6px;vertical-align:middle}
+
+/* capas */
+.capas{display:flex;flex-direction:column;gap:12px}
+.capa{border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--areia);aspect-ratio:1584/396;max-width:100%;width:100%}
+.capa canvas{width:100%;height:100%;display:block}
+
+/* criar */
+.form{display:grid;gap:14px;background:var(--branco);border:1px solid var(--linha);border-radius:16px;padding:16px}
+.form label{display:grid;gap:6px;font-size:12.5px;color:var(--mute)}
+.form textarea,.form input,.form select{font:inherit;font-size:15px;color:var(--cafe);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;background:var(--creme);width:100%}
+.form textarea{min-height:96px;resize:vertical;font-family:var(--serif);font-size:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prev{margin:16px auto 0;max-width:360px}
+.prev canvas{width:100%;border-radius:10px;display:block;box-shadow:0 10px 26px rgba(58,42,33,.14)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hint{font-size:12px;color:var(--mute);line-height:1.45}
+
+/* abas */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#F3ECE3;border-top:1px solid var(--linha);display:flex;justify-content:space-around;
+  padding:8px max(6px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);font-size:10.5px;text-decoration:none;padding:2px 8px;position:relative}
+.tab svg{width:21px;height:21px}
+.tab.on{color:var(--cafe);font-weight:400}
+.tab.on::before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:2px;background:var(--caramelo);border-radius:2px}
+
+/* tela cheia */
+.fs{position:fixed;inset:0;z-index:20;background:#17110D;display:block;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;color:#F6F0E8}
+.fs[hidden]{display:none!important}
+.fs .top{position:sticky;top:0;z-index:4;background:#17110D;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));font-size:13px}
+.fs .x{border:0;background:rgba(255,255,255,.1);color:#F6F0E8;border-radius:999px;width:36px;height:36px;font-size:18px}
+.fs .stage{position:relative;display:flex;justify-content:center;padding:4px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.fs .stageCol{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;align-items:center}
+.slideHint{text-align:center;color:rgba(246,240,232,.75);font-size:12.5px;margin:0 0 6px}
+.fs .stage img{display:block;width:100%;max-width:520px;height:auto;border-radius:8px;cursor:zoom-in;user-select:none;-webkit-user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.desce{display:flex;flex-direction:column;align-items:center;gap:2px;color:rgba(246,240,232,.6);font-size:11.5px;letter-spacing:.08em;padding:2px 0 14px}
+.desce span{font-size:16px;line-height:1}
+.lupa{position:fixed;inset:0;z-index:30;background:#000;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:flex-start;justify-content:flex-start}
+.lupa[hidden]{display:none!important}
+.lupa img{display:block;width:100%;height:auto;margin:auto;touch-action:pinch-zoom pan-x pan-y;cursor:zoom-in}
+.lupa.big img{width:220%;max-width:none;cursor:zoom-out}
+.lupa .x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));z-index:2;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;width:40px;height:40px;font-size:20px}
+.lupa .dica2{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none}
+.lupa .dica2 span{display:inline-block;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:6px 12px;border-radius:999px}
+.fs .nav{background:rgba(23,17,13,.55)!important}
+.fs .nav{position:absolute;top:50%;transform:translateY(-50%);border:0;background:rgba(255,255,255,.12);color:#F6F0E8;width:34px;height:34px;border-radius:50%;font-size:18px;z-index:2}
+.fs .nav.l{left:max(6px,env(safe-area-inset-left,0px))}.fs .nav.r{right:max(6px,env(safe-area-inset-right,0px))}
+.fs .nav{z-index:2}
+.panel{background:var(--creme);color:var(--cafe);border-radius:20px 20px 0 0;padding:18px max(16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;min-height:60vh}
+.panel .ct{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--caramelo);font-weight:400}
+.cap{font-size:13.5px;line-height:1.55;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cap.open{display:block}
+.mais{border:0;background:none;padding:0;color:var(--marrom);font-size:12.5px;font-weight:400;justify-self:start;text-decoration:underline;text-underline-offset:3px}
+.estilos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.estilos::-webkit-scrollbar{display:none}
+.estilos .pill{padding:6px 12px;font-size:12px}
+.cores{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.cores::-webkit-scrollbar{display:none}
+.sw{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--branco);box-shadow:0 0 0 1px var(--linha);padding:0}
+.sw.on{box-shadow:0 0 0 2px var(--cafe)}
+.fotos{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.fotos::-webkit-scrollbar{display:none}
+.fotos .ft{flex:none;width:44px;height:55px;padding:0;border:2px solid transparent;border-radius:7px;overflow:hidden;background:var(--areia)}
+.fotos .ft.on{border-color:var(--cafe)}
+.fotos .ft img{width:100%;height:100%;object-fit:cover;display:block}
+.cred{font-size:11.5px;color:var(--mute);line-height:1.5;margin-top:16px;text-align:center}
+.cred a{color:var(--marrom)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cafe);color:var(--creme);padding:10px 16px;border-radius:999px;font-size:13px;z-index:40;max-width:90vw;text-align:center}
+.toast[hidden]{display:none!important}
+@media (min-width:560px){.posts{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:no-preference){.th,.dia,.btn{transition:transform .15s}.th:active,.dia:active,.btn:active{transform:scale(.98)}}
+</style>
+
+<div class="wrap">
+
+<!-- INÍCIO -->
+<section class="view" id="v-inicio">
+  <div class="credit">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#3A2A21"/><path d="M18 46V30a10 10 0 0 1 20 0v16" fill="none" stroke="#F6F0E8" stroke-width="6" stroke-linecap="round"/><circle cx="47" cy="44" r="3" fill="#C29A6B"/></svg>
+    <span class="rot">criado por NYDE Creative</span>
+  </div>
+  <div class="fio"></div>
+  <div class="hero">
+    <span class="rot">LinkedIn · marrom e branco</span>
+    <h1 style="margin-top:10px">Seu <i>estúdio</i> de posts</h1>
+    <p class="lead">Frases com a sua foto e com fotos reais de fundo, do jeito que a gente posta no dia a dia, mais motivação, leveza e crescimento. Toque em qualquer banner para trocar o estilo, a cor, a fonte e a foto, e salvar.</p>
+  </div>
+  <span class="rot">Post de hoje</span>
+  <button class="hoje" id="hoje" type="button"></button>
+  <p class="prog" id="progresso"></p>
+  <details class="regra3"><summary><b>Regra dos 3 segundos</b> · como prender a atenção</summary>
+    <ul>
+      <li><b>Arte:</b> uma ideia só, até 12 palavras e letra grande. Todas as artes do app seguem isso.</li>
+      <li><b>1ª linha da legenda:</b> é o gancho, é ela que aparece antes do "ver mais". Todas abrem com uma pergunta curta.</li>
+      <li><b>Rosto e foto real</b> param mais o dedo do que fundo liso. Alterne com os posts com a sua foto.</li>
+      <li><b>Responda os comentários</b> na primeira hora depois de postar.</li>
+      <li><b>Link fora da legenda:</b> se precisar, coloque no primeiro comentário.</li>
+      <li><b>Horário:</b> entre 8h e 10h, quando o pessoal abre o LinkedIn.</li>
+    </ul>
+  </details>
+  <div class="grade">
+    <a class="btn" href="#agenda"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg></span><span class="tt">Agenda</span><span class="ds">Seg, qua e sex até janeiro, com legenda</span></a>
+    <a class="btn" href="#posts"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span class="tt">Posts</span><span class="ds">88 banners, 15 citações</span></a>
+    <a class="btn" href="#capas"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="7" cy="14.5" r="2.2"/></svg></span><span class="tt">Capas</span><span class="ds">Banner do topo do perfil</span></a>
+    <a class="btn" href="#criar"><span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></span><span class="tt">Criar</span><span class="ds">Escreva a sua frase e gere o banner</span></a>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section class="view" id="v-agenda" hidden>
+  <div class="head"><span class="rot">Plano de postagem</span><h2>O que postar <i>cada dia</i></h2>
+  <p class="lead">Três posts por semana, alternando claro e escuro para o perfil ficar harmônico.</p></div>
+  <div class="dica"><b>Dezembro:</b> dia 1º, retrospectiva, gratidão, véspera de Natal, Natal, último dia do ano, Ano Novo e planos para 2027 já estão nas datas certas (ponto dourado). <b>Sábado:</b> foto de natureza com uma frase curta (opcional). <b>Terça:</b> série Produtividade na prática (uma dica por post). <b>Quinta:</b> post escrito à mão. <b>Ritmo:</b> segunda é citação com o nome do autor, quarta alterna entre um post com a sua foto e uma frase de atitude, e sexta alterna entre um post com foto e um de leveza no trabalho. Datas especiais têm o ponto dourado. Sugestão de horário: entre 8h e 10h, quando o pessoal abre o LinkedIn antes de começar o dia.</div>
+  <div id="agenda"></div>
+</section>
+
+<!-- POSTS -->
+<section class="view" id="v-posts" hidden>
+  <div class="head"><span class="rot">Banners</span><h2>Todos os <i>posts</i></h2></div>
+  <div class="pills" id="filtros"></div>
+  <div class="bar">
+    <span class="cnt" id="cnt"></span>
+    <div class="seg" id="fmtSeg"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
+  </div>
+  <div class="posts" id="grid"></div>
+  <div class="acts" style="margin-top:18px"><button class="ghost" type="button" id="salvarTodos">Salvar todos deste filtro</button></div>
+  <p class="cred">Fotos do <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>, de uso gratuito. Créditos no arquivo creditos-fotos.txt.</p>
+</section>
+
+<!-- CAPAS -->
+<section class="view" id="v-capas" hidden>
+  <div class="head"><span class="rot">1584 × 396 px</span><h2>Capa do <i>perfil</i></h2>
+  <p class="lead">O texto fica do lado direito porque a sua foto de perfil cobre o canto esquerdo da capa. Nome e cargo mudam na aba Criar.</p></div>
+  <div class="capas" id="capas"></div>
+</section>
+
+<!-- CRIAR -->
+<section class="view" id="v-criar" hidden>
+  <div class="head"><span class="rot">Editor</span><h2>Crie o seu <i>banner</i></h2></div>
+  <div class="form">
+    <label for="fFrase">Frase (coloque *asteriscos* na palavra que vai ganhar destaque)
+      <textarea id="fFrase">um dia de cada vez,
+sempre *aprendendo*.</textarea></label>
+    <div class="row2">
+      <label for="fCat">Tema<select id="fCat"><option value="citacoes">Citação</option><option value="atitude">Atitude</option><option value="organico">Com foto</option><option value="motivacao">Motivação</option><option value="humor">Leveza</option><option value="crescimento">Crescimento</option></select></label>
+      <label for="fEst">Estilo<select id="fEst"></select></label>
+    </div>
+    <div class="row2">
+      <label for="fPal">Cor<select id="fPal"></select></label>
+      <label for="fFo">Fonte<select id="fFo"></select></label>
+    </div>
+    <label for="fFoto">Foto de fundo (nos estilos Foto, Papel, À mão e Revista)<select id="fFoto"></select></label>
+    <div class="row2">
+      <label for="fNome">Seu nome<input id="fNome" type="text" value="Stephany Guimarães"></label>
+      <label for="fCargo">Cargo ou frase curta<input id="fCargo" type="text" value="Gerente de Relacionamento · C-Pro R"></label>
+    </div>
+    <label for="fLi">Seu LinkedIn (aparece no rodapé de todos os posts; deixe vazio para tirar)<input id="fLi" type="text" value="in/stephanyguimaraes"></label>
+    <p class="hint">Nome, cargo e LinkedIn aparecem em todos os banners. Ficam salvos neste aparelho.</p>
+  </div>
+  <div class="prev"><canvas id="prev" width="1080" height="1350"></canvas></div>
+  <div class="acts">
+    <div class="seg" id="fmtCriar"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
+    <button class="solid" type="button" id="salvarCriar">Salvar imagem</button>
+  </div>
+</section>
+</div>
+
+<nav class="tabs" id="tabs">
+  <a class="tab" href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5"/></svg>Início</a>
+  <a class="tab" href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 2.5v4M16 2.5v4"/></svg>Agenda</a>
+  <a class="tab" href="#posts" data-v="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Posts</a>
+  <a class="tab" href="#capas" data-v="capas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="7" width="19" height="10" rx="2"/><circle cx="7" cy="14.5" r="2.2"/></svg>Capas</a>
+  <a class="tab" href="#criar" data-v="criar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Criar</a>
+</nav>
+
+<div class="fs" id="fs" hidden>
+  <div class="top"><span id="fsCnt"></span><button class="x" type="button" id="fsX" aria-label="Fechar">×</button></div>
+  <div class="stage" id="stage"><div class="stageCol" id="stageCol"><img id="fsImg" alt="" title="Toque para ampliar"></div>
+    <button class="nav l" type="button" id="fsL" aria-label="Anterior">‹</button>
+    <button class="nav r" type="button" id="fsR" aria-label="Próximo">›</button></div>
+  <p class="slideHint" id="slideHint" hidden></p>
+  <div class="desce" aria-hidden="true">toque na arte para ampliar · role para ver a legenda<span>⌄</span></div>
+  <div class="panel">
+    <span class="ct" id="fsCat"></span>
+    <div class="acts" style="justify-content:flex-start;margin-top:0">
+      <button class="solid" type="button" id="fsSalvar">Salvar imagem</button>
+      <button class="ghost post" type="button" id="fsPost" aria-pressed="false">Marcar como postado</button>
+      <button class="solid" type="button" id="fsPdf" hidden>Baixar PDF do carrossel</button>
+      <button class="ghost" type="button" id="fsCopiar">Copiar legenda</button>
+      <div class="seg" id="fsFmt"><button type="button" data-f="45" class="on">4:5</button><button type="button" data-f="11">1:1</button></div>
+    </div>
+    <span class="rot" style="margin-top:6px">Legenda</span>
+    <div class="cap" id="fsCap"></div>
+    <button class="mais" type="button" id="fsMais">+ Ver legenda completa</button>
+    <span class="rot" style="margin-top:10px">Personalizar</span>
+    <div class="estilos" id="fsEst"></div>
+    <div class="cores" id="fsCor"></div>
+    <div class="estilos" id="fsFon"></div>
+    <div class="fotos" id="fsFoto"></div>
+  </div>
+</div>
+<div class="lupa" id="lupa" hidden><button class="x" type="button" id="lupaX" aria-label="Fechar zoom">×</button><img id="lupaImg" alt=""><div class="dica2"><span>toque para aproximar · use dois dedos para dar zoom</span></div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+"use strict";
+const BASE={cafe:'#3A2A21',cafe2:'#4A3529',marrom:'#6E4B37',caramelo:'#B07D5B',ouro:'#C29A6B',areia:'#E6D6C6',creme:'#F6F0E8',branco:'#FFFFFF',mute:'#8C7B6E',linha:'#E3D6C8'};
+let C=BASE;
+const PALS={
+  marrom:{nome:'Café'},
+  terracota:{nome:'Terracota',cafe:'#4A2318',marrom:'#A4492F',caramelo:'#C8623F',ouro:'#E7A27C',areia:'#EBC9B5',creme:'#F8EDE6',mute:'#93705F',linha:'#EBD5C8'},
+  salvia:{nome:'Sálvia',cafe:'#2F3A2E',marrom:'#5F7257',caramelo:'#6F8A60',ouro:'#C9D6AE',areia:'#D9DFCC',creme:'#F2F2EA',mute:'#77806F',linha:'#DCE0D2'},
+  oceano:{nome:'Oceano',cafe:'#1F3440',marrom:'#3E6375',caramelo:'#4F8299',ouro:'#A9CBD8',areia:'#D3E0E4',creme:'#F1F5F5',mute:'#6E8792',linha:'#D6E2E6'},
+  rose:{nome:'Rosé',cafe:'#4A2B30',marrom:'#9C5C63',caramelo:'#B5666E',ouro:'#EDB9B5',areia:'#EED5D2',creme:'#FAF1EF',mute:'#94767A',linha:'#EEDAD7'},
+  mostarda:{nome:'Mostarda',cafe:'#3B3220',marrom:'#8A6A20',caramelo:'#B88A1E',ouro:'#E6C36A',areia:'#EADDB8',creme:'#FAF5E6',mute:'#8D8263',linha:'#ECE2C6'},
+  grafite:{nome:'Grafite',cafe:'#232325',marrom:'#55555A',caramelo:'#8C7A66',ouro:'#CDBFAE',areia:'#DDDBD6',creme:'#F5F4F1',mute:'#7E7D7A',linha:'#E2E0DB'}
+};
+const FONTS={
+  classica:{nome:'Clássica',css:'"Cormorant Garamond"',reg:'500 {s}px "Cormorant Garamond", Georgia, serif',it:'italic 500 {s}px "Cormorant Garamond", Georgia, serif',k:1},
+  editorial:{nome:'Editorial',css:'"Playfair Display"',reg:'500 {s}px "Playfair Display", Georgia, serif',it:'italic 500 {s}px "Playfair Display", Georgia, serif',k:.84},
+  forte:{nome:'Forte',css:'"DM Serif Display"',reg:'400 {s}px "DM Serif Display", Georgia, serif',it:'italic 400 {s}px "DM Serif Display", Georgia, serif',k:.88},
+  moderna:{nome:'Moderna',css:'Fraunces',reg:'400 {s}px Fraunces, Georgia, serif',it:'italic 400 {s}px Fraunces, Georgia, serif',k:.84},
+  elegante:{nome:'Elegante',css:'"Bodoni Moda"',reg:'500 {s}px "Bodoni Moda", Georgia, serif',it:'italic 500 {s}px "Bodoni Moda", Georgia, serif',k:.84},
+  limpa:{nome:'Limpa',css:'Jost',reg:'400 {s}px Jost, "Helvetica Neue", Arial, sans-serif',it:'italic 500 {s}px "Cormorant Garamond", Georgia, serif',k:.88,itk:1.18}
+};
+let F=FONTS.classica;
+const HWFONTS={pen:[{f:'"Nothing You Could Do"',k:0.92},{f:'"Homemade Apple"',k:0.8},{f:'Caveat',k:1.25}],blue:[{f:'"Homemade Apple"',k:0.8},{f:'"Nothing You Could Do"',k:0.92}],pencil:[{f:'"Reenie Beanie"',k:1.35},{f:'Caveat',k:1.2}]};
+let HWF=HWFONTS.pen[0];
+
+
+const CATS={
+  serie:{nome:'Série: Produtividade',rot:'',tags:'#Produtividade #GestaoDeTempo #DicasPraticas #Carreira #LinkedInBrasil'},
+  natureza:{nome:'Natureza',rot:'',tags:'#Carreira #Crescimento #Reflexao #DesenvolvimentoPessoal #LinkedInBrasil'},
+  caderno:{nome:'Escrito à mão',rot:'',tags:'#Aprendizado #DesenvolvimentoProfissional #Carreira #Reflexao #LinkedInBrasil'},
+  citacoes:{nome:'Citações',rot:'CITAÇÃO',tags:'#Aprendizado #DesenvolvimentoProfissional #Carreira #Inspiracao #LinkedInBrasil'},
+  atitude:{nome:'Atitude',rot:'ATITUDE',tags:'#Disciplina #Constancia #Aprendizado #Carreira #LinkedInBrasil'},
+  eu:{nome:'Com você',rot:'',tags:'#MercadoFinanceiro #Pessoas #Negocios #Carreira #LinkedInBrasil'},
+  organico:{nome:'Com foto',rot:'',tags:'#Carreira #DesenvolvimentoPessoal #Constancia #Motivacao #LinkedInBrasil'},
+  motivacao:{nome:'Motivação',rot:'MOTIVAÇÃO',tags:'#Motivacao #Carreira #Mindset #Desenvolvimento #LinkedInBrasil'},
+  humor:{nome:'Leveza',rot:'LEVEZA NO TRABALHO',tags:'#BomHumor #RotinaDeTrabalho #Produtividade #Carreira #LinkedInBrasil'},
+  crescimento:{nome:'Crescimento',rot:'CRESCIMENTO',tags:'#CrescimentoProfissional #Carreira #Aprendizado #Lideranca #LinkedInBrasil'},
+  datas:{nome:'Datas',rot:'DATA ESPECIAL',tags:'#FimDeAno #Gratidao #Carreira #NovoCiclo #LinkedInBrasil'}
+};
+
+const ESTILOS={dica:'Dica',natureza:'Natureza',caderno:'Caderno',impacto:'Impacto',marcador:'Marca-texto',muro:'Muro',postit:'Post-it',tweet:'Tweet',foto:'Foto',lado:'Lado a lado',nota:'Papel',escrito:'À mão',revista:'Revista',creme:'Creme',cafe:'Café',arco:'Arco',faixa:'Faixa',aspas:'Aspas',card:'Post'};
+const FOTO_ST=['foto','lado','nota','escrito','revista','postit','caderno','natureza'];
+const NEW_ST=['impacto','marcador','muro','tweet'];
+const FOTOS=[
+ {k:'eu1',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu2',tone:'escuro',zone:'bottom',busy:1,eu:1},{k:'eu3',tone:'escuro',zone:'bottom',busy:1,eu:1},
+ {k:'p1',id:8516749,tone:'claro',zone:'top'},{k:'p2',id:25685899,tone:'claro',zone:'top'},{k:'p3',id:4226806,tone:'claro',zone:'top'},
+ {k:'p4',id:28584802,tone:'claro',zone:'top'},{k:'p5',id:7794364,tone:'claro',zone:'center'},{k:'p6',id:18358732,tone:'claro',zone:'center'},
+ {k:'p7',id:733852,tone:'claro',zone:'bottom'},{k:'p8',id:6423451,tone:'claro',zone:'top'},{k:'p9',id:28941794,tone:'escuro',zone:'top'},
+ {k:'p10',id:34621046,tone:'escuro',zone:'top'},{k:'p11',id:24285683,tone:'escuro',zone:'center',busy:1},{k:'p12',id:4901050,tone:'escuro',zone:'bottom',busy:1},
+ {k:'p13',id:5717444,tone:'escuro',zone:'center',busy:1},{k:'p14',id:29957856,tone:'escuro',zone:'center',busy:1},{k:'p15',id:15800092,tone:'claro',zone:'center',busy:1},
+ {k:'p16',id:26647836,tone:'claro',zone:'center',busy:1},{k:'p17',id:4284574,tone:'escuro',zone:'top'},{k:'p18',id:8641296,tone:'claro',zone:'bottom'},
+ {k:'p19',id:19574717,tone:'escuro',zone:'top'},
+ {k:'k1',id:14426300,tone:'claro',zone:'top',dica:1},{k:'k2',id:1178684,tone:'claro',zone:'top',dica:1},{k:'k3',id:8670381,tone:'claro',zone:'top',dica:1},{k:'k4',id:5053765,tone:'claro',zone:'top',dica:1},{k:'k5',id:3850209,tone:'claro',zone:'top',dica:1},{k:'k6',id:9051404,tone:'claro',zone:'top',dica:1},{k:'k7',id:3874031,tone:'claro',zone:'top',dica:1},{k:'k8',id:733758,tone:'claro',zone:'top',dica:1},
+ {k:'n1',id:36509133,tone:'escuro',zone:'top',nat:1},{k:'n2',id:40065053,tone:'escuro',zone:'bottom',nat:1},{k:'n3',id:2871478,tone:'escuro',zone:'bottom',nat:1},{k:'n4',id:32578129,tone:'claro',zone:'top',nat:1},{k:'n5',id:29623796,tone:'claro',zone:'top',nat:1},{k:'n6',id:23228215,tone:'escuro',zone:'top',nat:1,bw:0.32},{k:'n7',id:32724919,tone:'claro',zone:'bottom',nat:1},{k:'n8',id:9478933,tone:'claro',zone:'top',nat:1},{k:'n9',id:2553397,tone:'claro',zone:'top',nat:1},{k:'n10',id:35063166,tone:'escuro',zone:'top',nat:1},{k:'n11',id:1105382,tone:'escuro',zone:'top',nat:1},{k:'n12',id:401213,tone:'escuro',zone:'top',nat:1},{k:'n13',id:19305030,tone:'claro',zone:'top',nat:1},{k:'n14',id:4088333,tone:'escuro',zone:'bottom',nat:1},
+ {k:'h1',id:164642,tone:'claro',zone:'center',area:[540,780,820,720,0],ink:'pen'},{k:'h2',id:4207708,tone:'claro',zone:'center',area:[511,831,370,460,-0.426],ink:'blue'},
+ {k:'h3',id:265052,tone:'claro',zone:'center',area:[585,575,500,240,0],ink:'pencil'},{k:'h4',id:4210787,tone:'claro',zone:'center',area:[640,660,320,440,-0.377],ink:'pen'},
+ {k:'h5',id:8947763,tone:'claro',zone:'center',area:[577,950,370,500,0],ink:'pencil'},{k:'h6',id:942873,tone:'claro',zone:'center',area:[660,800,360,460,-0.38],ink:'pencil'},
+ {k:'h7',id:5797900,tone:'claro',zone:'center',area:[872,945,290,340,0.02],ink:'pen'},{k:'h8',id:7319189,tone:'claro',zone:'center',area:[528,965,400,450,0],ink:'blue'},{k:'p20',id:3557597,tone:'claro',zone:'top'}
+];
+const FK=Object.fromEntries(FOTOS.map(f=>[f.k,f]));
+const IMG={};
+function loadFotos(){return Promise.all(FOTOS.concat([{k:'muro'},{k:'muro-sombra'}]).map(f=>new Promise(r=>{const im=new Image();im.onload=()=>{IMG[f.k]=im;r();};im.onerror=()=>r();im.src='fotos/'+f.k+'.jpg';})));}
+
+
+const RAW={
+serie:[
+["Se tudo é prioridade,\n*nada é prioridade*.", "Como definir prioridades no trabalho quando tudo parece urgente?\n\nUsando uma regra simples: separar o que é urgente do que é importante. A matriz de Eisenhower me ajuda a decidir o que faço agora, o que agendo, o que delego e o que elimino.\n\nNesse primeiro episódio da série Produtividade na prática, mostro como aplico isso no meu dia, em 4 passos.\n\nVocê costuma começar o dia pela tarefa mais importante ou pela mais urgente?", "dica", "p5", "", "", [{"k": "capa", "t": "Se tudo é prioridade,\n*nada é prioridade*.", "b": "Como eu organizo o meu dia quando tudo parece urgente."}, {"k": "texto", "t": "O que acontece quando *tudo* é urgente?", "b": "A gente pula de tarefa em tarefa, termina o dia cansada e com a sensação de que não fez nada realmente importante."}, {"k": "lista", "t": "A matriz que me *ajuda*", "it": ["Urgente e importante: faço agora", "Importante, mas não urgente: agendo", "Urgente, mas não importante: delego ou resolvo rápido", "Nem urgente, nem importante: elimino"]}, {"k": "passos", "t": "Como eu aplico *todo dia*", "it": ["Listo tudo o que preciso fazer", "Separo as tarefas nas 4 caixas", "Escolho as 3 mais importantes do dia", "Começo pela mais difícil"]}, {"k": "frase", "t": "Organizar o dia é escolher\n*o que não fazer*."}, {"k": "fim"}]],
+["Os 3 P's que *travam*\na sua produtividade", "O que mais atrapalha a produtividade no dia a dia?\n\nNa minha experiência, são os 3 P's: procrastinação, perfeccionismo e paralisia. E o pior é que um puxa o outro.\n\nNo episódio 2 da série Produtividade na prática, conto como eles aparecem na rotina e o que eu faço pra sair desse ciclo.\n\nQual dos 3 P's mais aparece na sua rotina?", "dica", "p5", "", "", [{"k": "capa", "t": "Os 3 P's que *travam*\na sua produtividade", "b": "Procrastinação, perfeccionismo e paralisia."}, {"k": "lista", "t": "Os *3 P's*", "it": ["Procrastinação: deixar pra depois o que dá pra fazer agora", "Perfeccionismo: esperar ficar perfeito pra entregar", "Paralisia: analisar tanto que não sai do lugar"]}, {"k": "texto", "t": "Um puxa o *outro*", "b": "Quero mandar a mensagem perfeita. Como não fica perfeita, deixo pra depois. No fim, não envio. Já aconteceu com você?"}, {"k": "passos", "t": "Como eu saio *desse ciclo*", "it": ["Lembro que feito é melhor que perfeito", "Defino um tempo limite pra cada tarefa", "Começo com só 5 minutos", "Reviso depois de começar, não antes"]}, {"k": "frase", "t": "Ação gera\n*clareza*."}, {"k": "fim"}]],
+["Técnica Pomodoro:\n*foco em blocos de 25 minutos*", "Como manter o foco no trabalho com tantas interrupções?\n\nUma técnica que uso muito é a Pomodoro, criada por Francesco Cirillo: blocos de 25 minutos de foco total, com 5 minutos de pausa.\n\nNo episódio 3 da série, mostro o passo a passo e as tarefas em que ela mais me ajuda.\n\nVocê já testou a técnica Pomodoro?", "dica", "p5", "", "", [{"k": "capa", "t": "Técnica Pomodoro:\n*foco em blocos de 25 minutos*", "b": "Simples, gratuita e funciona."}, {"k": "texto", "t": "O que *é*?", "b": "Criada por Francesco Cirillo, a técnica divide o trabalho em blocos de 25 minutos de foco total, com 5 minutos de pausa entre eles."}, {"k": "passos", "t": "Como *aplicar*", "it": ["Escolha uma tarefa", "Ative um timer de 25 minutos", "Trabalhe sem interrupções", "Faça uma pausa de 5 minutos", "A cada 4 blocos, uma pausa maior"]}, {"k": "lista", "t": "Onde eu mais *uso*", "it": ["Retornar contatos", "Organizar pendências", "Estudar um assunto novo", "Responder e-mails"]}, {"k": "frase", "t": "25 minutos de foco valem mais\nque *2 horas de distração*."}, {"k": "fim"}]],
+["Proteja as suas\n*horas de ouro*", "Qual o melhor horário para fazer as tarefas mais importantes?\n\nAs suas horas de ouro: o período do dia em que a sua energia e o seu foco estão no auge. Pra muita gente, são as primeiras horas da manhã.\n\nNo episódio 4 da série, conto como eu descubro e protejo esse horário.\n\nEm que horário do dia você rende mais?", "dica", "p5", "", "", [{"k": "capa", "t": "Proteja as suas\n*horas de ouro*", "b": "O horário em que você rende mais merece as tarefas mais importantes."}, {"k": "texto", "t": "O que são as *horas de ouro*?", "b": "São as horas do dia em que a sua energia e o seu foco estão no auge. Pra muita gente, são as primeiras horas da manhã."}, {"k": "passos", "t": "Como eu *protejo* as minhas", "it": ["Descubro em que horário rendo mais", "Coloco ali as tarefas que exigem atenção", "Deixo as notificações em silêncio", "Guardo o operacional pro fim do dia"]}, {"k": "frase", "t": "Energia boa é pra\ntarefa *importante*."}, {"k": "fim"}]],
+["A regra dos\n*30 minutos*", "Como gerar novas oportunidades sem depender da sorte?\n\nCom constância. A regra dos 30 minutos é simples: reservar pelo menos meia hora por dia para atividades que criam novas oportunidades, como retomar conversas e falar com novos contatos.\n\nNo episódio 5 da série, mostro como encaixo isso na rotina.\n\nVocê reserva um tempo fixo pra isso no seu dia?", "dica", "p5", "", "", [{"k": "capa", "t": "A regra dos\n*30 minutos*", "b": "Um hábito simples pra nunca deixar de criar novas oportunidades."}, {"k": "texto", "t": "Como *funciona*", "b": "Reserve pelo menos 30 minutos por dia para atividades que geram novas oportunidades: falar com novos contatos, retomar conversas e apresentar soluções."}, {"k": "passos", "t": "Como eu *aplico*", "it": ["Bloqueio 30 minutos na agenda", "Separo a lista de contatos antes", "Faço os contatos sem interrupção", "Anoto o próximo passo de cada conversa"]}, {"k": "frase", "t": "30 minutos por dia\n*mudam o ano inteiro*."}, {"k": "fim"}]],
+["O que você faz hoje\naparece em *30 a 90 dias*", "Por que a constância é tão importante na carreira?\n\nPorque os resultados de hoje são fruto do que foi feito semanas atrás. É a regra dos 30 dias: o que você faz hoje aparece daqui a 30 a 90 dias.\n\nNo episódio 6 da série, explico por que eu não paro o ciclo nem quando está tudo bem.\n\nO que você está plantando hoje pro seu futuro?", "dica", "p5", "", "", [{"k": "capa", "t": "O que você faz hoje\naparece em *30 a 90 dias*", "b": "A regra dos 30 dias."}, {"k": "texto", "t": "A *lógica*", "b": "Os resultados de hoje são fruto do que foi plantado semanas atrás. E o que você planta hoje vai aparecer lá na frente."}, {"k": "lista", "t": "Por *isso*", "it": ["Não pare o ciclo quando estiver tudo bem", "Cuide do presente e prepare o futuro", "Constância vale mais que intensidade"]}, {"k": "frase", "t": "Quem planta todo dia\n*colhe todo mês*."}, {"k": "fim"}]],
+["WhatsApp organizado:\n*etiquetas*", "Como organizar as conversas no WhatsApp do trabalho?\n\nCom etiquetas. No WhatsApp Business, dá pra classificar cada conversa por status ou categoria, com cores, e encontrar tudo em segundos.\n\nNo episódio 7 da série, mostro exemplos de etiquetas e as vantagens. Lembrando: siga sempre as regras da sua empresa sobre o uso do WhatsApp.\n\nVocê já usa etiquetas?", "dica", "p5", "", "", [{"k": "capa", "t": "WhatsApp organizado:\n*etiquetas*", "b": "Encontre qualquer conversa em segundos."}, {"k": "texto", "t": "O que *são*?", "b": "No WhatsApp Business, as etiquetas classificam as conversas por status ou categoria, cada uma com uma cor."}, {"k": "lista", "t": "Exemplos de *etiquetas*", "it": ["Novo contato", "Em andamento", "Aguardando retorno", "Concluído", "Retomar em 30 dias"]}, {"k": "lista", "t": "As *vantagens*", "it": ["Organização: tudo classificado", "Agilidade: acha a conversa rapidinho", "Nenhum retorno esquecido", "Acompanhamento no tempo certo"]}, {"k": "texto", "t": "*Importante*", "b": "Em algumas empresas, o WhatsApp não é uma ferramenta oficial. Siga sempre as orientações da sua instituição."}, {"k": "fim"}]],
+["Digite 3 letras,\nenvie *uma mensagem inteira*", "Como responder mensagens mais rápido sem perder a qualidade?\n\nCom atalhos. No WhatsApp Business existem as respostas rápidas, e no próprio teclado do celular dá pra criar abreviações que viram mensagens completas.\n\nNo episódio 8 da série, deixo o passo a passo pro iPhone e pro Android.\n\nQuantas vezes por dia você digita a mesma mensagem?", "dica", "p5", "", "", [{"k": "capa", "t": "Digite 3 letras,\nenvie *uma mensagem inteira*", "b": "Atalhos que economizam horas."}, {"k": "texto", "t": "Respostas *rápidas*", "b": "No WhatsApp Business, crie respostas rápidas e use digitando “/” na conversa. Ótimo pra boas-vindas, endereço e passo a passo."}, {"k": "passos", "t": "No *iPhone*", "it": ["Ajustes > Geral > Teclado", "Substituição de Texto > +", "Em Frase: a mensagem completa", "Em Atalho: uma abreviação (ex.: bv1)", "Toque em Salvar"]}, {"k": "passos", "t": "No *Android* (Gboard)", "it": ["Configurações > Sistema > Idiomas e entrada", "Teclado virtual > Gboard > Dicionário", "Dicionário pessoal > idioma > +", "Digite a mensagem e o atalho", "Salve"]}, {"k": "frase", "t": "Padronizar o básico libera tempo\npro *atendimento personalizado*."}, {"k": "fim"}]],
+["Monte o seu\n*banco de mensagens*", "Como ganhar tempo escrevendo mensagens no trabalho?\n\nMontando um banco de mensagens: um bloco de notas com textos prontos, organizados por pastas, pra nunca começar do zero.\n\nNo episódio 9 da série, mostro as pastas que eu sugiro e a minha dica de ouro.\n\nVocê já tem as suas mensagens organizadas?", "dica", "p5", "", "", [{"k": "capa", "t": "Monte o seu\n*banco de mensagens*", "b": "Nunca mais comece uma mensagem do zero."}, {"k": "texto", "t": "Como *funciona*", "b": "Um bloco de notas, como o Notas, o Google Keep ou o Notion, com mensagens prontas e organizadas por pastas."}, {"k": "lista", "t": "Pastas que eu *sugiro*", "it": ["Boas-vindas", "Apresentação", "Acompanhamento", "Datas especiais", "Agradecimento"]}, {"k": "lista", "t": "Dica de *ouro*", "it": ["Revise as mensagens todo mês", "Personalize o nome e o contexto antes de enviar", "Escreva do jeito que você fala"]}, {"k": "fim"}]],
+["Mensagem genérica\né *ignorada*", "Como fazer o cliente responder a sua mensagem?\n\nPersonalizando. Quando a pessoa percebe que a mensagem foi pensada pra ela, a chance de resposta aumenta muito.\n\nNo episódio 10 da série, mostro os 5 passos que eu uso pra personalizar a abordagem.\n\nQual é o seu jeito de começar uma conversa com um cliente novo?", "dica", "p5", "", "", [{"k": "capa", "t": "Mensagem genérica\né *ignorada*", "b": "Como personalizar a sua abordagem."}, {"k": "texto", "t": "Por que *personalizar*?", "b": "Quando a pessoa percebe que a mensagem foi pensada pra ela, as chances de resposta aumentam muito."}, {"k": "passos", "t": "Como eu *personalizo*", "it": ["Chamo pelo nome", "Me apresento com clareza", "Cito algo do contexto da pessoa", "Explico o motivo do contato", "Termino com uma pergunta simples"]}, {"k": "frase", "t": "Atendimento bom começa\nna *primeira mensagem*."}, {"k": "fim"}]],
+["Menos opções,\n*mais decisão*", "Oferecer muitas opções ajuda ou atrapalha o cliente?\n\nPode atrapalhar. Num estudo famoso de 2000, os pesquisadores Sheena Iyengar e Mark Lepper mostraram que, com 24 sabores de geleia, cerca de 3% das pessoas compraram. Com 6 sabores, cerca de 30%.\n\nNo episódio 11 da série, conto como uso isso no atendimento.\n\nVocê já travou na hora de escolher por ter opções demais?", "dica", "p5", "", "", [{"k": "capa", "t": "Menos opções,\n*mais decisão*", "b": "O que um estudo com geleias ensina sobre atendimento."}, {"k": "texto", "t": "O *estudo*", "b": "Em 2000, Sheena Iyengar e Mark Lepper montaram uma degustação com 24 sabores de geleia e outra com 6. Com 24, cerca de 3% compraram. Com 6, cerca de 30%."}, {"k": "texto", "t": "O que isso *ensina*", "b": "Opção demais gera indecisão. Quando a gente ajuda a pessoa a escolher, a decisão fica mais leve."}, {"k": "passos", "t": "Como eu *aplico*", "it": ["Entendo a necessidade primeiro", "Apresento 2 ou 3 opções", "Explico a diferença de forma simples", "Recomendo a que faz mais sentido"]}, {"k": "fim"}]],
+["Use as datas do ano\npra se *aproximar*", "Como manter um relacionamento próximo com o cliente?\n\nUsando a sazonalidade a seu favor. Datas especiais são ótimas oportunidades pra lembrar da pessoa com uma mensagem de carinho, sem empurrar nada.\n\nNo episódio 12 da série, mostro as datas que eu uso ao longo do ano.\n\nQual data você usa pra se aproximar dos seus clientes?", "dica", "p5", "", "", [{"k": "capa", "t": "Use as datas do ano\npra se *aproximar*", "b": "Sazonalidade no relacionamento com o cliente."}, {"k": "texto", "t": "O que é *sazonalidade*?", "b": "É a variação de interesse e de necessidade das pessoas em certas épocas do ano: datas comemorativas, início de ano, férias, 13º salário."}, {"k": "lista", "t": "Datas que eu *uso*", "it": ["Janeiro: planejamento do ano", "Maio: Dia das Mães", "15 de setembro: Dia do Cliente", "Fim de ano: 13º, Natal e Ano Novo", "Aniversário de cada cliente"]}, {"k": "texto", "t": "Como *usar*", "b": "Uma mensagem de carinho numa data especial fortalece o relacionamento. Sem empurrar nada, só lembrando da pessoa."}, {"k": "fim"}]],
+["Palavras abrem portas\n*ou fecham*", "O que faz uma boa comunicação no atendimento?\n\nNão é só o que a gente fala, é como fala: tom de voz, ritmo, escuta e linguagem simples. No telefone, o tom de voz faz ainda mais diferença.\n\nNo episódio 13 da série, conto o que eu cuido em cada conversa.\n\nQual atitude faz você confiar em quem te atende?", "dica", "p5", "", "", [{"k": "capa", "t": "Palavras abrem portas\n*ou fecham*", "b": "Comunicação no atendimento."}, {"k": "texto", "t": "Não é só o que você *fala*", "b": "É também como você fala: tom de voz, ritmo, expressão e escuta. No telefone, o tom de voz faz ainda mais diferença."}, {"k": "lista", "t": "O que eu *cuido*", "it": ["Tom de voz calmo e acolhedor", "Ritmo sem atropelar", "Escuto antes de responder", "Linguagem simples, sem jargão"]}, {"k": "frase", "t": "Cliente decide melhor\nquando *entende*."}, {"k": "fim"}]],
+["Use a IA como\n*assistente*", "Como a inteligência artificial pode ajudar no dia a dia de trabalho?\n\nComo assistente: organizando ideias, revisando textos, montando comparações e resumindo informações. Mas com um cuidado essencial: nunca colocar dados pessoais ou sigilosos de clientes.\n\nNo episódio 14 da série, mostro onde a IA me ajuda e o cuidado que não pode faltar.\n\nVocê já usa IA na sua rotina?", "dica", "p5", "", "", [{"k": "capa", "t": "Use a IA como\n*assistente*", "b": "Ganhe tempo nas tarefas repetitivas."}, {"k": "lista", "t": "Onde a IA *ajuda*", "it": ["Organizar ideias e textos", "Revisar mensagens", "Montar comparações", "Resumir informações"]}, {"k": "texto", "t": "Cuidado *importante*", "b": "Nunca coloque dados pessoais ou sigilosos de clientes em ferramentas de IA. Siga sempre a política de segurança da sua empresa."}, {"k": "frase", "t": "A IA agiliza.\n*O cuidado é seu*."}, {"k": "fim"}]]
+],
+natureza:[
+["Cresça no seu tempo.\nA luz *sempre chega*.", "Como lidar com o tempo do próprio crescimento?\n\nRespeitando o seu ritmo. Cada carreira tem estações diferentes, e comparar a sua com a dos outros só tira a paz.\n\nEu aprendi que, quem segue firme, uma hora vê a luz chegar.\n\nEm que estação da carreira você tá agora?", "natureza", "n1"],
+["Nem todo dia é claro.\nMas raiz firme *fica de pé*.", "Como manter a firmeza nos dias difíceis?\n\nCuidando da raiz: valores, propósito e as pessoas que caminham com a gente. É isso que sustenta quando o dia está nublado.\n\nDia cinza passa. O que é firme, fica.\n\nO que te mantém de pé nos dias mais difíceis?", "natureza", "n2"],
+["Raiz forte, galhos longe.\nQuem se prepara *vai longe*.", "Por que a preparação é tão importante na carreira?\n\nPorque ninguém vê a raiz, mas é ela que permite a árvore crescer. Estudo, prática e dedicação são a nossa raiz.\n\nQuanto mais eu me preparo, mais longe eu consigo ir.\n\nComo você tem se preparado pro próximo passo?", "natureza", "n3"],
+["Destaque não é sorte.\nÉ *cultivo*.", "Como se destacar profissionalmente?\n\nCultivando todos os dias: aprendendo, entregando bem feito e cuidando das relações. Destaque é consequência de constância.\n\nÉ como uma árvore no campo: ela não nasceu grande, ela cresceu.\n\nO que você tem cultivado na sua carreira?", "natureza", "n4"],
+["Até no lugar mais difícil\ndá pra *florescer*.", "Dá pra crescer em um momento difícil?\n\nDá, sim. Os momentos desafiadores costumam ser os que mais ensinam. Adaptação, paciência e foco fazem a gente florescer onde ninguém esperava.\n\nAlgumas das minhas maiores evoluções vieram de fases difíceis.\n\nQual fase difícil te fez crescer?", "natureza", "n5"],
+["Cresce quem encontra\num jeito e *não desiste*.", "O que faz uma pessoa continuar crescendo?\n\nA persistência de encontrar um jeito. Nem sempre o caminho está pronto, mas quem procura uma saída e segue firme, cresce.\n\nÉ isso que eu admiro e procuro praticar.\n\nO que te faz não desistir?", "natureza", "n6"],
+["Floresça\n*onde estiver*.", "Como fazer a diferença no lugar onde você está?\n\nDando o seu melhor aqui e agora. Não precisa esperar o cenário ideal pra mostrar quem você é.\n\nCada lugar por onde passo é uma oportunidade de deixar algo bonito.\n\nComo você tem florescido onde está?", "natureza", "n7"],
+["Não precisa ver o caminho inteiro.\nSó *o próximo passo*.", "Como tomar decisões quando o futuro não está claro?\n\nFocando no próximo passo. Nem sempre dá pra enxergar o caminho todo, e tudo bem. A clareza vem enquanto a gente anda.\n\nFoi assim em muitas fases da minha vida.\n\nQual é o seu próximo passo?", "natureza", "n8"],
+["Caminho com curvas\ntambém *leva lá em cima*.", "Carreira precisa ser uma linha reta?\n\nNão. Muitas carreiras bonitas têm curvas, mudanças de rota e recomeços. Cada curva ensina alguma coisa.\n\nO importante é continuar subindo, no seu ritmo.\n\nQual curva da sua carreira mais te ensinou?", "natureza", "n9"],
+["Seja luz\n*pra quem está chegando*.", "Como ajudar quem está começando na carreira?\n\nCompartilhando o que você sabe com paciência e generosidade. Um conselho, uma explicação ou uma palavra de incentivo podem mudar o dia de alguém.\n\nEu lembro de quem foi luz pra mim no começo.\n\nQuem foi luz no começo da sua carreira?", "natureza", "n10"],
+["Firme no propósito,\nmesmo quando *o mar muda*.", "Como manter o propósito em meio às mudanças?\n\nLembrando por que você começou. Cenários mudam, mas propósito é o que guia as decisões quando tudo ao redor se mexe.\n\nO meu propósito é o que me mantém firme.\n\nQual é o propósito que guia o seu trabalho?", "natureza", "n11"],
+["Todo grande começo\né *pequeno*.", "Por que valorizar os pequenos começos?\n\nPorque tudo que é grande começou pequeno. O primeiro curso, o primeiro atendimento, o primeiro passo.\n\nNão subestime o seu começo: ele é a semente de tudo.\n\nQual pequeno começo você tá cultivando agora?", "natureza", "n12"],
+["Depois da névoa,\n*a clareza*.", "Como encontrar clareza em momentos de dúvida?\n\nDando tempo ao tempo e seguindo em frente com calma. A dúvida faz parte, e a clareza costuma chegar com o movimento.\n\nToda névoa passa.\n\nO que te ajuda a clarear as ideias?", "natureza", "n13"],
+["Quem cuida da raiz\n*colhe sombra e fruto*.", "Quais são os resultados de investir no básico?\n\nQuem cuida da base, como conhecimento, valores e relacionamentos, colhe resultado duradouro.\n\nÉ um cuidado diário, que nem sempre aparece, mas sempre volta.\n\nO que você tem feito pra cuidar da sua base?", "natureza", "n14"]
+],
+caderno:[
+["Lembrete pra mim mesma:\n*um passo de cada vez*.", "Como não se sobrecarregar no trabalho?\n\nDividindo o caminho em passos pequenos. Quando eu tento abraçar tudo de uma vez, perco o foco. Quando faço uma coisa de cada vez, rende muito mais.\n\nDeixei esse lembrete escrito pra não esquecer.\n\nQual lembrete você deixaria pra você mesmo hoje?", "caderno", "h1"],
+["Hoje eu aprendi que pedir ajuda\ntambém é *ser forte*.", "Pedir ajuda no trabalho é sinal de fraqueza?\n\nNão. Pedir ajuda mostra maturidade, vontade de acertar e respeito pelo trabalho em equipe.\n\nDemorei pra entender isso, mas hoje é uma das coisas que mais me fazem crescer.\n\nVocê tem facilidade de pedir ajuda?", "caderno", "h3"],
+["Aprendi esse ano:\n1. ouvir mais\n2. perguntar sem medo\n3. *confiar no processo*", "O que eu aprendi de mais importante esse ano?\n\nQue ouvir com atenção resolve metade dos problemas, que pergunta nunca é demais e que o processo tem o tempo dele.\n\nAnotei pra levar comigo pro próximo ano.\n\nE você, o que entraria na sua lista?", "caderno", "h2"],
+["Não precisa ser perfeito.\nPrecisa ser *feito com carinho*.", "Perfeccionismo atrapalha a produtividade?\n\nMuitas vezes, sim. Esperar ficar perfeito pode travar a entrega. Feito com cuidado e atenção já faz toda a diferença.\n\nEu prefiro entregar com carinho e ir melhorando no caminho.\n\nVocê se cobra perfeição?", "caderno", "h5"],
+["Anota aí:\no que você faz todo dia\n*vira quem você é*.", "Como os hábitos influenciam a carreira?\n\nOs hábitos de todo dia constroem a profissional que a gente se torna. Estudar um pouco, atender bem, cumprir o combinado: tudo isso vira identidade.\n\nPor isso eu cuido tanto das pequenas coisas.\n\nQual hábito diário você quer manter?", "caderno", "h4"],
+["Quem cuida dos detalhes\n*cuida das pessoas*.", "Por que atenção aos detalhes é importante no atendimento?\n\nPorque cada detalhe mostra pro cliente que ele é importante. Um retorno no tempo certo, uma explicação clara, um cuidado a mais.\n\nPra mim, detalhe é uma forma de respeito.\n\nQual detalhe faz diferença pra você num atendimento?", "caderno", "h6"],
+["Lista de hoje:\n- aprender algo novo\n- ajudar alguém\n- *fazer bem feito*", "Como ter um dia de trabalho com propósito?\n\nCom uma lista curta e cheia de sentido. Aprender algo, ajudar alguém e fazer bem feito já transformam qualquer dia comum.\n\nEssa é a minha lista favorita.\n\nO que entraria na sua lista de hoje?", "caderno", "h8"],
+["Cada cliente bem atendido\né uma *história bonita* pra contar.", "O que torna o trabalho com atendimento especial?\n\nAs histórias. Cada pessoa atendida com cuidado leva uma boa experiência, e a gente leva um aprendizado.\n\nÉ isso que me faz gostar tanto do que eu faço.\n\nQual atendimento marcou você?", "caderno", "h7"],
+["Crescer dá trabalho.\nMas vale *cada esforço*.", "Vale a pena sair da zona de conforto?\n\nVale. Crescer exige estudo, dedicação e um pouco de coragem, mas cada esforço volta em aprendizado e confiança.\n\nOlhando pra trás, eu sempre agradeço por não ter parado.\n\nQual esforço seu mais valeu a pena?", "caderno", "h1"],
+["Gratidão pelo que já sei.\nCuriosidade pelo que\n*ainda vou aprender*.", "Como manter a vontade de aprender?\n\nValorizando o que a gente já conquistou e mantendo a curiosidade pelo que vem. Gratidão e curiosidade andam juntas.\n\nÉ assim que eu tento encarar cada fase da carreira.\n\nO que você ainda quer aprender?", "caderno", "h3"],
+["Seja a pessoa que você\n*gostaria de encontrar*\nno trabalho.", "Como ser um bom colega de trabalho?\n\nSendo quem você gostaria de encontrar: alguém gentil, disponível, que ajuda e cumpre o combinado.\n\nUm ambiente bom começa com cada um de nós.\n\nComo é o colega de trabalho ideal pra você?", "caderno", "h2"],
+["Meu plano é simples:\naprender, praticar,\n*repetir*.", "Qual o melhor jeito de desenvolver uma habilidade nova?\n\nAprender, praticar e repetir. Não tem segredo: é a repetição que transforma conhecimento em habilidade.\n\nÉ o plano que eu sigo pra tudo que quero dominar.\n\nQual habilidade você tá praticando agora?", "caderno", "h5"],
+["O segredo?\n*Não desistir* nos dias comuns.", "Qual o segredo da constância?\n\nAparecer nos dias comuns. Não é o dia especial que muda a carreira, é a dedicação nos dias normais, sem plateia.\n\nÉ nesses dias que eu mais cresço.\n\nComo você se mantém firme nos dias comuns?", "caderno", "h4"],
+["Escrevi pra não esquecer:\neu sou capaz de\n*aprender qualquer coisa*.", "Dá pra aprender qualquer coisa?\n\nCom dedicação, curiosidade e paciência, dá pra aprender muito mais do que a gente imagina. A capacidade de aprender também se treina.\n\nEscrevi isso pra lembrar nos dias de dúvida.\n\nQual foi a coisa mais difícil que você já aprendeu?", "caderno", "h6"],
+["Bom atendimento é aquele\nque a pessoa *lembra com carinho*.", "O que é um bom atendimento?\n\nÉ aquele que deixa uma boa lembrança. Mais do que resolver, é fazer a pessoa se sentir ouvida, respeitada e bem cuidada.\n\nÉ isso que eu busco em cada atendimento.\n\nQual atendimento você lembra com carinho?", "caderno", "h8"],
+["Às vezes o que falta\né só *começar*.", "Como vencer a procrastinação?\n\nComeçando, mesmo que pequeno. Muitas vezes a parte mais difícil é dar o primeiro passo, depois o resto flui.\n\nTodo projeto que me orgulha começou com um passo simples.\n\nO que você vai começar hoje?", "caderno", "h7"],
+["Paciência com o processo.\nOrgulho do *caminho*.", "Como ter paciência com o próprio crescimento?\n\nLembrando que todo caminho tem etapas, e que cada uma ensina alguma coisa. Paciência não é parar, é confiar enquanto se faz.\n\nTenho muito orgulho do caminho que tô construindo.\n\nDo que você se orgulha no seu caminho?", "caderno", "h1"],
+["Hoje foi dia de *aprender*.\nAmanhã é dia de *aplicar*.", "Como transformar aprendizado em resultado?\n\nColocando em prática o quanto antes. Conhecimento que não vira ação se perde.\n\nAprendi hoje, aplico amanhã. É assim que eu fixo o que aprendo.\n\nO que você aprendeu essa semana e vai colocar em prática?", "caderno", "h3"],
+["Quem ensina com paciência\n*aprende em dobro*.", "Ensinar ajuda a aprender?\n\nAjuda demais. Quando a gente explica algo com paciência, entende melhor o assunto e ainda fortalece a equipe.\n\nSempre que posso, compartilho o que sei.\n\nO que você já ensinou pra alguém recentemente?", "caderno", "h2"],
+["Recado do dia:\nvocê está *mais perto*\ndo que imagina.", "Como manter a motivação no meio do caminho?\n\nLembrando de olhar o quanto você já andou. Muitas vezes a gente está mais perto do que imagina, só não percebe.\n\nDeixo esse recado pra quem precisar ler hoje.\n\nO que te motiva a seguir em frente?", "caderno", "h5"]
+],
+citacoes:[
+["Seja tão bom que não possam *te ignorar*.", "Como ser reconhecido no trabalho?\n\nPra mim, a resposta mais certeira é do Steve Martin: sendo tão bom que ninguém consegue ignorar. Reconhecimento vem da soma de entregas bem feitas, todos os dias, e não de um momento isolado.\n\nEu acredito muito nisso: capricho nos detalhes, retorno no prazo e cuidado com as pessoas falam mais alto do que qualquer apresentação.\n\nO que você acha que mais faz alguém ser lembrado no trabalho?", "impacto", "p5", "Steve Martin"],
+["A excelência não é um ato,\nmas um *hábito*.", "O que é excelência no trabalho?\n\nExcelência não é um dia brilhante, é um hábito. O filósofo Will Durant resumiu assim uma ideia de Aristóteles: a gente é o que faz repetidamente.\n\nQuando eu penso na minha carreira, vejo que foram as pequenas coisas repetidas todo dia que mais me fizeram crescer.\n\nQual hábito tem feito diferença na sua rotina?", "marcador", "p5", "Will Durant"],
+["Ninguém ignora tudo.\nNinguém sabe tudo. (…)\nPor isso *aprendemos sempre*.", "Por que nunca devemos parar de aprender?\n\nPorque ninguém sabe tudo e ninguém ignora tudo, como dizia Paulo Freire. Todo mundo tem algo pra ensinar e algo pra aprender, do estagiário a quem tem anos de experiência.\n\nNo meu dia a dia eu vejo isso o tempo todo, e é uma das coisas que eu mais gosto no trabalho em equipe.\n\nO que você aprendeu com alguém essa semana?", "muro", "p5", "Paulo Freire"],
+["A educação é a arma mais poderosa que você pode usar para *mudar o mundo*.", "Vale a pena investir em educação e certificações?\n\nVale muito. Nelson Mandela dizia que a educação é a ferramenta mais poderosa pra mudar o mundo, e eu acrescento: começa mudando a nossa própria história.\n\nCada curso e cada certificação que fiz abriu uma porta nova pra mim. Conhecimento é aquele investimento que ninguém tira da gente.\n\nO que você tá estudando agora?", "postit", "p7", "Nelson Mandela"],
+["Não sobrevive o mais forte,\nmas quem melhor *se adapta*.", "Por que a adaptabilidade é tão valorizada no mercado de trabalho?\n\nPorque tudo muda rápido: processos, tecnologia, o jeito de atender. Quem se adapta bem continua crescendo. Curiosidade: essa frase vive circulando com o nome do Darwin, mas a ideia é do professor Leon C. Megginson.\n\nEm vez de travar com a mudança, eu tento enxergar o que dá pra aprender com ela.\n\nComo você lida com mudanças no trabalho?", "tweet", "p5", "Leon C. Megginson"],
+["Para manter o equilíbrio,\né preciso se manter *em movimento*.", "Como manter o equilíbrio na carreira?\n\nSeguindo em movimento. Einstein escreveu numa carta pro filho que a vida é como andar de bicicleta, e eu acho que serve direitinho pra vida profissional.\n\nQuando a gente para de aprender, perde o equilíbrio. Seguir evoluindo, mesmo que devagar, é o que mantém a gente firme.\n\nO que te mantém em movimento?", "impacto", "p5", "Albert Einstein"],
+["A única maneira de fazer um ótimo trabalho é *amar o que você faz*.", "Como fazer um trabalho excelente?\n\nSteve Jobs dizia que o único jeito é amar o que você faz. Quando a gente gosta do trabalho, o cuidado aparece em cada detalhe.\n\nEu sinto isso quando consigo resolver a necessidade de alguém e vejo a pessoa saindo satisfeita. É o que me move.\n\nO que você mais gosta no seu trabalho?", "marcador", "p5", "Steve Jobs"],
+["Gentileza gera *gentileza*.", "Gentileza faz diferença no ambiente de trabalho?\n\nFaz toda a diferença. Quem é do Rio conhece a frase do Profeta Gentileza pintada nos viadutos: gentileza gera gentileza. Tratar bem, ouvir com respeito e ter paciência sempre volta.\n\nNo atendimento, na equipe e na vida, é o que torna qualquer dia mais leve.\n\nQual gentileza marcou o seu dia?", "muro", "p5", "Profeta Gentileza"],
+["Nenhum vento é favorável para quem não sabe *aonde vai*.", "Por que ter clareza sobre os seus objetivos de carreira?\n\nPorque, como escreveu Sêneca, nenhum vento ajuda quem não sabe pra onde vai. Quando a gente tem direção, fica mais fácil reconhecer e aproveitar as oportunidades.\n\nNão precisa ter tudo planejado, mas saber o próximo passo já ajuda muito.\n\nVocê sabe pra onde quer levar a sua carreira?", "postit", "p15", "Sêneca"],
+["Disciplina é *liberdade*.", "Disciplina deixa a rotina mais pesada?\n\nPra mim é o contrário. O autor Jocko Willink resume bem: disciplina é liberdade. Quanto mais organizada é a minha rotina, mais leve fica o meu dia.\n\nDisciplina me dá tempo, tranquilidade e espaço pra crescer.\n\nVocê concorda?", "impacto", "p5", "Jocko Willink"],
+["Faça o teu melhor,\nna condição *que você tem*.", "Como dar o seu melhor mesmo sem as condições ideais?\n\nMario Sergio Cortella fala sobre fazer o melhor com o que a gente tem hoje, enquanto não tem condições melhores. Esperar o cenário perfeito só atrasa o crescimento.\n\nÉ assim que eu procuro trabalhar: bem feito com o que está ao meu alcance, e melhorando sempre.\n\nComo você faz o seu melhor no dia a dia?", "tweet", "p5", "Mario Sergio Cortella"],
+["Tudo vale a pena se a alma *não é pequena*.", "Como encontrar propósito no trabalho?\n\nFernando Pessoa escreveu em Mar Português que tudo vale a pena se a alma não é pequena. Pra mim, propósito aparece quando a gente coloca sentido no que faz.\n\nAté os dias mais cansativos ficam mais leves quando eu lembro por que escolhi esse caminho.\n\nO que faz o seu trabalho valer a pena?", "marcador", "p5", "Fernando Pessoa"],
+["A mente que se abre a uma nova ideia jamais voltará ao seu *tamanho original*.", "Por que aprender coisas novas muda a forma como trabalhamos?\n\nPorque uma mente que se abre a uma nova ideia não volta ao tamanho original. A frase é do escritor Oliver Wendell Holmes, apesar de muita gente atribuir ao Einstein.\n\nCada aprendizado novo muda o jeito como eu enxergo o meu trabalho e as pessoas que eu atendo.\n\nQual ideia nova mudou a sua forma de pensar?", "impacto", "p5", "Oliver Wendell Holmes"],
+["O talento vence jogos, mas o trabalho em equipe e a inteligência *vencem campeonatos*.", "Qual a importância do trabalho em equipe?\n\nMichael Jordan dizia que o talento vence jogos, mas o trabalho em equipe e a inteligência vencem campeonatos. Ninguém chega longe sozinho.\n\nNo meu dia a dia, quando a equipe se ajuda, tudo flui melhor e todo mundo cresce junto.\n\nQuem faz parte do seu time?", "muro", "p5", "Michael Jordan"],
+["Feliz aquele que transfere o que sabe e aprende *o que ensina*.", "Ensinar também é uma forma de aprender?\n\nCom certeza. Cora Coralina dizia: feliz aquele que transfere o que sabe e aprende o que ensina.\n\nToda vez que eu explico algo pra alguém, entendo melhor o assunto. Uma coisa puxa a outra.\n\nO que você já ensinou e acabou aprendendo junto?", "postit", "p6", "Cora Coralina"]
+],
+atitude:[
+["Quem aprende rápido se adapta *a qualquer lugar*.", "Como aprender rápido em um novo trabalho?\n\nAprender rápido não é saber tudo. É ter curiosidade, perguntar sem vergonha e colocar em prática o quanto antes.\n\nFoi isso que me ajudou a me adaptar em cada fase da minha carreira. E quem aprende rápido se adapta a qualquer lugar.\n\nComo você aprende algo novo?", "marcador", "p5"],
+["Constância é fazer bem feito *até quando ninguém está olhando*.", "O que é constância no trabalho?\n\nConstância é manter o padrão de qualidade todos os dias, inclusive nos detalhes que ninguém vê. É isso que constrói confiança com clientes, colegas e liderança.\n\nPra mim, é fazer bem feito mesmo quando ninguém está olhando.\n\nVocê concorda?", "impacto", "p5"],
+["Ser referência é ser lembrado pelo *jeito que você trabalha*.", "Como se tornar referência na sua área?\n\nSendo lembrado pelo jeito que você trabalha. Cargo muda, empresa muda, cenário muda, mas a forma como você entrega, trata as pessoas e cumpre o combinado vai com você.\n\nÉ assim que eu quero ser lembrada.\n\nE você, pelo que quer ser lembrado?", "tweet", "p5"],
+["Disciplina hoje.\n*Evolução* amanhã.", "Como criar disciplina no dia a dia?\n\nComeçando pequeno. Disciplina não nasce pronta: ela vem de compromissos simples cumpridos todos os dias, até virarem hábito.\n\nOs pequenos passos de hoje viram a evolução de amanhã. Nem sempre é fácil, mas sempre vale a pena.\n\nQual disciplina você tá construindo?", "muro", "p5"],
+["Mudou o cenário?\nEu *aprendo de novo*.", "Como lidar com mudanças no trabalho?\n\nEncarando a mudança como uma oportunidade de aprender. Quando o cenário muda, quem aprende de novo sai na frente.\n\nToda vez que eu fiz isso, em vez de travar, eu cresci.\n\nComo você se adapta quando as coisas mudam?", "postit", "p7"],
+["Pergunta não é fraqueza. É o *começo do aprendizado*.", "Fazer perguntas no trabalho é sinal de fraqueza?\n\nNão. Perguntar mostra interesse, vontade de fazer certo e evita retrabalho. Pergunta é o começo do aprendizado.\n\nJá tive vergonha de perguntar. Hoje eu sei que foi uma das coisas que mais me ajudaram a crescer.\n\nVocê tem o hábito de perguntar?", "marcador", "p5"],
+["Faço o simples\ncom *excelência*.", "O que faz um bom profissional se destacar?\n\nNa maioria das vezes, é o básico bem feito: atender com atenção, responder no prazo, deixar tudo organizado.\n\nParece simples, e é. Mas fazer o simples com excelência, todo dia, é o que faz a diferença de verdade.\n\nQual é o seu básico bem feito?", "impacto", "p5"],
+["Adaptar-se também é uma *habilidade*.", "Adaptabilidade pode ser desenvolvida?\n\nPode, sim. Como toda habilidade, dá pra treinar: cada mudança que aparece é uma chance de praticar.\n\nQuanto mais eu pratico, mais leve fica encarar o novo.\n\nQual habilidade você tá desenvolvendo agora?", "tweet", "p5"],
+["Um pouco melhor\ndo que *ontem*.", "Como evoluir profissionalmente todos os dias?\n\nNão precisa ser perfeito, precisa ser um pouco melhor do que ontem. Pequenas melhorias diárias, somadas, viram uma grande evolução.\n\nQuando eu olho pra trás e vejo o quanto já mudei, dá um orgulho danado.\n\nO que você melhorou essa semana?", "muro", "p5"],
+["Aprender com quem sabe mais é *inteligência*.", "Por que ter referências e mentores acelera a carreira?\n\nPorque aprender com quem sabe mais encurta caminhos. Observar, perguntar e ouvir quem tem experiência é inteligência, não fraqueza.\n\nEu tenho gente muito boa como referência, e isso faz toda a diferença no meu crescimento.\n\nQuem é uma referência pra você?", "postit", "p15"]
+],
+eu:[
+["por trás de cada número,\ntem uma *pessoa*.", "O que faz um bom atendimento no mercado financeiro?\n\nOlhar pra pessoa antes de olhar pro número. Cada atendimento envolve planos, sonhos e decisões importantes.\n\nPor isso eu gosto de entender a história do cliente, ouvir com calma e explicar tudo direitinho.\n\nPra você, o que faz um atendimento ser inesquecível?", "foto", "eu3"],
+["confiança não se pede.\nse *constrói*.", "Como construir confiança com o cliente?\n\nConfiança não se pede, se constrói, um atendimento de cada vez. Cumprindo o combinado, explicando com clareza e dando retorno, mesmo quando a notícia não é a esperada.\n\nÉ um trabalho diário, e é o que sustenta qualquer relacionamento.\n\nO que te faz confiar em um profissional?", "lado", "eu1"],
+["mercado financeiro\ntambém é sobre *gente*.", "O mercado financeiro é só sobre números?\n\nNão. Produto e número importam, mas o que o cliente lembra é como foi tratado. É isso que faz a pessoa voltar e indicar.\n\nPra mim, trabalhar com pessoas é a parte mais bonita da minha profissão.\n\nVocê concorda?", "foto", "eu2"],
+["ouvir bem é metade\nda *solução*.", "Por que saber ouvir é essencial no atendimento?\n\nPorque muitas vezes a pessoa chega com uma dúvida e, ouvindo com calma, a gente descobre que a necessidade é outra. Ouvir bem é metade da solução.\n\nEscutar de verdade é uma das coisas que mais aprendi no meu trabalho.\n\nVocê se considera uma pessoa que escuta bem?", "revista", "eu1"],
+["cada cliente me ensina\nalguma coisa *nova*.", "O que o atendimento ao cliente ensina?\n\nEnsina paciência, comunicação, empatia e muito sobre a vida. Cada pessoa traz uma realidade diferente.\n\nAtender gente é uma escola todo dia, e eu sou muito grata por isso.\n\nQual foi a maior lição que alguém já te ensinou no trabalho?", "lado", "eu3"],
+["relação bem cuidada\né o melhor *resultado*.", "Qual a importância do relacionamento com o cliente?\n\nRelação bem cuidada é o melhor resultado que um profissional pode construir. Quando o cliente sente que pode contar com você, tudo flui.\n\nEu procuro atender com atenção, explicar com clareza e acompanhar de perto.\n\nO que você mais valoriza num bom atendimento?", "foto", "eu1"],
+["aprendo todo dia:\ncom números, com pessoas\ne com os meus *erros*.", "Errar faz parte do crescimento profissional?\n\nFaz, sim. Ninguém chega pronto. A gente aprende com números, com pessoas e com os próprios erros, que muitas vezes ensinam mais que os acertos.\n\nCada semana traz uma situação nova, e é isso que me faz crescer.\n\nO que você aprendeu essa semana?", "lado", "eu2"],
+["negócio bom é aquele em que\nos dois lados *saem bem*.", "O que é uma boa negociação?\n\nÉ aquela em que os dois lados saem bem. Quando o cliente fica satisfeito e a relação continua, a negociação deu certo de verdade.\n\nÉ assim que se constrói parceria que dura.\n\nVocê pensa assim também?", "revista", "eu3"],
+["escolhi crescer aqui.\ne todo dia escolho *de novo*.", "Como manter a motivação para crescer na carreira?\n\nEscolhendo crescer todos os dias. Carreira é feita de escolhas repetidas: estudar mais um pouco, atender melhor, aprender com quem está do lado.\n\nTodo dia eu escolho de novo continuar evoluindo.\n\nO que te motiva a continuar?", "foto", "eu2"]
+],
+organico:[
+["ainda tô aprendendo.\ne tá tudo *bem*.", "Tudo bem não saber tudo no trabalho?\n\nTudo bem, sim. Aprender em público também é crescer, e ninguém tem todas as respostas.\n\nPor muito tempo eu achei que precisava saber tudo antes de me posicionar. Hoje eu sei que o importante é continuar aprendendo.\n\nO que você tá aprendendo agora?", "foto", "p2"],
+["hoje eu escolhi fazer o simples *bem feito*.", "Como ter um dia produtivo de verdade?\n\nFazendo o simples bem feito. Nem todo dia dá pra fazer algo grandioso, mas dá pra fazer o básico com capricho.\n\nE isso, somado, muda muita coisa.\n\nQual foi o simples bem feito do seu dia?", "nota", "p14"],
+["não foi rápido.\nmas foi *meu*.", "Crescimento lento ainda é crescimento?\n\nÉ, sim. Teve etapa que demorou mais do que eu queria, teve caminho mais longo. Mas cada parte tem a minha cara e o meu esforço.\n\nConquista construída com calma ninguém tira.\n\nO que você construiu devagar e hoje tem orgulho?", "escrito", "p6"],
+["devagar também *chega*.", "E quando parece que você está atrasado na carreira?\n\nLembra que cada um tem a sua estrada e o seu tempo. Comparação só tira o foco do que realmente importa.\n\nDevagar também chega. O importante é seguir aprendendo e evoluindo.\n\nO que você conquistou passo a passo?", "foto", "p9"],
+["tem dia que a vitória é\n*não desistir*.", "Como manter o foco nos dias difíceis?\n\nLembrando que cada dia de dedicação soma, mesmo os mais puxados. Tem dia que a vitória é não desistir, e isso já é muito.\n\nSeguir firme também é uma conquista.\n\nO que te ajuda nos dias mais difíceis?", "revista", "p3"],
+["a gente cresce no que *ninguém tá vendo*.", "Onde acontece o crescimento profissional de verdade?\n\nNos bastidores. Estudo, treino, conversa difícil, recomeço: quase nada disso aparece no feed, mas é ali que a mudança acontece.\n\nA gente cresce no que ninguém tá vendo.\n\nQual parte do seu processo ninguém vê?", "foto", "p17"],
+["mais calma,\nmais *presença*.", "Fazer uma coisa de cada vez é mais produtivo?\n\nPra mim tem sido. Fazer uma coisa de cada vez, com atenção de verdade, me deixa mais leve e mais produtiva.\n\nÀs vezes menos é mais mesmo.\n\nO que te ajuda a manter o foco?", "foto", "p1"],
+["eu não sei tudo.\nmas sei por onde *começar*.", "Como começar algo novo sem ter todas as respostas?\n\nDando o primeiro passo mesmo assim. A clareza vem com o movimento: primeiro a gente começa, depois ajusta.\n\nEu não sei tudo, mas sei por onde começar.\n\nQual primeiro passo você vem adiando?", "nota", "p13"],
+["um café, uma prioridade,\num passo de *cada vez*.", "Como começar bem a semana de trabalho?\n\nCom uma lista curta e uma prioridade bem definida. Isso funciona muito melhor do que tentar abraçar tudo de uma vez.\n\nA minha segunda ideal: café, lista e um passo de cada vez.\n\nComo você começa a sua semana?", "foto", "p10"],
+["o que é seu tá sendo construído.\ncom *calma*.", "Por que resultados importantes levam tempo?\n\nPorque coisa boa se constrói aos poucos. Tem conquista que não aparece de um dia pro outro, mas está tomando forma um pouquinho a cada semana.\n\nEu confio no processo.\n\nO que você tá construindo agora?", "escrito", "p5"],
+["fiz com medo *mesmo*.", "Como agir mesmo com medo?\n\nIndo com o medo do lado. Se eu fosse esperar ele passar, ainda estaria no mesmo lugar.\n\nFiz com medo mesmo, e deu certo. Coragem não é não sentir medo, é seguir apesar dele.\n\nQual foi a última coisa que você fez com medo?", "foto", "p8"],
+["descansar também faz parte do *trabalho*.", "Descansar faz parte da produtividade?\n\nFaz, sim. Pausa não é preguiça: é o que permite voltar com a cabeça boa, mais disposição e ideias melhores.\n\nDescansar também é cuidar do trabalho.\n\nVocê tem respeitado o seu descanso?", "revista", "p16"],
+["nem todo progresso é *visível*.", "Como perceber o próprio progresso?\n\nOlhando pra trás de vez em quando. Nem todo progresso é visível no dia a dia, mas ele aparece quando a gente compara com quem a gente era.\n\nIsso acontece comigo direto, e sempre me surpreende.\n\nO que mudou em você esse ano?", "foto", "p4"],
+["começar de novo não é voltar pro *zero*.", "Recomeçar é voltar à estaca zero?\n\nNão. Quem recomeça leva junto tudo o que já aprendeu. A experiência nunca se perde.\n\nRecomeçar com bagagem é bem diferente de começar do nada.\n\nVocê já recomeçou alguma coisa?", "nota", "p11"],
+["o básico, todo dia,\nmuda *tudo*.", "Quais hábitos simples fazem diferença na carreira?\n\nResponder com atenção, entregar no prazo e aprender um pouquinho por dia. Parece pouco, mas o básico, todo dia, muda tudo.\n\nÉ isso que constrói confiança e carreira.\n\nQual hábito simples mais te ajuda no trabalho?", "foto", "p7"],
+["constância vale mais que *intensidade*.", "O que vale mais: constância ou intensidade?\n\nPra mim, constância. Fazer um pouco todo dia se sustenta e leva mais longe do que fazer muito de vez em quando.\n\nÉ o ritmo que funciona no longo prazo, sabe?\n\nVocê é mais de constância ou de arrancada?", "nota", "p15"]
+],
+motivacao:[
+["Ninguém vê os bastidores. Mas é lá que *tudo* acontece.", "O que está por trás do sucesso profissional?\n\nOs bastidores. O resultado que aparece é só a pontinha: o que sustenta é estudo, treino, dedicação e muito recomeço.\n\nNinguém vê, mas é lá que tudo acontece.\n\nQual bastidor seu ninguém conhece?"],
+["Começa com o que você tem. O resto a gente *aprende* no caminho.", "Precisa estar pronto para começar?\n\nNão. Esperar o cenário perfeito é o jeito mais elegante de não sair do lugar. Começa com o que você tem, o resto a gente aprende no caminho.\n\nEu prefiro começar pequeno e ir ajustando.\n\nO que você tá adiando esperando estar pronto?"],
+["Disciplina é fazer mesmo quando a vontade *não aparece*.", "Como manter a disciplina sem motivação?\n\nCriando hábitos. Motivação vem e vai, mas o hábito segura a onda nos dias em que a vontade tira folga.\n\nDisciplina é fazer mesmo quando a vontade não aparece.\n\nQual hábito tem te ajudado ultimamente?"],
+["Seu ritmo não precisa ser o de ninguém. Só precisa ser *seu*.", "Como parar de se comparar com os outros?\n\nLembrando que cada um tem o seu ritmo. Tem gente correndo, tem gente caminhando, e tudo bem.\n\nO importante é não parar e respeitar o próprio tempo.\n\nVocê já se pegou tentando seguir o ritmo dos outros?"],
+["Dia ruim não é vida ruim. Respira e *recomeça*.", "Como lidar com um dia ruim no trabalho?\n\nLembrando que dia ruim não é vida ruim. Respira, descansa e recomeça amanhã.\n\nTem dia que nada encaixa, e tudo bem. A página vira e a gente continua.\n\nO que te ajuda a virar a chave depois de um dia difícil?"],
+["Quem planta constância colhe *resultado*.", "Como ter resultados consistentes na carreira?\n\nPlantando constância. Não é o dia mais produtivo que muda a carreira, é a soma de dias comuns bem feitos, um atrás do outro.\n\nQuem planta constância colhe resultado.\n\nO que você tem plantado esse ano?"],
+["Ninguém começa pronto. A gente fica pronto *fazendo*.", "Como ganhar confiança profissional?\n\nFazendo. A segurança chega depois da primeira tentativa, não antes. Ninguém começa pronto, a gente fica pronto no caminho.\n\nComigo sempre foi assim: coragem primeiro, confiança depois.\n\nQual foi a última coisa que você fez com medo e deu certo?"],
+["O medo vai junto. Só não deixa ele *dirigir*.", "Como não deixar o medo atrapalhar a carreira?\n\nAceitando que ele vai junto, mas sem deixar ele dirigir. Sentir medo é normal, o problema é deixar ele decidir por você.\n\nPode ir no banco do carona, mas o volante é seu.\n\nQue decisão você tomaria hoje sem medo?"],
+["Pequenos passos todo dia ainda são *passos*.", "Pequenos passos fazem diferença?\n\nFazem muita. Um capítulo, uma conversa, uma tarefa. Parece pouco, mas no fim do mês vira muita coisa.\n\nPequenos passos todo dia ainda são passos.\n\nQual foi o seu pequeno passo de hoje?"],
+["Cansou? Descansa. Desistir não está no *plano*.", "Qual a diferença entre descansar e desistir?\n\nDescansar faz parte da estratégia, desistir não. Pausar é recarregar pra seguir com mais força.\n\nCansou? Descansa. E depois continua.\n\nComo você tem cuidado do seu descanso?"],
+["Acredita no processo, mesmo quando ele parece *lento*.", "Por que confiar no processo, mesmo quando ele parece lento?\n\nPorque tem fase que é de raiz, não de flor. Parece que nada acontece, mas tudo está sendo preparado.\n\nConfia. O tempo de colher chega.\n\nQue fase você tá vivendo agora?"],
+["A segunda-feira não é inimiga. É a chance de fazer *diferente*.", "Como começar a semana com mais energia?\n\nEscolhendo uma coisa só pra fazer melhor do que na semana passada. Uma só já faz diferença.\n\nA segunda-feira não é inimiga, é página em branco.\n\nQual é a sua prioridade dessa semana?"]
+],
+humor:[
+["Lista de tarefas riscada até o fim: a melhor *sensação* da semana.", "Organização ajuda a ter mais tranquilidade no trabalho?\n\nAjuda demais. Fechar o dia com a lista toda riscada deixa a cabeça leve e o trabalho fluindo.\n\nOrganização é o meu jeito de cuidar do trabalho e de mim.\n\nVocê é do time da lista no papel ou no celular?"],
+["Quando a planilha fecha de primeira, eu comemoro *em silêncio*.", "Por que celebrar pequenas vitórias no trabalho?\n\nPorque elas mostram que o cuidado com os detalhes vale a pena. E dão aquele gás pra seguir.\n\nPode ser só um sorrisinho na frente da tela, mas conta.\n\nQual foi a sua pequena vitória de hoje?"],
+["Aprendi algo novo no trabalho e já quero ensinar pra *todo mundo*.", "Compartilhar conhecimento ajuda a crescer?\n\nAjuda muito. Ensinar é um jeito de aprender de novo, e ainda fortalece a equipe.\n\nConfesso: aprendeu, já quero compartilhar.\n\nO que você aprendeu recentemente e achou incrível?"],
+["Segunda-feira chegou.\nCafé na mão e *disposição* de sobra.", "Como se preparar para uma semana produtiva?\n\nSabendo qual é a prioridade número um logo cedo. Com isso claro, o resto vai se encaixando.\n\nSemana nova, energia renovada e disposição de sobra.\n\nComo você se prepara pra semana?"],
+["Agenda organizada,\nmente *tranquila*.", "Planejar o dia melhora o desempenho?\n\nMelhora muito. Separar uns minutinhos pra organizar o dia muda completamente o meu rendimento.\n\nAgenda organizada, mente tranquila.\n\nVocê planeja o dia de manhã ou na noite anterior?"],
+["Quando o cliente sai satisfeito, o meu dia já *valeu*.", "O que traz satisfação no atendimento ao cliente?\n\nResolver a necessidade de alguém com atenção e clareza e ver a pessoa saindo satisfeita. Não tem preço.\n\nÉ uma das partes que eu mais gosto do meu trabalho.\n\nO que mais te dá satisfação na sua rotina?"],
+["Eu e o meu bloquinho de anotações: *dupla imbatível*.", "Anotar ajuda a ser mais produtivo?\n\nAjuda, e muito. Anotar evita esquecimentos, organiza as ideias e garante retorno no tempo certo.\n\nPode ter o app que for, o meu bloquinho não larga de mim.\n\nVocê também não vive sem as suas anotações?"],
+["Feedback recebido:\nanotado, agradecido e *aplicado*.", "Como receber feedback de forma positiva?\n\nOuvindo com calma, refletindo e colocando em prática. Cada feedback é uma chance de melhorar.\n\nÀs vezes é exatamente o empurrãozinho que faltava.\n\nComo você costuma lidar com feedback?"],
+["Sexta-feira com a sensação de *dever cumprido*.", "Como terminar a semana com sensação de dever cumprido?\n\nFazendo cada dia valer, com entregas bem feitas e aprendizado na bagagem.\n\nAgora é descansar pra voltar com tudo na segunda.\n\nQual foi a melhor parte da sua semana?"],
+["Trabalho em equipe: quando um ajuda, *todo mundo* chega mais longe.", "Por que o trabalho em equipe é tão importante?\n\nPorque ninguém cresce sozinho. Quando um ajuda, todo mundo chega mais longe, no resultado e no dia a dia.\n\nSou muito grata pelas pessoas que caminham comigo.\n\nQuem te ajudou a crescer esse ano?"],
+["Meu passatempo favorito: transformar dúvida em *aprendizado*.", "Como transformar dúvidas em aprendizado?\n\nIndo atrás da resposta. Toda pergunta que eu não sei responder vira uma pesquisa, uma conversa ou um curso novo.\n\nÉ o meu passatempo favorito, confesso.\n\nQual foi a última coisa que você foi atrás de aprender?"],
+["Café quentinho, prioridades claras e *bora* fazer acontecer.", "Qual a melhor forma de começar o dia de trabalho?\n\nCom uma rotina simples: prioridades claras e disposição pra entregar o melhor. Um café quentinho também ajuda, né?\n\nÉ assim que eu gosto de começar.\n\nQual é o seu ritual pra começar bem?"]
+],
+crescimento:[
+["Quem para de aprender começa a *ficar para trás*.", "Por que aprender sempre é essencial na carreira?\n\nPorque o mercado muda muito rápido, e curiosidade virou habilidade profissional. Quem para de aprender começa a ficar pra trás.\n\nAprender sempre é o que mantém a gente relevante.\n\nO que você aprendeu de novo esse mês?"],
+["Pede feedback. Dói um pouco e faz você *crescer* muito.", "Por que pedir feedback no trabalho?\n\nPorque feedback mostra o que a gente não consegue enxergar sozinho. Pode doer um pouquinho na hora, mas faz crescer demais.\n\nÉ um dos atalhos mais valiosos da carreira.\n\nQual feedback mais mudou a sua carreira?"],
+["Seu networking é feito de gente que lembra *como você trata* os outros.", "Como construir um bom networking?\n\nTratando bem as pessoas. Networking não é número de contatos, é a impressão que a gente deixa em cada conversa e em cada atendimento.\n\nAs pessoas lembram de como você as tratou.\n\nQuem marcou a sua trajetória pelo jeito de tratar as pessoas?"],
+["Crescer também é escolher bem as *prioridades*.", "Como definir prioridades na carreira?\n\nEntendendo o que é mais importante agora. Quando a prioridade está clara, a entrega fica melhor e com mais qualidade.\n\nEscolher bem também é uma forma de crescer.\n\nQual é a sua prioridade profissional pra 2027?"],
+["Conhecimento guardado não rende. *Compartilha.*", "Por que compartilhar conhecimento no trabalho?\n\nPorque conhecimento guardado não rende. Ensinar é o jeito mais rápido de aprender de novo, e ainda ajuda quem está chegando.\n\nTodo mundo ganha.\n\nO que você poderia ensinar hoje?"],
+["O cargo muda. O que te sustenta é a sua *reputação*.", "O que constrói uma boa reputação profissional?\n\nO jeito que você trabalha, trata as pessoas e cumpre o combinado. O cargo muda, mas a reputação vai com você pra qualquer lugar.\n\nÉ o patrimônio mais valioso de um profissional.\n\nPelo que você quer ser lembrado?"],
+["Errar rápido, ajustar rápido, *evoluir* rápido.", "Como aprender com os erros no trabalho?\n\nEncarando o erro como informação, não como fracasso. O importante é entender, ajustar rápido e seguir em frente.\n\nErrar rápido, ajustar rápido, evoluir rápido.\n\nQual erro te ensinou mais?"],
+["Antes de pedir oportunidade, mostra *o que você já faz*.", "Como conquistar novas oportunidades profissionais?\n\nMostrando o que você já faz. Visibilidade também faz parte do trabalho: compartilhar suas entregas com humildade e verdade ajuda as pessoas a lembrarem de você.\n\nOportunidade costuma chegar pra quem é lembrado.\n\nO que você fez esse ano que merece ser mostrado?"],
+["Comparação tira o foco. Referência *dá direção*.", "Comparação ajuda ou atrapalha a carreira?\n\nDepende de como a gente olha. Comparação tira o foco, mas referência dá direção.\n\nEu escolho me inspirar em quem está à frente.\n\nQuem é a sua referência profissional?"],
+["Um curso novo por mês e o conhecimento *só cresce*.", "Quanto tempo dedicar ao aprendizado contínuo?\n\nUm pouco todo mês já faz diferença. Um curso novo por mês, uma leitura, uma conversa com quem sabe mais.\n\nNão precisa ser tudo de uma vez: o conhecimento vai se somando.\n\nQual curso tá na sua lista?"],
+["Liderar é fazer o outro *crescer junto*.", "O que é ser uma boa liderança?\n\nÉ fazer as pessoas crescerem junto. Liderança não é cargo, é o quanto quem está perto de você evolui.\n\nE isso qualquer um pode praticar, todos os dias.\n\nQuem foi a melhor liderança que você já teve?"],
+["Ano que vem você vai agradecer o que começou *hoje*.", "Quando é a hora certa de começar?\n\nHoje. Não precisa esperar janeiro nem segunda-feira. O você do futuro vai agradecer o que começou agora.\n\nO melhor dia pra dar o primeiro passo é sempre o de hoje.\n\nO que você vai começar ainda esse ano?"]
+],
+datas:[
+["Mais *propósito*, saúde\ne boas conquistas.\nFeliz Natal.", "Qual o verdadeiro sentido do Natal?\n\nPra mim, é gratidão, paz e gente querida por perto. É o momento de desacelerar e celebrar quem caminhou com a gente.\n\nObrigada por cada conversa, troca e aprendizado por aqui esse ano. Que o Natal de vocês seja cheio de paz e saúde.\n\nFeliz Natal!"],
+["2027 chegou. Página em branco e caneta na *mão*.", "Como começar o ano novo com o pé direito?\n\nCom clareza e leveza. Ano novo é página em branco: um ótimo momento pra escolher o que levar e o que deixar.\n\nQue 2027 seja leve, cheio de aprendizado e de boas conquistas pra todo mundo.\n\nQual é a sua palavra pra 2027?"],
+["Dezembro chegou.\nQue seja um mês de *fechar ciclos* com gratidão.", "Como aproveitar o mês de dezembro?\n\nFechando ciclos com gratidão. Dezembro é o mês de olhar com carinho pra tudo que foi construído e terminar o ano com leveza.\n\nÉ hora de agradecer, organizar e recarregar.\n\nO que você quer viver nesse dezembro?", "foto", "p4"],
+["Dezembro não é só sobre terminar.\nÉ sobre *reconhecer o caminho*.", "Como fazer uma boa reflexão de fim de ano?\n\nReconhecendo o caminho, e não só o resultado. Cada passo, cada aprendizado e cada desafio superado contam.\n\nAntes de pensar no próximo ano, eu gosto de olhar pra trás com carinho.\n\nQual conquista de 2026 você quer celebrar?", "impacto", "p5"],
+["Retrospectiva 2026:\naprendi, ajustei, recomecei e *cresci*.", "Como fazer uma retrospectiva do ano?\n\nOlhando pro que você aprendeu, ajustou e conquistou. Uma retrospectiva sincera mostra o quanto a gente cresceu, mesmo quando não parecia.\n\nFecho 2026 com orgulho do caminho.\n\nQual foi o seu maior aprendizado de 2026?", "marcador", "p5"],
+["Gratidão a cada pessoa que fez parte da minha *jornada* esse ano.", "Por que agradecer no fim do ano?\n\nPorque ninguém cresce sozinho. Colegas, clientes, amigos e família fazem parte de cada conquista.\n\nEu tive gente muito boa por perto esse ano. Obrigada, de coração.\n\nA quem você quer agradecer hoje?", "lado", "eu1"],
+["Para 2027:\nmais aprendizado, mais constância,\nmais *propósito*.", "Como planejar o próximo ano?\n\nCom poucos objetivos e bem claros. Aprender algo novo, cuidar da rotina e evoluir um pouquinho a cada dia já é um ótimo plano.\n\nSimples assim, e possível de cumprir.\n\nQuais são os seus planos pra 2027?", "postit", "p6"],
+["Que o Natal traga *paz*, descanso e gente querida por perto.", "Como aproveitar a véspera de Natal?\n\nDesacelerando e estando perto de quem a gente ama. É dia de pausa, carinho e gratidão.\n\nDesejo a todo mundo um Natal tranquilo e cheio de amor.\n\nComo você vai passar o Natal?", "escrito", "p5"],
+["Obrigada, 2026.\nVem, *2027*.", "Como encerrar o ano com gratidão?\n\nReconhecendo tudo que foi aprendido e olhando com esperança pro que vem. Gratidão fecha um ciclo e abre espaço pro próximo.\n\nObrigada, 2026. Que o próximo ciclo seja de muito crescimento pra todos nós.\n\nCom que palavra você quer começar 2027?", "tweet", "p5"],
+["Objetivo para o ano novo:\naprender algo novo *todo mês*.", "Qual o melhor objetivo de ano novo para a carreira?\n\nAprender algo novo todo mês. Um curso, um livro, uma boa conversa com quem sabe mais.\n\nPequenos aprendizados, somados, viram uma evolução enorme. Esse é o meu plano pra 2027.\n\nO que você quer aprender esse ano?", "foto", "p10"],
+["Bem-vindo,\n*dezembro*.", "Como aproveitar o último mês do ano?\n\nDezembro é um convite pra desacelerar, olhar pra trás com gratidão e pra frente com esperança. É o mês de fechar ciclos, celebrar o que deu certo e entender o que ficou de aprendizado.\n\nNão precisa dar conta de tudo. Precisa terminar o ano em paz com o caminho que percorreu.\n\nO que você quer levar de 2026 pro próximo ano?", "foto", "p19", null, "O último mês do ano é um convite pra olhar pra trás com gratidão e pra frente com esperança."]
+]};
+
+const STY={serie:['dica'],natureza:['natureza'],caderno:['caderno'],citacoes:['impacto'],atitude:['marcador'],eu:['foto'],organico:['foto'],motivacao:['creme','cafe','arco'],humor:['card','aspas','cafe'],crescimento:['faixa','cafe','creme','aspas'],datas:['cafe','arco']};
+const POSTS=[];
+const PREF={serie:'s',natureza:'n',caderno:'w',citacoes:'q',atitude:'a',eu:'e',organico:'o',motivacao:'m',humor:'h',crescimento:'c',datas:'d'};
+const DEF_PAL={serie:['marrom'],natureza:['marrom'],caderno:['marrom'],citacoes:['marrom','terracota','marrom','oceano','marrom','salvia','marrom'],atitude:['marrom','rose','marrom','grafite','terracota'],eu:['marrom','terracota','marrom','salvia'],organico:['marrom'],motivacao:['marrom','terracota','salvia','marrom','oceano','rose'],humor:['mostarda','marrom','rose','grafite'],
+  crescimento:['oceano','marrom','salvia','terracota','grafite','marrom'],datas:['marrom','terracota','marrom','terracota','marrom','salvia','marrom','rose','marrom','oceano']};
+const DEF_FO={serie:['classica'],natureza:['classica'],caderno:['classica'],citacoes:['classica'],atitude:['classica'],eu:['classica','editorial','moderna','classica','elegante'],organico:['classica','moderna','classica','editorial','elegante','classica','moderna','classica'],motivacao:['classica','forte','editorial','moderna'],
+  humor:['limpa','moderna','forte'],crescimento:['editorial','limpa','elegante','forte','classica'],datas:['elegante','classica']};
+Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
+  const k=POSTS.length;
+  POSTS.push({slides:r[6]||null,au:r[4]||'',sub:r[5]||'',id:PREF[cat]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(k*7)%FOTOS.length].k,n:i+1,
+    pal:DEF_PAL[cat][i%DEF_PAL[cat].length],fo:DEF_FO[cat][i%DEF_FO[cat].length]});
+}));
+const byId=Object.fromEntries(POSTS.map(p=>[p.id,p]));
+const fullCap=p=>p.cap+'\n\n'+CATS[p.cat].tags;
+
+/* ---------- configurações ---------- */
+const store={get(k,d){try{const v=localStorage.getItem('stl_'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('stl_'+k,v)}catch(e){}}};
+const cfg={nome:store.get('nome2','Stephany Guimarães'),cargo:store.get('cargo2','Gerente de Relacionamento · C-Pro R'),li:store.get('li','in/stephanyguimaraes')};
+let CUR_W=1080;
+let ver=0;
+
+/* ---------- desenho ---------- */
+function tokens(text){
+  const words=[];let cur=[],it=false,buf='';
+  const flush=()=>{if(buf){cur.push({s:buf,it});buf='';}};
+  const end=()=>{flush();if(cur.length){words.push(cur);cur=[];}};
+  for(const ch of text){
+    if(ch==='*'){flush();it=!it;}
+    else if(ch===' '){end();}
+    else if(ch==='\n'){end();words.push('BR');}
+    else buf+=ch;
+  }
+  end();return words;
+}
+function fontFor(fam,it,s){
+  if(fam==='type') return `400 ${s}px "Special Elite", "Courier New", monospace`;
+  if(fam==='hw') return `400 ${Math.round(s*(HWF.k||1))}px ${HWF.f}, cursive`;
+  if(fam==='impact') return `400 ${s}px Anton, Impact, "Arial Narrow", sans-serif`;
+  if(fam==='bold') return `700 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`;
+  if(fam==='sansm'&&!it) return `500 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`;
+  if(fam==='hand') return `500 ${s}px Caveat, "Segoe Print", cursive`;
+  const sz=Math.round(s*F.k);
+  if(it) return F.it.replace('{s}',Math.round(sz*(F.itk||1)*(fam==='sans'?1.16/F.k:1)));
+  return fam==='sans'?`300 ${s}px Jost, "Helvetica Neue", Arial, sans-serif`:F.reg.replace('{s}',sz);
+}
+function wordW(ctx,w,fam,s){let t=0;for(const r of w){ctx.font=fontFor(fam,r.it,s);t+=ctx.measureText(r.s).width;}return t;}
+function rich(ctx,text,box,o){
+  const words=tokens(text);let s=o.max,lines,lh,sp;
+  for(;;){
+    ctx.font=fontFor(o.fam,false,s);sp=ctx.measureText(' ').width;lh=s*o.lh;
+    lines=[[]];let lw=0;
+    for(const w of words){
+      if(w==='BR'){lines.push([]);lw=0;continue;}
+      const ww=wordW(ctx,w,o.fam,s);const L=lines[lines.length-1];
+      if(L.length&&lw+sp+ww>box.w){lines.push([{w,ww}]);lw=ww;}
+      else{lw+=(L.length?sp:0)+ww;L.push({w,ww});}
+    }
+    lines=lines.filter((l,i)=>l.length||i<lines.length-1);
+    const fits=lines.length*lh<=box.h&&lines.every(l=>l.reduce((a,b)=>a+b.ww,0)+sp*(l.length-1)<=box.w+1);
+    if(fits||s<=o.min)break;s-=2;
+  }
+  const total=lines.length*lh;
+  const y0=o.valign==='top'?box.y:o.valign==='bottom'?box.y+box.h-total:box.y+(box.h-total)/2;
+  ctx.textBaseline='alphabetic';
+  lines.forEach((l,i)=>{
+    const lw=l.reduce((a,b)=>a+b.ww,0)+sp*Math.max(0,l.length-1);
+    let x=o.align==='center'?box.x+(box.w-lw)/2:o.align==='right'?box.x+box.w-lw:box.x;
+    const y=y0+i*lh+lh*0.74;
+    let jseed=(o.seed||3)+i*31;const jr=()=>(jseed=(jseed*16807)%2147483647)/2147483647-0.5;
+    l.forEach(({w},wi)=>{const wy=o.jit?jr()*s*0.08:0,wr=o.jit?jr()*0.035:0;for(const r of w){ctx.font=fontFor(o.fam,r.it,s);const rw=ctx.measureText(r.s).width;
+      if(r.it&&o.hl){ctx.save();ctx.fillStyle=o.hl;ctx.beginPath();ctx.roundRect(x-8,y-s*0.5,rw+16+(wi<l.length-1&&l[wi+1].w[0].it?sp:0),s*0.46,6);ctx.fill();ctx.restore();}
+      ctx.fillStyle=r.it?o.accent:o.color;
+      if(o.jit){ctx.save();ctx.translate(x,y+wy);ctx.rotate(wr);ctx.fillText(r.s,0,0);ctx.restore();}else ctx.fillText(r.s,x,y);
+      if(r.it&&o.ul){ctx.save();ctx.strokeStyle=o.accent;ctx.lineWidth=Math.max(2,s*0.05);ctx.lineCap='round';ctx.beginPath();const uy=y+wy+s*0.16;ctx.moveTo(x-4,uy+jr()*4);ctx.bezierCurveTo(x+rw*0.3,uy+3+jr()*5,x+rw*0.7,uy-2+jr()*5,x+rw+(wi<l.length-1&&l[wi+1].w[0].it?sp:6),uy+jr()*6);ctx.stroke();ctx.restore();}
+      x+=rw;}x+=sp;});
+  });
+  return {top:y0,bottom:y0+total,size:s};
+}
+function spaced(ctx,text,x,y,sp,align){
+  const ws=[...text].map(ch=>ctx.measureText(ch).width);
+  const tot=ws.reduce((a,b)=>a+b,0)+sp*(ws.length-1);
+  let cx=align==='center'?x-tot/2:align==='right'?x-tot:x;
+  [...text].forEach((ch,i)=>{ctx.fillText(ch,cx,y);cx+=ws[i]+sp;});
+  return tot;
+}
+function initials(n){const p=n.trim().split(/\s+/);return ((p[0]||'?')[0]+(p.length>1?p[p.length-1][0]:'')).toUpperCase();}
+function liW(ctx,size){ctx.font=`400 ${size}px Jost, Arial, sans-serif`;return cfg.li?size*1.35+10+ctx.measureText(cfg.li).width:0;}
+function linked(ctx,x,y,align,color,size){
+  if(!cfg.li)return 0;size=size||21;const w=liW(ctx,size),b=size*1.35;
+  const sx=align==='center'?x-w/2:align==='right'?x-w:x;
+  ctx.save();ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  ctx.strokeStyle=color;ctx.lineWidth=Math.max(1.6,size*0.09);ctx.beginPath();ctx.roundRect(sx,y-b+size*0.28,b,b,b*0.24);ctx.stroke();
+  ctx.fillStyle=color;ctx.font=`600 ${Math.round(size*0.9)}px Jost, Arial, sans-serif`;
+  const iw=ctx.measureText('in').width;ctx.fillText('in',sx+(b-iw)/2,y+size*0.02);
+  ctx.fillStyle=color;ctx.font=`400 ${size}px Jost, Arial, sans-serif`;ctx.fillText(cfg.li,sx+b+10,y);
+  ctx.restore();return w;
+}
+function sig(ctx,x,y,align,cName,cRole){
+  if(align==='center'&&cfg.li)y-=34;
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  ctx.fillStyle=cName;ctx.font='500 30px Jost, Arial, sans-serif';
+  const nw=ctx.measureText(cfg.nome).width;
+  ctx.fillText(cfg.nome,align==='center'?x-nw/2:align==='right'?x-nw:x,y);
+  ctx.fillStyle=cRole;ctx.font='400 19px Jost, Arial, sans-serif';
+  spaced(ctx,cfg.cargo.toUpperCase(),x,y+36,3.2,align);
+  if(align==='center')linked(ctx,x,y+80,'center',cRole,20);
+  else linked(ctx,CUR_W-Math.round(CUR_W*0.088),y+36,'right',cRole,20);
+}
+function grain(ctx,W,H,a){
+  ctx.save();ctx.globalAlpha=a;
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<W*H/900;i++){ctx.fillStyle=rnd()>.5?'#000':'#fff';ctx.fillRect(rnd()*W,rnd()*H,1.6,1.6);}
+  ctx.restore();
+}
+function label(ctx,text,x,y,color,align){ctx.fillStyle=color;ctx.font='400 22px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';return spaced(ctx,text,x,y,6,align||'left');}
+
+function photo(ctx,k,x,y,w,h){
+  const im=IMG[k];if(!im){ctx.fillStyle=C.areia;ctx.fillRect(x,y,w,h);return;}
+  const r=Math.max(w/im.width,h/im.height),sw=w/r,sh=h/r;
+  ctx.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,x,y,w,h);
+}
+function smallSig(ctx,x,y,align,color,pill){
+  ctx.save();ctx.globalAlpha=.9;ctx.fillStyle=color;ctx.font='400 20px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';
+  const nm=cfg.nome.toUpperCase(),nw=[...nm].reduce((a,ch)=>a+ctx.measureText(ch).width,0)+4*(nm.length-1);
+  const lw=liW(ctx,20),gap=cfg.li?28:0,tot=nw+gap+lw;
+  const sx=align==='center'?x-tot/2:align==='right'?x-tot:x;
+  if(pill){const light=[C.creme,'#F6F0E8','#FFFFFF'].includes(color);ctx.save();ctx.globalAlpha=1;ctx.fillStyle=light?'rgba(20,14,10,.42)':'rgba(246,240,232,.82)';ctx.beginPath();ctx.roundRect(sx-18,y-27,tot+36,40,20);ctx.fill();ctx.restore();}
+  ctx.font='400 20px Jost, Arial, sans-serif';spaced(ctx,nm,sx,y,4,'left');
+  linked(ctx,sx+nw+gap,y,'left',color,20);ctx.restore();
+}
+function torn(ctx,x,y,w,h,seed){
+  let s=seed;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+  ctx.beginPath();ctx.moveTo(x,y+rnd()*6);
+  for(let i=1;i<=40;i++)ctx.lineTo(x+w*i/40,y+(rnd()*14-4));
+  for(let i=1;i<=14;i++)ctx.lineTo(x+w+(rnd()*4-2),y+h*i/14);
+  for(let i=39;i>=0;i--)ctx.lineTo(x+w*i/40,y+h+(rnd()*16-6));
+  for(let i=13;i>=1;i--)ctx.lineTo(x+(rnd()*4-2),y+h*i/14);
+  ctx.closePath();
+}
+function drawFotoStyle(ctx,p,st,W,H){
+  const f=FK[p.ph]||FOTOS[0],dark=f.tone==='escuro',m=Math.round(W*0.088);
+  if(st==='lado'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const pw=Math.round(W*0.46);photo(ctx,f.k,0,0,pw,H);
+    ctx.fillStyle=C.caramelo;ctx.fillRect(pw,0,6,H);
+    const x0=pw+66;
+    ctx.fillStyle=C.caramelo;ctx.fillRect(x0,m+14,56,2);
+    linked(ctx,x0,m+62,'left',C.caramelo,19);
+    const shL=p.sub?subText(ctx,p.sub,0,0,W-x0-m+10,'left','',28,false)+28:0;
+    const rl=rich(ctx,p.t,{x:x0,y:m+70,w:W-x0-m+10,h:H-2*m-220-shL},{fam:'serif',max:(p.t.replace(/[*\n]/g,'').length<28?1.3:1)*(H>1100?72:62),min:34,lh:1.14,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    if(shL)subText(ctx,p.sub,x0,rl.bottom+20,W-x0-m+10,'left',C.mute,28);
+    ctx.fillStyle=C.cafe;ctx.font='500 26px Jost, Arial, sans-serif';ctx.textBaseline='alphabetic';ctx.fillText(cfg.nome,x0,H-m-22-(ctx.measureText(cfg.cargo).width>300?26:0));
+    ctx.fillStyle=C.mute;ctx.font='400 17px Jost, Arial, sans-serif';
+    const maxW=W-x0-m+20,lines=[''];
+    cfg.cargo.toUpperCase().split(/\s*·\s*/).filter(Boolean).forEach(t=>{const L=lines[lines.length-1],c=L?L+' · '+t:t;
+      if(L&&ctx.measureText(c).width+c.length*3>maxW)lines.push(t);else lines[lines.length-1]=c;});
+    lines.forEach((t,i)=>spaced(ctx,t,x0,H-m+12+i*26,3,'left'));
+    return;
+  }
+  if(st==='revista'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const ph=Math.round(H*0.6);photo(ctx,f.k,m,m,W-2*m,ph);
+    const shR=p.sub?subText(ctx,p.sub,0,0,W-2*m,'left','',28,false)+22:0;
+    const rv=rich(ctx,p.t,{x:m,y:m+ph+36,w:W-2*m,h:H-2*m-ph-110-shR},{fam:'serif',max:p.t.replace(/[*\n]/g,'').length<28?100:76,min:40,lh:1.12,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    if(shR)subText(ctx,p.sub,m,rv.bottom+14,W-2*m,'left',C.mute,28);
+    smallSig(ctx,m,H-m+6,'left',C.mute);
+    return;
+  }
+  if(st==='natureza'){
+    const nf=f.nat?f:FK['n'+(((p.n||1)-1)%14+1)];
+    photo(ctx,nf.k,0,0,W,H);const dk=nf.tone==='escuro',top=nf.zone!=='bottom';
+    const g=top?ctx.createLinearGradient(0,0,0,H*0.45):ctx.createLinearGradient(0,H,0,H*0.55);
+    const c=dk?'15,10,8':'250,246,240';g.addColorStop(0,`rgba(${c},${dk?.35:.3})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const bh=H*0.24,bw=W*(nf.bw||0.74),box=top?{x:m,y:m+30,w:bw,h:bh}:{x:m,y:H-m-90-bh,w:bw,h:bh};
+    ctx.save();if(dk){ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=18;}
+    const rn=rich(ctx,p.t,box,{fam:'sansm',max:H>1100?64:56,min:34,lh:1.24,color:dk?'#FFFFFF':'#2A211C',accent:dk?'#FFFFFF':'#2A211C',align:'left',valign:top?'top':'bottom'});
+    if(p.au){ctx.font='400 26px Jost, Arial, sans-serif';ctx.fillStyle=dk?'#F6F0E8':'#3A2A21';ctx.fillText(p.au,m,rn.bottom+44);}
+    ctx.restore();
+    smallSig(ctx,m,top?H-m+6:m+10,'left',dk?'#F6F0E8':C.cafe,1);
+    return;
+  }
+  if(st==='caderno'){
+    const hf=f.area?f:FK[['h1','h3','h2','h5','h4','h6','h8','h7'][(p.n||0)%8]];
+    photo(ctx,hf.k,0,0,W,H);
+    const [ax,ay0,aw,ah,ar]=hf.area,ay=ay0-(1350-H)/2;
+    const inks={pen:'#1E1B1A',blue:'#1F2F57',pencil:'#4A4A4C'},ink=inks[hf.ink]||inks.pen;
+    const list=HWFONTS[hf.ink]||HWFONTS.pen;HWF=list[(p.n||0)%list.length];
+    const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
+    o.translate(ax,ay);o.rotate(ar);
+    const sz=Math.min(aw,ah);
+    const r=rich(o,p.t,{x:-aw/2,y:-ah/2,w:aw,h:ah-(p.au?sz*0.18:0)},{fam:'hw',max:Math.round(sz*0.2),min:22,lh:1.22,color:ink,accent:ink,ul:true,jit:true,seed:(p.n||1)*7,align:'left',valign:'center'});
+    if(p.au){o.font=`400 ${Math.round(sz*0.07*(HWF.k||1))}px ${HWF.f}, cursive`;o.fillStyle=ink;o.textBaseline='alphabetic';const aw2=o.measureText(p.au).width;o.fillText(p.au,aw/2-aw2,r.bottom+sz*0.11);}
+    o.setTransform(1,0,0,1,0,0);
+    o.globalCompositeOperation='destination-out';
+    let sd=(p.n||1)*13+5;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+    const dens=hf.ink==='pencil'?0.5:0.12;
+    for(let i=0;i<W*H*dens/40;i++){o.fillStyle=`rgba(0,0,0,${0.25+rnd()*0.5})`;o.fillRect(rnd()*W,rnd()*H,1.4,1.4);}
+    o.globalCompositeOperation='source-over';
+    ctx.save();ctx.globalAlpha=hf.ink==='pencil'?0.82:0.9;ctx.globalCompositeOperation='multiply';ctx.drawImage(off,0,0);ctx.restore();
+    smallSig(ctx,m,H-m+6,'left',C.cafe,1);
+    return;
+  }
+  photo(ctx,f.k,0,0,W,H);
+  if(st==='postit'){
+    ctx.fillStyle='rgba(20,14,10,.10)';ctx.fillRect(0,0,W,H);
+    const nw=W*0.7,nh=nw*(H>1100?1.02:0.92),nx=(W-nw)/2,ny=(H-nh)/2;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(0.03);ctx.translate(-W/2,-H/2);
+    ctx.save();ctx.shadowColor='rgba(20,14,10,.35)';ctx.shadowBlur=26;ctx.shadowOffsetY=14;ctx.fillStyle=C.areia;ctx.fillRect(nx,ny,nw,nh);ctx.restore();
+    const gg=ctx.createLinearGradient(0,ny,0,ny+nh);gg.addColorStop(0,'rgba(255,255,255,.18)');gg.addColorStop(1,'rgba(0,0,0,.06)');ctx.fillStyle=gg;ctx.fillRect(nx,ny,nw,nh);
+    ctx.fillStyle='rgba(255,255,255,.55)';ctx.save();ctx.translate(W/2,ny);ctx.rotate(-0.05);ctx.fillRect(-90,-22,180,44);ctx.restore();
+    const r=rich(ctx,p.t,{x:nx+50,y:ny+60,w:nw-100,h:nh-(p.au?170:120)},{fam:'hand',max:84,min:40,lh:1.05,color:C.cafe,accent:C.marrom,align:'center',valign:'center'});
+    if(p.au){ctx.fillStyle=C.marrom;ctx.font='500 42px Caveat, cursive';ctx.textAlign='right';ctx.fillText(p.au,nx+nw-50,ny+nh-46);ctx.textAlign='left';}
+    ctx.restore();
+    smallSig(ctx,m,H-m+6,'left','#F6F0E8',1);
+    return;
+  }
+  if(st==='foto'){
+    const a=f.eu?.9:f.busy?.78:.62;const top=f.zone!=='bottom';
+    const g=top?ctx.createLinearGradient(0,0,0,H*0.62):ctx.createLinearGradient(0,H,0,H*(f.eu?0.3:0.38));
+    const c=dark?'30,20,14':'246,240,232';
+    g.addColorStop(0,`rgba(${c},${a})`);g.addColorStop(1,`rgba(${c},0)`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    if(f.zone==='center'){ctx.fillStyle=`rgba(${c},${f.busy?.45:.25})`;ctx.fillRect(0,0,W,H);}
+    const bh=H*0.36;
+    const box=f.zone==='top'?{x:m,y:m+10,w:W-2*m-60,h:bh}:f.zone==='bottom'?{x:m,y:H-m-60-bh,w:W-2*m-60,h:bh}:{x:m,y:(H-bh)/2,w:W-2*m,h:bh};
+    const sh=p.sub?subText(ctx,p.sub,0,0,box.w,'left','',34,false)+32:0;
+    if(sh){box.h-=sh;if(f.zone==='bottom')box.y+=0;}
+    const rr=rich(ctx,p.t,box,{fam:'serif',max:(p.t.replace(/[*\n]/g,'').length<28?1.45:1)*(H>1100?92:80),min:44,lh:1.1,color:dark?C.creme:C.cafe,accent:dark?C.ouro:C.marrom,align:f.zone==='center'?'center':'left',valign:f.zone==='bottom'?'bottom':f.zone==='top'?'top':'center'});
+    if(sh){ctx.save();if(dark){ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=14;}subText(ctx,p.sub,box.x,rr.bottom+24,box.w,f.zone==='center'?'center':'left',dark?C.creme:C.cafe,34);ctx.restore();}
+    smallSig(ctx,f.zone==='center'?W/2:m,f.zone==='bottom'?m+10:H-m+6,f.zone==='center'?'center':'left',dark?C.creme:C.cafe,1);
+  }else if(st==='nota'){
+    ctx.fillStyle='rgba(20,14,10,.12)';ctx.fillRect(0,0,W,H);
+    const pw=W*0.78,phh=H*(H>1100?0.38:0.44),px=(W-pw)/2,py=(H-phh)/2;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.026);ctx.translate(-W/2,-H/2);
+    ctx.save();ctx.shadowColor='rgba(20,14,10,.35)';ctx.shadowBlur=30;ctx.shadowOffsetY=12;
+    torn(ctx,px,py,pw,phh,p.n*97+11);ctx.fillStyle='#FBF8F2';ctx.fill();ctx.restore();
+    ctx.save();torn(ctx,px,py,pw,phh,p.n*97+11);ctx.clip();grain(ctx,W,H,.05);ctx.restore();
+    rich(ctx,p.t,{x:px+60,y:py+56,w:pw-120,h:phh-150},{fam:'type',max:54,min:30,lh:1.3,color:'#2E241E',accent:C.caramelo,align:'left',valign:'center'});
+    ctx.fillStyle=C.marrom;ctx.font='500 40px Caveat, cursive';ctx.textAlign='right';ctx.fillText(cfg.nome.split(' ')[0].toLowerCase(),px+pw-60,py+phh-42);ctx.textAlign='left';
+    ctx.restore();
+    smallSig(ctx,m,H-m+6,'left',dark||f.busy?'#F6F0E8':C.cafe,1);
+  }else if(st==='escrito'){
+    const c=dark?'30,20,14':'246,240,232';
+    if(f.busy){ctx.fillStyle=`rgba(${c},.4)`;ctx.fillRect(0,0,W,H);}
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.04);ctx.translate(-W/2,-H/2);
+    const bh=H*0.42,y=f.zone==='top'?m+20:f.zone==='bottom'?H-m-bh-60:(H-bh)/2;
+    rich(ctx,p.t,{x:m+10,y,w:W-2*m-20,h:bh},{fam:'hand',max:H>1100?120:104,min:56,lh:1.02,color:dark?C.creme:'#3A2A21',accent:dark?C.ouro:'#8A5A3C',align:'center',valign:'center'});
+    ctx.restore();
+    ctx.fillStyle=dark?C.creme:C.marrom;ctx.font='500 38px Caveat, cursive';ctx.textAlign='right';ctx.fillText('~ '+cfg.nome.split(' ')[0].toLowerCase(),W-m,H-m+4);ctx.textAlign='left';
+    {const w=liW(ctx,20);ctx.save();ctx.fillStyle=dark?'rgba(20,14,10,.42)':'rgba(246,240,232,.82)';ctx.beginPath();ctx.roundRect(m-18,H-m+4-27,w+36,40,20);ctx.fill();ctx.restore();
+    linked(ctx,m,H-m+4,'left',dark?C.creme:C.cafe,20);}
+  }
+}
+function subText(ctx,text,x,y,w,align,color,size,draw){
+  if(!text)return 0;size=size||32;const lh=size*1.38;ctx.save();ctx.font=`400 ${size}px Jost, Arial, sans-serif`;ctx.textBaseline='alphabetic';
+  const lines=[''];text.split(/\s+/).forEach(wd=>{const L=lines[lines.length-1],c=L?L+' '+wd:wd;if(L&&ctx.measureText(c).width>w)lines.push(wd);else lines[lines.length-1]=c;});
+  if(draw!==false){ctx.fillStyle=color;lines.forEach((l,i)=>{const lw=ctx.measureText(l).width;ctx.fillText(l,align==='center'?x+(w-lw)/2:x,y+size+i*lh);});}
+  ctx.restore();return lines.length*lh;
+}
+const SUB_ST=['foto','lado','revista','impacto','marcador'];
+function author(ctx,p,x,y,align,color,line){
+  if(!p.au)return;ctx.save();ctx.textBaseline='alphabetic';
+  ctx.fillStyle=line||color;const lx=align==='center'?x-24:align==='right'?x-48:x;ctx.fillRect(lx,y-34,48,3);
+  ctx.fillStyle=color;ctx.font='500 28px Jost, Arial, sans-serif';spaced(ctx,p.au.toUpperCase(),x,y+8,3,align);ctx.restore();
+}
+function drawNew(ctx,p,st,W,H){
+  const m=Math.round(W*0.088),up=t=>t.toUpperCase();
+  if(st==='impacto'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.05);
+    ctx.fillStyle=C.caramelo;ctx.font='400 300px Anton, Impact, sans-serif';ctx.textBaseline='alphabetic';ctx.fillText('“',m-10,m+250);
+    const r=rich(ctx,up(p.t),{x:m,y:m+270,w:W-2*m,h:H-2*m-(p.au?470:390)},{fam:'impact',max:H>1100?128:110,min:52,lh:1.04,color:C.cafe,accent:C.caramelo,align:'left',valign:'top'});
+    const si=p.sub?subText(ctx,p.sub,m,r.bottom+30,W-2*m,'left',C.marrom,34)+30:0;
+    author(ctx,p,m,r.bottom+70+si,'left',C.marrom,C.caramelo);
+    smallSig(ctx,m,H-m+6,'left',C.mute);
+  }else if(st==='marcador'){
+    ctx.fillStyle='#FCFBF9';ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const hl=C.ouro+'88';
+    const r=rich(ctx,p.t,{x:m,y:m+60,w:W-2*m,h:H-2*m-(p.au?300:220)},{fam:'bold',max:H>1100?(p.t.split(/\s+/).length<10?112:94):84,min:40,lh:1.14,color:C.cafe,accent:C.cafe,hl,align:'left',valign:'center'});
+    const sm=p.sub?subText(ctx,p.sub,m,r.bottom+30,W-2*m,'left',C.marrom,34)+30:0;
+    author(ctx,p,m,r.bottom+70+sm,'left',C.marrom,C.caramelo);
+    smallSig(ctx,m,H-m+6,'left',C.mute);
+  }else if(st==='muro'){
+    if(IMG.muro){const im=IMG.muro;ctx.drawImage(im,0,(im.height-H)/2,W,H,0,0,W,H);}else{ctx.fillStyle='#9C5A44';ctx.fillRect(0,0,W,H);}
+    const pw=W-2*m-20,ph=H>1100?H*0.5:H*0.56,px=(W-pw)/2,py=(H-ph)/2-10;
+    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-0.012);ctx.translate(-W/2,-H/2);
+    ctx.save();ctx.shadowColor='rgba(30,15,8,.45)';ctx.shadowBlur=18;ctx.shadowOffsetY=8;ctx.fillStyle='#F3EFE7';ctx.fillRect(px,py,pw,ph);ctx.restore();
+    grain(ctx,W,H,0);
+    const r=rich(ctx,up(p.t),{x:px+56,y:py+50,w:pw-112,h:ph-100-(p.au?56:0)},{fam:'impact',max:H>1100?96:84,min:34,lh:1.04,color:'#2A1F19',accent:C.caramelo,align:'center',valign:'center'});
+    if(p.au){ctx.fillStyle='#5A473B';ctx.font='500 24px Jost, Arial, sans-serif';spaced(ctx,p.au.toUpperCase(),W/2,r.bottom+46,3,'center');}
+    if(IMG['muro-sombra']){ctx.save();ctx.beginPath();ctx.rect(px,py,pw,ph);ctx.clip();ctx.globalCompositeOperation='multiply';
+      const sm=IMG['muro-sombra'];ctx.drawImage(sm,0,(sm.height-H)/2,W,H,0,0,W,H);ctx.restore();}
+    ctx.restore();
+    smallSig(ctx,m,H-m+6,'left','#F6F0E8',1);
+  }else if(st==='tweet'){
+    ctx.fillStyle=C.cafe;ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H*0.5,20,W/2,H*0.5,W*0.7);g.addColorStop(0,'rgba(255,255,255,.05)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    const ay=m+70,ax=W/2-150;
+    ctx.save();ctx.beginPath();ctx.arc(ax,ay,52,0,Math.PI*2);ctx.clip();
+    if(IMG.eu1){const im=IMG.eu1,sz=im.width*0.66;ctx.drawImage(im,im.width*0.52-sz/2,im.height*0.35-sz/2,sz,sz,ax-52,ay-52,104,104);}else{ctx.fillStyle=C.marrom;ctx.fill();}
+    ctx.restore();
+    ctx.textBaseline='alphabetic';ctx.fillStyle=C.creme;ctx.font='500 32px Jost, Arial, sans-serif';ctx.fillText(cfg.nome,ax+76,ay-6);
+    ctx.fillStyle=C.ouro;ctx.font='400 24px Jost, Arial, sans-serif';ctx.fillText(cfg.cargo,ax+76,ay+30);
+    const r=rich(ctx,p.t,{x:m+10,y:ay+130,w:W-2*m-20,h:H-ay-130-m-(p.au?150:60)},{fam:'sansm',max:H>1100?(p.t.split(/\s+/).length<10?100:80):70,min:38,lh:1.18,color:C.creme,accent:C.ouro,align:'center',valign:'center'});
+    author(ctx,p,W/2,r.bottom+80,'center',C.areia,C.ouro);
+    linked(ctx,W/2,H-m+6,'center',C.ouro,21);
+  }
+}
+const DPH=['k1','k2','k3','p4','p10','n12','k4','k5','h8','k6','p3','p19','k7','k8'];
+function drawDica(ctx,p,W,H){
+  const sl0=p.slides.find(x=>x.k==='passos')||p.slides.find(x=>x.k==='lista')||{it:[]},many=sl0.it.length>4&&sl0.k==='passos';
+  const m=Math.round(W*0.088),ph=Math.round(H*(many?(H>1100?0.3:0.26):(H>1100?0.37:0.32)));
+  const f=FK[p.ph]&&FK[p.ph].dica?FK[p.ph]:FK[DPH[((p.n||1)-1)%DPH.length]];
+  ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+  photo(ctx,f.k,0,0,W,ph);
+  const g=ctx.createLinearGradient(0,ph-160,0,ph);g.addColorStop(0,'rgba(20,14,10,0)');g.addColorStop(1,'rgba(20,14,10,.35)');ctx.fillStyle=g;ctx.fillRect(0,ph-160,W,160);
+  const lab='PRODUTIVIDADE NA PRÁTICA · DICA '+String(p.n).padStart(2,'0');
+  ctx.font='500 20px Jost, Arial, sans-serif';const lw=[...lab].reduce((a,c)=>a+ctx.measureText(c).width,0)+4*(lab.length-1);
+  ctx.fillStyle=C.creme;ctx.beginPath();ctx.roundRect(m-18,ph-74,lw+36,46,23);ctx.fill();
+  ctx.fillStyle=C.cafe;ctx.textBaseline='alphabetic';spaced(ctx,lab,m,ph-44,4,'left');
+  const cw=W-2*m,ty=ph+46;
+  const r=rich(ctx,p.t,{x:m,y:ty,w:cw,h:H>1100?190:150},{fam:'serif',max:H>1100?92:72,min:40,lh:1.04,color:C.cafe,accent:C.caramelo,align:'left',valign:'top'});
+  const sl=p.slides.find(x=>x.k==='passos')||p.slides.find(x=>x.k==='lista')||{it:[]};
+  const items=sl.it.slice(0,sl.k==='passos'?5:4),num=sl.k==='passos',ind=num?70:44,tw=cw-ind,bottom=H-m-70;
+  let sz=H>1100?54:44;
+  const tot=z=>items.reduce((a,t)=>a+subText(ctx,t,0,0,tw,'left','',z,false)+z*0.7,0);
+  while(sz>24&&tot(sz)>bottom-r.bottom-40)sz-=2;
+  let y=r.bottom+34;
+  items.forEach((t,k)=>{const h=subText(ctx,t,0,0,tw,'left','',sz,false);
+    if(num){const rc=Math.round(sz*0.58);ctx.fillStyle=C.cafe;ctx.beginPath();ctx.arc(m+rc,y+sz*0.66,rc,0,Math.PI*2);ctx.fill();ctx.fillStyle=C.creme;ctx.font=`500 ${Math.round(sz*0.58)}px Jost, Arial, sans-serif`;const nt=String(k+1),nw=ctx.measureText(nt).width;ctx.fillText(nt,m+rc-nw/2,y+sz*0.66+sz*0.2);}
+    else{ctx.fillStyle=C.caramelo;ctx.beginPath();ctx.arc(m+12,y+sz*0.7,9,0,Math.PI*2);ctx.fill();}
+    subText(ctx,t,m+ind,y,tw,'left',C.cafe,sz);y+=h+sz*0.7;});
+  ctx.fillStyle=C.linha;ctx.fillRect(m,H-m-36,cw,1.5);
+  smallSig(ctx,m,H-m+6,'left',C.mute);
+  ctx.fillStyle=C.caramelo;ctx.font='400 22px Jost, Arial, sans-serif';const sv='salva pra não esquecer';ctx.fillText(sv,W-m-ctx.measureText(sv).width,H-m+6);
+}
+function drawSlide(ctx,p,i,W,H){
+  const sl=p.slides[Math.min(i,p.slides.length-1)],n=p.slides.length,m=Math.round(W*0.088);
+  const dark=sl.k==='capa'||sl.k==='fim',fg=dark?C.creme:C.cafe,mute=dark?C.areia:C.mute,acc=dark?C.ouro:C.caramelo;
+  ctx.fillStyle=dark?C.cafe:C.creme;ctx.fillRect(0,0,W,H);
+  if(dark){const g=ctx.createRadialGradient(W*0.8,H*0.15,20,W*0.8,H*0.15,W*0.9);g.addColorStop(0,'rgba(194,154,107,.16)');g.addColorStop(1,'rgba(194,154,107,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);}
+  grain(ctx,W,H,dark?.05:.035);
+  ctx.textBaseline='alphabetic';ctx.textAlign='left';
+  ctx.fillStyle=acc;ctx.font='400 20px Jost, Arial, sans-serif';spaced(ctx,'PRODUTIVIDADE NA PRÁTICA · EP '+String(p.n).padStart(2,'0'),m,m+14,5,'left');
+  ctx.fillStyle=mute;ctx.font='400 22px Jost, Arial, sans-serif';const pg=(i+1)+' / '+n;ctx.fillText(pg,W-m-ctx.measureText(pg).width,m+14);
+  ctx.fillStyle=acc;ctx.fillRect(m,m+36,64,2);
+  const cw=W-2*m,top=m+(H>1100?(sl.k==='capa'?240:200):120),bottom=H-m-80;
+  if(sl.k==='capa'){
+    ctx.fillStyle=acc;ctx.font=`italic 500 ${H>1100?230:190}px "Cormorant Garamond", Georgia, serif`;ctx.fillText(String(p.n).padStart(2,'0'),m-8,top+(H>1100?200:165));
+    const r=rich(ctx,sl.t,{x:m,y:top+(H>1100?260:215),w:cw,h:H>1100?380:300},{fam:'serif',max:H>1100?96:84,min:48,lh:1.08,color:fg,accent:C.ouro,align:'left',valign:'top'});
+    if(sl.b)subText(ctx,sl.b,m,r.bottom+34,cw*0.92,'left',C.areia,H>1100?44:38);
+  }else if(sl.k==='texto'){
+    const r=rich(ctx,sl.t,{x:m,y:top,w:cw,h:320},{fam:'serif',max:H>1100?92:78,min:44,lh:1.1,color:fg,accent:acc,align:'left',valign:'top'});
+    let sz=H>1100?54:46;while(sz>28&&subText(ctx,sl.b,0,0,cw,'left','',sz,false)>bottom-r.bottom-50)sz-=2;
+    subText(ctx,sl.b,m,r.bottom+40,cw,'left',C.cafe,sz);
+  }else if(sl.k==='lista'||sl.k==='passos'){
+    const r=rich(ctx,sl.t,{x:m,y:top,w:cw,h:240},{fam:'serif',max:H>1100?88:74,min:44,lh:1.1,color:fg,accent:acc,align:'left',valign:'top'});
+    const ind=sl.k==='passos'?90:52,tw=cw-ind;let sz=H>1100?50:44;
+    const tot=z=>sl.it.reduce((a,t)=>a+subText(ctx,t,0,0,tw,'left','',z,false)+z*0.9,0);
+    while(sz>24&&tot(sz)>bottom-r.bottom-50)sz-=2;
+    let y=r.bottom+50;
+    sl.it.forEach((t,k)=>{
+      const h=subText(ctx,t,0,0,tw,'left','',sz,false);
+      if(sl.k==='passos'){ctx.fillStyle=C.cafe;ctx.beginPath();const rc=Math.round(sz*0.62);ctx.arc(m+rc,y+sz*0.66,rc,0,Math.PI*2);ctx.fill();ctx.fillStyle=C.creme;ctx.font=`500 ${Math.round(sz*0.62)}px Jost, Arial, sans-serif`;const nt=String(k+1),nw=ctx.measureText(nt).width;ctx.fillText(nt,m+rc-nw/2,y+sz*0.66+sz*0.22);}
+      else{ctx.fillStyle=C.caramelo;ctx.beginPath();ctx.arc(m+12,y+sz*0.7,10,0,Math.PI*2);ctx.fill();}
+      subText(ctx,t,m+ind,y,tw,'left',C.cafe,sz);y+=h+sz*0.9;
+      if(k<sl.it.length-1){ctx.fillStyle=C.linha;ctx.fillRect(m+ind,y-sz*0.5,tw,1.5);}
+    });
+  }else if(sl.k==='frase'){
+    ctx.fillStyle=C.areia;ctx.font='500 300px "Cormorant Garamond", Georgia, serif';ctx.fillText('“',m-14,top+220);
+    rich(ctx,sl.t,{x:m,y:top+140,w:cw,h:bottom-top-200},{fam:'serif',max:H>1100?96:84,min:48,lh:1.1,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+  }else if(sl.k==='fim'){
+    const cy=H*0.3,rr=H>1100?110:90;
+    ctx.save();ctx.beginPath();ctx.arc(W/2,cy,rr,0,Math.PI*2);ctx.clip();
+    if(IMG.eu1){const im=IMG.eu1,sz=im.width*0.66;ctx.drawImage(im,im.width*0.52-sz/2,im.height*0.35-sz/2,sz,sz,W/2-rr,cy-rr,rr*2,rr*2);}else{ctx.fillStyle=C.marrom;ctx.fill();}
+    ctx.restore();ctx.strokeStyle=C.ouro;ctx.lineWidth=3;ctx.beginPath();ctx.arc(W/2,cy,rr+8,0,Math.PI*2);ctx.stroke();
+    const r=rich(ctx,'Gostou da *dica*?',{x:m,y:cy+rr+50,w:cw,h:120},{fam:'serif',max:84,min:50,lh:1.1,color:C.creme,accent:C.ouro,align:'center',valign:'top'});
+    const b='Salva esse post pra consultar depois e me segue pra acompanhar a série Produtividade na prática.';
+    const bh=subText(ctx,b,m+20,r.bottom+20,cw-40,'center',C.areia,40);
+    ctx.fillStyle=C.creme;ctx.font='500 34px Jost, Arial, sans-serif';const nw=ctx.measureText(cfg.nome).width;ctx.fillText(cfg.nome,W/2-nw/2,r.bottom+bh+100);
+    ctx.fillStyle=C.ouro;ctx.font='400 20px Jost, Arial, sans-serif';spaced(ctx,cfg.cargo.toUpperCase(),W/2,r.bottom+bh+140,3,'center');
+    linked(ctx,W/2,r.bottom+bh+190,'center',C.ouro,24);
+    return;
+  }
+  smallSig(ctx,m,H-m+6,'left',dark?'#F6F0E8':C.mute);
+  if(i<n-1){ctx.fillStyle=acc;ctx.font='400 22px Jost, Arial, sans-serif';const t='arrasta pro lado  →';ctx.fillText(t,W-m-ctx.measureText(t).width,H-m+6);}
+}
+function drawPost(ctx,p,st,W,H){
+  CUR_W=W;
+  C=Object.assign({},BASE,PALS[p.pal]||{});F=FONTS[p.fo]||FONTS.classica;
+  if(st==='serie'&&p.slides)return drawSlide(ctx,p,p.slide||0,W,H);
+  if(st==='dica'&&p.slides)return drawDica(ctx,p,W,H);
+  if(NEW_ST.includes(st))return drawNew(ctx,p,st,W,H);
+  if(p.sub&&!SUB_ST.includes(st))p=Object.assign({},p,{t:p.t+'\n'+p.sub,sub:''});
+  if(p.au&&!['cafe','creme','postit'].includes(st))p=Object.assign({},p,{t:p.t+'\n*'+p.au+'*'});
+  if(FOTO_ST.includes(st))return drawFotoStyle(ctx,p,st,W,H);
+  const m=Math.round(W*0.088), rot=CATS[p.cat].rot;
+  const textBoxH=H-2*m;
+  ctx.textAlign='left';
+  if(st==='creme'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.035);
+    label(ctx,rot,m,m+20,C.caramelo);
+    ctx.fillStyle=C.caramelo;ctx.fillRect(m,m+44,64,2);
+    const rc=rich(ctx,p.t,{x:m,y:m+110,w:W-2*m,h:H-2*m-(p.au?330:260)},{fam:'serif',max:H>1100?104:92,min:52,lh:1.1,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    author(ctx,p,m,rc.bottom+60,'left',C.marrom,C.caramelo);
+    ctx.fillStyle=C.linha;ctx.fillRect(m,H-m-86,W-2*m,1.5);
+    sig(ctx,m,H-m-30,'left',C.cafe,C.mute);
+  }else if(st==='cafe'){
+    ctx.fillStyle=C.cafe;ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H*0.42,40,W/2,H*0.42,W*0.8);g.addColorStop(0,'rgba(194,154,107,.16)');g.addColorStop(1,'rgba(194,154,107,0)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.05);
+    label(ctx,rot,W/2,m+20,C.ouro,'center');
+    ctx.strokeStyle=C.ouro;ctx.globalAlpha=.6;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(W/2-40,m+48);ctx.lineTo(W/2+40,m+48);ctx.stroke();ctx.globalAlpha=1;
+    const rk=rich(ctx,p.t,{x:m+20,y:m+100,w:W-2*m-40,h:H-2*m-(p.au?330:250)},{fam:'serif',max:H>1100?100:90,min:50,lh:1.12,color:C.creme,accent:C.ouro,align:'center',valign:'center'});
+    author(ctx,p,W/2,rk.bottom+64,'center',C.areia,C.ouro);
+    sig(ctx,W/2,H-m-30,'center',C.creme,C.ouro);
+  }else if(st==='arco'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.03);
+    const ax=m+10,aw=W-2*m-20,r=aw/2,top=m,bot=H-m-130;
+    ctx.fillStyle=C.cafe;ctx.beginPath();ctx.moveTo(ax,bot);ctx.lineTo(ax,top+r);ctx.arc(ax+r,top+r,r,Math.PI,0);ctx.lineTo(ax+aw,bot);ctx.closePath();ctx.fill();
+    ctx.strokeStyle=C.ouro;ctx.globalAlpha=.5;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(ax+24,bot-24);ctx.lineTo(ax+24,top+r);ctx.arc(ax+r,top+r,r-24,Math.PI,0);ctx.lineTo(ax+aw-24,bot-24);ctx.closePath();ctx.stroke();ctx.globalAlpha=1;
+    const ty=top+r*0.62;
+    label(ctx,rot,W/2,ty,C.ouro,'center');
+    rich(ctx,p.t,{x:ax+70,y:ty+40,w:aw-140,h:bot-ty-110},{fam:'serif',max:H>1100?88:72,min:44,lh:1.12,color:C.creme,accent:C.ouro,align:'center',valign:'center'});
+    sig(ctx,W/2,H-m-34,'center',C.cafe,C.caramelo);
+  }else if(st==='faixa'){
+    ctx.fillStyle=C.branco;ctx.fillRect(0,0,W,H);
+    const bw=Math.round(W*0.15);ctx.fillStyle=C.marrom;ctx.fillRect(0,0,bw,H);
+    ctx.save();ctx.translate(bw/2+8,H/2);ctx.rotate(-Math.PI/2);label(ctx,rot,0,0,C.creme,'center');ctx.restore();
+    const x0=bw+m*0.9;
+    ctx.fillStyle=C.caramelo;ctx.font='500 34px Jost, Arial, sans-serif';ctx.fillText(String(p.n).padStart(2,'0'),x0,m+30);
+    ctx.fillStyle=C.areia;ctx.fillRect(x0+50,m+20,90,2);
+    rich(ctx,p.t,{x:x0,y:m+90,w:W-x0-m,h:H-2*m-240},{fam:'sans',max:H>1100?84:74,min:42,lh:1.18,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    sig(ctx,x0,H-m-30,'left',C.cafe,C.mute);
+  }else if(st==='aspas'){
+    ctx.fillStyle=C.branco;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=C.creme;ctx.fillRect(0,H-m-130,W,m+130);
+    ctx.fillStyle=C.areia;ctx.font='500 420px "Cormorant Garamond", Georgia, serif';ctx.textBaseline='alphabetic';ctx.fillText('“',m-18,m+300);
+    label(ctx,rot,W-m,m+20,C.caramelo,'right');
+    rich(ctx,p.t,{x:m,y:m+250,w:W-2*m,h:H-2*m-420},{fam:'sans',max:H>1100?76:66,min:40,lh:1.22,color:C.cafe,accent:C.marrom,align:'left',valign:'center'});
+    sig(ctx,m,H-m-28,'left',C.cafe,C.mute);
+  }else if(st==='card'){
+    ctx.fillStyle=C.areia;ctx.fillRect(0,0,W,H);grain(ctx,W,H,.04);
+    label(ctx,rot,W/2,m+20,C.marrom,'center');
+    const cx=m,cw=W-2*m,cy=m+70,ch=H-2*m-140;
+    ctx.save();ctx.shadowColor='rgba(58,42,33,.18)';ctx.shadowBlur=40;ctx.shadowOffsetY=14;
+    ctx.fillStyle=C.branco;ctx.beginPath();ctx.roundRect(cx,cy,cw,ch,34);ctx.fill();ctx.restore();
+    const pad=54;
+    if(IMG.eu1){ctx.save();ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.clip();
+      const im=IMG.eu1,sz=im.width*0.66;ctx.drawImage(im,im.width*0.52-sz/2,im.height*0.35-sz/2,sz,sz,cx+pad,cy+pad,76,76);ctx.restore();}
+    else{ctx.fillStyle=C.cafe;ctx.beginPath();ctx.arc(cx+pad+38,cy+pad+38,38,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=C.creme;ctx.font='500 34px "Cormorant Garamond", Georgia, serif';ctx.textAlign='center';ctx.fillText(initials(cfg.nome),cx+pad+38,cy+pad+50);ctx.textAlign='left';}
+    ctx.fillStyle=C.cafe;ctx.font='500 30px Jost, Arial, sans-serif';ctx.fillText(cfg.nome,cx+pad+96,cy+pad+30);
+    ctx.fillStyle=C.mute;ctx.font='300 22px Jost, Arial, sans-serif';ctx.fillText(cfg.cargo+'  ·  agora',cx+pad+96,cy+pad+64);
+    const fy=cy+ch-pad-30;
+    rich(ctx,p.t,{x:cx+pad,y:cy+pad+120,w:cw-2*pad,h:fy-(cy+pad+120)-50},{fam:'sans',max:H>1100?80:66,min:36,lh:1.22,color:C.cafe,accent:C.caramelo,align:'left',valign:'center'});
+    ctx.fillStyle=C.linha;ctx.fillRect(cx+pad,fy-36,cw-2*pad,1.5);
+    ctx.fillStyle=C.mute;ctx.font='400 22px Jost, Arial, sans-serif';
+    const acts=['Gostei','Comentar','Compartilhar'];const step=(cw-2*pad)/3;
+    acts.forEach((a,i)=>{ctx.textAlign='center';ctx.fillText(a,cx+pad+step*i+step/2,fy+6);});ctx.textAlign='left';
+    ctx.fillStyle=C.marrom;ctx.font='400 20px Jost, Arial, sans-serif';if(cfg.li)linked(ctx,W/2,H-m+6,'center',C.marrom,21);else spaced(ctx,'SE IDENTIFICOU? COMENTA',W/2,H-m+6,4,'center');
+  }
+}
+
+const COVERS=[
+ {id:'c1',nome:'Café',t:'Crescer é um *processo*, não um dia.'},
+ {id:'c2',nome:'Arcos',t:'Constância que vira *resultado*.'},
+ {id:'c3',nome:'Dividida',t:'Aprender, compartilhar, *evoluir*.'},
+ {id:'c4',nome:'Linhas',t:'Um passo de cada vez, *todo dia*.'}
+];
+function drawCover(ctx,c,W,H){
+  C=BASE;F=FONTS.classica;
+  const xr=W-110, xL=W*0.44;
+  ctx.textAlign='left';
+  const name=()=>cfg.nome, role=()=>cfg.cargo.toUpperCase();
+  if(c.id==='c1'){
+    ctx.fillStyle=C.cafe;ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W*.78,H*.4,10,W*.78,H*.4,W*.5);g.addColorStop(0,'rgba(194,154,107,.18)');g.addColorStop(1,'rgba(194,154,107,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=C.ouro;ctx.globalAlpha=.22;ctx.lineWidth=1.5;for(let i=0;i<6;i++){ctx.beginPath();ctx.arc(250,H+40,120+i*46,Math.PI,2*Math.PI);ctx.stroke();}ctx.globalAlpha=1;
+    ctx.fillStyle=C.creme;ctx.font='500 64px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.ouro;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,192,4,'right');
+    rich(ctx,c.t,{x:xL,y:224,w:xr-xL,h:110},{fam:'serif',max:44,min:30,lh:1.15,color:C.areia,accent:C.ouro,align:'right',valign:'top'});
+  }else if(c.id==='c2'){
+    ctx.fillStyle=C.creme;ctx.fillRect(0,0,W,H);
+    const arch=(x,w,top,col)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,H);ctx.lineTo(x,top+w/2);ctx.arc(x+w/2,top+w/2,w/2,Math.PI,0);ctx.lineTo(x+w,H);ctx.closePath();ctx.fill();};
+    arch(470,120,150,C.areia);arch(610,120,90,C.caramelo);arch(750,120,40,C.cafe);
+    ctx.fillStyle=C.cafe;ctx.font='500 60px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.caramelo;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,190,4,'right');
+    rich(ctx,c.t,{x:930,y:222,w:xr-930,h:110},{fam:'serif',max:42,min:28,lh:1.15,color:C.marrom,accent:C.caramelo,align:'right',valign:'top'});
+  }else if(c.id==='c3'){
+    ctx.fillStyle=C.branco;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=C.marrom;ctx.fillRect(0,0,W*0.4,H);
+    ctx.fillStyle=C.caramelo;ctx.fillRect(W*0.4,0,10,H);
+    ctx.fillStyle=C.cafe;ctx.font='500 62px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.caramelo;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,190,4,'right');
+    rich(ctx,c.t,{x:W*0.46,y:222,w:xr-W*0.46,h:110},{fam:'sans',max:36,min:26,lh:1.2,color:C.cafe,accent:C.caramelo,align:'right',valign:'top'});
+  }else{
+    ctx.fillStyle=C.areia;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=C.branco;ctx.globalAlpha=.55;ctx.lineWidth=1;for(let x=40;x<W;x+=44){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}ctx.globalAlpha=1;
+    ctx.fillStyle=C.creme;ctx.beginPath();ctx.roundRect(W*0.42,60,W*0.58-70,H-120,24);ctx.fill();
+    ctx.fillStyle=C.cafe;ctx.font='500 58px "Cormorant Garamond", Georgia, serif';const nw=ctx.measureText(name()).width;ctx.fillText(name(),xr-nw,150);
+    ctx.fillStyle=C.caramelo;ctx.font='400 18px Jost, Arial, sans-serif';spaced(ctx,role(),xr,188,4,'right');
+    rich(ctx,c.t,{x:W*0.46,y:216,w:xr-W*0.46,h:100},{fam:'serif',max:40,min:28,lh:1.15,color:C.marrom,accent:C.caramelo,align:'right',valign:'top'});
+  }
+}
+
+function makeCanvas(kind,item,opt,scale){
+  let W,H;
+  if(kind==='cover'){W=1584;H=396;}else{W=1080;H=opt.fmt==='11'?1080:1350;}
+  const cv=document.createElement('canvas');cv.width=Math.round(W*scale);cv.height=Math.round(H*scale);
+  const ctx=cv.getContext('2d');ctx.scale(scale,scale);
+  if(kind==='cover')drawCover(ctx,item,W,H);else drawPost(ctx,Object.assign({},item,{ph:opt.ph||item.ph,pal:opt.pal||item.pal,fo:opt.fo||item.fo,slide:opt.slide||0}),opt.st||item.st,W,H);
+  return cv;
+}
+
+/* ---------- salvar ---------- */
+let dlP=null;
+function getDl(){if(!dlP){dlP=(window.claude&&window.claude.use)?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);}return dlP;}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>{t.hidden=true},2600);}
+const blobOf=cv=>new Promise(r=>cv.toBlob(r,'image/png'));
+async function saveCanvas(cv,filename){return saveBlob(await blobOf(cv),filename);}
+async function saveBlob(blob,filename){
+  const dl=await getDl();
+  if(dl){
+    try{await dl.save({filename,data:blob});toast('Salvo!');return true;}
+    catch(e){const c=e&&e.code;if(c==='declined')return false;if(c==='rate_limited'){toast('Aguarde um instante e tente de novo');return false;}
+      if(c==='host_unavailable'||c==='unavailable'){toast('Abra no navegador para salvar');return false;}toast('Não deu para salvar agora');return false;}
+  }
+  try{const f=new File([blob],filename,{type:blob.type||'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});toast('Pronto! Confira nas Fotos');return true;}}catch(e){if(e&&e.name==='AbortError')return false;}
+  try{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Baixando…');return true;}
+  catch(e){toast('Segure o dedo na imagem e toque em Salvar');return false;}
+}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);toast('Legenda copiada');}
+  catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'Legenda copiada':'Não deu para copiar. Segure o dedo no texto');}
+}
+const SLUG={serie:'serie-produtividade',natureza:'natureza',caderno:'escrito-a-mao',citacoes:'citacao',atitude:'atitude',eu:'com-sua-foto',organico:'com-foto',motivacao:'motivacao',humor:'leveza',crescimento:'crescimento',datas:'datas'};
+const fname=(p,fmt,st)=>`linkedin-${SLUG[p.cat]||'post'}-${String(p.n).padStart(2,'0')}-${st}-${fmt==='11'?'1x1':'4x5'}.png`;
+
+/* ---------- miniaturas ---------- */
+const thumbCache=new Map();
+function thumb(p,fmt,st){
+  const k=[p.id,fmt,st,phOf(p),palOf(p),foOf(p),ver].join('|');
+  if(!thumbCache.has(k))thumbCache.set(k,makeCanvas('post',p,Object.assign(optsOf(p,fmt),{st}),0.3));
+  const src=thumbCache.get(k),cv=document.createElement('canvas');cv.width=src.width;cv.height=src.height;cv.getContext('2d').drawImage(src,0,0);return cv;
+}
+const styleOf={};
+const stOf=p=>styleOf[p.id]||p.st;
+const photoOf={};
+const phOf=p=>photoOf[p.id]||p.ph;
+const palOfM={},foOfM={};
+const palOf=p=>palOfM[p.id]||p.pal;const foOf=p=>foOfM[p.id]||p.fo;
+const optsOf=(p,fmt)=>({fmt,st:stOf(p),ph:phOf(p),pal:palOf(p),fo:foOf(p)});
+
+/* ---------- Já postei ---------- */
+let POSTADOS=new Set();
+try{POSTADOS=new Set(JSON.parse(localStorage.getItem('stl_postados')||'[]'));}catch(e){}
+let dbRef=null,dbBusy=false,dbPend=false;
+function salvarPostados(){
+  try{localStorage.setItem('stl_postados',JSON.stringify([...POSTADOS]));}catch(e){}
+  if(!dbRef)return;
+  if(dbBusy){dbPend=true;return;}
+  dbBusy=true;dbRef.set({ids:[...POSTADOS],em:new Date().toISOString()}).catch(()=>{}).finally(()=>{dbBusy=false;if(dbPend){dbPend=false;salvarPostados();}});
+}
+function togglePostado(id){if(POSTADOS.has(id))POSTADOS.delete(id);else POSTADOS.add(id);salvarPostados();refreshAll();}
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);
+    if(!db||!user)return;const uid=await user.id();if(!uid)return;
+    dbRef=db.collection('data/users/'+uid).doc('postados');
+    let first=true;
+    dbRef.onSnapshot(snap=>{
+      const remote=snap.exists?((snap.data()||{}).ids||[]):[];
+      if(first){first=false;const before=POSTADOS.size;remote.forEach(i=>POSTADOS.add(i));
+        if(!snap.exists||POSTADOS.size>remote.length){salvarPostados();}
+        if(POSTADOS.size!==before)refreshAll();return;}
+      const next=new Set(remote);if(next.size===POSTADOS.size&&[...next].every(i=>POSTADOS.has(i)))return;
+      POSTADOS=next;try{localStorage.setItem('stl_postados',JSON.stringify(remote));}catch(e){}refreshAll();
+    },()=>{});
+  }catch(e){}
+})();
+let booted=false;
+function refreshAll(){if(!booted)return;renderFiltros();refreshLists();if(!$('fs').hidden)paintPostado();}
+
+/* ---------- Posts ---------- */
+let filtro='tudo',fmt='45';
+const filtros=[['tudo','Tudo'],['serie','Série: Produtividade'],['natureza','Natureza'],['caderno','Escrito à mão'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro'],['naopost','Ainda não postei'],['postados','Já postei']];
+const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
+function lista(){
+  if(filtro==='tudo')return POSTS;
+  if(filtro==='claros')return POSTS.filter(p=>!isDark(p));
+  if(filtro==='escuros')return POSTS.filter(isDark);
+  if(filtro==='postados')return POSTS.filter(p=>POSTADOS.has(p.id));
+  if(filtro==='naopost')return POSTS.filter(p=>!POSTADOS.has(p.id));
+  return POSTS.filter(p=>p.cat===filtro);
+}
+function renderFiltros(){
+  const el=document.getElementById('filtros');el.innerHTML='';
+  filtros.forEach(([k,n])=>{
+    const prev=filtro;filtro=k;const c=lista().length;filtro=prev;
+    const b=document.createElement('button');b.type='button';b.className='pill'+(k===filtro?' on':'');
+    b.textContent=n;const s=document.createElement('span');s.className='n';s.textContent=c;b.appendChild(s);
+    b.addEventListener('click',e=>{e.preventDefault();filtro=k;renderFiltros();renderGrid();});
+    el.appendChild(b);
+  });
+}
+function renderGrid(){
+  const g=document.getElementById('grid');g.innerHTML='';const L=lista();
+  document.getElementById('cnt').textContent=L.length+(L.length===1?' banner':' banners');
+  L.forEach((p,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='th'+(fmt==='11'?' sq':'');
+    b.setAttribute('aria-label',p.t.replace(/\*/g,''));
+    b.appendChild(thumb(p,fmt,stOf(p)));
+    const t=document.createElement('span');t.className='tag';t.textContent=CATS[p.cat].nome;b.appendChild(t);
+    if(p.slides&&stOf(p)==='serie'){const c=document.createElement('span');c.className='car';c.textContent='▤ '+p.slides.length;b.appendChild(c);}
+    if(POSTADOS.has(p.id)){b.classList.add('feito');const k=document.createElement('span');k.className='ok';k.textContent='✓ Postado';b.appendChild(k);}
+    b.addEventListener('click',()=>openFs(L,i));g.appendChild(b);
+  });
+}
+function segBind(id,get,set){
+  const el=document.getElementById(id);
+  const paint=()=>el.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f===get()));
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.f);paint();});
+  return paint;
+}
+segBind('fmtSeg',()=>fmt,v=>{fmt=v;renderGrid();});
+document.getElementById('salvarTodos').addEventListener('click',async()=>{
+  const L=lista();
+  for(let i=0;i<L.length;i++){
+    toast(`Salvando ${i+1} de ${L.length}…`);
+    const ok=await saveCanvas(makeCanvas('post',L[i],optsOf(L[i],fmt),1),fname(L[i],fmt,stOf(L[i])));
+    if(!ok){toast(`Parou no ${i+1} de ${L.length}`);return;}
+  }
+  toast('Todos salvos!');
+});
+
+/* ---------- Agenda ---------- */
+const DIAS=['dom','seg','ter','qua','qui','sex','sáb'];
+const MESES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const PLANO=[];
+const ESPECIAIS={'2026-12-01':'d11','2026-12-02':'d3','2026-12-07':'d4','2026-12-14':'d5','2026-12-18':'d6','2026-12-24':'d8','2026-12-25':'d1','2026-12-28':'d7','2026-12-31':'d9','2027-01-01':'d2','2027-01-04':'d10'};
+(function(){
+  const start=new Date(2026,10,30),end=new Date(2027,0,31);let w=0,tq=0,ts=0,tsr=0;
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+    const wd=d.getDay(),k=iso(d);if(![1,2,3,4,5,6].includes(wd)&&!ESPECIAIS[k])continue;
+    let id;
+    if(ESPECIAIS[k])id=ESPECIAIS[k];
+    else if(wd===2){id='s'+(tsr%14+1);tsr++;}
+    else if(wd===4){id='w'+(tq%20+1);tq++;}
+    else if(wd===6){id='n'+(ts%14+1);ts++;}
+    else id=wd===1?'q'+((w%15)+1):wd===3?(w%2===0?'e'+((w/2|0)%9+1):'a'+((w/2|0)%10+1)):(w%2===0?'o'+((w/2|0)%16+1):'h'+((w/2|0)%12+1));
+    PLANO.push({date:new Date(d),key:k,id,esp:id[0]==='d'});
+    if(wd===5)w++;
+  }
+})();
+function renderAgenda(){
+  const el=document.getElementById('agenda');el.innerHTML='';
+  const hoje=iso(new Date());let lastWeek=null;
+  const all=PLANO.map(x=>byId[x.id]);
+  PLANO.forEach((x,i)=>{
+    const monday=new Date(x.date);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+    const wk=iso(monday);
+    if(wk!==lastWeek){lastWeek=wk;
+      const h=document.createElement('div');h.className='sem';
+      const a=document.createElement('span');a.className='rot';a.textContent='Semana de '+monday.getDate()+' '+MESES[monday.getMonth()];
+      h.appendChild(a);el.appendChild(h);}
+    const p=byId[x.id];
+    const b=document.createElement('button');b.type='button';b.className='dia'+(x.key===hoje?' hj':'');
+    const dt=document.createElement('div');dt.className='dt';
+    const bb=document.createElement('b');bb.textContent=x.date.getDate();const sp=document.createElement('span');sp.textContent=DIAS[x.date.getDay()];
+    dt.append(bb,sp);
+    const tx=document.createElement('div');tx.className='tx';
+    const ct=document.createElement('div');ct.className='ct';ct.textContent=(x.key===hoje?'Hoje · ':'')+CATS[p.cat].nome+' · '+ESTILOS[stOf(p)];
+    if(x.esp){const e=document.createElement('span');e.className='esp';ct.appendChild(e);}
+    const fr=document.createElement('div');fr.className='fr';fr.textContent=p.t.replace(/\*/g,'');
+    tx.append(ct,fr);
+    if(POSTADOS.has(p.id)){b.classList.add('feito');const k=document.createElement('span');k.className='okd';k.textContent='✓';k.title='Já postei';tx.appendChild(k);}
+    b.append(dt,thumb(p,'45',stOf(p)),tx);
+    b.addEventListener('click',()=>openFs(all,i));
+    el.appendChild(b);
+  });
+}
+function proximo(){const h=iso(new Date());return PLANO.find(x=>x.key>=h)||PLANO[0];}
+function renderHoje(){
+  const x=proximo(),p=byId[x.id],el=document.getElementById('hoje');el.innerHTML='';
+  const d=x.date,isHoje=x.key===iso(new Date());
+  const tx=document.createElement('div');
+  const tt=document.createElement('div');tt.className='tt';tt.textContent=(isHoje?'Hoje':DIAS[d.getDay()]+', '+d.getDate()+' '+MESES[d.getMonth()])+' · '+CATS[p.cat].nome;
+  const ds=document.createElement('div');ds.className='ds';ds.textContent=p.t.replace(/\*/g,'').replace(/\n/g,' ');
+  tx.append(tt,ds);el.append(thumb(p,'45',stOf(p)),tx);
+  el.onclick=()=>openFs(PLANO.map(y=>byId[y.id]),PLANO.indexOf(x));
+  const pr=document.getElementById('progresso');if(pr){const n=POSTS.filter(q=>POSTADOS.has(q.id)).length;pr.textContent=n?`Você já postou ${n} de ${POSTS.length} posts.`:'Marque "Já postei" quando publicar um post para acompanhar aqui.';}
+}
+
+/* ---------- Capas ---------- */
+function renderCapas(){
+  const el=document.getElementById('capas');el.innerHTML='';
+  COVERS.forEach((c,i)=>{
+    const b=document.createElement('button');b.type='button';b.className='capa';b.setAttribute('aria-label','Capa '+c.nome);
+    b.appendChild(makeCanvas('cover',c,{},0.5));b.addEventListener('click',()=>openFs(COVERS,i,'cover'));el.appendChild(b);
+  });
+}
+
+/* ---------- Tela cheia ---------- */
+const fs={list:[],i:0,kind:'post',fmt:'45'};
+async function pdfDeCanvases(cvs){
+  const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+  const push=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.length;};
+  const jpgs=await Promise.all(cvs.map(c=>new Promise(r=>c.toBlob(b=>b.arrayBuffer().then(a=>r(new Uint8Array(a))),'image/jpeg',.92))));
+  const n=cvs.length,W=cvs[0].width*0.75,H=cvs[0].height*0.75;
+  push('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  const obj=(id,body)=>{offs[id]=len;push(id+' 0 obj\n');if(Array.isArray(body))body.forEach(push);else push(body);push('\nendobj\n');};
+  const kids=[];for(let i=0;i<n;i++)kids.push((3+i*3)+' 0 R');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2,`<< /Type /Pages /Kids [${kids.join(' ')}] /Count ${n} >>`);
+  for(let i=0;i<n;i++){const pid=3+i*3,iid=pid+1,cid=pid+2,c=cvs[i];
+    obj(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /XObject << /Im${i} ${iid} 0 R >> >> /Contents ${cid} 0 R >>`);
+    obj(iid,[`<< /Type /XObject /Subtype /Image /Width ${c.width} /Height ${c.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpgs[i].length} >>\nstream\n`,jpgs[i],'\nendstream']);
+    const cs=`q ${W} 0 0 ${H} 0 0 cm /Im${i} Do Q`;obj(cid,`<< /Length ${cs.length} >>\nstream\n${cs}\nendstream`);}
+  const total=3+n*3,xref=len;let x=`xref\n0 ${total}\n0000000000 65535 f \n`;
+  for(let i=1;i<total;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';
+  push(x+`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  return new Blob(parts,{type:'application/pdf'});
+}
+function openLupa(src){const l=$('lupa');$('lupaImg').src=src;l.classList.remove('big');l.hidden=false;l.scrollTop=0;l.scrollLeft=0;}
+const $=id=>document.getElementById(id);
+function openFs(list,i,kind){fs.list=list;fs.i=i;fs.kind=kind||'post';fs.fmt=fmt;$('fs').hidden=false;document.body.style.overflow='hidden';drawFs();}
+function closeFs(){$('fs').hidden=true;$('lupa').hidden=true;document.body.style.overflow='';}
+function drawFs(){
+  const it=fs.list[fs.i];$('fsCnt').textContent=(fs.i+1)+' de '+fs.list.length;
+  $('fs').scrollTop=0;
+  const isCover=fs.kind==='cover';
+  const cv=isCover?makeCanvas('cover',it,{},1):makeCanvas('post',it,optsOf(it,fs.fmt),1);
+  $('fsImg').src=cv.toDataURL('image/jpeg',.9);$('fsImg').alt=isCover?'Capa '+it.nome:it.t.replace(/\*/g,'');
+  fs.cv=cv;fs.slides=null;
+  document.querySelectorAll('#stage .extra').forEach(e=>e.remove());
+  const isSerie=!isCover&&it.slides&&stOf(it)==='serie';
+  $('fsPdf').hidden=!isSerie;$('slideHint').hidden=!isSerie;
+  if(isSerie){fs.slides=[cv];for(let k=1;k<it.slides.length;k++){const c2=makeCanvas('post',it,Object.assign(optsOf(it,fs.fmt),{slide:k}),1);fs.slides.push(c2);
+    const im=document.createElement('img');im.className='extra';im.src=c2.toDataURL('image/jpeg',.9);im.alt='Slide '+(k+1);im.addEventListener('click',()=>openLupa(im.src));$('stageCol').appendChild(im);}
+    $('slideHint').textContent=`Carrossel com ${it.slides.length} slides · role pra ver todos`;}
+  $('fsFmt').hidden=isCover;$('fsCopiar').hidden=isCover;$('fsMais').hidden=isCover;
+  $('fsCat').textContent=isCover?'Capa do perfil · '+it.nome:CATS[it.cat].nome+' · '+ESTILOS[stOf(it)];
+  const cap=$('fsCap');cap.classList.remove('open');$('fsMais').textContent='+ Ver legenda completa';
+  cap.textContent=isCover?'Tamanho 1584 × 396. No LinkedIn: perfil, ícone de lápis na capa, enviar imagem.':fullCap(it);
+  const est=$('fsEst');est.innerHTML='';est.hidden=isCover;
+  if(!isCover)Object.keys(ESTILOS).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='pill'+(stOf(it)===k?' on':'');b.textContent=ESTILOS[k];
+    b.addEventListener('click',()=>{styleOf[it.id]=k;drawFs();refreshLists();});est.appendChild(b);
+  });
+  const co=$('fsCor');co.innerHTML='';co.hidden=isCover;
+  if(!isCover)Object.keys(PALS).forEach(k=>{const P=Object.assign({},BASE,PALS[k]);
+    const b=document.createElement('button');b.type='button';b.className='sw'+(palOf(it)===k?' on':'');b.title=PALS[k].nome;b.setAttribute('aria-label','Cor '+PALS[k].nome);
+    b.style.background=`linear-gradient(135deg,${P.cafe} 0 45%,${P.caramelo} 45% 70%,${P.creme} 70%)`;
+    b.addEventListener('click',()=>{palOfM[it.id]=k;drawFs();refreshLists();});co.appendChild(b);});
+  const fn=$('fsFon');fn.innerHTML='';fn.hidden=isCover||['nota','escrito'].includes(stOf(it));
+  if(!fn.hidden)Object.keys(FONTS).forEach(k=>{
+    const b=document.createElement('button');b.type='button';b.className='pill'+(foOf(it)===k?' on':'');b.textContent=FONTS[k].nome;b.style.fontFamily=FONTS[k].css+',serif';
+    b.addEventListener('click',()=>{foOfM[it.id]=k;drawFs();refreshLists();});fn.appendChild(b);});
+  const fo=$('fsFoto');fo.innerHTML='';fo.hidden=isCover||!FOTO_ST.includes(stOf(it));
+  if(!fo.hidden)FOTOS.forEach(f=>{
+    const b=document.createElement('button');b.type='button';b.className='ft'+(phOf(it)===f.k?' on':'');b.setAttribute('aria-label','Foto '+f.k.slice(1));
+    const im=document.createElement('img');im.src='fotos/'+f.k+'.jpg';im.alt='';im.loading='lazy';b.appendChild(im);
+    b.addEventListener('click',()=>{photoOf[it.id]=f.k;drawFs();refreshLists();});fo.appendChild(b);
+  });
+  paintFsFmt();paintPostado();
+}
+function nav(d){fs.i=(fs.i+d+fs.list.length)%fs.list.length;drawFs();}
+$('fsL').addEventListener('click',()=>nav(-1));$('fsR').addEventListener('click',()=>nav(1));
+$('fsX').addEventListener('click',closeFs);
+$('fsMais').addEventListener('click',()=>{const c=$('fsCap');const o=c.classList.toggle('open');$('fsMais').textContent=o?'Ver menos':'+ Ver legenda completa';});
+$('fsCopiar').addEventListener('click',()=>copy(fullCap(fs.list[fs.i])));
+$('fsPdf').addEventListener('click',async()=>{
+  const it=fs.list[fs.i];if(!fs.slides)return;
+  toast('Gerando o PDF…');
+  const blob=await pdfDeCanvases(fs.slides);
+  saveBlob(blob,`linkedin-serie-produtividade-ep${String(it.n).padStart(2,'0')}.pdf`);
+});
+$('fsSalvar').addEventListener('click',async()=>{const it=fs.list[fs.i];
+  if(fs.slides){for(let k=0;k<fs.slides.length;k++){toast(`Salvando slide ${k+1} de ${fs.slides.length}…`);const ok=await saveCanvas(fs.slides[k],`linkedin-serie-ep${String(it.n).padStart(2,'0')}-slide${k+1}.png`);if(!ok)return;}toast('Slides salvos!');return;}
+  saveCanvas(fs.cv,fs.kind==='cover'?`linkedin-capa-${it.nome.toLowerCase()}.png`:fname(it,fs.fmt,stOf(it)));});
+function paintPostado(){const it=fs.list[fs.i],b=$('fsPost');if(fs.kind==='cover'||!it||!it.id){b.hidden=true;return;}
+  b.hidden=false;const on=POSTADOS.has(it.id);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=on?'✓ Já postei':'Marcar como postado';}
+$('fsPost').addEventListener('click',()=>{const it=fs.list[fs.i];if(!it||!it.id)return;togglePostado(it.id);toast(POSTADOS.has(it.id)?'Marcado como postado':'Desmarcado');});
+const paintFsFmt=segBind('fsFmt',()=>fs.fmt,v=>{fs.fmt=v;drawFs();});
+document.addEventListener('keydown',e=>{if($('fs').hidden)return;if(e.key==='Escape'){if(!$('lupa').hidden){$('lupa').hidden=true;return;}closeFs();}if(e.key==='ArrowLeft')nav(-1);if(e.key==='ArrowRight')nav(1);});
+(function(){
+  const st=$('stage');let sx=0,sy=0,multi=false,t0=0;
+  st.addEventListener('touchstart',e=>{multi=e.touches.length>1;if(multi)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=Date.now();},{passive:true});
+  st.addEventListener('touchmove',e=>{if(e.touches.length>1)multi=true;},{passive:true});
+  st.addEventListener('touchend',e=>{
+    if(multi||e.changedTouches.length!==1)return;
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){nav(dx<0?1:-1);}
+  },{passive:true});
+  $('fsImg').addEventListener('click',()=>openLupa($('fsImg').src));
+  $('lupaImg').addEventListener('click',e=>{const l=$('lupa');const big=!l.classList.contains('big');
+    const rx=e.offsetX/e.target.clientWidth,ry=e.offsetY/e.target.clientHeight;l.classList.toggle('big',big);
+    if(big){requestAnimationFrame(()=>{const im=$('lupaImg');l.scrollLeft=im.clientWidth*rx-l.clientWidth/2;l.scrollTop=im.clientHeight*ry-l.clientHeight/2;});}});
+  $('lupaX').addEventListener('click',()=>{$('lupa').hidden=true;});
+})();
+
+/* ---------- Criar ---------- */
+let fmtC='45';
+const fEst=$('fEst');Object.keys(ESTILOS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=ESTILOS[k];fEst.appendChild(o);});
+FOTOS.forEach((f,i)=>{const o=document.createElement('option');o.value=f.k;o.textContent=f.eu?'Sua foto '+f.k.slice(2):'Foto '+(i-2)+(f.tone==='escuro'?' (escura)':' (clara)');$('fFoto').appendChild(o);});
+Object.keys(PALS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=PALS[k].nome;$('fPal').appendChild(o);});
+Object.keys(FONTS).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=FONTS[k].nome;$('fFo').appendChild(o);});
+$('fNome').value=cfg.nome;$('fLi').value=cfg.li;$('fCargo').value=cfg.cargo;
+function custom(){return {id:'x',cat:$('fCat').value,t:$('fFrase').value.trim()||'Escreva a sua *frase*',n:1,st:fEst.value,ph:$('fFoto').value,pal:$('fPal').value,fo:$('fFo').value};}
+function drawPrev(){
+  const p=custom(),cv=$('prev');const H=fmtC==='11'?1080:1350;cv.width=1080;cv.height=H;
+  drawPost(cv.getContext('2d'),p,p.st,1080,H);
+}
+['fFrase','fCat','fEst','fFoto','fPal','fFo'].forEach(id=>$(id).addEventListener('input',drawPrev));
+let cfgT;
+['fNome','fCargo','fLi'].forEach(id=>$(id).addEventListener('input',()=>{
+  cfg.nome=$('fNome').value.trim()||'Seu nome';cfg.cargo=$('fCargo').value.trim();cfg.li=$('fLi').value.trim();store.set('nome2',cfg.nome);store.set('cargo2',cfg.cargo);store.set('li',cfg.li);
+  drawPrev();clearTimeout(cfgT);cfgT=setTimeout(()=>{ver++;thumbCache.clear();refreshLists();renderCapas();},400);
+}));
+segBind('fmtCriar',()=>fmtC,v=>{fmtC=v;drawPrev();});
+$('salvarCriar').addEventListener('click',()=>{const p=custom();saveCanvas($('prev'),`linkedin-minha-frase-${p.st}-${fmtC==='11'?'1x1':'4x5'}.png`);});
+
+/* ---------- rotas ---------- */
+const VIEWS=['inicio','agenda','posts','capas','criar'];
+function refreshLists(){renderGrid();renderAgenda();renderHoje();}
+function route(){
+  let v=(location.hash||'').slice(1);if(!VIEWS.includes(v))v='inicio';
+  VIEWS.forEach(n=>{$('v-'+n).hidden=n!==v;});
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.v===v));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+async function boot(){
+  try{
+    await Promise.race([Promise.all([
+      document.fonts.load('500 40px "Cormorant Garamond"'),document.fonts.load('italic 500 40px "Cormorant Garamond"'),
+      document.fonts.load('300 40px Jost'),document.fonts.load('500 40px Caveat'),document.fonts.load('400 40px Anton'),document.fonts.load('400 40px "Nothing You Could Do"'),document.fonts.load('400 40px "Homemade Apple"'),document.fonts.load('400 40px "Reenie Beanie"'),document.fonts.load('700 40px Jost'),document.fonts.load('500 40px "Playfair Display"'),document.fonts.load('italic 500 40px "Playfair Display"'),document.fonts.load('400 40px "DM Serif Display"'),document.fonts.load('italic 400 40px "DM Serif Display"'),document.fonts.load('400 40px Fraunces'),document.fonts.load('italic 400 40px Fraunces'),document.fonts.load('500 40px "Bodoni Moda"'),document.fonts.load('italic 500 40px "Bodoni Moda"'),document.fonts.load('400 40px "Special Elite"'),loadFotos(),document.fonts.load('400 40px Jost'),document.fonts.load('500 40px Jost')]),
+      new Promise(r=>setTimeout(r,6000))]);
+  }catch(e){}
+  renderFiltros();refreshLists();renderCapas();drawPrev();route();booted=true;
+}
+route();boot();
+})();
+</script>
+</body></html>
