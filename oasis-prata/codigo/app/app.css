@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(120% 50% at 50% -8%,#FBFAF7 0,rgba(251,250,247,0) 60%),linear-gradient(180deg,#F7F5F1,#F4F2ED 50%,#EFEDE7);background-attachment:fixed;color:var(--ink);font:300 15px/1.55 var(--body);-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(img/padrao.jpg) center/420px repeat;opacity:.35;mix-blend-mode:multiply}
+
 button{font:inherit;color:inherit;cursor:pointer}
 img{display:block}
 .wrap{max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -29,7 +29,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .porNyde img{width:104px}
 .fio{width:36px;height:1px;background:linear-gradient(90deg,transparent,var(--acc),transparent);margin:14px auto 0;opacity:.7}
 .hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0 18px}
-.halo{position:relative;padding:22px;border-radius:50%;background:radial-gradient(closest-side,#F4F2ED 70%,rgba(244,242,237,0))}
+.halo{position:relative;padding:22px}
 .halo img{width:188px;height:188px;border-radius:50%;filter:drop-shadow(0 14px 26px rgba(20,20,20,.16))}
 .bemvinda{font:500 25px/1.2 var(--display);margin-top:16px;white-space:nowrap}.bemvinda i{font-weight:400}
 .hero .sub{font-size:13px;max-width:270px;margin-top:6px;color:var(--mute)}
@@ -133,3 +133,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .lbs:has(img.z){display:block}
 .lbx{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:2;background:rgba(255,255,255,.14);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px}
 .lbh{margin:0;text-align:center;color:#8E8C86;font-size:11.5px;padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+
+.home{position:relative}.home>*{position:relative;z-index:1}
+.home .pat{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.home .pat img{position:absolute;opacity:.09}
