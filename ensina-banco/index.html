@@ -757,6 +757,30 @@ html{scroll-behavior:smooth}
 .sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
 .sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
 .sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
+
+.feedpost.done .date,.feedpost.done .pinfo,.feedpost.done .strip,.feedpost.done .cap{opacity:.38;filter:grayscale(.7)}
+.feedpost.done .pinfo h2::before{content:"✓ Programado · ";color:var(--g2)}
+.prog-btn[aria-pressed=true]{background:var(--g2);color:var(--ink);border-color:transparent}
+.ig-g figure.done img{opacity:.35;filter:grayscale(.8)}
+.ig-g figure.done::after{content:"✓";position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;background:var(--g2);color:var(--ink);font:700 14px/22px sans-serif;text-align:center}
+.progbar{margin-top:12px;font-size:14px;color:var(--muted)}.progbar b{color:var(--g2)}
+
+.ctabox{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.ctaseg{display:flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.ctaseg button{font:inherit;font-weight:700;font-size:13px;border:0;background:transparent;color:var(--muted);padding:8px 14px;cursor:pointer}
+.ctaseg button.on{background:var(--g2);color:var(--ink)}
+.ctabox label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.ctaword{font:inherit;font-weight:700;text-transform:uppercase;background:var(--bg);color:var(--fg);border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;width:150px}
+.ctabox.off label,.ctabox.off .ctadl{opacity:.45;pointer-events:none}
+
+.ig-g figure{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(3,12,9,.7);display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none!important}
+.sh-in{background:var(--bg);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px));display:grid;gap:14px}
+.sh-top{display:flex;align-items:flex-start;gap:12px}.sh-top .date{flex:none}.sh-top h3{margin:0;font-size:19px;line-height:1.25;flex:1}
+.sh-x{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);font-size:22px;cursor:pointer}
+.sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
 .capnote{margin:4px 0 10px;font-size:13px;color:var(--g2)}.capbtn{margin-left:6px}
 .captoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:#0B1A14;color:#fff;border:1px solid rgba(53,224,143,.4);border-radius:16px;padding:12px 16px;font:600 13px/1.4 Poppins,system-ui,sans-serif;width:min(92vw,420px);white-space:pre-wrap;max-height:40vh;overflow:auto}
 </style>
@@ -764,7 +788,7 @@ html{scroll-behavior:smooth}
 <body>
 
 <div class="wrap">
-<div class="tabs" role="tablist" aria-label="Calendários"><button type="button" data-tab="tab-dezembro" class="active">📅 Calendário de dezembro</button><button type="button" data-tab="tab-novo">✨ Novo calendário · 14/12 a 11/01</button><button type="button" data-tab="tab-noticias">📰 Notícias do mercado</button></div>
+<div class="tabs" role="tablist" aria-label="Calendários"><button type="button" data-tab="tab-dezembro" class="active">📅 Calendário de dezembro</button><button type="button" data-tab="tab-novo">✨ Novo calendário · 14/12 a 11/01</button></div>
 <div class="tabpane" id="tab-dezembro">
   <header class="hero">
     <div>
@@ -1424,23 +1448,26 @@ Salva pra lembrar no dia mais corrido.
 </section>
 </div>
 <div class="tabpane" id="tab-novo" hidden>
-<header class="hero"><div><div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · 14/12 a 11/01</span></div><h1>Novo calendário <em>pronto para postar</em></h1><p class="lead">13 posts do feed — segunda, quarta e sexta, sempre às 12h30. Só feed, sem reels: os reels vão para o CapCut, no pico das 18h–19h. Arraste a tira de cada post para o lado e veja os slides.</p></div></header>
+<header class="hero"><div><div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · 14/12 a 11/01</span></div><h1>Novo calendário <em>pronto para postar</em></h1><p class="lead">15 posts do feed (com 3 notícias de mercado) — segunda, quarta e sexta, sempre às 12h30. Só feed, sem reels: os reels vão para o CapCut, no pico das 18h–19h. Arraste a tira de cada post para o lado e veja os slides.</p></div></header>
 <div class="note"><b>Esta é a nova aba</b> — separada do calendário de dezembro, que continua intacto na primeira aba. Nada do calendário antigo foi apagado ou alterado.<br><br><b>Ritmo:</b> 3 posts por semana — <b>segunda, quarta e sexta, às 12h30</b> (segundo pico de audiência, horário do almoço).<br><b>Fechamento em todos os posts:</b> <span class="green">“Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.”</span> Não há aula grátis para mandar — nenhum post promete aula, material ou roteiro por DM.<br><b>Pilares:</b> humor 5 · venda 4 · carreira 3 · mercado 1.</div>
 <h3 class="wk">📋 Tabela-resumo <small>toque no número para ir ao post</small></h3>
 <div class="tablewrap"><table><tr><th>#</th><th>Data</th><th>Dia</th><th>Hora</th><th>Formato</th><th>Pilar</th><th>Tema</th></tr>
 <tr><td><a href="#post-nc-14-12">1</a></td><td>14/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>3 frases que matam uma venda na hora</td></tr>
 <tr><td><a href="#post-nc-16-12">2</a></td><td>16/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Coisas que só quem trabalha em banco vive em dezembro</td></tr>
-<tr><td><a href="#post-nc-18-12">3</a></td><td>18/12</td><td>Sex</td><td>12h30</td><td>Carrossel</td><td><span class="pill carreira">Carreira</span></td><td>Quanto ganha cada cargo no banco?</td></tr>
-<tr><td><a href="#post-nc-21-12">4</a></td><td>21/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Tipos de cliente no fim do ano</td></tr>
-<tr><td><a href="#post-nc-23-12">5</a></td><td>23/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Como rebater o &quot;vou pensar&quot; sem empurrar produto</td></tr>
-<tr><td><a href="#post-nc-25-12">6</a></td><td>25/12</td><td>Sex</td><td>12h30</td><td>Imagem única</td><td><span class="pill humor">Humor</span></td><td>Feliz Natal, bancário(a)</td></tr>
-<tr><td><a href="#post-nc-28-12">7</a></td><td>28/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill carreira">Carreira</span></td><td>Seu plano de carreira para 2027 em 5 passos</td></tr>
-<tr><td><a href="#post-nc-30-12">8</a></td><td>30/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill mercado">Mercado</span></td><td>O que observar no mercado bancário em 2027</td></tr>
-<tr><td><a href="#post-nc-01-01">9</a></td><td>01/01</td><td>Sex</td><td>12h30</td><td>Imagem única</td><td><span class="pill carreira">Carreira</span></td><td>2027: o ano da sua promoção</td></tr>
-<tr><td><a href="#post-nc-04-01">10</a></td><td>04/01</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Roteiro de abordagem em 30 segundos</td></tr>
-<tr><td><a href="#post-nc-06-01">11</a></td><td>06/01</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Coisas que só quem trabalha em banco entende em janeiro</td></tr>
-<tr><td><a href="#post-nc-08-01">12</a></td><td>08/01</td><td>Sex</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Erro de venda #2: falar de produto antes de perguntar</td></tr>
-<tr><td><a href="#post-nc-11-01">13</a></td><td>11/01</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>5 frases que todo bancário já ouviu</td></tr></table></div>
+<tr><td><a href="#post-nt-cade-nubank">3</a></td><td>17/12</td><td>Qui</td><td>12h30</td><td>Carrossel</td><td><span class="pill mercado">Manchete</span></td><td>Cade quer condenar 4 bancões por travar o Nubank</td></tr>
+<tr><td><a href="#post-nt-selic">4</a></td><td>18/12</td><td>Sex</td><td>12h30</td><td>Carrossel</td><td><span class="pill mercado">Notícia</span></td><td>Selic parada em 13,75%</td></tr>
+<tr><td><a href="#post-nc-21-12">5</a></td><td>21/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Tipos de cliente no fim do ano</td></tr>
+<tr><td><a href="#post-nc-23-12">6</a></td><td>23/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Como rebater o &quot;vou pensar&quot; sem empurrar produto</td></tr>
+<tr><td><a href="#post-nc-25-12">7</a></td><td>25/12</td><td>Sex</td><td>12h30</td><td>Imagem única</td><td><span class="pill humor">Humor</span></td><td>Feliz Natal a quem faz o mercado financeiro acontecer</td></tr>
+<tr><td><a href="#post-nc-28-12">8</a></td><td>28/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill carreira">Carreira</span></td><td>Seu plano de carreira para 2027 em 5 passos</td></tr>
+<tr><td><a href="#post-nc-30-12">9</a></td><td>30/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill mercado">Mercado</span></td><td>O que observar no mercado bancário em 2027</td></tr>
+<tr><td><a href="#post-nt-retro">10</a></td><td>31/12</td><td>Qui</td><td>12h30</td><td>Carrossel</td><td><span class="pill mercado">Retrospectiva</span></td><td>Quem lucrou mais em 2026? Itaú</td></tr>
+<tr><td><a href="#post-nc-01-01">11</a></td><td>01/01</td><td>Sex</td><td>12h30</td><td>Imagem única</td><td><span class="pill carreira">Carreira</span></td><td>2027: o ano da sua promoção</td></tr>
+<tr><td><a href="#post-nc-04-01">12</a></td><td>04/01</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Roteiro de abordagem em 30 segundos</td></tr>
+<tr><td><a href="#post-nc-06-01">13</a></td><td>06/01</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Coisas que só quem trabalha em banco entende em janeiro</td></tr>
+<tr><td><a href="#post-nc-08-01">14</a></td><td>08/01</td><td>Sex</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Erro de venda #2: falar de produto antes de perguntar</td></tr>
+<tr><td><a href="#post-nc-11-01">15</a></td><td>11/01</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>5 frases que todo bancário já ouviu</td></tr></table></div>
+<div class="note"><b>Fontes conferidas em 10/12/2026:</b> Cade (despacho da Superintendência-Geral em 02/12/2026 — recomendação de condenação, ainda sem decisão definitiva do Tribunal); Copom (manutenção da Selic em 13,75% em 09/12/2026; próxima reunião 26–27/01/2027); resultados do 3º trimestre de 2026 (Itaú, Bradesco, Santander Brasil e Banco do Brasil).</div>
 <section class="post feedpost" id="post-nc-14-12" data-slug="nc-14-12" data-prog-id="nc-14-12">
  <header class="phead"><div class="date"><b>14</b><span>Seg · 12:30</span></div><div class="pinfo"><h2>3 frases que matam uma venda na hora</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel · 6 slides</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-14-12" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nc-14-12.zip" download>Baixar post (6 PNG, .zip)</a></div></header>
  <div class="strip"><figure class="slide"><img src="novo-calendario/nc-14-12/slide-01.png" alt="3 frases que matam uma venda na hora, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="novo-calendario/nc-14-12/slide-01.png" download="nc-14-12-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-14-12/slide-02.png" alt="3 frases que matam uma venda na hora, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/6</span><a class="btn ghost" href="novo-calendario/nc-14-12/slide-02.png" download="nc-14-12-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-14-12/slide-03.png" alt="3 frases que matam uma venda na hora, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/6</span><a class="btn ghost" href="novo-calendario/nc-14-12/slide-03.png" download="nc-14-12-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-14-12/slide-04.png" alt="3 frases que matam uma venda na hora, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/6</span><a class="btn ghost" href="novo-calendario/nc-14-12/slide-04.png" download="nc-14-12-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-14-12/slide-05.png" alt="3 frases que matam uma venda na hora, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/6</span><a class="btn ghost" href="novo-calendario/nc-14-12/slide-05.png" download="nc-14-12-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-14-12/slide-06.png" alt="3 frases que matam uma venda na hora, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/6</span><a class="btn ghost" href="novo-calendario/nc-14-12/slide-06.png" download="nc-14-12-06.png">Baixar</a></figcaption></figure></div>
@@ -1458,14 +1485,33 @@ Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
 
 #bancarios #humorbancario #banco #agencia #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-02">Copiar legenda</button></details>
 </section>
-<section class="post feedpost" id="post-nc-18-12" data-slug="nc-18-12" data-prog-id="nc-18-12">
- <header class="phead"><div class="date"><b>18</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>Quanto ganha cada cargo no banco?</h2><div class="tags"><span class="tag cat">Carreira</span><span class="tag">Carrossel · 6 slides</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-18-12" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nc-18-12.zip" download>Baixar post (6 PNG, .zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="novo-calendario/nc-18-12/slide-01.png" alt="Quanto ganha cada cargo no banco?, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="novo-calendario/nc-18-12/slide-01.png" download="nc-18-12-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-18-12/slide-02.png" alt="Quanto ganha cada cargo no banco?, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/6</span><a class="btn ghost" href="novo-calendario/nc-18-12/slide-02.png" download="nc-18-12-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-18-12/slide-03.png" alt="Quanto ganha cada cargo no banco?, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/6</span><a class="btn ghost" href="novo-calendario/nc-18-12/slide-03.png" download="nc-18-12-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-18-12/slide-04.png" alt="Quanto ganha cada cargo no banco?, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/6</span><a class="btn ghost" href="novo-calendario/nc-18-12/slide-04.png" download="nc-18-12-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-18-12/slide-05.png" alt="Quanto ganha cada cargo no banco?, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/6</span><a class="btn ghost" href="novo-calendario/nc-18-12/slide-05.png" download="nc-18-12-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nc-18-12/slide-06.png" alt="Quanto ganha cada cargo no banco?, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/6</span><a class="btn ghost" href="novo-calendario/nc-18-12/slide-06.png" download="nc-18-12-06.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-03">Todo bancário já se perguntou isso — e pouca gente fala abertamente. 💰
-Salva este post: ele é o mapa da sua carreira no banco. Em qual degrau você está hoje? Comenta aqui embaixo.
+<section class="post feedpost" id="post-nt-cade-nubank" data-slug="nt-cade-nubank" data-prog-id="nt-cade-nubank">
+ <header class="phead"><div class="date"><b>17</b><span>Qui · 12:30</span></div><div class="pinfo"><h2>Cade quer condenar 4 bancões por travar o Nubank</h2><div class="tags"><span class="tag cat">Manchete</span><span class="tag">Carrossel · 5 slides</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-cade-nubank" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nt-cade-nubank.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-01.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-01.png" download="nt-cade-nubank-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-02.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-02.png" download="nt-cade-nubank-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-03.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-03.png" download="nt-cade-nubank-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-04.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-04.png" download="nt-cade-nubank-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-05.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-05.png" download="nt-cade-nubank-05.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-01">O Cade recomendou a condenação de 4 bancões por travar o Nubank. 👀
+
+BB, Bradesco, Santander e Caixa teriam dificultado o acesso do Nubank ao débito automático da fatura — e o caso agora vai para o Tribunal do Cade decidir.
+
+Ainda não é condenação definitiva, mas é um dos maiores casos de concorrência do mercado bancário brasileiro.
+
+Você acha que os bancões travaram o Nubank de propósito? Comenta aqui. 👇
 Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
 
-#carreirabancaria #bancarios #promocao #banco #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-03">Copiar legenda</button></details>
+#mercadofinanceiro #bancarios #nubank #cade #banco #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-01">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nt-selic" data-slug="nt-selic" data-prog-id="nt-selic">
+ <header class="phead"><div class="date"><b>18</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>Selic parada em 13,75%</h2><div class="tags"><span class="tag cat">Notícia</span><span class="tag">Carrossel · 5 slides</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-selic" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nt-selic.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="novo-calendario/nt-selic/slide-01.png" alt="Selic parada em 13,75%, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-01.png" download="nt-selic-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-02.png" alt="Selic parada em 13,75%, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-02.png" download="nt-selic-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-03.png" alt="Selic parada em 13,75%, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-03.png" download="nt-selic-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-04.png" alt="Selic parada em 13,75%, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-04.png" download="nt-selic-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-05.png" alt="Selic parada em 13,75%, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-05.png" download="nt-selic-05.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-02">Selic parada em 13,75%. E agora? 🤔
+
+O Copom manteve os juros na última reunião de 2026 — e não disse quando os cortes voltam.
+
+Para quem trabalha em banco, isso muda tudo: crédito mais caro, cliente reclamando da parcela e você precisando explicar o porquê.
+
+Você já sentiu o cliente segurando contratação por causa dos juros? Comenta aqui. 👇
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#selic #juros #mercadofinanceiro #bancarios #copom #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-02">Copiar legenda</button></details>
 </section>
 <section class="post feedpost" id="post-nc-21-12" data-slug="nc-21-12" data-prog-id="nc-21-12">
  <header class="phead"><div class="date"><b>21</b><span>Seg · 12:30</span></div><div class="pinfo"><h2>Tipos de cliente no fim do ano</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Carrossel · 6 slides</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-21-12" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nc-21-12.zip" download>Baixar post (6 PNG, .zip)</a></div></header>
@@ -1484,7 +1530,7 @@ Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
 #vendas #bancarios #banco #fechamento #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-05">Copiar legenda</button></details>
 </section>
 <section class="post feedpost" id="post-nc-25-12" data-slug="nc-25-12" data-prog-id="nc-25-12">
- <header class="phead"><div class="date"><b>25</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>Feliz Natal, bancário(a)</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Imagem única</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-25-12" aria-pressed="false">Marcar como programado</button><a class="btn" href="novo-calendario/nc-25-12/slide-01.png" download>Baixar post (PNG)</a></div></header>
+ <header class="phead"><div class="date"><b>25</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>Feliz Natal a quem faz o mercado financeiro acontecer</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Imagem única</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-25-12" aria-pressed="false">Marcar como programado</button><a class="btn" href="novo-calendario/nc-25-12/slide-01.png" download>Baixar post (PNG)</a></div></header>
  <div class="strip"><figure class="slide"><img src="novo-calendario/nc-25-12/slide-01.png" alt="Feliz Natal, bancário(a), slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="novo-calendario/nc-25-12/slide-01.png" download="nc-25-12-01.png">Baixar</a></figcaption></figure></div>
  <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-06">Feliz Natal para quem passou o ano inteiro atendendo, vendendo e segurando a agência. 🎄 Que o seu descanso seja de verdade — e que 2027 venha com a promoção que você merece.
 Marca aqui o colega de agência que merece descansar também.
@@ -1507,6 +1553,20 @@ Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
 Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
 
 #mercadofinanceiro #bancarios #banco #2027 #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-08">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nt-retro" data-slug="nt-retro" data-prog-id="nt-retro">
+ <header class="phead"><div class="date"><b>31</b><span>Qui · 12:30</span></div><div class="pinfo"><h2>Quem lucrou mais em 2026? Itaú</h2><div class="tags"><span class="tag cat">Retrospectiva</span><span class="tag">Carrossel · 6 slides</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-retro" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nt-retro.zip" download>Baixar post (6 PNG, .zip)</a></div></header>
+ <div class="strip"><figure class="slide"><img src="novo-calendario/nt-retro/slide-01.png" alt="Quem lucrou mais em 2026? Itaú, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-01.png" download="nt-retro-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-02.png" alt="Quem lucrou mais em 2026? Itaú, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-02.png" download="nt-retro-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-03.png" alt="Quem lucrou mais em 2026? Itaú, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-03.png" download="nt-retro-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-04.png" alt="Quem lucrou mais em 2026? Itaú, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-04.png" download="nt-retro-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-05.png" alt="Quem lucrou mais em 2026? Itaú, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-05.png" download="nt-retro-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-06.png" alt="Quem lucrou mais em 2026? Itaú, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-06.png" download="nt-retro-06.png">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-03">Quem lucrou mais em 2026? O Itaú — R$ 12,6 bilhões só no 3º trimestre. 💰
+
+Bradesco veio em segundo, com R$ 7,1 bi. Santander caiu 28%. E o Banco do Brasil teve a maior queda: −66,5%, com a inadimplência mais alta dos quatro.
+
+Lucro de banco não é só número no jornal — é meta, PLR e pressão na agência.
+
+Qual desses números te surpreendeu mais? Comenta aqui. 👇
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancos #mercadofinanceiro #itau #bradesco #bancarios #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-03">Copiar legenda</button></details>
 </section>
 <section class="post feedpost" id="post-nc-01-01" data-slug="nc-01-01" data-prog-id="nc-01-01">
  <header class="phead"><div class="date"><b>01</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>2027: o ano da sua promoção</h2><div class="tags"><span class="tag cat">Carreira</span><span class="tag">Imagem única</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-01-01" aria-pressed="false">Marcar como programado</button><a class="btn" href="novo-calendario/nc-01-01/slide-01.png" download>Baixar post (PNG)</a></div></header>
@@ -1548,52 +1608,6 @@ Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
 Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
 
 #bancarios #humorbancario #banco #agencia #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-13">Copiar legenda</button></details>
-</section>
-</div>
-<div class="tabpane" id="tab-noticias" hidden>
-<header class="hero"><div><div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · Mercado</span></div><h1>Notícias <em>do mercado</em></h1><p class="lead">Manchetes do mercado bancário com foto real do banco e o nome em destaque na cor da marca. Arraste a tira de cada post para o lado e veja os slides; copie a legenda pronta.</p></div></header>
-<div class="note"><b>Fontes conferidas em 10/12/2026:</b> Cade (despacho da Superintendência-Geral em 02/12/2026 — recomendação de condenação, ainda sem decisão definitiva do Tribunal); Copom (manutenção da Selic em 13,75% em 09/12/2026; próxima reunião 26–27/01/2027); resultados do 3º trimestre de 2026 (Itaú, Bradesco, Santander Brasil e Banco do Brasil).</div>
-<section class="post feedpost" id="post-nt-cade-nubank" data-slug="nt-cade-nubank" data-prog-id="nt-cade-nubank">
- <header class="phead"><div class="date"><b>10</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Cade quer condenar 4 bancões por travar o Nubank</h2><div class="tags"><span class="tag cat">Manchete</span><span class="tag">Carrossel · 5 slides</span><span class="tag">Notícia</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-cade-nubank" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nt-cade-nubank.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-01.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-01.png" download="nt-cade-nubank-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-02.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-02.png" download="nt-cade-nubank-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-03.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-03.png" download="nt-cade-nubank-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-04.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-04.png" download="nt-cade-nubank-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-cade-nubank/slide-05.png" alt="Cade quer condenar 4 bancões por travar o Nubank, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="novo-calendario/nt-cade-nubank/slide-05.png" download="nt-cade-nubank-05.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-01">O Cade recomendou a condenação de 4 bancões por travar o Nubank. 👀
-
-BB, Bradesco, Santander e Caixa teriam dificultado o acesso do Nubank ao débito automático da fatura — e o caso agora vai para o Tribunal do Cade decidir.
-
-Ainda não é condenação definitiva, mas é um dos maiores casos de concorrência do mercado bancário brasileiro.
-
-Você acha que os bancões travaram o Nubank de propósito? Comenta aqui. 👇
-Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
-
-#mercadofinanceiro #bancarios #nubank #cade #banco #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-01">Copiar legenda</button></details>
-</section>
-<section class="post feedpost" id="post-nt-selic" data-slug="nt-selic" data-prog-id="nt-selic">
- <header class="phead"><div class="date"><b>10</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Selic parada em 13,75%</h2><div class="tags"><span class="tag cat">Notícia</span><span class="tag">Carrossel · 5 slides</span><span class="tag">Notícia</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-selic" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nt-selic.zip" download>Baixar post (5 PNG, .zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="novo-calendario/nt-selic/slide-01.png" alt="Selic parada em 13,75%, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-01.png" download="nt-selic-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-02.png" alt="Selic parada em 13,75%, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-02.png" download="nt-selic-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-03.png" alt="Selic parada em 13,75%, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-03.png" download="nt-selic-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-04.png" alt="Selic parada em 13,75%, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-04.png" download="nt-selic-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-selic/slide-05.png" alt="Selic parada em 13,75%, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/5</span><a class="btn ghost" href="novo-calendario/nt-selic/slide-05.png" download="nt-selic-05.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-02">Selic parada em 13,75%. E agora? 🤔
-
-O Copom manteve os juros na última reunião de 2026 — e não disse quando os cortes voltam.
-
-Para quem trabalha em banco, isso muda tudo: crédito mais caro, cliente reclamando da parcela e você precisando explicar o porquê.
-
-Você já sentiu o cliente segurando contratação por causa dos juros? Comenta aqui. 👇
-Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
-
-#selic #juros #mercadofinanceiro #bancarios #copom #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-02">Copiar legenda</button></details>
-</section>
-<section class="post feedpost" id="post-nt-retro" data-slug="nt-retro" data-prog-id="nt-retro">
- <header class="phead"><div class="date"><b>10</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Quem lucrou mais em 2026? Itaú</h2><div class="tags"><span class="tag cat">Retrospectiva</span><span class="tag">Carrossel · 6 slides</span><span class="tag">Notícia</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-retro" aria-pressed="false">Marcar como programado</button><a class="btn" href="dl/nt-retro.zip" download>Baixar post (6 PNG, .zip)</a></div></header>
- <div class="strip"><figure class="slide"><img src="novo-calendario/nt-retro/slide-01.png" alt="Quem lucrou mais em 2026? Itaú, slide 1" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-01.png" download="nt-retro-01.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-02.png" alt="Quem lucrou mais em 2026? Itaú, slide 2" loading="lazy" width="1080" height="1350"><figcaption><span>2/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-02.png" download="nt-retro-02.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-03.png" alt="Quem lucrou mais em 2026? Itaú, slide 3" loading="lazy" width="1080" height="1350"><figcaption><span>3/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-03.png" download="nt-retro-03.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-04.png" alt="Quem lucrou mais em 2026? Itaú, slide 4" loading="lazy" width="1080" height="1350"><figcaption><span>4/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-04.png" download="nt-retro-04.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-05.png" alt="Quem lucrou mais em 2026? Itaú, slide 5" loading="lazy" width="1080" height="1350"><figcaption><span>5/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-05.png" download="nt-retro-05.png">Baixar</a></figcaption></figure><figure class="slide"><img src="novo-calendario/nt-retro/slide-06.png" alt="Quem lucrou mais em 2026? Itaú, slide 6" loading="lazy" width="1080" height="1350"><figcaption><span>6/6</span><a class="btn ghost" href="novo-calendario/nt-retro/slide-06.png" download="nt-retro-06.png">Baixar</a></figcaption></figure></div>
- <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-03">Quem lucrou mais em 2026? O Itaú — R$ 12,6 bilhões só no 3º trimestre. 💰
-
-Bradesco veio em segundo, com R$ 7,1 bi. Santander caiu 28%. E o Banco do Brasil teve a maior queda: −66,5%, com a inadimplência mais alta dos quatro.
-
-Lucro de banco não é só número no jornal — é meta, PLR e pressão na agência.
-
-Qual desses números te surpreendeu mais? Comenta aqui. 👇
-Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
-
-#bancos #mercadofinanceiro #itau #bradesco #bancarios #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-03">Copiar legenda</button></details>
 </section>
 </div>
 </div>
@@ -1665,13 +1679,13 @@ document.addEventListener('click', async (e) => {
   function draw() {
     const d = +r.value; const list = P.filter(p => p.d <= d && (rc.checked || p.k !== 'reel')).reverse();
     g.innerHTML = '';
-    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
+    list.forEach(p => { const f = document.createElement('figure'); f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; f.dataset.id = p.id; if (p.d === d) f.className = 'new';
       const im = document.createElement('img'); im.src = p.src; im.alt = p.t; im.loading = 'lazy'; f.appendChild(im);
       if (p.k !== 'img') { const ic = document.createElement('span'); ic.className = 'ic'; ic.textContent = p.k === 'reel' ? '▶' : '▣'; f.appendChild(ic); }
       const dt = document.createElement('span'); dt.className = 'dt'; dt.textContent = p.d + '/12'; f.appendChild(dt);
       f.title = p.d + '/12 · ' + p.t; g.appendChild(f); });
     const wd = new Date(2026, 11, d).getDay(); dy.innerHTML = d + ' de dezembro <small>' + ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][wd] + '</small>';
-    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
+    cnt.textContent = list.length + ' posts em dezembro'; if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark(); if (window.ebMark) window.ebMark();
   }
   r.addEventListener('input', draw); rc.addEventListener('change', draw);
   document.getElementById('mz-end').onclick = () => { r.value = 31; draw(); };
@@ -4004,6 +4018,99 @@ document.addEventListener('click', (e) => {
   if (a) a.click();
 });
 </script>
+<script>
+(() => {
+  const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
+  let S; try { const v = localStorage.getItem(KEY); S = new Set(v ? JSON.parse(v) : DEF); } catch (e) { S = new Set(DEF); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...S])); } catch (e) {} };
+  const total = document.querySelectorAll('.feedpost').length;
+  function paint() {
+    document.querySelectorAll('.feedpost').forEach(sec => { const on = S.has(sec.dataset.progId); sec.classList.toggle('done', on);
+      const b = sec.querySelector('.prog-btn'); if (b) { b.setAttribute('aria-pressed', on); b.textContent = on ? '✓ Programado (desfazer)' : 'Marcar como programado'; } });
+    document.querySelectorAll('#mz-grid figure').forEach(f => f.classList.toggle('done', S.has(f.dataset.id)));
+    const c = document.getElementById('prog-count'); if (c) c.innerHTML = '<b>' + [...S].filter(id => document.querySelector('[data-prog-id="' + id + '"]')).length + '</b> de ' + total + ' posts já programados';
+  }
+  window.ebMark = paint;
+  document.addEventListener('click', e => { const b = e.target.closest('.prog-btn'); if (!b) return; const id = b.dataset.prog; S.has(id) ? S.delete(id) : S.add(id); save(); paint(); });
+  paint();
+})();
+</script>
+<datalist id="cta-words"><option value="CONSÓRCIO"><option value="CRÉDITO"><option value="CARREIRA"><option value="CRIA"><option value="SEGUROS"><option value="INVESTIR"><option value="PLANILHA"><option value="2027"></datalist>
+<script>
+(() => {
+  const KEY = 'eb-cta-dez26'; let ST = {}; try { ST = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+  const DEF_ON = { '11-consorcio': true };
+  const font = new FontFace('PEB', 'url(img/fonts/Poppins-ExtraBold.ttf)'); const fontReady = font.load().then(f => document.fonts.add(f)).catch(() => {});
+  const imgs = {}; const load = src => imgs[src] || (imgs[src] = new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = src; }));
+  async function render(box) {
+    const c = JSON.parse(box.dataset.cta), folder = box.dataset.folder, word = (box.querySelector('.ctaword').value || c.word).toUpperCase();
+    await fontReady; const base = await load('img/feed/' + folder + '/cta-base.png');
+    const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const x = cv.getContext('2d');
+    x.drawImage(base, 0, 0, 1080, 1350);
+    const y = c.pill_y, h = 132; x.fillStyle = c.bg; x.beginPath(); x.roundRect(90, y, 900, h, 66); x.fill();
+    let fs = 52; x.font = '800 ' + fs + 'px PEB'; while (x.measureText(word).width > 680 && fs > 28) { fs -= 2; x.font = '800 ' + fs + 'px PEB'; }
+    x.fillStyle = c.fg; x.textBaseline = 'middle'; x.fillText(word, 134, y + h / 2 + 2);
+    const cx = 990 - 22 - 44, cy = y + h / 2;
+    if (c.btn === 'grad') { const g = x.createLinearGradient(cx - 44, cy - 44, cx + 44, cy + 44); g.addColorStop(0, '#2FC6D6'); g.addColorStop(1, '#35E08F'); x.fillStyle = g; } else x.fillStyle = c.btn;
+    x.beginPath(); x.arc(cx, cy, 44, 0, 7); x.fill(); x.fillStyle = c.btnfg; x.font = '800 40px PEB'; x.textAlign = 'center'; x.fillText('→', cx, cy + 2);
+    return cv;
+  }
+  async function apply(box) {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta), st = ST[folder] || { on: !!DEF_ON[folder], word: c.word };
+    const inp = box.querySelector('.ctaword'); if (!inp.value) inp.value = st.word;
+    box.querySelectorAll('.ctaseg button').forEach(b => b.classList.toggle('on', (b.dataset.mode === 'on') === st.on)); box.classList.toggle('off', !st.on);
+    const sec = box.closest('.post'), img = sec.querySelector('.strip img[src$="' + c.slide + '"]');
+    if (img) { if (!img.dataset.orig) img.dataset.orig = img.getAttribute('src'); img.src = st.on ? (await render(box)).toDataURL('image/png') : img.dataset.orig; }
+    const pre = document.getElementById(box.dataset.cap); if (!pre.dataset.orig) pre.dataset.orig = pre.textContent;
+    if (st.on) { const t = pre.dataset.orig, k = t.lastIndexOf('\n\n#'); pre.textContent = t.slice(0, k) + '\n\nComenta ' + (inp.value || c.word).toUpperCase() + ' que a gente te envia o material.' + t.slice(k); } else pre.textContent = pre.dataset.orig;
+  }
+  document.querySelectorAll('.ctabox').forEach(box => {
+    const folder = box.dataset.folder, c = JSON.parse(box.dataset.cta);
+    box.querySelectorAll('.ctaseg button').forEach(b => b.onclick = () => { ST[folder] = Object.assign({ word: c.word }, ST[folder], { on: b.dataset.mode === 'on' }); save(); apply(box); });
+    box.querySelector('.ctaword').addEventListener('change', e => { ST[folder] = Object.assign({ on: true }, ST[folder], { word: e.target.value.toUpperCase() }); save(); apply(box); });
+    box.querySelector('.ctadl').onclick = async () => {
+      const cv = await render(box), name = folder + '-cta-' + (box.querySelector('.ctaword').value || c.word).toLowerCase() + '.png';
+      cv.toBlob(async blob => {
+        try { if (typeof claude !== 'undefined' && claude.use) { const d = await claude.use('downloads'); if (d) { await d.save({ filename: name, data: blob }); return; } } } catch (e) { return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      }, 'image/png');
+    };
+    apply(box);
+  });
+})();
+</script>
+<div class="sheet" id="mz-sheet" hidden role="dialog" aria-modal="true" aria-label="Post"><div class="sh-in">
+ <div class="sh-top"><div class="date" id="sh-date"></div><h3 id="sh-title"></h3><button type="button" class="sh-x" id="sh-close" aria-label="Fechar">&times;</button></div>
+ <div class="strip" id="sh-strip"></div>
+ <div class="sh-act" id="sh-act"></div>
+ <details class="cap" open><summary>Legenda, CTA e hashtags</summary><pre id="sh-cap"></pre><button type="button" class="btn ghost copy" data-copy="sh-cap">Copiar legenda</button></details>
+ <a href="#" class="sh-more" id="sh-go">Ver no calendário ↓</a>
+</div></div>
+<script>
+(() => {
+  const sh = document.getElementById('mz-sheet'); let cur = null;
+  function fill(id) {
+    const sec = document.querySelector('[data-prog-id="' + id + '"]'); if (!sec) return; cur = sec;
+    document.getElementById('sh-date').innerHTML = sec.querySelector('.date').innerHTML;
+    document.getElementById('sh-title').textContent = sec.querySelector('.pinfo h2').textContent;
+    document.getElementById('sh-strip').innerHTML = sec.querySelector('.strip').innerHTML;
+    const act = document.getElementById('sh-act'); act.innerHTML = '';
+    const pb = sec.querySelector('.prog-btn'); if (pb) { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn ghost'; b.textContent = pb.textContent;
+      b.onclick = () => { pb.click(); b.textContent = pb.textContent; }; act.appendChild(b); }
+    sec.querySelectorAll('.pact [data-file],.pact [data-zip],.pact a[download]').forEach(x => act.appendChild(x.cloneNode(true)));
+    document.getElementById('sh-cap').textContent = sec.querySelector('.cap pre').textContent;
+    document.getElementById('sh-go').onclick = e => { e.preventDefault(); close(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+  }
+  function open(id) { fill(id); sh.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('sh-close').focus(); }
+  function close() { sh.hidden = true; document.body.style.overflow = ''; }
+  document.getElementById('sh-close').onclick = close;
+  sh.addEventListener('click', e => { if (e.target === sh) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sh.hidden && document.getElementById('lb').hidden) close(); });
+  document.getElementById('mz-grid').addEventListener('click', e => { const f = e.target.closest('figure'); if (f && f.dataset.id) open(f.dataset.id); });
+})();
+</script>
+
 <script>
 (() => {
   const KEY = 'eb-programados-dez26', DEF = ["01-seg-14", "01-tw-tiraram", "02-nubank", "03-vs-retro", "03-vs", "07-seg-07", "08-dividas", "15-vs-contagem", "28-seg-28"];
