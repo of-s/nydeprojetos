@@ -713,16 +713,40 @@ html{scroll-behavior:smooth}
 .sh-act{display:flex;gap:8px;flex-wrap:wrap}.sh-more{font-size:13px;color:var(--g2)}
 .capnote{margin:4px 0 10px;font-size:13px;color:var(--g2)}.capbtn{margin-left:6px}
 .captoast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;background:#0B1A14;color:#fff;border:1px solid rgba(53,224,143,.4);border-radius:16px;padding:12px 16px;font:600 13px/1.4 Poppins,system-ui,sans-serif;width:min(92vw,420px);white-space:pre-wrap;max-height:40vh;overflow:auto}
+
+/* Abas: Calendário de dezembro / Novo calendário / Notícias */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 8px}
+.tabs button{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:var(--font);font-weight:600;font-size:14px;cursor:pointer}
+.tabs button.active{background:var(--g2);color:var(--ink);border-color:var(--g2)}
+.tabpane[hidden]{display:none}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;line-height:1.6;color:var(--muted);margin:18px 0}
+.note b{color:var(--fg)}
+.note .green{color:var(--g2);font-weight:700}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.tablewrap table{width:100%;border-collapse:collapse;font-size:14px}
+.tablewrap th,.tablewrap td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap th{color:var(--muted);font-weight:600}
+.tablewrap a{color:var(--g2)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.venda{background:#123B2C;color:var(--g2)}
+.pill.humor{background:#123B2C;color:#F2FBF7}
+.pill.carreira{background:#0E3A3F;color:var(--g1)}
+.pill.mercado{background:#123B2C;color:#F2FBF7}
+/* Slides de texto dentro da tira (arrastar para o lado) */
+.slide .txtslide{width:100%;aspect-ratio:4/5;border-radius:12px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;padding:18px 14px;font-size:14px;line-height:1.55;font-weight:500;overflow:auto}
+.slide .txtslide b{color:var(--g2)}
 </style>
 </head>
 <body>
 
 <div class="wrap">
+<div class="tabs" role="tablist" aria-label="Calendários"><button type="button" data-tab="tab-dezembro" class="active">📅 Calendário de dezembro</button><button type="button" data-tab="tab-novo">✨ Novo calendário · 14/12 a 11/01</button><button type="button" data-tab="tab-noticias">📰 Notícias do mercado</button></div>
+<div class="tabpane" id="tab-dezembro">
   <header class="hero">
     <div>
       <div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · Dezembro 2026</span></div>
       <h1>Dezembro <em>pronto para postar</em></h1>
-      <p class="progbar" id="prog-count"></p><p class="lead">Os 28 posts de dezembro em PNG 1080x1350, na ordem do calendário. Segunda-feira é sempre motivacional. Use o menu para ir a cada semana; toque na imagem para ampliar.</p>
+      <p class="progbar" id="prog-count"></p><p class="lead">Os posts de dezembro em PNG 1080x1350, na ordem do calendário. Segunda-feira é sempre motivacional. Use o menu para ir a cada semana; toque na imagem para ampliar. Nas outras abas: o novo calendário (14/12 a 11/01) e as notícias do mercado.</p>
     </div>
     <div>
       
@@ -1374,6 +1398,180 @@ Salva pra lembrar no dia mais corrido.
 
 #EnsinaBanco #Bancarios #Cooperativismo #Humor #DecimoTerceiro">Legenda</button><a class="btn ghost" href="img/reserva-tweets/tw-13-de-paciencia.png" download="tw-13-de-paciencia.png">Baixar</a></figcaption></figure></div>
 </section>
+</div>
+<div class="tabpane" id="tab-novo" hidden>
+<header class="hero"><div><div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · 14/12 a 11/01</span></div><h1>Novo calendário <em>pronto para postar</em></h1><p class="lead">13 posts do feed — segunda, quarta e sexta, sempre às 12h30. Só feed, sem reels: os reels vão para o CapCut, no pico das 18h–19h. Arraste a tira de cada post para o lado e veja os slides.</p></div></header>
+<div class="note"><b>Esta é a nova aba</b> — separada do calendário de dezembro, que continua intacto na primeira aba. Nada do calendário antigo foi apagado ou alterado.<br><br><b>Ritmo:</b> 3 posts por semana — <b>segunda, quarta e sexta, às 12h30</b> (segundo pico de audiência, horário do almoço).<br><b>Fechamento em todos os posts:</b> <span class="green">“Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.”</span> Não há aula grátis para mandar — nenhum post promete aula, material ou roteiro por DM.<br><b>Pilares:</b> humor 5 · venda 4 · carreira 3 · mercado 1.</div>
+<h3 class="wk">📋 Tabela-resumo <small>toque no número para ir ao post</small></h3>
+<div class="tablewrap"><table><tr><th>#</th><th>Data</th><th>Dia</th><th>Hora</th><th>Formato</th><th>Pilar</th><th>Tema</th></tr>
+<tr><td><a href="#post-nc-14-12">1</a></td><td>14/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>3 frases que matam uma venda na hora</td></tr>
+<tr><td><a href="#post-nc-16-12">2</a></td><td>16/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Coisas que só quem trabalha em banco vive em dezembro</td></tr>
+<tr><td><a href="#post-nc-18-12">3</a></td><td>18/12</td><td>Sex</td><td>12h30</td><td>Carrossel</td><td><span class="pill carreira">Carreira</span></td><td>Quanto ganha cada cargo no banco?</td></tr>
+<tr><td><a href="#post-nc-21-12">4</a></td><td>21/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Tipos de cliente no fim do ano</td></tr>
+<tr><td><a href="#post-nc-23-12">5</a></td><td>23/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Como rebater o &quot;vou pensar&quot; sem empurrar produto</td></tr>
+<tr><td><a href="#post-nc-25-12">6</a></td><td>25/12</td><td>Sex</td><td>12h30</td><td>Imagem única</td><td><span class="pill humor">Humor</span></td><td>Feliz Natal, bancário(a)</td></tr>
+<tr><td><a href="#post-nc-28-12">7</a></td><td>28/12</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill carreira">Carreira</span></td><td>Seu plano de carreira para 2027 em 5 passos</td></tr>
+<tr><td><a href="#post-nc-30-12">8</a></td><td>30/12</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill mercado">Mercado</span></td><td>O que observar no mercado bancário em 2027</td></tr>
+<tr><td><a href="#post-nc-01-01">9</a></td><td>01/01</td><td>Sex</td><td>12h30</td><td>Imagem única</td><td><span class="pill carreira">Carreira</span></td><td>2027: o ano da sua promoção</td></tr>
+<tr><td><a href="#post-nc-04-01">10</a></td><td>04/01</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Roteiro de abordagem em 30 segundos</td></tr>
+<tr><td><a href="#post-nc-06-01">11</a></td><td>06/01</td><td>Qua</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>Coisas que só quem trabalha em banco entende em janeiro</td></tr>
+<tr><td><a href="#post-nc-08-01">12</a></td><td>08/01</td><td>Sex</td><td>12h30</td><td>Carrossel</td><td><span class="pill venda">Venda</span></td><td>Erro de venda #2: falar de produto antes de perguntar</td></tr>
+<tr><td><a href="#post-nc-11-01">13</a></td><td>11/01</td><td>Seg</td><td>12h30</td><td>Carrossel</td><td><span class="pill humor">Humor</span></td><td>5 frases que todo bancário já ouviu</td></tr></table></div>
+<section class="post feedpost" id="post-nc-14-12" data-slug="nc-14-12" data-prog-id="nc-14-12">
+ <header class="phead"><div class="date"><b>14</b><span>Seg · 12:30</span></div><div class="pinfo"><h2>3 frases que matam uma venda na hora</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-14-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-14-12.webp" alt="3 frases que matam uma venda na hora, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="artes-novo-calendario/nc-14-12.webp" download="nc-14-12-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>Frase 1: &quot;Você já conhece nossos produtos?&quot;</b> — Por que mata: você fala de produto antes de entender a dor. Troque por: &quot;O que você quer resolver hoje?&quot;</div><figcaption><span>2/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Frase 2: &quot;É uma ótima oportunidade, aproveita!&quot;</b> — Por que mata: soa como empurrão. Troque por: &quot;Faz sentido para o que você me contou?&quot;</div><figcaption><span>3/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Frase 3: &quot;Qualquer coisa, me procura.&quot;</b> — Por que mata: você entrega o fechamento para o cliente. Troque por: &quot;Vamos fechar assim, pode ser?&quot;</div><figcaption><span>4/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Resumo:</b> Venda não é falar mais. É perguntar melhor.</div><figcaption><span>5/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento:</b> Quer aprender o roteiro completo? Me chama na DM com a palavra ESCOLA.</div><figcaption><span>6/6</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-01">Tem frase que, na hora que sai da boca, a venda já morreu — e a gente nem percebe. 🤦‍♀️
+Salva este post para rever antes da próxima abordagem. Qual dessas 3 você já falou? Comenta o número: 1, 2 ou 3.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancarios #vendas #banco #carreirabancaria #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-01">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-16-12" data-slug="nc-16-12" data-prog-id="nc-16-12">
+ <header class="phead"><div class="date"><b>16</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Coisas que só quem trabalha em banco vive em dezembro</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-16-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-16-12.webp" alt="Coisas que só quem trabalha em banco vive em dezembro, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="artes-novo-calendario/nc-16-12.webp" download="nc-16-12-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide">O cliente que sumiu o ano inteiro resolve aparecer na última semana.</div><figcaption><span>2/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Todo mundo quer resolver tudo &#x27;antes do Natal&#x27;</b> — no dia 23.</div><figcaption><span>3/5</span></figcaption></figure><figure class="slide"><div class="txtslide">A meta do ano vira assunto em toda conversa, até no café.</div><figcaption><span>4/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento: Marca o colega que vive isso com você</b> — e segue a @ensinabanco para não perder o próximo.</div><figcaption><span>5/5</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-02">Dezembro na agência é outro nível. 😅 Qual dessas você já viveu essa semana? Comenta o número — ou marca aquele colega que vive isso com você.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancarios #humorbancario #banco #agencia #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-02">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-18-12" data-slug="nc-18-12" data-prog-id="nc-18-12">
+ <header class="phead"><div class="date"><b>18</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>Quanto ganha cada cargo no banco?</h2><div class="tags"><span class="tag cat">Carreira</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-18-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-18-12.webp" alt="Quanto ganha cada cargo no banco?, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="artes-novo-calendario/nc-18-12.webp" download="nc-18-12-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>Caixa / Atendimento: A porta de entrada</b> — e o lugar onde você aprende a agência de verdade.</div><figcaption><span>2/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Assistente / Gerente de relacionamento:</b> Aqui a venda começa a pesar — e a comissão também.</div><figcaption><span>3/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Gerente de agência:</b> Mais responsabilidade, mais meta, mais remuneração — e mais cobrança.</div><figcaption><span>4/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Gerente regional / superintendente: O cargo que poucos miram</b> — e que exige visão de negócio, não só de venda.</div><figcaption><span>5/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento: Em qual degrau você está hoje</b> — e para qual você quer ir em 2027? Comenta aqui. Quer o caminho? Me chama na DM com ESCOLA.</div><figcaption><span>6/6</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-03">Todo bancário já se perguntou isso — e pouca gente fala abertamente. 💰
+Salva este post: ele é o mapa da sua carreira no banco. Em qual degrau você está hoje? Comenta aqui embaixo.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#carreirabancaria #bancarios #promocao #banco #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-03">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-21-12" data-slug="nc-21-12" data-prog-id="nc-21-12">
+ <header class="phead"><div class="date"><b>21</b><span>Seg · 12:30</span></div><div class="pinfo"><h2>Tipos de cliente no fim do ano</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-21-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-21-12.webp" alt="Tipos de cliente no fim do ano, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="artes-novo-calendario/nc-21-12.webp" download="nc-21-12-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>O apressado:</b> Quer resolver tudo hoje, agora, antes do Natal.</div><figcaption><span>2/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O sumido:</b> Some o ano inteiro e volta na última semana com três pendências.</div><figcaption><span>3/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O curioso do 13º:</b> Chegou o 13º e ele quer saber onde investir — em 5 minutos.</div><figcaption><span>4/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O de sempre:</b> O de todo dia, que chega, cumprimenta e salva o seu dia.</div><figcaption><span>5/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento:</b> Faltou algum tipo? Comenta qual. E marca o colega que atende esses clientes com você.</div><figcaption><span>6/6</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-04">Fim de ano na agência: os tipos de cliente se multiplicam. 😂 Qual desses aparece mais na sua? Comenta o número — ou conta nos comentários o tipo que faltou aqui.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancarios #humorbancario #banco #agencia #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-04">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-23-12" data-slug="nc-23-12" data-prog-id="nc-23-12">
+ <header class="phead"><div class="date"><b>23</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Como rebater o &quot;vou pensar&quot; sem empurrar produto</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-23-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-23-12.webp" alt="Como rebater o &quot;vou pensar&quot; sem empurrar produto, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="artes-novo-calendario/nc-23-12.webp" download="nc-23-12-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 1:</b> Não discuta. Pergunte: &#x27;O que ainda está te deixando em dúvida?&#x27;</div><figcaption><span>2/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 2: Ouça a resposta de verdade</b> — a objeção real quase nunca é a primeira frase.</div><figcaption><span>3/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 3:</b> Responda só a dúvida dele, com um exemplo. Depois pergunte: &#x27;Faz sentido assim?&#x27;</div><figcaption><span>4/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento:</b> Fechamento não é empurrar. É tirar a dúvida do caminho. Salva para rever antes da próxima venda — e me chama na DM com ESCOLA para fazer parte da escola.</div><figcaption><span>5/5</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-05">&quot;Vou pensar&quot; quase nunca é um não — é uma dúvida que o cliente não falou em voz alta. Salva este roteiro para rever antes da próxima venda. Qual objeção você mais ouve? Comenta aqui.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#vendas #bancarios #banco #fechamento #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-05">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-25-12" data-slug="nc-25-12" data-prog-id="nc-25-12">
+ <header class="phead"><div class="date"><b>25</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>Feliz Natal, bancário(a)</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Imagem única</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-25-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-25-12.webp" alt="Feliz Natal, bancário(a), capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="artes-novo-calendario/nc-25-12.webp" download="nc-25-12-capa.webp">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-06">Feliz Natal para quem passou o ano inteiro atendendo, vendendo e segurando a agência. 🎄 Que o seu descanso seja de verdade — e que 2027 venha com a promoção que você merece.
+Marca aqui o colega de agência que merece descansar também.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancarios #natal #banco #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-06">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-28-12" data-slug="nc-28-12" data-prog-id="nc-28-12">
+ <header class="phead"><div class="date"><b>28</b><span>Seg · 12:30</span></div><div class="pinfo"><h2>Seu plano de carreira para 2027 em 5 passos</h2><div class="tags"><span class="tag cat">Carreira</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-28-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-28-12.webp" alt="Seu plano de carreira para 2027 em 5 passos, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="artes-novo-calendario/nc-28-12.webp" download="nc-28-12-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 1:</b> Escreva o cargo que você quer em dezembro de 2027. Cargo, não só &#x27;crescer&#x27;.</div><figcaption><span>2/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 2:</b> Liste 3 habilidades que esse cargo exige e que você ainda não tem.</div><figcaption><span>3/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 3:</b> Escolha 1 habilidade por trimestre para desenvolver.</div><figcaption><span>4/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 4: Conte para o seu gestor</b> — promoção também se constrói com visibilidade.</div><figcaption><span>5/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Passo 5:</b> Revise o plano todo mês. Plano guardado na gaveta não promove ninguém. Salva este post e começa hoje — e me chama na DM com ESCOLA.</div><figcaption><span>6/6</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-07">Promoção não cai do céu em janeiro — ela se planeja em dezembro. ✍️ Salva este passo a passo e faz o seu ainda nesta semana. Qual cargo você quer em dezembro de 2027? Comenta aqui.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#carreirabancaria #bancarios #promocao #2027 #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-07">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-30-12" data-slug="nc-30-12" data-prog-id="nc-30-12">
+ <header class="phead"><div class="date"><b>30</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>O que observar no mercado bancário em 2027</h2><div class="tags"><span class="tag cat">Mercado</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-30-12" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-30-12.webp" alt="O que observar no mercado bancário em 2027, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="artes-novo-calendario/nc-30-12.webp" download="nc-30-12-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>O digital não para:</b> quem não aprende a vender no digital fica para trás.</div><figcaption><span>2/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Cooperativas crescendo:</b> mais espaço, mais vagas e mais concorrência por talento.</div><figcaption><span>3/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O cliente mais informado: ele chega sabendo o que quer</b> — e compara tudo.</div><figcaption><span>4/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento:</b> Quem se prepara antes sai na frente. Salva este post e me chama na DM com ESCOLA para fazer parte da escola.</div><figcaption><span>5/5</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-08">O mercado muda rápido — e quem trabalha em banco sente primeiro. Esses são 3 movimentos para observar em 2027. Qual deles você já está sentindo na sua agência? Comenta aqui.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#mercadofinanceiro #bancarios #banco #2027 #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-08">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-01-01" data-slug="nc-01-01" data-prog-id="nc-01-01">
+ <header class="phead"><div class="date"><b>01</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>2027: o ano da sua promoção</h2><div class="tags"><span class="tag cat">Carreira</span><span class="tag">Imagem única</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-01-01" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-01-01.webp" alt="2027: o ano da sua promoção, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/1</span><a class="btn ghost" href="artes-novo-calendario/nc-01-01.webp" download="nc-01-01-capa.webp">Baixar</a></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-09">Feliz 2027! 🎉 Que este seja o ano em que você para de só bater meta — e começa a colher promoção, reconhecimento e renda.
+Escreve aqui nos comentários: qual é a sua meta de carreira para 2027?
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#carreirabancaria #bancarios #2027 #promocao #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-09">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-04-01" data-slug="nc-04-01" data-prog-id="nc-04-01">
+ <header class="phead"><div class="date"><b>04</b><span>Seg · 12:30</span></div><div class="pinfo"><h2>Roteiro de abordagem em 30 segundos</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-04-01" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-04-01.webp" alt="Roteiro de abordagem em 30 segundos, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="artes-novo-calendario/nc-04-01.webp" download="nc-04-01-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>Segundos 0–10:</b> Cumprimente pelo nome e pergunte: &#x27;O que você veio resolver hoje?&#x27;</div><figcaption><span>2/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Segundos 10–20:</b> Ouça sem interromper. Anote a palavra que ele repetir — é a dor dele.</div><figcaption><span>3/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Segundos 20–30:</b> Devolva a dor dele em forma de solução: &#x27;Então o que você precisa é...&#x27;</div><figcaption><span>4/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Depois dos 30 segundos: Só agora fale de produto</b> — e só do que resolve o que ele disse.</div><figcaption><span>5/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento:</b> Abordagem boa não é falar bonito. É ouvir primeiro. Salva este roteiro — e me chama na DM com ESCOLA.</div><figcaption><span>6/6</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-10">30 segundos separam uma abordagem que vende de uma que espanta o cliente. Salva este roteiro para usar ainda hoje na agência. Qual parte você mais erra: ouvir ou falar? Comenta aqui.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#vendas #bancarios #banco #abordagem #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-10">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-06-01" data-slug="nc-06-01" data-prog-id="nc-06-01">
+ <header class="phead"><div class="date"><b>06</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Coisas que só quem trabalha em banco entende em janeiro</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-06-01" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-06-01.webp" alt="Coisas que só quem trabalha em banco entende em janeiro, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="artes-novo-calendario/nc-06-01.webp" download="nc-06-01-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>Todo mundo volta das férias ao mesmo tempo</b> — cliente e colega.</div><figcaption><span>2/5</span></figcaption></figure><figure class="slide"><div class="txtslide">Janeiro tem meta nova, sistema novo e promessa de &#x27;esse ano vai ser diferente&#x27;.</div><figcaption><span>3/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O cliente que jurou que voltava &#x27;depois das festas&#x27;</b> — voltou. Todos de uma vez.</div><figcaption><span>4/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento: Marca o colega que voltou das férias com você</b> — e segue a @ensinabanco, que janeiro tem muito conteúdo vindo aí.</div><figcaption><span>5/5</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-11">Janeiro na agência: todo mundo de volta, meta zerada e fila na porta. 😅 Qual dessas você já viveu nesta semana? Comenta o número.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancarios #humorbancario #banco #agencia #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-11">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-08-01" data-slug="nc-08-01" data-prog-id="nc-08-01">
+ <header class="phead"><div class="date"><b>08</b><span>Sex · 12:30</span></div><div class="pinfo"><h2>Erro de venda #2: falar de produto antes de perguntar</h2><div class="tags"><span class="tag cat">Venda</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-08-01" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-08-01.webp" alt="Erro de venda #2: falar de produto antes de perguntar, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="artes-novo-calendario/nc-08-01.webp" download="nc-08-01-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>O erro: Você apresenta o produto, o cliente ouve, agradece</b> — e vai embora.</div><figcaption><span>2/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Por que acontece:</b> A pressa da meta faz a gente falar antes de entender.</div><figcaption><span>3/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O acerto: Pergunte primeiro: &#x27;O que você quer resolver?&#x27;</b> — e deixe ele falar.</div><figcaption><span>4/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento:</b> Na segunda tem o erro #3. Segue a @ensinabanco para não perder — e me chama na DM com ESCOLA para fazer parte da escola.</div><figcaption><span>5/5</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-12">Esse é o erro nº 2 da série — e ele custa mais vendas do que qualquer objeção. Salva para rever antes da próxima abordagem. Você já cometeu esse erro? Comenta &quot;eu&quot; aqui embaixo.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#vendas #bancarios #banco #errosdevenda #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-12">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nc-11-01" data-slug="nc-11-01" data-prog-id="nc-11-01">
+ <header class="phead"><div class="date"><b>11</b><span>Seg · 12:30</span></div><div class="pinfo"><h2>5 frases que todo bancário já ouviu</h2><div class="tags"><span class="tag cat">Humor</span><span class="tag">Carrossel</span><span class="tag">Novo</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nc-11-01" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nc-11-01.webp" alt="5 frases que todo bancário já ouviu, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="artes-novo-calendario/nc-11-01.webp" download="nc-11-01-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide">&#x27;Só vim sacar.&#x27;</div><figcaption><span>2/5</span></figcaption></figure><figure class="slide"><div class="txtslide">&#x27;Não quero nada, só estou olhando.&#x27;</div><figcaption><span>3/5</span></figcaption></figure><figure class="slide"><div class="txtslide">&#x27;Vou pensar e volto depois.&#x27;</div><figcaption><span>4/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento: &#x27;Você é a melhor atendente daqui!&#x27;</b> — e mesmo assim não fecha nada. 😂 Qual dessas você mais ouve? Comenta o número — e marca o colega que ouve junto com você.</div><figcaption><span>5/5</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nc-13">Tem frase que a gente ouve tanto que já decora a resposta. 😂 Qual dessas você mais ouve na agência? Comenta o número — 1, 2, 3 ou 4.
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancarios #humorbancario #banco #agencia #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nc-13">Copiar legenda</button></details>
+</section>
+</div>
+<div class="tabpane" id="tab-noticias" hidden>
+<header class="hero"><div><div class="brand"><div class="logo"><img src="img/logo.png" alt="Ensina Banco"></div><span>@ensinabanco · Mercado</span></div><h1>Notícias <em>do mercado</em></h1><p class="lead">Manchetes do mercado bancário com foto real do banco e o nome em destaque na cor da marca. Arraste a tira de cada post para o lado e veja os slides; copie a legenda pronta.</p></div></header>
+<div class="note"><b>Fontes conferidas em 10/12/2026:</b> Cade (despacho da Superintendência-Geral em 02/12/2026 — recomendação de condenação, ainda sem decisão definitiva do Tribunal); Copom (manutenção da Selic em 13,75% em 09/12/2026; próxima reunião 26–27/01/2027); resultados do 3º trimestre de 2026 (Itaú, Bradesco, Santander Brasil e Banco do Brasil).</div>
+<section class="post feedpost" id="post-nt-cade-nubank" data-slug="nt-cade-nubank" data-prog-id="nt-cade-nubank">
+ <header class="phead"><div class="date"><b>10</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Cade quer condenar 4 bancões por travar o Nubank</h2><div class="tags"><span class="tag cat">Manchete</span><span class="tag">Carrossel</span><span class="tag">Notícia</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-cade-nubank" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nt-cade-nubank.webp" alt="Cade quer condenar 4 bancões por travar o Nubank, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="artes-novo-calendario/nt-cade-nubank.webp" download="nt-cade-nubank-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>O que aconteceu:</b> Em 02/12/2026, a Superintendência-Geral do Cade recomendou a condenação de Banco do Brasil, Bradesco, Santander e Caixa.</div><figcaption><span>2/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O motivo:</b> Eles teriam dificultado o acesso do Nubank ao débito automático para pagar a fatura do cartão — 7 condutas entre 2015 e 2017.</div><figcaption><span>3/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Atenção:</b> Ainda NÃO é uma condenação definitiva. O caso vai para o Tribunal do Cade, que decide se condena — e ainda não há data nem multa definida.</div><figcaption><span>4/6</span></figcaption></figure><figure class="slide"><div class="txtslide">E para você, bancário(a)? Concorrência travada afeta o cliente — e o cliente bem informado cobra mais de quem atende. Entender o caso é entender o mercado em que você trabalha.</div><figcaption><span>5/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento:</b> Quer aprender a ler o mercado como quem vende nele? Me chama na DM com a palavra ESCOLA.</div><figcaption><span>6/6</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-01">O Cade recomendou a condenação de 4 bancões por travar o Nubank. 👀
+
+BB, Bradesco, Santander e Caixa teriam dificultado o acesso do Nubank ao débito automático da fatura — e o caso agora vai para o Tribunal do Cade decidir.
+
+Ainda não é condenação definitiva, mas é um dos maiores casos de concorrência do mercado bancário brasileiro.
+
+Você acha que os bancões travaram o Nubank de propósito? Comenta aqui. 👇
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#mercadofinanceiro #bancarios #nubank #cade #banco #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-01">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nt-selic" data-slug="nt-selic" data-prog-id="nt-selic">
+ <header class="phead"><div class="date"><b>10</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Selic parada em 13,75%</h2><div class="tags"><span class="tag cat">Notícia</span><span class="tag">Carrossel</span><span class="tag">Notícia</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-selic" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nt-selic.webp" alt="Selic parada em 13,75%, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/5</span><a class="btn ghost" href="artes-novo-calendario/nt-selic.webp" download="nt-selic-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>O que aconteceu:</b> Em 09/12/2026, o Copom manteve a Selic em 13,75% ao ano — por unanimidade. É a segunda manutenção seguida e a última reunião de 2026.</div><figcaption><span>2/5</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>O que é a Selic:</b> É a taxa básica de juros do Brasil. Ela define o custo do crédito — e o quanto o dinheiro rende parado.</div><figcaption><span>3/5</span></figcaption></figure><figure class="slide"><div class="txtslide">E para o cliente? Juros altos = crédito mais caro e financiamento mais pesado. É o cliente chegando na agência reclamando da parcela — e você precisa saber explicar o porquê.</div><figcaption><span>4/5</span></figcaption></figure><figure class="slide"><div class="txtslide">E agora? O Copom não sinalizou quando os cortes voltam. Próxima reunião: 26 e 27 de janeiro de 2027. Salva este post — e me chama na DM com ESCOLA.</div><figcaption><span>5/5</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-02">Selic parada em 13,75%. E agora? 🤔
+
+O Copom manteve os juros na última reunião de 2026 — e não disse quando os cortes voltam.
+
+Para quem trabalha em banco, isso muda tudo: crédito mais caro, cliente reclamando da parcela e você precisando explicar o porquê.
+
+Você já sentiu o cliente segurando contratação por causa dos juros? Comenta aqui. 👇
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#selic #juros #mercadofinanceiro #bancarios #copom #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-02">Copiar legenda</button></details>
+</section>
+<section class="post feedpost" id="post-nt-retro" data-slug="nt-retro" data-prog-id="nt-retro">
+ <header class="phead"><div class="date"><b>10</b><span>Qua · 12:30</span></div><div class="pinfo"><h2>Quem lucrou mais em 2026? Itaú</h2><div class="tags"><span class="tag cat">Retrospectiva</span><span class="tag">Carrossel</span><span class="tag">Notícia</span></div></div><div class="pact"><button type="button" class="btn ghost prog-btn" data-prog="nt-retro" aria-pressed="false">Marcar como programado</button><button type="button" class="btn dlpost">Baixar post</button></div></header>
+ <div class="strip"><figure class="slide"><img src="artes-novo-calendario/nt-retro.webp" alt="Quem lucrou mais em 2026? Itaú, capa" loading="lazy" width="1080" height="1350"><figcaption><span>1/6</span><a class="btn ghost" href="artes-novo-calendario/nt-retro.webp" download="nt-retro-capa.webp">Baixar</a></figcaption></figure><figure class="slide"><div class="txtslide"><b>Itaú: R$ 12,6 bilhões no 3º trimestre de 2026</b> — alta de 6,7%. ROE de 23,6% e inadimplência de 2,0%.</div><figcaption><span>2/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Bradesco: R$ 7,1 bilhões</b> — alta de 14,6%. ROE de 16,1% e inadimplência de 4,6%.</div><figcaption><span>3/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Santander: R$ 2,9 bilhões</b> — queda de 28%. ROE de 11,9% e inadimplência de 3,4%.</div><figcaption><span>4/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Banco do Brasil: R$ 1,3 bilhão</b> — queda de 66,5%. ROE de 2,8% e inadimplência de 6,08%, a maior dos quatro.</div><figcaption><span>5/6</span></figcaption></figure><figure class="slide"><div class="txtslide"><b>Fechamento: Lucro alto não é só número</b> — é meta, PLR e pressão na agência. Salva este post — e me chama na DM com ESCOLA para fazer parte da escola.</div><figcaption><span>6/6</span></figcaption></figure></div>
+ <details class="cap"><summary>Legenda, CTA e hashtags</summary><pre id="cap-nt-03">Quem lucrou mais em 2026? O Itaú — R$ 12,6 bilhões só no 3º trimestre. 💰
+
+Bradesco veio em segundo, com R$ 7,1 bi. Santander caiu 28%. E o Banco do Brasil teve a maior queda: −66,5%, com a inadimplência mais alta dos quatro.
+
+Lucro de banco não é só número no jornal — é meta, PLR e pressão na agência.
+
+Qual desses números te surpreendeu mais? Comenta aqui. 👇
+Me chama na DM com a palavra ESCOLA que eu te mando como fazer parte da escola.
+
+#bancos #mercadofinanceiro #itau #bradesco #bancarios #ensinabanco</pre><button type="button" class="btn ghost copy" data-copy="cap-nt-03">Copiar legenda</button></details>
+</section>
+</div>
 </div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
   <button type="button" class="close" id="lb-close" aria-label="Fechar">&times;</button>
@@ -3829,6 +4027,53 @@ document.addEventListener('click', async e => {
     say(files.length > 1 ? files.length + ' imagens prontas. Toque e escolha "Salvar ' + files.length + ' imagens".' : (vid ? 'Vídeo pronto. Toque e escolha "Salvar vídeo".' : 'Imagem pronta. Toque e escolha "Salvar imagem".'), true);
   }, true);
 })();
+</script>
+<script>
+(() => {
+  const tabs = [...document.querySelectorAll('.tabs [data-tab]')];
+  const panes = [...document.querySelectorAll('.tabpane')];
+  const show = (id, push) => {
+    panes.forEach(p => { p.hidden = p.id !== id; });
+    tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    if (push) history.replaceState(null, '', '#' + id);
+    window.scrollTo({ top: 0 });
+  };
+  tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab, true)));
+  const openForHash = () => {
+    const h = location.hash.slice(1);
+    if (!h) return;
+    if (panes.some(p => p.id === h)) { show(h, false); return; }
+    const el = document.getElementById(h);
+    if (el) { const pane = el.closest('.tabpane'); if (pane) show(pane.id, false); }
+  };
+  openForHash();
+  addEventListener('hashchange', openForHash);
+})();
+</script>
+<script>
+// Capas das artes novas: os arquivos .webp não podem ser enviados pelo
+// conector do GitHub (só texto), por isso as imagens estão no repositório
+// como base64 em artes-novo-calendario/*.webp.b64 e são carregadas aqui.
+document.querySelectorAll('img[data-b64]').forEach(img => {
+  fetch(img.dataset.b64).then(r => { if (!r.ok) throw 0; return r.text(); }).then(t => {
+    const uri = 'data:image/webp;base64,' + t.trim();
+    img.src = uri;
+    const sec = img.closest('section.post');
+    const a = sec && sec.querySelector('.strip .slide a[download]');
+    if (a) a.href = uri;
+  }).catch(() => { img.alt = img.alt + ' (imagem indisponível)'; });
+});
+</script>
+<script>
+// "Baixar post" dos posts novos: dispara o link de baixar da capa (o fluxo
+// de compartilhar/baixar que já existe no site cuida do resto).
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.dlpost');
+  if (!b) return;
+  const sec = b.closest('section.post');
+  const a = sec && sec.querySelector('.strip .slide a[download]');
+  if (a) a.click();
+});
 </script>
 </body>
 </html>
