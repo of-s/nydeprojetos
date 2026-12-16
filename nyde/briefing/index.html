@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sua marca · NYDE Creative</title>
+<meta name="description" content="Perguntas rápidas para criar a sua marca com a NYDE Creative.">
+<link rel="icon" href="../../favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--osso:#F7F7F5;--nevoa:#ECEBE8;--claro:#D6D5D1;--cinza:#9A9994;--grafite:#57565A;--preto:#1C1C1D;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--osso);color:var(--preto);font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-weight:300;-webkit-tap-highlight-color:transparent}
+.w{max-width:560px;margin:0 auto;padding:28px 16px 120px}
+header img{height:34px;display:block}
+.cap{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--grafite)}
+h1{font-size:38px;font-weight:300;line-height:1.08;margin:26px 0 10px}h1 b{font-weight:500}
+.sub{font-size:17px;line-height:1.5;color:var(--grafite)}
+.bar{position:sticky;top:0;z-index:5;background:var(--osso);padding:14px 0 10px;margin-top:18px}
+.bar div{height:4px;background:var(--claro);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--preto);transition:width .4s}
+.bar p{font-size:13px;color:var(--cinza);margin-top:6px}
+h2{font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;margin:34px 0 4px;color:var(--grafite)}
+.q{background:#fff;border:1px solid var(--nevoa);border-radius:18px;padding:18px 16px;margin-top:12px}
+.q label.t{display:block;font-size:19px;font-weight:400;line-height:1.3}
+.q small{display:block;font-size:14px;color:var(--cinza);margin-top:4px}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ops button{font:inherit;font-size:16px;border:1px solid var(--claro);background:var(--osso);color:var(--preto);border-radius:99px;padding:10px 16px;cursor:pointer}
+.ops button.on{background:var(--preto);color:#fff;border-color:var(--preto)}
+input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:12px;font:inherit;font-size:17px;font-weight:400;color:var(--preto);border:1px solid var(--claro);border-radius:12px;padding:12px 14px;background:var(--osso)}
+textarea{min-height:84px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--preto);outline-offset:1px}
+.hide{display:none}
+.send{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--osso) 30%);padding:26px 16px calc(16px + env(safe-area-inset-bottom))}
+.send button{display:block;width:100%;max-width:528px;margin:0 auto;font:inherit;font-size:18px;font-weight:500;background:var(--preto);color:#fff;border:0;border-radius:99px;padding:18px}
+.ok{font-size:15px;color:var(--grafite);background:var(--nevoa);border-radius:14px;padding:14px 16px;margin-top:22px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="w">
+ <header><img src="logo.svg" alt="NYDE Creative"></header>
+ <h1>Vamos criar <b>a sua marca</b></h1>
+ <p class="sub">Perguntas rápidas. É só tocar nas opções e escrever pouquinho. No final, as respostas vão direto para o meu WhatsApp.</p>
+ <div class="bar"><div><i id="pg"></i></div><p id="pgt">0 de 0 respondidas</p></div>
+ <form id="f" autocomplete="on"></form>
+ <p class="ok">📸 Depois de enviar, me mande no WhatsApp de 5 a 10 fotos suas, dos produtos ou do seu trabalho. Pode ser do celular. Se tiver logo, mande uma foto dela também.</p>
+</div>
+<div class="send"><button type="button" id="go">Enviar pelo WhatsApp</button></div>
+<script>
+// número da Stephany (NYDE Creative)
+const ZAP = '5521990376802';
+// t: texto · ex: exemplo · op: opções (toque) · multi: várias · when: só aparece se...
+const Q = [
+ {s:'Sobre você', k:'nome', t:'Seu nome', ex:'Para eu saber com quem estou falando.', tipo:'text'},
+ {k:'marca', t:'Nome da marca', ex:'Do jeito que vai aparecer na logo.', tipo:'text'},
+ {k:'area', t:'Qual é a sua área?', op:['Loja de roupas','Acessórios e joias','Beleza e estética','Saúde (dentista, médico, nutri...)','Comida e doces','Serviços','Outra']},
+ {k:'vende', t:'O que você vende ou faz?', ex:'Em uma frase. Ex.: biquínis, bolos, cílios, consultas.', tipo:'text'},
+ {k:'cliente', t:'Quem compra de você?', ex:'Ex.: mulheres de 25 a 40 anos, noivas, empresas.', tipo:'text'},
+ {k:'cidade', t:'Cidade e bairro onde atende', ex:'Ou escreva "só online".', tipo:'text'},
+
+ {s:'Sobre a sua marca', k:'tem_logo', t:'Você já tem logo?', op:['Não, vou começar do zero','Sim, quero melhorar','Sim, quero trocar tudo']},
+ {k:'logo_gosta', t:'O que você gosta e o que não gosta na logo atual?', ex:'Tem algo que você quer manter?', tipo:'area', when:a=>a.tem_logo&&a.tem_logo!=='Não, vou começar do zero'},
+ {k:'estilo', t:'Quais palavras combinam com você?', ex:'Pode escolher até 2.', multi:2, op:['Delicada','Moderna','Elegante','Divertida','Simples','Sofisticada','Acolhedora','Natural']},
+ {k:'cores', t:'Quais cores você gosta?', ex:'E se tiver alguma que você não quer, escreva também.', tipo:'text'},
+ {k:'insp', t:'Um Instagram que você acha bonito', ex:'Me manda o @ (pode ser mais de um).', tipo:'text'},
+
+ {s:'Para a área da saúde', k:'s_foco', t:'Qual é o seu carro-chefe?', ex:'O que você quer que a marca destaque.', tipo:'text', when:a=>a.area==='Saúde (dentista, médico, nutri...)'},
+ {k:'s_dif', t:'O que te diferencia?', ex:'Ex.: resultado natural, atendimento sem dor, anos de experiência.', tipo:'text', when:a=>a.area==='Saúde (dentista, médico, nutri...)'},
+ {k:'s_registro', t:'Seu registro profissional', ex:'Ex.: CRO RJ 00000. Ele aparece nos posts.', tipo:'text', when:a=>a.area==='Saúde (dentista, médico, nutri...)'},
+ {k:'s_antes', t:'Posso usar fotos de antes e depois de pacientes?', ex:'Sempre com autorização delas e seguindo as regras do seu conselho.', op:['Sim, tenho autorização','Prefiro não usar','Quero conversar sobre isso'], when:a=>a.area==='Saúde (dentista, médico, nutri...)'},
+
+ {s:'Para os seus posts', k:'insta', t:'Seu @ do Instagram', tipo:'text'},
+ {k:'zap', t:'WhatsApp que aparece nos posts', tipo:'tel'},
+ {k:'site', t:'Você tem site?', ex:'Se tiver, cole o link. Se não, deixe em branco.', tipo:'text'},
+ {k:'obs', t:'Quer me contar mais alguma coisa?', ex:'Opcional.', tipo:'area'},
+];
+const A = {};
+try { Object.assign(A, JSON.parse(localStorage.getItem('nyde-briefing') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('nyde-briefing', JSON.stringify(A)); } catch (e) {} };
+const f = document.getElementById('f');
+
+function draw() {
+  f.innerHTML = '';
+  Q.forEach(q => {
+    if (q.s && (!q.when || q.when(A))) { const h = document.createElement('h2'); h.textContent = q.s; f.appendChild(h); }
+    const d = document.createElement('div'); d.className = 'q' + (q.when && !q.when(A) ? ' hide' : '');
+    const l = document.createElement('label'); l.className = 't'; l.textContent = q.t; l.htmlFor = 'q_' + q.k; d.appendChild(l);
+    if (q.ex) { const s = document.createElement('small'); s.textContent = q.ex; d.appendChild(s); }
+    if (q.op) {
+      const o = document.createElement('div'); o.className = 'ops';
+      q.op.forEach(v => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = v;
+        const cur = A[q.k]; const on = q.multi ? (cur || []).includes(v) : cur === v; if (on) b.className = 'on';
+        b.onclick = () => {
+          if (q.multi) { let c = A[q.k] || []; c = c.includes(v) ? c.filter(x => x !== v) : [...c, v].slice(-q.multi); A[q.k] = c; }
+          else A[q.k] = A[q.k] === v ? '' : v;
+          save(); const y = scrollY; draw(); scrollTo(0, y);
+        };
+        o.appendChild(b);
+      });
+      d.appendChild(o);
+    } else {
+      const i = document.createElement(q.tipo === 'area' ? 'textarea' : 'input');
+      if (q.tipo !== 'area') i.type = q.tipo === 'tel' ? 'tel' : 'text';
+      i.id = 'q_' + q.k; i.value = A[q.k] || '';
+      i.oninput = () => { A[q.k] = i.value; save(); prog(); };
+      d.appendChild(i);
+    }
+    f.appendChild(d);
+  });
+  prog();
+}
+function vis() { return Q.filter(q => !q.when || q.when(A)).filter(q => q.k !== 'obs' && q.k !== 'site'); }
+function filled(q) { const v = A[q.k]; return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
+function prog() {
+  const v = vis(), n = v.filter(filled).length;
+  document.getElementById('pg').style.width = (v.length ? n / v.length * 100 : 0) + '%';
+  document.getElementById('pgt').textContent = n + ' de ' + v.length + ' respondidas';
+}
+document.getElementById('go').onclick = () => {
+  const v = Q.filter(q => !q.when || q.when(A));
+  const falta = vis().filter(q => !filled(q));
+  if (falta.length > 3 && !confirm('Faltam ' + falta.length + ' respostas. Quer enviar assim mesmo?')) return;
+  let msg = 'Oi, Stephany! Respondi as perguntas da minha marca 🖤\n';
+  let sec = '', printed = '';
+  Q.forEach(q => {
+    if (q.s) sec = q.s;
+    if (q.when && !q.when(A)) return;
+    if (!filled(q)) return;
+    if (sec !== printed) { msg += '\n*' + sec.toUpperCase() + '*\n'; printed = sec; }
+    const val = Array.isArray(A[q.k]) ? A[q.k].join(', ') : String(A[q.k]).trim();
+    msg += '• ' + q.t + ': ' + val + '\n';
+  });
+  msg += '\nJá vou te mandar as fotos aqui 📸';
+  location.href = 'https://wa.me/' + ZAP + '?text=' + encodeURIComponent(msg);
+};
+draw();
+</script>
+</body>
+</html>
