@@ -1,0 +1,36 @@
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><title>NYDE · Feed de 9</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{background:#F7F7F5;color:#1C1C1D;font-family:Jost,sans-serif;padding:24px 16px 60px;max-width:640px;margin:auto}
+h1{font-weight:300;font-size:30px}h1 b{font-weight:500}.sub{color:#57565A;font-size:15px;margin:6px 0 20px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:28px}.grid img{width:100%;display:block}
+.card{background:#fff;border:1px solid #ECEBE8;border-radius:14px;padding:14px;margin-bottom:16px}
+.top{display:flex;gap:12px;align-items:center}.top img{width:84px;border-radius:6px}
+.n{font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:#57565A}.t{font-size:17px;margin-top:2px}
+pre{white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.5;background:#F7F7F5;border-radius:10px;padding:12px;margin:12px 0 10px;color:#262628}
+.bt{display:flex;gap:8px}button,a.b{flex:1;font:inherit;font-size:14px;border:1px solid #1C1C1D;background:#1C1C1D;color:#F7F7F5;border-radius:30px;padding:10px;text-align:center;text-decoration:none}
+a.b{background:#fff;color:#1C1C1D}
+</style></head><body>
+<h1>Feed de <b>9 pôsteres</b></h1>
+<p class="sub">Assim vai ficar no seu perfil. Poste na ordem dos dias abaixo (do dia 1 ao dia 9): o último postado fica em cima, à esquerda, e o grid se encaixa certinho.</p>
+<div class="grid" id="g"></div>
+<div id="l"></div>
+<script>
+const P={
+"09":["Inauguração","Abri as vagas para criar a sua marca ✨\n\nLogo, cores, posts e tudo que a sua marca precisa para ter uma cara profissional.\n\nAs vagas são poucas. Me chama no direct e eu te explico tudo.\n\n#nydecreative #identidadevisual #criacaodelogo #empreendedorismo #marcapropria"],
+"08":["3 perguntas antes da logo","Antes de criar a sua logo, responda 3 perguntas:\n\n1. Quem é o seu cliente?\n2. O que você quer que ele sinta?\n3. O que te faz diferente?\n\nCom essas respostas, a sua marca nasce com propósito. Salve para lembrar.\n\nQuer ajuda? Me chama no direct.\n\n#nydecreative #identidadevisual #dicasdemarca #criacaodelogo #empreendedorismo"],
+"07":["Foto: sonho","O seu sonho merece uma cara profissional.\n\nQuando a sua marca passa confiança, o cliente sente segurança para comprar.\n\nMe chama no direct.\n\n#nydecreative #empreendedorismo #identidadevisual #mulheresempreendedoras #marcapropria"],
+"06":["Frase: aparecer","Quem aparece todo dia vence quem só tem talento.\n\nNão precisa ser perfeito. Precisa ser constante.\n\n#nydecreative #empreendedorismo #motivacao #constancia #marketingdigital"],
+"05":["Centro: a marca","Prazer, NYDE Creative 🤍\n\nEu crio identidade visual, posts e sites para quem quer crescer de verdade.\n\nMe chama no direct e vamos conversar sobre a sua marca.\n\n#nydecreative #identidadevisual #designgrafico #criacaodelogo #branding"],
+"04":["Frase: bem feito","Feito é melhor que perfeito. Mas bem feito vende mais.\n\nComece com o que você tem, e vá melhorando a sua marca no caminho.\n\n#nydecreative #empreendedorismo #motivacao #identidadevisual #branding"],
+"03":["Foto: uma ideia","Toda marca começa com uma ideia.\n\nUm café, um caderno e a vontade de fazer acontecer. Qual é a sua ideia? Me conta nos comentários.\n\n#nydecreative #empreendedorismo #bastidores #identidadevisual #marcapropria"],
+"02":["3 coisas da marca","Toda marca precisa de 3 coisas:\n\n1. Uma logo que fica boa até pequena\n2. As mesmas cores em tudo\n3. Um jeito próprio de falar\n\nSalve para lembrar e confira se a sua marca tem as 3.\n\n#nydecreative #dicasdemarca #identidadevisual #branding #empreendedorismo"],
+"01":["Frase: lembrada","Marca boa é marca lembrada.\n\nQuando o cliente vê as suas cores e já sabe que é você, a sua marca está funcionando.\n\nMe chama no direct.\n\n#nydecreative #branding #identidadevisual #criacaodelogo #empreendedorismo"]};
+const v='?v='+Date.now();
+document.getElementById('g').innerHTML=Object.keys(P).sort().map(k=>`<img src="nyde-feed-${k}.jpg${v}">`).join('');
+const ord=["09","08","07","06","05","04","03","02","01"];
+document.getElementById('l').innerHTML=ord.map((k,i)=>`<div class="card"><div class="top"><img src="nyde-feed-${k}.jpg${v}"><div><div class="n">Dia ${i+1}</div><div class="t">${P[k][0]}</div></div></div><pre id="c${k}"></pre><div class="bt"><button onclick="cp('${k}',this)">Copiar legenda</button><a class="b" href="nyde-feed-${k}.jpg" download>Baixar imagem</a></div></div>`).join('');
+ord.forEach(k=>document.getElementById('c'+k).textContent=P[k][1]);
+function cp(k,b){navigator.clipboard.writeText(P[k][1]).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar legenda',1500)})}
+</script></body></html>
