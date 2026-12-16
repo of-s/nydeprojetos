@@ -58,7 +58,7 @@ body.ini{background:radial-gradient(120% 60% at 50% -6%,#FFFDFB 0%,rgba(255,253,
 
 # ---------- JS ----------
 JS = rep(JS, "const CATN={conteudo:'Conteúdo',natal:'Natal em prata',anonovo:'Ano Novo',estilos:'Estilos',carrossel:'Carrossel',feed:'Feed da marca',stories:'Stories'};",
- "const CATN={feed:'Feed da marca',posteres:'Pôsteres','pos-colecao':'Pôsteres · coleção','pos-foto':'Pôsteres · com foto','pos-frase':'Pôsteres · frase','pos-data':'Pôsteres · data',conteudo:'Conteúdo',humor:'Humor',datas:'Datas',estilos:'Estilos',stories:'Stories',destaques:'Destaques',mockups:'Mockups',som:'Reels',logo:'Logo em movimento',feed45:'Logo 4:5',antes:'Antes e depois'};\n"
+ "const CATN={carrossel:'Carrossel da marca',feed:'Feed da marca',posteres:'Pôsteres','pos-colecao':'Pôsteres · coleção','pos-foto':'Pôsteres · com foto','pos-frase':'Pôsteres · frase','pos-data':'Pôsteres · data',conteudo:'Conteúdo',humor:'Humor',datas:'Datas',estilos:'Estilos',stories:'Stories',destaques:'Destaques',mockups:'Mockups',som:'Reels',logo:'Logo em movimento',feed45:'Logo 4:5',antes:'Antes e depois'};\n"
  "const LIM=8;function maisBtn(n,key){return n>LIM?`<button class=\"mais\" data-more=\"${key}\">+ ver todas (${n})</button>`:''}\n"
  "function bindMais(){app.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{const k=b.dataset.more;app.querySelectorAll('[data-grp=\"'+k+'\"] .hid').forEach(e=>e.classList.remove('hid'));b.remove()})}")
 # legenda recolhida com "+"

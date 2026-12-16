@@ -1,0 +1,4 @@
+# Mockups com foto real + carrossel "a marca na vida real" (WMI, nov/2026)
+- `mock.py`: aplica a logo da cliente em fotos reais do Pexels: **placa 3D na parede** (espessura, sombra projetada e a sombra da janela passando por cima da logo), **logo pintada na parede** (pega a luz da parede) e **logo impressa na sacola** (tinta multiplicada no kraft, com rotação para seguir a sacola).
+- `car.html`: carrossel de 8 slides no estilo de estúdio de design (referência da Stephany): capa com a placa 3D, prancha com vários mockups e formas da marca, metade padrão + logo e metade foto, parede com monograma, frase sobre foto com palavras sublinhadas, texto sobre a marca, look + logo e final "Gostou desse verão? / Toca no link da bio".
+- Regras: logo nunca encosta na borda (mín. 80 px), nunca por cima de rosto ou corpo, padrão só com símbolos inteiros, nada de logo de outra marca aparecendo na foto (cortar o enquadramento).
