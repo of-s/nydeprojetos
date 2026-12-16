@@ -29,6 +29,20 @@ h2{font-size:13px;letter-spacing:.26em;text-transform:uppercase;font-weight:500;
 input[type=text],input[type=tel],textarea{display:block;width:100%;margin-top:12px;font:inherit;font-size:17px;font-weight:400;color:var(--preto);border:1px solid var(--claro);border-radius:12px;padding:12px 14px;background:var(--osso)}
 textarea{min-height:84px;resize:vertical}
 input:focus,textarea:focus{outline:2px solid var(--preto);outline-offset:1px}
+.pals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pal{border:1.5px solid var(--claro);background:var(--osso);border-radius:14px;padding:8px;cursor:pointer;text-align:left;font:inherit}
+.pal.on{border-color:var(--preto);box-shadow:0 0 0 1.5px var(--preto)}
+.pal .sw{display:flex;height:46px;border-radius:9px;overflow:hidden}.pal .sw i{flex:1}
+.pal span{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-top:7px;color:var(--preto)}
+.pal span b{font-weight:500;font-size:13px;width:20px;height:20px;border-radius:50%;background:var(--preto);color:#fff;display:none;align-items:center;justify-content:center}
+.pal.on span b{display:flex}
+.mine{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}
+.chip{display:flex;align-items:center;gap:8px;border:1px solid var(--claro);border-radius:99px;padding:5px 10px 5px 5px;background:var(--osso);font-size:14px}
+.chip i{width:32px;height:32px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.08)}
+.chip button{border:0;background:none;font-size:18px;color:var(--cinza);cursor:pointer;padding:0 2px}
+.add{position:relative;display:flex;align-items:center;gap:8px;border:1.5px dashed var(--grafite);border-radius:99px;padding:10px 16px;font-size:16px;color:var(--preto);background:#fff;cursor:pointer}
+.add input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.add .rb{width:22px;height:22px;border-radius:50%;background:conic-gradient(#f44,#fb3,#4c4,#3cf,#46f,#c4f,#f44)}
 .hide{display:none}
 .send{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--osso) 30%);padding:26px 16px calc(16px + env(safe-area-inset-bottom))}
 .send button{display:block;width:100%;max-width:528px;margin:0 auto;font:inherit;font-size:18px;font-weight:500;background:var(--preto);color:#fff;border:0;border-radius:99px;padding:18px}
@@ -60,7 +74,9 @@ const Q = [
  {s:'Sobre a sua marca', k:'tem_logo', t:'Você já tem logo?', op:['Não, vou começar do zero','Sim, quero melhorar','Sim, quero trocar tudo']},
  {k:'logo_gosta', t:'O que você gosta e o que não gosta na logo atual?', ex:'Tem algo que você quer manter?', tipo:'area', when:a=>a.tem_logo&&a.tem_logo!=='Não, vou começar do zero'},
  {k:'estilo', t:'Quais palavras combinam com você?', ex:'Pode escolher até 2.', multi:2, op:['Delicada','Moderna','Elegante','Divertida','Simples','Sofisticada','Acolhedora','Natural']},
- {k:'cores', t:'Quais cores você gosta?', ex:'E se tiver alguma que você não quer, escreva também.', tipo:'text'},
+ {k:'paleta', t:'Escolha uma paleta de cores', ex:'Toque em até 2 que você gosta. Eu adapto para a sua marca.', tipo:'paletas'},
+ {k:'minhas', t:'Ou escolha as suas cores', ex:'Toque em “Escolher uma cor” e arraste o dedo até achar o tom. Até 4 cores.', tipo:'cores'},
+ {k:'cores_nao', t:'Alguma cor que você não quer?', ex:'Opcional. Ex.: nada de rosa.', tipo:'text'},
  {k:'insp', t:'Um Instagram que você acha bonito', ex:'Me manda o @ (pode ser mais de um).', tipo:'text'},
 
  {s:'Para a área da saúde', k:'s_foco', t:'Qual é o seu carro-chefe?', ex:'O que você quer que a marca destaque.', tipo:'text', when:a=>a.area==='Saúde (dentista, médico, nutri...)'},
@@ -72,6 +88,18 @@ const Q = [
  {k:'zap', t:'WhatsApp que aparece nos posts', tipo:'tel'},
  {k:'site', t:'Você tem site?', ex:'Se tiver, cole o link. Se não, deixe em branco.', tipo:'text'},
  {k:'obs', t:'Quer me contar mais alguma coisa?', ex:'Opcional.', tipo:'area'},
+];
+const PALS = [
+ ['Neutra elegante',['#F7F7F5','#D6D5D1','#57565A','#1C1C1D']],
+ ['Nude e rosé',['#F4E9E4','#E3C4BC','#C99A8E','#7A5A54']],
+ ['Dourado clássico',['#FBF7F0','#E8D9B5','#B8964F','#2B2B2B']],
+ ['Azul praia',['#F4EEE8','#9CC9D6','#2E6E97','#1E4B68']],
+ ['Verde natural',['#F2F0E8','#C9D3B9','#7C8F6A','#3E4A36']],
+ ['Terracota',['#F6EDE4','#E2B58F','#B86B45','#5A3A2B']],
+ ['Lilás suave',['#F5F1F7','#D9CBE6','#9F86B9','#4E3D63']],
+ ['Vinho elegante',['#F6EFEF','#D9B3B8','#8E3A4A','#3E1F26']],
+ ['Preto e branco',['#FFFFFF','#E5E5E5','#555555','#000000']],
+ ['Colorida alegre',['#FFF4E0','#FFB703','#FB8500','#219EBC']],
 ];
 const A = {};
 try { Object.assign(A, JSON.parse(localStorage.getItem('nyde-briefing') || '{}')); } catch (e) {}
@@ -85,6 +113,38 @@ function draw() {
     const d = document.createElement('div'); d.className = 'q' + (q.when && !q.when(A) ? ' hide' : '');
     const l = document.createElement('label'); l.className = 't'; l.textContent = q.t; l.htmlFor = 'q_' + q.k; d.appendChild(l);
     if (q.ex) { const s = document.createElement('small'); s.textContent = q.ex; d.appendChild(s); }
+    if (q.tipo === 'paletas') {
+      const g = document.createElement('div'); g.className = 'pals';
+      PALS.forEach(([n, cs]) => {
+        const b = document.createElement('button'); b.type = 'button';
+        const on = (A[q.k] || []).includes(n); b.className = 'pal' + (on ? ' on' : '');
+        const sw = document.createElement('div'); sw.className = 'sw'; cs.forEach(c => { const i = document.createElement('i'); i.style.background = c; sw.appendChild(i); });
+        const sp = document.createElement('span'); sp.textContent = n; const ck = document.createElement('b'); ck.textContent = '✓'; sp.appendChild(ck);
+        b.append(sw, sp);
+        b.onclick = () => { let c = A[q.k] || []; c = c.includes(n) ? c.filter(x => x !== n) : [...c, n].slice(-2); A[q.k] = c; save(); const y = scrollY; draw(); scrollTo(0, y); };
+        g.appendChild(b);
+      });
+      d.appendChild(g); f.appendChild(d); return;
+    }
+    if (q.tipo === 'cores') {
+      const m = document.createElement('div'); m.className = 'mine';
+      (A[q.k] || []).forEach((c, ix) => {
+        const ch = document.createElement('span'); ch.className = 'chip';
+        const i = document.createElement('i'); i.style.background = c; const t = document.createElement('em'); t.style.fontStyle = 'normal'; t.textContent = c.toUpperCase();
+        const x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Tirar cor');
+        x.onclick = () => { A[q.k].splice(ix, 1); save(); const y = scrollY; draw(); scrollTo(0, y); };
+        ch.append(i, t, x); m.appendChild(ch);
+      });
+      if ((A[q.k] || []).length < 4) {
+        const ad = document.createElement('label'); ad.className = 'add';
+        const rb = document.createElement('span'); rb.className = 'rb';
+        const tx = document.createElement('span'); tx.textContent = 'Escolher uma cor';
+        const inp = document.createElement('input'); inp.type = 'color'; inp.value = '#C99A8E';
+        inp.onchange = () => { A[q.k] = [...(A[q.k] || []), inp.value].slice(0, 4); save(); const y = scrollY; draw(); scrollTo(0, y); };
+        ad.append(rb, tx, inp); m.appendChild(ad);
+      }
+      d.appendChild(m); f.appendChild(d); return;
+    }
     if (q.op) {
       const o = document.createElement('div'); o.className = 'ops';
       q.op.forEach(v => {
@@ -109,7 +169,7 @@ function draw() {
   });
   prog();
 }
-function vis() { return Q.filter(q => !q.when || q.when(A)).filter(q => q.k !== 'obs' && q.k !== 'site'); }
+function vis() { return Q.filter(q => !q.when || q.when(A)).filter(q => !['obs','site','cores_nao','minhas'].includes(q.k)); }
 function filled(q) { const v = A[q.k]; return Array.isArray(v) ? v.length > 0 : !!(v && String(v).trim()); }
 function prog() {
   const v = vis(), n = v.filter(filled).length;
@@ -127,7 +187,9 @@ document.getElementById('go').onclick = () => {
     if (q.when && !q.when(A)) return;
     if (!filled(q)) return;
     if (sec !== printed) { msg += '\n*' + sec.toUpperCase() + '*\n'; printed = sec; }
-    const val = Array.isArray(A[q.k]) ? A[q.k].join(', ') : String(A[q.k]).trim();
+    let val = Array.isArray(A[q.k]) ? A[q.k].join(', ') : String(A[q.k]).trim();
+    if (q.tipo === 'paletas') val = A[q.k].map(n => n + ' (' + (PALS.find(p => p[0] === n) || [, []])[1].join(' ') + ')').join('; ');
+    if (q.tipo === 'cores') val = A[q.k].map(c => c.toUpperCase()).join(', ');
     msg += '• ' + q.t + ': ' + val + '\n';
   });
   msg += '\nJá vou te mandar as fotos aqui 📸';
