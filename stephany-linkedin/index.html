@@ -573,6 +573,9 @@ Object.keys(RAW).forEach(cat=>RAW[cat].forEach((r,i)=>{
   POSTS.push({info:r[7]||null,slides:r[6]||null,au:r[4]||'',sub:r[5]||'',id:PREF[cat]+(i+1),cat,t:r[0],cap:r[1],st:r[2]||STY[cat][i%STY[cat].length],ph:r[3]||FOTOS[(k*7)%FOTOS.length].k,n:i+1,
     pal:DEF_PAL[cat][i%DEF_PAL[cat].length],fo:DEF_FO[cat][i%DEF_FO[cat].length]});
 }));
+/* Posts já publicados (marcados "Já postei" até 19/12/2026) e o calendário substituído saem do app. Os ids dos outros não mudam. */
+const JA_PUBLICADOS=new Set(['q1','q2','q4','q5','q6','q11','a2','n5','n6','w2','d8','d11']);
+for(let i=POSTS.length-1;i>=0;i--)if(JA_PUBLICADOS.has(POSTS[i].id)||POSTS[i].cat==='cal')POSTS.splice(i,1);
 const byId=Object.fromEntries(POSTS.map(p=>[p.id,p]));
 const fullCap=p=>CATS[p.cat].tags?p.cap+'\n\n'+CATS[p.cat].tags:p.cap;
 
@@ -1149,7 +1152,7 @@ function refreshAll(){if(!booted)return;renderFiltros();refreshLists();if(!$('fs
 
 /* ---------- Posts ---------- */
 let filtro='tudo',fmt='45';
-const filtros=[['tudo','Tudo'],['cal2','Calendário 22/12 a 14/01'],['cal','Calendário anterior'],['serie','Série: Produtividade'],['natureza','Natureza'],['caderno','Escrito à mão'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro'],['naopost','Ainda não postei'],['postados','Já postei']];
+const filtros=[['tudo','Tudo'],['cal2','Calendário 22/12 a 14/01'],['serie','Série: Produtividade'],['natureza','Natureza'],['caderno','Escrito à mão'],['citacoes','Citações'],['atitude','Atitude'],['eu','Com você'],['organico','Com foto'],['motivacao','Motivação'],['humor','Leveza'],['crescimento','Crescimento'],['datas','Datas'],['claros','Fundo claro'],['escuros','Fundo escuro'],['naopost','Ainda não postei'],['postados','Já postei']];
 const isDark=p=>{const s=stOf(p);if(s==='nota'||s==='revista')return false;if(FOTO_ST.includes(s))return (FK[phOf(p)]||{}).tone==='escuro';return ['cafe','arco'].includes(s);};
 function lista(){
   if(filtro==='tudo')return POSTS;
@@ -1206,21 +1209,22 @@ const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+Stri
 const PLANO=[];
 const dataBR=k=>{const[y,mo,da]=k.split('-');return ['dom','seg','ter','qua','qui','sex','sáb'][new Date(+y,+mo-1,+da).getDay()]+' '+da+'/'+mo;};
 const CALMAP={};POSTS.forEach(p=>{if(p.info&&p.info.d&&(p.info.v2||(p.info.d<'2026-12-22'&&!CALMAP[p.info.d])))CALMAP[p.info.d]=p.id;});
-const ESPECIAIS={'2026-12-01':'d11','2026-12-02':'d3','2026-12-07':'d4','2026-12-14':'d5','2026-12-18':'d6','2026-12-24':'d8','2026-12-25':'d1','2026-12-28':'d7','2026-12-31':'d9','2027-01-01':'d2','2027-01-04':'d10'};
 (function(){
-  const start=new Date(2026,10,30),end=new Date(2027,0,31);let w=0,tq=0,ts=0,tsr=0;
+  /* Agenda a partir de hoje: calendário de 22/12 a 14/01 (ter a qui, 10h30) e, depois, 3 posts por semana da biblioteca. */
+  const t0=new Date();t0.setHours(0,0,0,0);
+  const start=t0,end=new Date(2027,1,28);
+  const pool=c=>POSTS.filter(p=>p.cat===c).map(p=>p.id);
+  const P={s:pool('serie'),e:pool('eu'),a:pool('atitude'),w:pool('caderno')};const ix={s:0,e:0,a:0,w:0};
+  const next=k=>{const l=P[k];if(!l.length)return null;const id=l[ix[k]%l.length];ix[k]++;return id;};
+  let qa=0;
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
     const wd=d.getDay(),k=iso(d);
-    if(k>='2026-12-15'&&k<='2027-01-14'){if(CALMAP[k])PLANO.push({date:new Date(d),key:k,id:CALMAP[k],esp:false,hora:'10h30'});if(wd===5)w++;continue;}
-    if(![1,2,3,4,5,6].includes(wd)&&!ESPECIAIS[k])continue;
-    let id;
-    if(ESPECIAIS[k])id=ESPECIAIS[k];
-    else if(wd===2){id='s'+(tsr%14+1);tsr++;}
-    else if(wd===4){id='w'+(tq%20+1);tq++;}
-    else if(wd===6){id='n'+(ts%14+1);ts++;}
-    else id=wd===1?'q'+((w%15)+1):wd===3?(w%2===0?'e'+((w/2|0)%9+1):'a'+((w/2|0)%10+1)):(w%2===0?'o'+((w/2|0)%16+1):'h'+((w/2|0)%12+1));
-    PLANO.push({date:new Date(d),key:k,id,esp:id[0]==='d'});
-    if(wd===5)w++;
+    if(k<='2027-01-14'){if(CALMAP[k]&&byId[CALMAP[k]])PLANO.push({date:new Date(d),key:k,id:CALMAP[k],esp:false,hora:'10h30'});continue;}
+    let id=null;
+    if(wd===2)id=next('s');
+    else if(wd===3){id=next(qa%2===0?'e':'a');qa++;}
+    else if(wd===4)id=next('w');
+    if(id&&byId[id])PLANO.push({date:new Date(d),key:k,id,esp:false});
   }
 })();
 function renderAgenda(){
